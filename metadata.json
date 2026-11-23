@@ -1,0 +1,6 @@
+{
+  "name": "CMA Hustle",
+  "description": "Study material, PDFs, and practice quizzes for ICMAI CMA Foundation and Intermediate students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
