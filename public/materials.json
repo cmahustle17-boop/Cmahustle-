@@ -40,5 +40,110 @@
     "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
     "type": "html",
     "file": "files/foundation-accounts-quiz.html"
+  },
+  {
+    "title": "Day 1: Business laws and business communication",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day_1_business_laws_business_communication_topic_introductio_off.html"
+  },
+  {
+    "title": "Day 1 quiz: Business laws and business communication",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/cma_foundation_day_1_quiz_business_laws_business_communicati_off.html"
+  },
+  {
+    "title": "Day 5: Offer, acceptance and consideration",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day-5-topic-offer-acceptance-consideration-offline.html"
+  },
+  {
+    "title": "Day 5: Offer, acceptance and consideration (v2)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day-5-offer-acceptance-consideration-offline.html"
+  },
+  {
+    "title": "Day 5: ICA consideration, legality, capacity and free consent",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day_5_ica_consideration_legality_capacity_free_consent_offline.html"
+  },
+  {
+    "title": "Day 9: Capacity of parties and free consent",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day-9-capacity-of-parties-free-consent-offline.html"
+  },
+  {
+    "title": "Day 9: Capacity of parties and free consent (v2)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day-9-topic-capacity-of-parties-free-consent-offline.html"
+  },
+  {
+    "title": "Day 9: SOGA definition and essential conditions of contract of sale",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day_9_soga_definition_essential_conditions_of_contract_of_sa_off.html"
+  },
+  {
+    "title": "Day 13: Void agreements and performance of contract",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day-13void-agreements-performance-of-contract-offline.html"
+  },
+  {
+    "title": "Day 13: Void agreements and performance of contract (v2)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day_13_topics_void_agreements_performance_of_contract_offline.html"
+  },
+  {
+    "title": "Day 13: SOGA transfer of ownership, conditions and warranties",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day_13_soga_transfer_of_ownership_conditions_warranties_offline.html"
+  },
+  {
+    "title": "Day 17: ICA quasi contracts and contingent contracts",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/day-17-ica-quasi-contingent-offline.html"
+  },
+  {
+    "title": "ICA: Essential elements, types of contracts, offer and acceptance",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/ica_essential_elements_types_of_contracts_offer_acceptance_v_off.html"
+  },
+  {
+    "title": "Indian Contract Act 1872 (G1 and G2)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "type": "html",
+    "file": "files/indian_contract_act_1872_g1_indian_contract_act_1872_g2_indi_off.html"
+  },
+  {
+    "title": "Foundation accounts quiz",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "type": "html",
+    "file": "files/foundation-accounts-quiz.html"
   }
 ]
