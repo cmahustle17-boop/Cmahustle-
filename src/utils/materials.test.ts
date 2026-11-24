@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { getSubjectsByLevel, SYLLABUS_SUBJECTS } from '../data/syllabus';
 import {
   filterMaterials,
   parseMaterialsPayload,
@@ -9,47 +10,118 @@ import {
 
 const sampleItems: MaterialItem[] = [
   {
-    title: 'Accounting Basics & Journal Entries Quiz',
+    title: 'Module 1: Introduction to Law (71 MCQs)',
     level: 'Foundation',
-    paper: 'Paper 2: Fundamentals of Financial and Cost Accounting',
+    paper: 'Paper 1: Fundamentals of Business Laws and Business Communication',
+    subjectId: 'paper-1',
+    subSubject: 'Business Laws',
+    category: 'Module Questions',
     type: 'html',
-    file: 'files/foundation-accounts-quiz.html',
+    file: 'assets/aistudio/module-1-introduction-quiz_26591adf.html',
   },
   {
-    title: 'Contract Act Quick Notes',
+    title: 'Module 5: Business Communication (88 MCQs)',
     level: 'Foundation',
-    paper: 'Paper 1: Fundamentals of Business Laws',
-    type: 'pdf',
-    file: 'files/law-ch1.pdf',
+    paper: 'Paper 1: Fundamentals of Business Laws and Business Communication',
+    subjectId: 'paper-1',
+    subSubject: 'Business Communication',
+    category: 'Module Questions',
+    type: 'html',
+    file: 'assets/aistudio/module-5-business-communication-quiz_4e482b0a.html',
   },
   {
-    title: 'Cost Sheet & Overheads Practice',
+    title: 'Indian Contract Act Quick Revision PDF',
+    level: 'Foundation',
+    paper: 'Paper 1: Fundamentals of Business Laws and Business Communication',
+    subjectId: 'paper-1',
+    subSubject: 'Business Laws',
+    category: 'Study Notes',
+    type: 'pdf',
+    file: 'subjects/foundation/paper-1-business-laws/pdfs/ica-notes.pdf',
+  },
+  {
+    title: 'SOGA: Complete Revision & PYQs (100 MCQs)',
+    level: 'Foundation',
+    paper: 'Paper 1: Fundamentals of Business Laws and Business Communication',
+    subjectId: 'paper-1',
+    subSubject: 'Business Laws',
+    category: 'PYQs',
+    type: 'html',
+    file: 'assets/aistudio/day-23-soga-complete-revision-pyqs-offline_a1c97ca1.html',
+  },
+  {
+    title: 'Cost Sheet & Overheads Notes',
     level: 'Intermediate',
     paper: 'Paper 8: Cost Accounting',
+    subjectId: 'paper-8',
+    subSubject: 'Cost Ascertainment & Elements',
+    category: 'Study Notes',
     type: 'pdf',
-    file: 'files/inter-cost-sheet.pdf',
+    file: 'subjects/intermediate/paper-8-cost-accounting/pdfs/cost-sheet.pdf',
   },
 ];
 
-test('parseMaterialsPayload validates and normalizes valid material entries', () => {
-  const parsed = parseMaterialsPayload([
-    {
-      title: '  Accounting Quiz  ',
-      level: 'Foundation',
-      paper: 'Paper 2: Accounting',
-      type: 'HTML',
-      file: 'files/quiz.html',
-    },
-  ]);
+test('syllabus defines 4 Foundation papers and 8 Intermediate papers, each with 2 sub-subjects and isolated folders', () => {
+  const foundation = getSubjectsByLevel('Foundation');
+  const intermediate = getSubjectsByLevel('Intermediate');
 
-  assert.equal(parsed.length, 1);
+  assert.equal(foundation.length, 4);
+  assert.equal(intermediate.length, 8);
+  assert.equal(SYLLABUS_SUBJECTS.length, 12);
+
+  const slugs = new Set<string>();
+  const pdfFolders = new Set<string>();
+  const quizFolders = new Set<string>();
+
+  for (const subject of SYLLABUS_SUBJECTS) {
+    assert.equal(subject.subSubjects.length, 2);
+    assert.ok(subject.subSubjects[0].length > 0 && subject.subSubjects[1].length > 0);
+    assert.notEqual(subject.subSubjects[0], subject.subSubjects[1]);
+    assert.ok(subject.pdfFolder.endsWith('/pdfs/'));
+    assert.ok(subject.quizFolder.endsWith('/quizzes/'));
+    slugs.add(subject.slug);
+    pdfFolders.add(subject.pdfFolder);
+    quizFolders.add(subject.quizFolder);
+  }
+
+  assert.equal(slugs.size, 12);
+  assert.equal(pdfFolders.size, 12);
+  assert.equal(quizFolders.size, 12);
+});
+
+test('parseMaterialsPayload validates and defaults subject metadata cleanly', () => {
+  const paper1 = SYLLABUS_SUBJECTS[0];
+  const parsed = parseMaterialsPayload(
+    [
+      {
+        title: '  Contract Act Notes  ',
+        type: 'PDF',
+        file: 'subjects/foundation/paper-1-business-laws/pdfs/ica.pdf',
+      },
+      {
+        title: 'Module 5 Quiz',
+        subSubject: 'Business Communication',
+        category: 'Module Questions',
+        type: 'html',
+        file: 'subjects/foundation/paper-1-business-laws/quizzes/mod5.html',
+      },
+    ],
+    paper1,
+  );
+
+  assert.equal(parsed.length, 2);
   assert.deepEqual(parsed[0], {
-    title: 'Accounting Quiz',
+    title: 'Contract Act Notes',
     level: 'Foundation',
-    paper: 'Paper 2: Accounting',
-    type: 'html',
-    file: 'files/quiz.html',
+    paper: 'Paper 1: Fundamentals of Business Laws and Business Communication',
+    subjectId: 'paper-1',
+    subSubject: 'Business Laws',
+    category: 'Study Notes',
+    type: 'pdf',
+    file: 'subjects/foundation/paper-1-business-laws/pdfs/ica.pdf',
   });
+  assert.equal(parsed[1].subSubject, 'Business Communication');
+  assert.equal(parsed[1].category, 'Module Questions');
 });
 
 test('parseMaterialsPayload rejects non-array or malformed entries', () => {
@@ -66,21 +138,32 @@ test('parseMaterialsPayload rejects non-array or malformed entries', () => {
   );
 });
 
-test('filterMaterials filters by level and search query across title, paper, and type', () => {
-  assert.equal(filterMaterials(sampleItems, 'All', '').length, 3);
-  assert.equal(filterMaterials(sampleItems, 'Foundation', '').length, 2);
-  assert.equal(filterMaterials(sampleItems, 'Intermediate', '').length, 1);
-
-  const byPaper = filterMaterials(sampleItems, 'All', 'cost sheet');
-  assert.equal(byPaper.length, 1);
-  assert.equal(byPaper[0].level, 'Intermediate');
-
-  const byType = filterMaterials(sampleItems, 'Foundation', 'html');
-  assert.equal(byType.length, 1);
-  assert.equal(byType[0].file, 'files/foundation-accounts-quiz.html');
-
-  const noMatch = filterMaterials(sampleItems, 'Intermediate', 'contract');
-  assert.equal(noMatch.length, 0);
+test('filterMaterials filters by level, subject, sub-subject, type, category, and search query', () => {
+  assert.equal(filterMaterials(sampleItems, 'All', '').length, 5);
+  assert.equal(filterMaterials(sampleItems, 'Foundation', '', { subjectId: 'paper-1' }).length, 4);
+  assert.equal(
+    filterMaterials(sampleItems, 'Foundation', '', {
+      subjectId: 'paper-1',
+      subSubject: 'Business Communication',
+    }).length,
+    1,
+  );
+  assert.equal(
+    filterMaterials(sampleItems, 'Foundation', '', {
+      subjectId: 'paper-1',
+      type: 'html',
+      quizCategory: 'PYQs',
+    }).length,
+    1,
+  );
+  assert.equal(
+    filterMaterials(sampleItems, 'Foundation', '', {
+      subjectId: 'paper-1',
+      type: 'pdf',
+    }).length,
+    1,
+  );
+  assert.equal(filterMaterials(sampleItems, 'Intermediate', 'cost sheet').length, 1);
 });
 
 test('resolveMaterialPath cleans relative paths and blocks unsafe schemes', () => {

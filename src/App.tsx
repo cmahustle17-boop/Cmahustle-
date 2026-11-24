@@ -2,35 +2,43 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { MaterialLedger } from './components/MaterialLedger';
 import { MaterialViewerModal } from './components/MaterialViewerModal';
+import { SubjectDirectory } from './components/SubjectDirectory';
+import { SubjectWorkspace } from './components/SubjectWorkspace';
 import {
-  filterMaterials,
-  parseMaterialsPayload,
-  type FilterLevel,
-  type MaterialItem,
-} from './utils/materials';
+  getSubjectById,
+  getSubjectsByLevel,
+  SYLLABUS_SUBJECTS,
+  type StudyLevel,
+} from './data/syllabus';
+import { parseMaterialsPayload, type MaterialItem } from './utils/materials';
 
 export default function App() {
-  const [materials, setMaterials] = useState<MaterialItem[]>([]);
+  const [activeLevel, setActiveLevel] = useState<StudyLevel>('Foundation');
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>('paper-1');
+  const [materialsBySubject, setMaterialsBySubject] = useState<Record<string, MaterialItem[]>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [activeLevel, setActiveLevel] = useState<FilterLevel>('All');
-  const [searchQuery, setSearchQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(null);
 
-  const loadMaterials = useCallback(async () => {
+  const loadAllSubjects = useCallback(async () => {
     setLoading(true);
     setError(false);
 
     try {
-      const response = await fetch('materials.json', { cache: 'no-store' });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const data: unknown = await response.json();
-      const parsed = parseMaterialsPayload(data);
-      setMaterials(parsed);
+      const results = await Promise.all(
+        SYLLABUS_SUBJECTS.map(async (subject) => {
+          const response = await fetch(subject.manifestPath, { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status} for ${subject.manifestPath}`);
+          }
+          const payload: unknown = await response.json();
+          const parsed = parseMaterialsPayload(payload, subject);
+          return [subject.id, parsed] as const;
+        }),
+      );
+
+      setMaterialsBySubject(Object.fromEntries(results));
     } catch {
       setError(true);
     } finally {
@@ -39,40 +47,89 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    void loadMaterials();
-  }, [loadMaterials]);
+    void loadAllSubjects();
+  }, [loadAllSubjects]);
 
-  const filteredItems = useMemo(
-    () => filterMaterials(materials, activeLevel, searchQuery),
-    [materials, activeLevel, searchQuery],
+  const handleSelectLevel = useCallback((level: StudyLevel) => {
+    setActiveLevel(level);
+    const levelSubjects = getSubjectsByLevel(level);
+    setSelectedSubjectId((current) => {
+      if (levelSubjects.some((s) => s.id === current)) {
+        return current;
+      }
+      return levelSubjects[0]?.id ?? 'paper-1';
+    });
+  }, []);
+
+  const selectedSubject = useMemo(
+    () => getSubjectById(selectedSubjectId) ?? SYLLABUS_SUBJECTS[0],
+    [selectedSubjectId],
   );
+
+  const allMaterials = useMemo(
+    () => Object.values(materialsBySubject).flat(),
+    [materialsBySubject],
+  );
+
+  const totalQuizzes = useMemo(
+    () => allMaterials.filter((item) => item.type === 'html').length,
+    [allMaterials],
+  );
+
+  const totalPdfs = useMemo(
+    () => allMaterials.filter((item) => item.type === 'pdf').length,
+    [allMaterials],
+  );
+
+  const activeSubjectMaterials = materialsBySubject[selectedSubject.id] ?? [];
+
+  const handleQuickOpenPaperOne = useCallback(() => {
+    setActiveLevel('Foundation');
+    setSelectedSubjectId('paper-1');
+    const workspaceEl = document.getElementById('workspace');
+    if (workspaceEl) {
+      workspaceEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--ledger-bg)] text-[var(--ledger-ink)]">
-      <Header />
+      <Header onSelectLevel={handleSelectLevel} />
 
       {/* Ledger Sheet Container with Continuous Left Red Margin Line */}
-      <div className="flex-1 w-full max-w-5xl mx-auto relative px-4 sm:px-6">
+      <div className="flex-1 w-full max-w-6xl mx-auto relative px-4 sm:px-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 bottom-0 left-3.5 sm:left-6 w-[1.5px] bg-[var(--ledger-margin-red)] opacity-85"
         />
 
         <main className="pl-5 sm:pl-10">
-          <Hero />
-          <MaterialLedger
-            items={filteredItems}
-            totalCount={materials.length}
+          <Hero
+            totalQuizzes={totalQuizzes}
+            totalPdfs={totalPdfs}
+            onSelectLevel={handleSelectLevel}
+            onQuickOpenPaperOne={handleQuickOpenPaperOne}
+          />
+
+          <SubjectDirectory
+            activeLevel={activeLevel}
+            selectedSubjectId={selectedSubject.id}
+            materialsBySubject={materialsBySubject}
+            onSelectLevel={handleSelectLevel}
+            onSelectSubject={setSelectedSubjectId}
+          />
+
+          <SubjectWorkspace
+            subject={selectedSubject}
+            allMaterials={allMaterials}
+            subjectMaterials={activeSubjectMaterials}
             loading={loading}
             error={error}
-            activeLevel={activeLevel}
-            searchQuery={searchQuery}
-            onLevelChange={setActiveLevel}
-            onSearchChange={setSearchQuery}
-            onRetry={loadMaterials}
+            onRetry={loadAllSubjects}
             onOpenItem={setSelectedItem}
           />
-          <Footer />
+
+          <Footer onSelectLevel={handleSelectLevel} />
         </main>
       </div>
 

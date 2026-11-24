@@ -1,149 +1,362 @@
 [
   {
-    "title": "Module 1: Introduction — Law Quiz (71 MCQs)",
+    "title": "Module 1: Introduction to Law — Module Questions (71 MCQs)",
     "level": "Foundation",
     "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Module Questions",
     "type": "html",
     "file": "assets/aistudio/module-1-introduction-quiz_26591adf.html"
   },
   {
-    "title": "Module 2: Indian Contract Act, 1872 Quiz (156 MCQs)",
+    "title": "Module 2: Indian Contract Act, 1872 — Module Questions (156 MCQs)",
     "level": "Foundation",
     "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Module Questions",
     "type": "html",
     "file": "assets/aistudio/module-2-indian-contracts-act-1872-quiz_92daf667.html"
   },
   {
-    "title": "Module 3: Sale of Goods Act, 1930 Quiz (77 MCQs)",
+    "title": "Module 3: Sale of Goods Act, 1930 — Module Questions (77 MCQs)",
     "level": "Foundation",
     "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Module Questions",
     "type": "html",
     "file": "assets/aistudio/module-3-sale-of-goods-act-1930-quiz__1__cb3e9bca.html"
   },
   {
-    "title": "Module 4: Negotiable Instruments Act, 1881 Quiz (41 MCQs)",
+    "title": "Module 4: Negotiable Instruments Act, 1881 — Module Questions (41 MCQs)",
     "level": "Foundation",
     "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Module Questions",
     "type": "html",
     "file": "assets/aistudio/module-4-negotiable-instruments-act-1881-quiz__1__9f932b58.html"
   },
   {
-    "title": "Module 5: Business Communication Quiz (88 MCQs)",
+    "title": "Module 5: Business Communication — Module Questions (88 MCQs)",
     "level": "Foundation",
     "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Communication",
+    "category": "Module Questions",
     "type": "html",
     "file": "assets/aistudio/module-5-business-communication-quiz_4e482b0a.html"
+  },
+  {
+    "title": "Introduction to Law & Types of Contract — Practice Set I (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/cma_foundation_day_1_quiz_business_laws_business_communicati_off_9a94fe99.html"
+  },
+  {
+    "title": "Introduction to Law & Types of Contract — Practice Set II (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_1_business_laws_business_communication_topic_introductio_off_4892c2aa.html"
+  },
+  {
+    "title": "ICA: Essential Elements, Types, Offer & Acceptance, Void/Voidable Agreements (101 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/ica_essential_elements_types_of_contracts_offer_acceptance_v_off_30e95a36.html"
+  },
+  {
+    "title": "ICA: Comprehensive Practice Set (G1–G6) (114 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/indian_contract_act_1872_g1_indian_contract_act_1872_g2_indi_off_dfc79b0d.html"
+  },
+  {
+    "title": "ICA: Offer, Acceptance & Consideration — Practice Set I (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-5-offer-acceptance-consideration-offline_c4c812f4.html"
+  },
+  {
+    "title": "ICA: Offer, Acceptance & Consideration — Practice Set II (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-5-topic-offer-acceptance-consideration-offline_6bcf4c4e.html"
+  },
+  {
+    "title": "ICA: Consideration, Legality, Capacity & Free Consent (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_5_ica_consideration_legality_capacity_free_consent_offline_3e6fb450.html"
+  },
+  {
+    "title": "ICA: Capacity of Parties & Free Consent — Practice Set I (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-9-capacity-of-parties-free-consent-offline_eb3c7913.html"
+  },
+  {
+    "title": "ICA: Capacity of Parties & Free Consent — Practice Set II (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-9-topic-capacity-of-parties-free-consent-offline_5c7dfb49.html"
+  },
+  {
+    "title": "ICA: Void Agreements & Performance of Contract — Practice Set I (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-13void-agreements-performance-of-contract-offline_6b9790c8.html"
+  },
+  {
+    "title": "ICA: Void Agreements & Performance of Contract — Practice Set II (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_13_topics_void_agreements_performance_of_contract_offline_c6835ead.html"
+  },
+  {
+    "title": "ICA: Quasi Contracts & Contingent Contracts (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-17-ica-quasi-contingent-offline_e8fc12e9.html"
+  },
+  {
+    "title": "SOGA: Definition & Essential Conditions [Sec 2–10] (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_9_soga_definition_essential_conditions_of_contract_of_sa_off_6a9d6483.html"
+  },
+  {
+    "title": "SOGA: Transfer of Ownership, Conditions & Warranties (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_13_soga_transfer_of_ownership_conditions_warranties_offline_d5d539ce.html"
+  },
+  {
+    "title": "SOGA: Performance of Contract & Rights of Unpaid Seller (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_20_soga_performance_of_contract_of_sale_rights_of_unpaid_off_77cdfdfc.html"
+  },
+  {
+    "title": "SOGA: Complete Revision & PYQs (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Laws",
+    "category": "PYQs",
+    "type": "html",
+    "file": "assets/aistudio/day-23-soga-complete-revision-pyqs-offline_a1c97ca1.html"
   },
   {
     "title": "Accounting Basics & Golden Rules Quiz (5 MCQs)",
     "level": "Foundation",
     "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
     "type": "html",
     "file": "files/foundation-accounts-quiz.html"
   },
   {
-    "title": "Day 1: Business laws and business communication",
+    "title": "Economics — Comprehensive Part 1 (200 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day_1_business_laws_business_communication_topic_introductio_off.html"
+    "file": "assets/aistudio/economics-part-1-offline_4d58c586.html"
   },
   {
-    "title": "Day 1 quiz: Business laws and business communication",
+    "title": "Introduction to Business Economics & Basic Economic Problems (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/cma_foundation_day_1_quiz_business_laws_business_communicati_off.html"
+    "file": "assets/aistudio/day_4_introduction_to_business_economics_basic_economic_prob_off_bffaa504.html"
   },
   {
-    "title": "Day 5: Offer, acceptance and consideration",
+    "title": "Business Economics & Money Supply Revision (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day-5-topic-offer-acceptance-consideration-offline.html"
+    "file": "assets/aistudio/day-4-business-economics-management-quiz_367a0f1f.html"
   },
   {
-    "title": "Day 5: Offer, acceptance and consideration (v2)",
+    "title": "Demand & Supply Analysis — Practice Set I (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day-5-offer-acceptance-consideration-offline.html"
+    "file": "assets/aistudio/day-8-topic-demand-supply-analysis-offline_dd7ff010.html"
   },
   {
-    "title": "Day 5: ICA consideration, legality, capacity and free consent",
+    "title": "Demand & Supply Analysis — Practice Set II (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day_5_ica_consideration_legality_capacity_free_consent_offline.html"
+    "file": "assets/aistudio/day-8-topic-demand-supply-analysis-offline__1__3e0ffa69.html"
   },
   {
-    "title": "Day 9: Capacity of parties and free consent",
+    "title": "Theory of Production & Cost — Practice Set I (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day-9-capacity-of-parties-free-consent-offline.html"
+    "file": "assets/aistudio/day-12-theory-of-production-cost-offline_904db141.html"
   },
   {
-    "title": "Day 9: Capacity of parties and free consent (v2)",
+    "title": "Theory of Production & Cost — Practice Set II (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day-9-topic-capacity-of-parties-free-consent-offline.html"
+    "file": "assets/aistudio/day-12-theory-of-production-cost-offline__1__b0f8444a.html"
   },
   {
-    "title": "Day 9: SOGA definition and essential conditions of contract of sale",
+    "title": "Market Forms: Perfect Competition & Monopoly (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day_9_soga_definition_essential_conditions_of_contract_of_sa_off.html"
+    "file": "assets/aistudio/day-3-economics-perfect-competition-monopoly-offline_a62f59f7.html"
   },
   {
-    "title": "Day 13: Void agreements and performance of contract",
+    "title": "Market Forms: Duopoly, Oligopoly & Monopolistic Competition (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day-13void-agreements-performance-of-contract-offline.html"
+    "file": "assets/aistudio/day-7-duopoly-oligopoly-monopolistic-competition-offline_24004fd6.html"
   },
   {
-    "title": "Day 13: Void agreements and performance of contract (v2)",
+    "title": "Price Discrimination & Forms of Market (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day_13_topics_void_agreements_performance_of_contract_offline.html"
+    "file": "assets/aistudio/day-11-price-discrimination-forms-of-market-offline_5162097a.html"
   },
   {
-    "title": "Day 13: SOGA transfer of ownership, conditions and warranties",
+    "title": "Money: Types, Features & Functions (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day_13_soga_transfer_of_ownership_conditions_warranties_offline.html"
+    "file": "assets/aistudio/day-15-money-types-features-functions-offline_a0a7b2ac.html"
   },
   {
-    "title": "Day 17: ICA quasi contracts and contingent contracts",
+    "title": "Banking: Complete Chapter — Definition, Functions & Types (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/day-17-ica-quasi-contingent-offline.html"
+    "file": "assets/aistudio/day_19_banking_complete_chapter_definition_functions_utility_off_46fc1f11.html"
   },
   {
-    "title": "ICA: Essential elements, types of contracts, offer and acceptance",
+    "title": "Commercial Banks & Central Bank (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "Topic-Wise",
     "type": "html",
-    "file": "files/ica_essential_elements_types_of_contracts_offer_acceptance_v_off.html"
+    "file": "assets/aistudio/day-22-commercial-banks-central-bank-offline_56cb4a0c.html"
   },
   {
-    "title": "Indian Contract Act 1872 (G1 and G2)",
+    "title": "Credit Control, Money Market & Module 2–3 PYQs Final Revision (100 MCQs)",
     "level": "Foundation",
-    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Business Economics",
+    "category": "PYQs",
     "type": "html",
-    "file": "files/indian_contract_act_1872_g1_indian_contract_act_1872_g2_indi_off.html"
-  },
-  {
-    "title": "Foundation accounts quiz",
-    "level": "Foundation",
-    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
-    "type": "html",
-    "file": "files/foundation-accounts-quiz.html"
+    "file": "assets/aistudio/day_25_credit_control_money_market_module_2_3_pyqs_final_rev_off_879ba9ab.html"
   }
 ]
