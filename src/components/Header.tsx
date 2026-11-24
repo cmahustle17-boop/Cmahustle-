@@ -56,6 +56,12 @@ export function Header({ onSelectLevel }: HeaderProps) {
             Subjects
           </a>
           <a
+            href="#notes"
+            className="ledger-focus text-[var(--ledger-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 py-1"
+          >
+            Notes
+          </a>
+          <a
             href="#workspace"
             className="ledger-focus hidden sm:inline-block text-[var(--ledger-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 py-1"
           >

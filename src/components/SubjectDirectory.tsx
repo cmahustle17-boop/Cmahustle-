@@ -82,7 +82,7 @@ function SubjectCard({ subject, items, isSelected, onSelect }: SubjectCardProps)
       </div>
 
       <div className="pt-3 border-t border-[var(--ledger-rule)] flex items-center justify-between text-xs sm:text-sm font-semibold text-[var(--ledger-ink)]">
-        <span>{isSelected ? 'Selected Paper' : 'Open Quizzes & PDFs'}</span>
+        <span>{isSelected ? 'Selected Paper' : 'Open Quizzes & Notes'}</span>
         {isSelected ? (
           <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
         ) : (
@@ -126,7 +126,7 @@ export function SubjectDirectory({
             Course Subjects
           </h2>
           <p className="mt-1 text-sm sm:text-base text-[var(--ledger-muted)]">
-            Select a paper to open its two sub-subjects, interactive quizzes, and PDF notes.
+            Select a paper to open its two sub-subjects, interactive quizzes, and study notes.
           </p>
         </div>
 

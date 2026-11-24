@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {
+  filterNoteCollections,
+  getNotesCollectionByLevel,
+  STUDY_NOTES_COLLECTIONS,
+} from '../data/notes';
 import { getSubjectsByLevel, SYLLABUS_SUBJECTS } from '../data/syllabus';
 import {
   filterMaterials,
@@ -173,3 +178,32 @@ test('resolveMaterialPath cleans relative paths and blocks unsafe schemes', () =
   assert.equal(resolveMaterialPath('javascript:alert(1)'), 'about:blank');
   assert.equal(resolveMaterialPath('data:text/html,hi'), 'about:blank');
 });
+
+test('study notes collections expose Foundation Notes and Inter Notes without Drive wording in UI copy', () => {
+  assert.equal(STUDY_NOTES_COLLECTIONS.length, 2);
+
+  const foundation = getNotesCollectionByLevel('Foundation');
+  const inter = getNotesCollectionByLevel('Intermediate');
+
+  assert.equal(foundation.title, 'Foundation Notes');
+  assert.equal(
+    foundation.url,
+    'https://drive.google.com/drive/folders/1kpMo7ugR-QekdyMf0lMjYgC8fbQs3tJN',
+  );
+  assert.equal(inter.title, 'Inter Notes');
+  assert.equal(
+    inter.url,
+    'https://drive.google.com/drive/folders/1gwd7VSWB8SOuRo1eKWUdKYf6KOZbjLgn',
+  );
+
+  for (const item of STUDY_NOTES_COLLECTIONS) {
+    const visibleText = `${item.title} ${item.scopeLabel} ${item.description} ${item.subjectsCovered}`.toLowerCase();
+    assert.equal(visibleText.includes('google'), false);
+    assert.equal(visibleText.includes('drive'), false);
+  }
+
+  assert.equal(filterNoteCollections(STUDY_NOTES_COLLECTIONS, 'inter').length, 1);
+  assert.equal(filterNoteCollections(STUDY_NOTES_COLLECTIONS, 'foundation').length, 1);
+  assert.equal(filterNoteCollections(STUDY_NOTES_COLLECTIONS, 'xyz-nomatch').length, 0);
+});
+

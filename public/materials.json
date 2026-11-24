@@ -210,6 +210,256 @@
     "file": "assets/aistudio/day-23-soga-complete-revision-pyqs-offline_a1c97ca1.html"
   },
   {
+    "title": "Communication — Module & Scanner Set (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Communication",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/topic-communication-offline_fb97532a.html"
+  },
+  {
+    "title": "Business Communication — Practice Set I (23 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Communication",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/business-communication-offline_acaef4b3.html"
+  },
+  {
+    "title": "Business Communication — Practice Set II (20 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 1: Fundamentals of Business Laws and Business Communication",
+    "subjectId": "paper-1",
+    "subSubject": "Business Communication",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/business-communication-mcq-quiz-part-2-offline_d77e078c.html"
+  },
+  {
+    "title": "Module 1: Accounting Fundamentals — Module Questions (103 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Module Questions",
+    "type": "html",
+    "file": "assets/aistudio/module-1-accounting-fundamentals-quiz_20014722.html"
+  },
+  {
+    "title": "Module 2: Accounting for Special Transactions — Module Questions (45 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Module Questions",
+    "type": "html",
+    "file": "assets/aistudio/module-2-accounting-for-special-transactions-quiz_6fc2181d.html"
+  },
+  {
+    "title": "Module 3: Preparation of Final Accounts — Module Questions (30 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Module Questions",
+    "type": "html",
+    "file": "assets/aistudio/module-3-preparation-of-final-accounts-quiz_bcbfd624.html"
+  },
+  {
+    "title": "Module 4: Fundamentals of Cost Accounting — Module Questions (25 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Cost Accounting",
+    "category": "Module Questions",
+    "type": "html",
+    "file": "assets/aistudio/module-4-fundamentals-of-cost-accounting-quiz_21697483.html"
+  },
+  {
+    "title": "Introduction to Accounting, Journal & Ledger (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_2_financial_cost_accounting_topic_introduction_to_accoun_off_35d991ce.html"
+  },
+  {
+    "title": "Trial Balance & Subsidiary Books — Practice Set I (61 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-6-trial-balance-subsidiary-books-offline_0ad9a59c.html"
+  },
+  {
+    "title": "Trial Balance & Subsidiary Books — 100 MCQ Challenge (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_6_trial_balance_subsidiary_books_100_mcq_challenge_offline_d4de09f4.html"
+  },
+  {
+    "title": "Bank Reconciliation Statement (BRS) (101 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-10-bank-reconciliation-statement-brs-offline_4411d684.html"
+  },
+  {
+    "title": "Bank Reconciliation Statement & Final Accounts (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-10-bank-reconciliation-statement-final-accounts-offline_ae7248a2.html"
+  },
+  {
+    "title": "Depreciation Accounting & Bills of Exchange (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-14-depreciation-accounting-bills-of-exchange-offline_c547bc65.html"
+  },
+  {
+    "title": "Consignment Accounting (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-2-topic-consignment-offline_7fc43748.html"
+  },
+  {
+    "title": "Bills of Exchange (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-10-bills-of-exchange-offline_514718a2.html"
+  },
+  {
+    "title": "Sole Proprietorship: Income Statement & Adjustments (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_14_sole_proprietorship_income_statement_adjustments_offline_3e7cea0f.html"
+  },
+  {
+    "title": "Sole Proprietorship: Balance Sheet & Final Accounts (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_18_sole_proprietorship_balance_sheet_final_accounts_offline_33550e1d.html"
+  },
+  {
+    "title": "NPO: Receipts & Payments and Income & Expenditure (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-21-npo-receipts-payments-income-expenditure-offline__1__8bfed8c7.html"
+  },
+  {
+    "title": "Module 2 Combined Revision I: Consignment, Contract Types & Perfect Competition (60 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/module_2_day_1_quiz_consignment_essential_elements_types_of_off_fbd23b1a.html"
+  },
+  {
+    "title": "Module 2 Combined Revision II: Consignment Valuation, Offer & Monopoly (70 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/module_2_day_2_quiz_consignment_valuation_normal_abnormal_lo_off_ca0d484f.html"
+  },
+  {
+    "title": "Module 2 Combined Revision III: Joint Venture, Consideration & Monopolistic Competition (60 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/module_2_day_3_quiz_joint_venture_consideration_legality_of_off_a0c01ed5.html"
+  },
+  {
+    "title": "Module 2 Combined Revision IV: Joint Venture, Void Agreements & Oligopoly (60 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/module_2_day_4_quiz_joint_venture_memorandum_joint_venture_a_off_c32c3f4e.html"
+  },
+  {
+    "title": "Module 2 Combined Revision V: Bills of Exchange, Capacity & Duopoly (60 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/module_2_day_5_quiz_bills_of_exchange_introduction_parties_p_off_884d593d.html"
+  },
+  {
+    "title": "Module 2 Combined Revision VI: Bills of Exchange, Quasi Contracts & Price Discrimination (60 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/module_2_day_6_quiz_bills_of_exchange_quasi_contingent_contr_off_5d449f7b.html"
+  },
+  {
+    "title": "Module 2 Combined Revision VII: Bills of Exchange, Discharge of Contract & Market Forms (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/module_2_day_7_quiz_bills_of_exchange_performance_discharge_off_ae44f235.html"
+  },
+  {
     "title": "Accounting Basics & Golden Rules Quiz (5 MCQs)",
     "level": "Foundation",
     "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
@@ -218,6 +468,146 @@
     "category": "Topic-Wise",
     "type": "html",
     "file": "files/foundation-accounts-quiz.html"
+  },
+  {
+    "title": "NPO: Balance Sheet, Complete Revision & PYQs (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "PYQs",
+    "type": "html",
+    "file": "assets/aistudio/day-24-npo-balance-sheet-complete-revision-pyqs-offline_f47b4d10.html"
+  },
+  {
+    "title": "Cost Accounting — Complete Revision Set (180 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Cost Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/cost-accounting-offline_67828d7d.html"
+  },
+  {
+    "title": "Financial & Cost Accounting — Model Revision Set (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 2: Fundamentals of Financial and Cost Accounting",
+    "subjectId": "paper-2",
+    "subSubject": "Financial Accounting",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/fundamentals-of-financial-and-cost-accounting-offline_59c43936.html"
+  },
+  {
+    "title": "Ratio, Proportion & Variation — Module Practice (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-3-business-mathematics-statistics-offline_3de57467.html"
+  },
+  {
+    "title": "Ratio, Proportion & Variation — PYQ & Scanner Set (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "PYQs",
+    "type": "html",
+    "file": "assets/aistudio/day-3-quiz-ratio-proportion-variation-offline_0cd6844c.html"
+  },
+  {
+    "title": "Set Theory & Venn Diagrams (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-4-maths-set-theory-venn-diagram-offline_06820057.html"
+  },
+  {
+    "title": "Time Value of Money & Annuity: Simple & Compound Interest (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day_7_time_value_of_money_and_annuity_simple_compound_interest_quiz_1f51321b.html"
+  },
+  {
+    "title": "Simple & Compound Interest (101 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-11-topic-simple-compound-interest-offline_f7d84e24.html"
+  },
+  {
+    "title": "Indices, Logarithms, Permutations & Combinations (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-8-indices-logarithms-permutations-combinations-offline_cc89bb4c.html"
+  },
+  {
+    "title": "Quadratic Equations & Calculus Concepts (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-12-quadratic-equations-calculus-concepts-offline_79d6d131.html"
+  },
+  {
+    "title": "Business Mathematics Full Syllabus Mock Test (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Mathematics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/cma-foundation-mathematics-mock-test-offline_4e0650b6.html"
+  },
+  {
+    "title": "Averages, Central Tendency & Percentage (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Statistics",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/day-7-percentage-average-offline_da8d4287.html"
+  },
+  {
+    "title": "Statistics, Interest & Maths — Full PYQ & MQP Revision (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Statistics",
+    "category": "PYQs",
+    "type": "html",
+    "file": "assets/aistudio/day-11-simple-compound-interest-offline_a65d4f93.html"
+  },
+  {
+    "title": "Business Statistics Theory — Previous Year Questions (99 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 3: Fundamentals of Business Mathematics and Statistics",
+    "subjectId": "paper-3",
+    "subSubject": "Business Statistics",
+    "category": "PYQs",
+    "type": "html",
+    "file": "assets/aistudio/top_100_business_statistics_theory_mcqs_previous_year_questi_off_2ed749af.html"
   },
   {
     "title": "Economics — Comprehensive Part 1 (200 MCQs)",
@@ -358,5 +748,25 @@
     "category": "PYQs",
     "type": "html",
     "file": "assets/aistudio/day_25_credit_control_money_market_module_2_3_pyqs_final_rev_off_879ba9ab.html"
+  },
+  {
+    "title": "Fundamentals of Business Management — Complete Set (100 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Management",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/fundamentals_of_business_management_for_cma_foundation_offline_5261dfdd.html"
+  },
+  {
+    "title": "Management Functions & Business Laws Revision (143 MCQs)",
+    "level": "Foundation",
+    "paper": "Paper 4: Fundamentals of Business Economics and Management",
+    "subjectId": "paper-4",
+    "subSubject": "Management",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/fundamentals_of_management_communication_control_fundamental_off_a9040ad5.html"
   }
 ]

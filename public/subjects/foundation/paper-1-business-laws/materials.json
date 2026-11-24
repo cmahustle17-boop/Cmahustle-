@@ -145,5 +145,26 @@
     "category": "PYQs",
     "type": "html",
     "file": "assets/aistudio/day-23-soga-complete-revision-pyqs-offline_a1c97ca1.html"
+  },
+  {
+    "title": "Communication — Module & Scanner Set (100 MCQs)",
+    "subSubject": "Business Communication",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/topic-communication-offline_fb97532a.html"
+  },
+  {
+    "title": "Business Communication — Practice Set I (23 MCQs)",
+    "subSubject": "Business Communication",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/business-communication-offline_acaef4b3.html"
+  },
+  {
+    "title": "Business Communication — Practice Set II (20 MCQs)",
+    "subSubject": "Business Communication",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "assets/aistudio/business-communication-mcq-quiz-part-2-offline_d77e078c.html"
   }
 ]

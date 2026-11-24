@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { BookOpen, FileText, Search, X } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, Search, X } from 'lucide-react';
+import {
+  filterNoteCollections,
+  getNotesCollectionByLevel,
+  STUDY_NOTES_COLLECTIONS,
+} from '../data/notes';
 import type { SubjectDefinition } from '../data/syllabus';
 import {
   filterMaterials,
@@ -145,6 +150,12 @@ export function SubjectWorkspace({
     type: 'pdf',
   });
 
+  const scopedNoteCollections = searchAllSubjects
+    ? STUDY_NOTES_COLLECTIONS
+    : [getNotesCollectionByLevel(subject.level)];
+  const filteredNoteCollections = filterNoteCollections(scopedNoteCollections, searchQuery);
+  const totalNotesCount = filteredPdfs.length + filteredNoteCollections.length;
+
   const categoryCounts: Record<QuizCategoryFilter, number> = {
     All: scopedQuizzesForCounts.length,
     'Module Questions': scopedQuizzesForCounts.filter((m) => m.category === 'Module Questions')
@@ -190,7 +201,7 @@ export function SubjectWorkspace({
                   : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
               }`}
             >
-              All ({scopedQuizzesForCounts.length + filteredPdfs.length})
+              All ({scopedQuizzesForCounts.length + totalNotesCount})
             </button>
             <button
               type="button"
@@ -214,7 +225,7 @@ export function SubjectWorkspace({
                   : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
               }`}
             >
-              PDF Notes ({filteredPdfs.length})
+              Notes ({totalNotesCount})
             </button>
           </div>
         )}
@@ -393,7 +404,7 @@ export function SubjectWorkspace({
             </div>
           )}
 
-          {/* SECTION 2: PDF STUDY NOTES */}
+          {/* SECTION 2: STUDY NOTES */}
           {(sectionView === 'all' || sectionView === 'pdfs') && (
             <div
               id="pdfs-section"
@@ -404,19 +415,53 @@ export function SubjectWorkspace({
                   <div className="flex items-center gap-2">
                     <FileText className="w-5 h-5 text-[var(--ledger-ink)]" aria-hidden="true" />
                     <h3 className="font-heading text-xl sm:text-2xl font-bold text-[var(--ledger-ink)]">
-                      PDF Study Notes
+                      Study Notes
                     </h3>
                   </div>
                   <p className="mt-1 text-sm text-[var(--ledger-muted)]">
-                    Chapter summaries, revision sheets, and downloadable notes
-                    {searchAllSubjects ? ' across all papers.' : ` for ${subject.code}.`}
+                    Complete chapter notes, summary sheets, and revision PDFs
+                    {searchAllSubjects ? ' across Foundation & Intermediate.' : ` for ${subject.level}.`}
                   </p>
                 </div>
 
                 <p className="text-xs font-medium text-[var(--ledger-muted)] tabular-nums shrink-0">
-                  {filteredPdfs.length} {filteredPdfs.length === 1 ? 'PDF' : 'PDFs'} available
+                  {totalNotesCount} {totalNotesCount === 1 ? 'item' : 'items'} available
                 </p>
               </div>
+
+              {filteredNoteCollections.length > 0 && (
+                <div className="mb-6 grid grid-cols-1 gap-3">
+                  {filteredNoteCollections.map((notePack) => (
+                    <div
+                      key={notePack.id}
+                      className="rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-mono font-semibold text-[var(--ledger-muted)]">
+                          {notePack.scopeLabel}
+                        </p>
+                        <h4 className="mt-1 font-heading text-lg font-bold text-[var(--ledger-ink)]">
+                          {notePack.title}
+                        </h4>
+                        <p className="mt-1 text-sm text-[var(--ledger-muted)]">
+                          {notePack.description}
+                        </p>
+                      </div>
+
+                      <a
+                        href={notePack.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${notePack.title}`}
+                        className="ledger-focus inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+                      >
+                        <span>Open {notePack.title}</span>
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {filteredPdfs.length > 0 ? (
                 <LedgerRows
@@ -425,18 +470,16 @@ export function SubjectWorkspace({
                   onOpenItem={onOpenItem}
                 />
               ) : (
-                <div className="py-10 px-4 text-center rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)]">
-                  <p className="text-sm font-semibold text-[var(--ledger-ink)]">
-                    {searchQuery || subSubjectFilter !== 'All'
-                      ? 'No PDF notes match the current search or filter.'
-                      : `PDF study notes for ${subject.code} are coming soon.`}
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--ledger-muted)]">
-                    {searchQuery || subSubjectFilter !== 'All'
-                      ? 'Try clearing your search or switching sub-subject tabs.'
-                      : `Revision notes and chapter PDFs for ${subject.subSubjects[0]} and ${subject.subSubjects[1]} will be published here.`}
-                  </p>
-                </div>
+                filteredNoteCollections.length === 0 && (
+                  <div className="py-10 px-4 text-center rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)]">
+                    <p className="text-sm font-semibold text-[var(--ledger-ink)]">
+                      No study notes match the current search.
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--ledger-muted)]">
+                      Try clearing your search to view Foundation Notes or Inter Notes.
+                    </p>
+                  </div>
+                )
               )}
             </div>
           )}

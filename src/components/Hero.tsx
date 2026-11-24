@@ -33,7 +33,7 @@ export function Hero({
 
           <p className="mt-4 text-base sm:text-lg text-[var(--ledger-muted)] max-w-xl leading-relaxed">
             All 4 Foundation papers and 8 Intermediate papers — structured with two sub-subjects per
-            paper, separate PDF notes, module banks, topic-wise MCQs, and PYQs.
+            paper, complete study notes, module banks, topic-wise MCQs, and PYQs.
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
@@ -54,11 +54,11 @@ export function Hero({
           className="rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] p-5 sm:p-6 shadow-sm"
         >
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--ledger-rule)]">
-            <h2 className="font-heading text-base font-bold text-[var(--ledger-ink)]">
+            <h2 className="font-heading text-base font-bold text-[var(--ledger-ink)] whitespace-nowrap">
               Study Register Index
             </h2>
-            <span className="text-xs font-mono tabular-nums text-[var(--ledger-muted)]">
-              {totalQuizzes} Quizzes · {totalPdfs} PDFs
+            <span className="text-xs font-mono tabular-nums text-[var(--ledger-muted)] whitespace-nowrap">
+              {totalQuizzes} Quizzes · {totalPdfs > 0 ? `${totalPdfs} PDFs` : 'Notes'}
             </span>
           </div>
 
@@ -96,6 +96,26 @@ export function Hero({
                   </p>
                   <p className="text-xs text-[var(--ledger-muted)] mt-0.5 tabular-nums">
                     08 Papers (Group I &amp; II) · 16 Sub-Subjects
+                  </p>
+                </div>
+                <ArrowRight
+                  className="w-4 h-4 text-[var(--ledger-muted)] group-hover:translate-x-0.5 transition-transform shrink-0"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="#notes"
+                className="ledger-focus group flex items-center justify-between gap-4 py-3.5 text-left hover:opacity-85 transition-opacity"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-[var(--ledger-ink)]">
+                    Foundation Notes &amp; Inter Notes
+                  </p>
+                  <p className="text-xs text-[var(--ledger-muted)] mt-0.5">
+                    Complete Chapter Notes · Revision Material
                   </p>
                 </div>
                 <ArrowRight

@@ -3,6 +3,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MaterialViewerModal } from './components/MaterialViewerModal';
+import { NotesSection } from './components/NotesSection';
 import { SubjectDirectory } from './components/SubjectDirectory';
 import { SubjectWorkspace } from './components/SubjectWorkspace';
 import {
@@ -118,6 +119,8 @@ export default function App() {
             onSelectLevel={handleSelectLevel}
             onSelectSubject={setSelectedSubjectId}
           />
+
+          <NotesSection activeLevel={activeLevel} />
 
           <SubjectWorkspace
             subject={selectedSubject}
