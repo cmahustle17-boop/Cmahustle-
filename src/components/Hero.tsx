@@ -7,14 +7,12 @@ interface HeroProps {
   totalQuizzes: number;
   totalPdfs: number;
   onSelectLevel: (level: StudyLevel) => void;
-  onQuickOpenPaperOne: () => void;
 }
 
 export function Hero({
   totalQuizzes,
   totalPdfs,
   onSelectLevel,
-  onQuickOpenPaperOne,
 }: HeroProps) {
   return (
     <section
@@ -126,24 +124,23 @@ export function Hero({
             </li>
 
             <li>
-              <button
-                type="button"
-                onClick={onQuickOpenPaperOne}
+              <a
+                href="#community"
                 className="ledger-focus group w-full flex items-center justify-between gap-4 pt-3.5 pb-1 text-left hover:opacity-85 transition-opacity"
               >
                 <div>
                   <p className="text-sm font-semibold text-[var(--ledger-ink)]">
-                    Paper 1: Business Laws &amp; Communication
+                    Student Leaderboard &amp; Feedback
                   </p>
                   <p className="text-xs text-[var(--ledger-muted)] mt-0.5">
-                    Module Questions · Topic-Wise MCQs · PYQs
+                    Top Scorers · Quiz Attendance · Live Reviews
                   </p>
                 </div>
                 <ArrowRight
                   className="w-4 h-4 text-[var(--ledger-muted)] group-hover:translate-x-0.5 transition-transform shrink-0"
                   aria-hidden="true"
                 />
-              </button>
+              </a>
             </li>
           </ul>
         </aside>

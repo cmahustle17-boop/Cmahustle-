@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated student profile containing email and session visit count.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the student."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified student email address (strictly private to owner and admin)."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Foundation", "Intermediate"],
+          "description": "Preferred CMA study level."
+        },
+        "visitCount": {
+          "type": "integer",
+          "description": "Total signed-in sessions recorded for this student."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student profile was first created."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the student's most recent visit."
+        }
+      },
+      "required": ["uid", "displayName", "email", "level", "visitCount", "createdAt", "lastSeenAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public student progress summary and ranking entry without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public student name displayed on the leaderboard."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Foundation", "Intermediate"],
+          "description": "Student's active CMA level."
+        },
+        "quizzesAttended": {
+          "type": "integer",
+          "description": "Total number of quizzes completed by the student."
+        },
+        "totalCorrect": {
+          "type": "integer",
+          "description": "Cumulative correct answers across attended quizzes."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Cumulative questions across attended quizzes."
+        },
+        "totalPoints": {
+          "type": "number",
+          "description": "Cumulative earned score points across attended quizzes."
+        },
+        "averageScorePct": {
+          "type": "number",
+          "description": "Average percentage score across attended quizzes (0-100)."
+        },
+        "bestScorePct": {
+          "type": "number",
+          "description": "Highest single-quiz percentage score achieved (0-100)."
+        },
+        "lastQuizTitle": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Title of the most recently attended quiz."
+        },
+        "lastScoreLabel": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Formatted score label for the most recent attempt (e.g., 85 / 100)."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Explicit visibility flag for public leaderboard queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student joined the leaderboard."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "level",
+        "quizzesAttended",
+        "totalCorrect",
+        "totalQuestions",
+        "totalPoints",
+        "averageScorePct",
+        "bestScorePct",
+        "lastQuizTitle",
+        "lastScoreLabel",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Append-only record of a completed quiz attempt and score.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the student."
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public student name for activity feed display."
+        },
+        "quizTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "Title of the quiz attempted."
+        },
+        "quizFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Relative file path of the quiz."
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "CMA Paper title."
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64,
+          "description": "Paper identifier (e.g., paper-1)."
+        },
+        "subSubject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Sub-subject name."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Foundation", "Intermediate"],
+          "description": "CMA course level."
+        },
+        "correct": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "wrong": {
+          "type": "integer",
+          "description": "Number of incorrect answers."
+        },
+        "skipped": {
+          "type": "integer",
+          "description": "Number of skipped questions."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions in the quiz."
+        },
+        "score": {
+          "type": "number",
+          "description": "Final quiz score (supports negative marking)."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Percentage score (0-100)."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether this attempt is shown in the public recent quiz activity ledger."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the quiz attempt was recorded."
+        }
+      },
+      "required": [
+        "uid",
+        "studentName",
+        "quizTitle",
+        "quizFile",
+        "paper",
+        "subjectId",
+        "subSubject",
+        "level",
+        "correct",
+        "wrong",
+        "skipped",
+        "totalQuestions",
+        "score",
+        "percentage",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "StudentFeedback": {
+      "title": "StudentFeedback",
+      "description": "Student rating and written feedback about the CMA Hustle portal.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the feedback author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name of the student."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Foundation", "Intermediate"],
+          "description": "Student's study level."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500,
+          "description": "Written feedback text."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Visibility flag for public feedback feed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when feedback was posted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when feedback was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "authorName",
+        "level",
+        "rating",
+        "message",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteStats": {
+      "title": "SiteStats",
+      "description": "Aggregate non-PII website visit counter.",
+      "type": "object",
+      "properties": {
+        "totalVisits": {
+          "type": "integer",
+          "description": "Total recorded signed-in student visits."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag for aggregate site counter."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest increment."
+        }
+      },
+      "required": ["totalVisits", "isPublic", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile documents containing verified email and personal visit count."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public student ranking and quiz attendance summary documents."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Append-only individual quiz attempt records."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/StudentFeedback" },
+      "description": "Student ratings and feedback entries."
+    },
+    "/siteStats/{statId}": {
+      "schema": { "$ref": "#/entities/SiteStats" },
+      "description": "Aggregate site visit summary document (overview)."
+    }
+  }
+}

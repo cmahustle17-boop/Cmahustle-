@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { CommunitySection } from './components/CommunitySection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -12,6 +13,7 @@ import {
   SYLLABUS_SUBJECTS,
   type StudyLevel,
 } from './data/syllabus';
+import { useCommunityHub } from './hooks/useCommunityHub';
 import { parseMaterialsPayload, type MaterialItem } from './utils/materials';
 
 export default function App() {
@@ -21,6 +23,8 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(null);
+
+  const community = useCommunityHub(activeLevel);
 
   const loadAllSubjects = useCallback(async () => {
     setLoading(true);
@@ -84,18 +88,14 @@ export default function App() {
 
   const activeSubjectMaterials = materialsBySubject[selectedSubject.id] ?? [];
 
-  const handleQuickOpenPaperOne = useCallback(() => {
-    setActiveLevel('Foundation');
-    setSelectedSubjectId('paper-1');
-    const workspaceEl = document.getElementById('workspace');
-    if (workspaceEl) {
-      workspaceEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-[var(--ledger-bg)] text-[var(--ledger-ink)]">
-      <Header onSelectLevel={handleSelectLevel} />
+      <Header
+        user={community.user}
+        authBusy={community.authBusy}
+        onSelectLevel={handleSelectLevel}
+        onSignIn={() => void community.signInWithGoogle()}
+      />
 
       {/* Ledger Sheet Container with Continuous Left Red Margin Line */}
       <div className="flex-1 w-full max-w-6xl mx-auto relative px-4 sm:px-6">
@@ -109,7 +109,6 @@ export default function App() {
             totalQuizzes={totalQuizzes}
             totalPdfs={totalPdfs}
             onSelectLevel={handleSelectLevel}
-            onQuickOpenPaperOne={handleQuickOpenPaperOne}
           />
 
           <SubjectDirectory
@@ -132,12 +131,39 @@ export default function App() {
             onOpenItem={setSelectedItem}
           />
 
+          <CommunitySection
+            user={community.user}
+            authReady={community.authReady}
+            authBusy={community.authBusy}
+            authError={community.authError}
+            isAdmin={community.isAdmin}
+            dataLoading={community.dataLoading}
+            activeLevel={activeLevel}
+            overview={community.overview}
+            leaderboard={community.leaderboard}
+            attempts={community.attempts}
+            feedbackList={community.feedbackList}
+            adminUsers={community.adminUsers}
+            myProfile={community.myProfile}
+            myLeaderboardEntry={community.myLeaderboardEntry}
+            myAttempts={community.myAttempts}
+            onSignIn={community.signInWithGoogle}
+            onSignOut={community.signOutUser}
+            onUpdateStudentLevel={community.updateStudentLevel}
+            onSubmitFeedback={community.submitFeedback}
+            onDeleteFeedback={community.deleteFeedback}
+          />
+
           <Footer onSelectLevel={handleSelectLevel} />
         </main>
       </div>
 
       <MaterialViewerModal
         item={selectedItem}
+        user={community.user}
+        authBusy={community.authBusy}
+        onSignIn={community.signInWithGoogle}
+        onSaveAttempt={community.recordQuizAttempt}
         onClose={() => setSelectedItem(null)}
       />
     </div>

@@ -1,15 +1,51 @@
-import React, { useEffect, useRef } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { CheckCircle2, ExternalLink, X } from 'lucide-react';
+import type { User } from 'firebase/auth';
+import {
+  parseInlineScoreText,
+  parseOfflineQuizValues,
+  type ParsedQuizResult,
+} from '../utils/community';
 import { resolveMaterialPath, type MaterialItem } from '../utils/materials';
 
 interface MaterialViewerModalProps {
   item: MaterialItem | null;
+  user: User | null;
+  authBusy: boolean;
+  onSignIn: () => Promise<User | null>;
+  onSaveAttempt: (item: MaterialItem, result: ParsedQuizResult) => Promise<boolean>;
   onClose: () => void;
 }
 
-export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps) {
+export function MaterialViewerModal({
+  item,
+  user,
+  authBusy,
+  onSignIn,
+  onSaveAttempt,
+  onClose,
+}: MaterialViewerModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const observerRef = useRef<MutationObserver | null>(null);
+  const recordedSignatureRef = useRef<string | null>(null);
+
+  const [detectedResult, setDetectedResult] = useState<ParsedQuizResult | null>(null);
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+
+  const cleanupObserver = useCallback(() => {
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+      observerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    setDetectedResult(null);
+    setSaveState('idle');
+    recordedSignatureRef.current = null;
+    cleanupObserver();
+  }, [cleanupObserver, item]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -23,6 +59,7 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
       }
       document.body.style.overflow = 'hidden';
     } else {
+      cleanupObserver();
       if (iframeRef.current) {
         iframeRef.current.src = 'about:blank';
       }
@@ -33,11 +70,147 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
     }
 
     return () => {
+      cleanupObserver();
       document.body.style.overflow = '';
     };
-  }, [item]);
+  }, [cleanupObserver, item]);
+
+  const persistResult = useCallback(
+    async (targetItem: MaterialItem, result: ParsedQuizResult, signature: string) => {
+      if (recordedSignatureRef.current === signature) {
+        return;
+      }
+      recordedSignatureRef.current = signature;
+      setSaveState('saving');
+      try {
+        const ok = await onSaveAttempt(targetItem, result);
+        setSaveState(ok ? 'saved' : 'idle');
+        if (!ok) {
+          recordedSignatureRef.current = null;
+        }
+      } catch {
+        recordedSignatureRef.current = null;
+        setSaveState('error');
+      }
+    },
+    [onSaveAttempt],
+  );
+
+  // If user signs in while holding a detected quiz result, save it immediately
+  useEffect(() => {
+    if (item && detectedResult && user?.emailVerified && saveState === 'idle') {
+      const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
+      void persistResult(item, detectedResult, signature);
+    }
+  }, [detectedResult, item, persistResult, saveState, user]);
+
+  const inspectIframeQuizState = useCallback(() => {
+    const iframe = iframeRef.current;
+    if (!iframe || !item || item.type !== 'html') {
+      return;
+    }
+
+    let doc: Document | null = null;
+    try {
+      doc = iframe.contentDocument;
+    } catch {
+      doc = null;
+    }
+    if (!doc) {
+      return;
+    }
+
+    // Case 1: Offline Quiz template (#screenResult becomes visible on submit)
+    const screenResult = doc.getElementById('screenResult');
+    if (screenResult) {
+      if (screenResult.classList.contains('hidden')) {
+        // User restarted the quiz
+        setDetectedResult((prev) => {
+          if (prev) {
+            recordedSignatureRef.current = null;
+            setSaveState('idle');
+            return null;
+          }
+          return prev;
+        });
+        return;
+      }
+
+      const parsed = parseOfflineQuizValues({
+        correctText: doc.getElementById('statCorrect')?.textContent ?? '',
+        wrongText: doc.getElementById('statWrong')?.textContent ?? '',
+        skippedText: doc.getElementById('statSkipped')?.textContent ?? '',
+        scoreLineText: doc.getElementById('scoreLine')?.textContent ?? '',
+        scorePctText: doc.getElementById('scorePct')?.textContent ?? '',
+      });
+
+      if (parsed) {
+        const signature = `${item.file}:${parsed.correct}:${parsed.wrong}:${parsed.skipped}:${parsed.score}`;
+        setDetectedResult(parsed);
+        if (user?.emailVerified && recordedSignatureRef.current !== signature) {
+          void persistResult(item, parsed, signature);
+        }
+      }
+      return;
+    }
+
+    // Case 2: Inline quiz template (#score-text updates as questions are answered)
+    const scoreTextEl = doc.getElementById('score-text');
+    if (scoreTextEl) {
+      const parsed = parseInlineScoreText(scoreTextEl.textContent ?? '');
+      if (parsed && parsed.skipped === 0) {
+        const signature = `${item.file}:${parsed.correct}:${parsed.wrong}:${parsed.skipped}:${parsed.score}`;
+        setDetectedResult(parsed);
+        if (user?.emailVerified && recordedSignatureRef.current !== signature) {
+          void persistResult(item, parsed, signature);
+        }
+      } else if (!parsed) {
+        setDetectedResult(null);
+        setSaveState('idle');
+        recordedSignatureRef.current = null;
+      }
+    }
+  }, [item, persistResult, user]);
+
+  const handleIframeLoad = () => {
+    cleanupObserver();
+    const iframe = iframeRef.current;
+    if (!iframe || !item || item.type !== 'html') {
+      return;
+    }
+
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.body) {
+        return;
+      }
+      const observer = new MutationObserver(() => {
+        inspectIframeQuizState();
+      });
+      observer.observe(doc.body, {
+        attributes: true,
+        attributeFilter: ['class'],
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+      observerRef.current = observer;
+      inspectIframeQuizState();
+    } catch {
+      // Ignore cross-origin frame access if external URL
+    }
+  };
+
+  const handleSignInAndSave = async () => {
+    const signedUser = await onSignIn();
+    if (signedUser && item && detectedResult) {
+      const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
+      await persistResult(item, detectedResult, signature);
+    }
+  };
 
   const handleClose = () => {
+    cleanupObserver();
     if (iframeRef.current) {
       iframeRef.current.src = 'about:blank';
     }
@@ -99,12 +272,64 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
             </div>
           </div>
 
+          {detectedResult && (
+            <div className="px-4 py-2.5 border-b border-[var(--ledger-rule)] bg-[var(--ledger-bg)] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono tabular-nums text-[var(--ledger-ink)]">
+                <CheckCircle2
+                  className="w-4 h-4 text-[var(--ledger-tag-html-ink)] shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-bold">
+                  Score: {detectedResult.score} / {detectedResult.totalQuestions} (
+                  {detectedResult.percentage}%)
+                </span>
+                <span className="text-[var(--ledger-muted)]">
+                  · {detectedResult.correct} Right · {detectedResult.wrong} Wrong ·{' '}
+                  {detectedResult.skipped} Skipped
+                </span>
+              </div>
+
+              <div className="shrink-0">
+                {!user ? (
+                  <button
+                    type="button"
+                    onClick={() => void handleSignInAndSave()}
+                    disabled={authBusy}
+                    className="ledger-focus min-h-[36px] px-3.5 py-1.5 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+                  >
+                    {authBusy ? 'Signing in...' : 'Sign in with Google to Save Score'}
+                  </button>
+                ) : saveState === 'saving' ? (
+                  <span className="text-xs font-medium text-[var(--ledger-muted)]">
+                    Saving score to leaderboard...
+                  </span>
+                ) : saveState === 'saved' ? (
+                  <span className="text-xs font-semibold text-[var(--ledger-tag-html-ink)]">
+                    Saved to your progress &amp; leaderboard
+                  </span>
+                ) : saveState === 'error' ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
+                      void persistResult(item, detectedResult, signature);
+                    }}
+                    className="ledger-focus min-h-[34px] px-3 py-1 rounded-md border border-[var(--ledger-margin-red)] text-xs font-semibold text-[var(--ledger-tag-pdf-ink)]"
+                  >
+                    Retry saving score
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          )}
+
           <div className="flex-1 min-h-0 bg-white">
             <iframe
               ref={iframeRef}
               key={resolvedUrl}
               title={item.title}
               src={resolvedUrl}
+              onLoad={handleIframeLoad}
               className="w-full h-full border-0 block"
             />
           </div>
