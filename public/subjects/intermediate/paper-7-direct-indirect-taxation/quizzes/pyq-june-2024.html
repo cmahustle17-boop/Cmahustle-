@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 7: Direct and Indirect Taxation — PYQ – June 2024 Term — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"PYQ – June 2024 Term","paperLabel":"Paper 7: Direct and Indirect Taxation","groupLabel":"CMA Intermediate · Group I (Syllabus 2022)","category":"PYQs","timeMin":13,"questions":[{"id":1,"topic":"","questionHtml":"Mrs Parul is engaged in the business of growing and manufacturing rubber in India. Her income from this activity for the Financial year 2023-24 is ₹ 2,50,000. As per the Income Tax Act, 1961 her agriculture will be:","optionsHtml":["₹ 2,50,000","₹ 1,87,500","₹ 1,62,500","₹ 1,50,000"],"answer":2,"explanationHtml":""},{"id":2,"topic":"","questionHtml":"Ganesh (aged 45 years), employed in Moses Ltd., has received children education allowance of ₹ 2,000 per month. He has 3 school going children. How much of education allowance is taxable under the Income Tax Act, 1961 for the assessment year 2024-25?","optionsHtml":["₹ 24,000","₹ 13,200","₹ 21,600","₹ 20,400"],"answer":2,"explanationHtml":""},{"id":3,"topic":"","questionHtml":"R acquired an asset for ₹ 5,22,000 which includes ₹ 72,000 as GST for which R has claimed input tax credit. The actual cost of acquisition to be included in the block of asset under The Income Tax Act, 1961 for the assessment year 2024-25 shall be:","optionsHtml":["₹ 5,22,000","₹ 4,50,000","₹ 5,94,000","NIL"],"answer":1,"explanationHtml":""},{"id":4,"topic":"","questionHtml":"Mr Radhe is a working and Mr Shyam is a non-working partner of M/s Sun-Shine partnership firm. M/s Sun-Shine partnership firm is subjected to tax audit under section 44AB of the Income Tax Act, 1961 for the previous year 2023-2024. What is the due date for filing return of income for Mr Radhe and Mr Shyam for the assessment year 2024-2025?","optionsHtml":["31st July, 2024 for both Mr Radhe and Mr Shyam","31st July, 2024 for Mr Radhe and 31st October, 2024 for Mr Shyam","31st July, 2024 for Mr Shyam and 31st October, 2024 for Mr Radhe","31st October, 2024 for both Mr Radhe and Mr Shyam"],"answer":3,"explanationHtml":""},{"id":5,"topic":"","questionHtml":"Amount received by the nominee at the time of closure or opting out of National Pension System (NPS) referred to in section 80CCD of the Income Tax Act, 1961 due to death of assessee is exempt upto ________ of total amount payable for the assessment year 2024-25.","optionsHtml":["100%","40%","30%","25%"],"answer":0,"explanationHtml":""},{"id":6,"topic":"","questionHtml":"Mr Jiyansh sold his capital asset on 16th July, 2023 and tax payable on long-term capital gain is ₹ 1,25,000. What will be the advance tax payable by him on 15th September, 2023?","optionsHtml":["₹ 18,750","₹ 37,500","₹ 31,250","₹ 56,250"],"answer":3,"explanationHtml":""},{"id":7,"topic":"","questionHtml":"What is the monetary limit for gifts given by the employer to employee in a financial year so that it is not treated as supply under GST law ?","optionsHtml":["₹ 1,00,000","₹ 50,000","₹ 25,000","NIL"],"answer":1,"explanationHtml":""},{"id":8,"topic":"","questionHtml":"Who will levy and administer IGST ?","optionsHtml":["CBIC","State Government","Union Territory","Central Government"],"answer":3,"explanationHtml":""},{"id":9,"topic":"","questionHtml":"What is the monetary limit for generating E-way bill under the GST law?","optionsHtml":["₹ 50,000 or more","₹ 1,00,000 or more","More than ₹ 50,000","More than ₹ 25,000"],"answer":2,"explanationHtml":""},{"id":10,"topic":"","questionHtml":"Which of the following statements is incorrect?","optionsHtml":["Power to levy GST on alcohol for human consumption remains with the state government.","Along with GST, additional excise duty is levied by the state government on tobacco.","For petrol and diesel, the GST council has to decide the date from which GST will be applicable.","Crude oil and natural gas are not taxable under GST law."],"answer":1,"explanationHtml":""},{"id":11,"topic":"","questionHtml":"Under GST, due date of filing of GSTR-7 (Return for authorities deducting tax at source) is ________ (Assume there is no extension).","optionsHtml":["10th day of the following month","13th day of the following month","18th day of the following month","20th day of the following month"],"answer":0,"explanationHtml":""},{"id":12,"topic":"","questionHtml":"Mr Raja supplied a machinery to Mr Ranka on 28th July, 2023. The applicable rate of GST on that day was 12%. With effect from 1st August, 2023, the GST rate for such machinery was revised to18%. Mr Raja issued an invoice for the sale of that machinery to Mr Ranka on 4th August, 2023. He received the payment for the same on 10th August, 2023. What will be the time of supply and applicable rate of GST in such a case?","optionsHtml":["28th July, 2023 and at 12%","4th August, 2023 and at 18%","4th August, 2023 and at 12%","10th August, 2023 and at 18%"],"answer":1,"explanationHtml":""},{"id":13,"topic":"","questionHtml":"A credit note is issued by ________ and it is a document accepted for GST purposes.","optionsHtml":["supplier, for increasing the tax/ taxable value","supplier, for reducing the tax/ taxable value","recipient, for increasing the tax/ taxable value","recipient, for reducing the tax/ taxable value"],"answer":1,"explanationHtml":""},{"id":14,"topic":"","questionHtml":"On which of the following values IGST cannot be levied under the Customs Tariff Act, 1975?","optionsHtml":["Assessable value of imported article plus Basic Customs Duty plus Social Welfare Surcharge.","Basic Customs Duty plus Anti-dumping Duty.","Basic Customs Duty plus Compensation Cess.","Assessable value plus Basic Customs Duty plus Anti-dumping Duty plus Safeguard Duty."],"answer":2,"explanationHtml":""},{"id":15,"topic":"","questionHtml":"Under the Customs Tariff Act, 1975, Safeguard Duty shall be ceased to have effect on the expiry of ________ (unless revoked earlier) from the date of its imposition. However, the Central Government may extend the period of levy to ________.","optionsHtml":["5 years; 10 years","4 years; 10 years","3 years; 5 years","1 year; 5years"],"answer":1,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

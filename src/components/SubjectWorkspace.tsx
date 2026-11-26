@@ -28,6 +28,7 @@ const QUIZ_CATEGORIES: QuizCategoryFilter[] = [
   'All',
   'Module Questions',
   'Topic-Wise',
+  'MQPs',
   'PYQs',
 ];
 
@@ -161,8 +162,13 @@ export function SubjectWorkspace({
     'Module Questions': scopedQuizzesForCounts.filter((m) => m.category === 'Module Questions')
       .length,
     'Topic-Wise': scopedQuizzesForCounts.filter((m) => m.category === 'Topic-Wise').length,
+    MQPs: scopedQuizzesForCounts.filter((m) => m.category === 'MQPs').length,
     PYQs: scopedQuizzesForCounts.filter((m) => m.category === 'PYQs').length,
   };
+
+  const visibleQuizCategories = QUIZ_CATEGORIES.filter(
+    (cat) => cat === 'All' || categoryCounts[cat] > 0 || quizCategory === cat,
+  );
 
   return (
     <section
@@ -348,7 +354,8 @@ export function SubjectWorkspace({
                     </h3>
                   </div>
                   <p className="mt-1 text-sm text-[var(--ledger-muted)]">
-                    Module questions, topic-wise MCQ sets, and previous year questions (PYQs)
+                    Module questions, topic-wise MCQs, model question papers (MQPs), and previous
+                    year questions (PYQs)
                     {searchAllSubjects ? ' across all papers.' : ` for ${subject.code}.`}
                   </p>
                 </div>
@@ -358,7 +365,7 @@ export function SubjectWorkspace({
                   aria-label="Quiz category filter"
                   className="inline-flex flex-wrap items-center gap-1.5 self-start md:self-auto"
                 >
-                  {QUIZ_CATEGORIES.map((category) => {
+                  {visibleQuizCategories.map((category) => {
                     const isActive = quizCategory === category;
                     const count = categoryCounts[category];
                     const label = category === 'All' ? 'All Quizzes' : category;
@@ -397,7 +404,7 @@ export function SubjectWorkspace({
                   <p className="mt-1 text-xs text-[var(--ledger-muted)]">
                     {searchQuery || quizCategory !== 'All' || subSubjectFilter !== 'All'
                       ? 'Try clearing your search or switching sub-subject tabs.'
-                      : `Topic-wise MCQ banks, module tests, and PYQs for ${subject.subSubjects[0]} and ${subject.subSubjects[1]} will appear here.`}
+                      : `Topic-wise MCQ banks, module tests, MQPs, and PYQs for ${subject.subSubjects[0]} and ${subject.subSubjects[1]} will appear here.`}
                   </p>
                 </div>
               )}

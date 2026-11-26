@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   filterNoteCollections,
   getNotesCollectionByLevel,
@@ -206,4 +208,103 @@ test('study notes collections expose Foundation Notes and Inter Notes without Dr
   assert.equal(filterNoteCollections(STUDY_NOTES_COLLECTIONS, 'foundation').length, 1);
   assert.equal(filterNoteCollections(STUDY_NOTES_COLLECTIONS, 'xyz-nomatch').length, 0);
 });
+
+test('MQPs category normalization and combined full-paper sub-subject filtering work accurately', () => {
+  const paper5 = SYLLABUS_SUBJECTS.find((s) => s.id === 'paper-5');
+  assert.ok(paper5);
+
+  const parsed = parseMaterialsPayload(
+    [
+      {
+        title: 'MQP – Dec 2025 Term (30 MCQs)',
+        subSubject: 'Full Paper (Both Sections)',
+        category: 'Model Question Papers',
+        type: 'html',
+        file: 'subjects/intermediate/paper-5-laws-ethics/quizzes/mqp-dec-2025.html',
+      },
+      {
+        title: 'PYQ – Dec 2025 Term (20 MCQs)',
+        subSubject: 'Business Laws',
+        category: 'PYQs',
+        type: 'html',
+        file: 'subjects/intermediate/paper-5-laws-ethics/quizzes/pyq-dec-2025.html',
+      },
+    ],
+    paper5,
+  );
+
+  assert.equal(parsed[0].category, 'MQPs');
+  assert.equal(parsed[1].category, 'PYQs');
+
+  assert.equal(
+    filterMaterials(parsed, 'Intermediate', '', {
+      subjectId: 'paper-5',
+      quizCategory: 'MQPs',
+    }).length,
+    1,
+  );
+
+  // Full Paper (Both Sections) matches either sub-subject tab, while single-section stays isolated
+  assert.equal(
+    filterMaterials(parsed, 'Intermediate', '', {
+      subjectId: 'paper-5',
+      subSubject: 'Business Laws',
+    }).length,
+    2,
+  );
+  assert.equal(
+    filterMaterials(parsed, 'Intermediate', '', {
+      subjectId: 'paper-5',
+      subSubject: 'Business Ethics',
+    }).length,
+    1,
+  );
+});
+
+test('all Intermediate manifests parse cleanly, reference existing quiz HTMLs with score DOM contract, and preserve all 2277 MCQs', () => {
+  const interSubjects = getSubjectsByLevel('Intermediate');
+  assert.equal(interSubjects.length, 8);
+
+  let totalQuizzes = 0;
+  let totalQuestions = 0;
+
+  for (const subject of interSubjects) {
+    const manifestFullPath = path.join(process.cwd(), 'public', subject.manifestPath);
+    const raw = JSON.parse(fs.readFileSync(manifestFullPath, 'utf8'));
+    const parsed = parseMaterialsPayload(raw, subject);
+
+    assert.ok(parsed.length >= 12, `${subject.code} should have at least 12 MQP/PYQ quizzes`);
+
+    for (const item of parsed) {
+      assert.ok(item.category === 'MQPs' || item.category === 'PYQs');
+      const fileFullPath = path.join(process.cwd(), 'public', resolveMaterialPath(item.file));
+      assert.ok(fs.existsSync(fileFullPath), `Missing file: ${item.file}`);
+
+      const html = fs.readFileSync(fileFullPath, 'utf8');
+      for (const reqId of [
+        'id="screenResult"',
+        'id="scorePct"',
+        'id="scoreLine"',
+        'id="statCorrect"',
+        'id="statWrong"',
+        'id="statSkipped"',
+        'id="restartBtn"',
+      ]) {
+        assert.ok(html.includes(reqId), `${item.file} missing ${reqId}`);
+      }
+
+      const dataMatch = html.match(/<script id="quiz-data" type="application\/json">([\s\S]*?)<\/script>/);
+      assert.ok(dataMatch, `${item.file} missing #quiz-data`);
+      const quizData = JSON.parse(dataMatch[1]);
+      assert.ok(Array.isArray(quizData.questions) && quizData.questions.length > 0);
+      totalQuizzes++;
+      totalQuestions += quizData.questions.length;
+    }
+  }
+
+  assert.equal(totalQuizzes, 100);
+  assert.equal(totalQuestions, 2277);
+});
+
+
 

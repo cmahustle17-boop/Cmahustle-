@@ -3,8 +3,15 @@ import type { SubjectDefinition, StudyLevel } from '../data/syllabus';
 export type MaterialLevel = StudyLevel;
 export type MaterialType = 'html' | 'pdf';
 export type FilterLevel = 'All' | MaterialLevel;
-export type MaterialCategory = 'Module Questions' | 'Topic-Wise' | 'PYQs' | 'Study Notes';
-export type QuizCategoryFilter = 'All' | 'Module Questions' | 'Topic-Wise' | 'PYQs';
+export type MaterialCategory =
+  | 'Module Questions'
+  | 'Topic-Wise'
+  | 'MQPs'
+  | 'PYQs'
+  | 'Study Notes';
+export type QuizCategoryFilter = 'All' | 'Module Questions' | 'Topic-Wise' | 'MQPs' | 'PYQs';
+
+export const COMBINED_SUB_SUBJECT_LABEL = 'Full Paper (Both Sections)';
 
 export interface MaterialItem {
   title: string;
@@ -22,6 +29,7 @@ const VALID_TYPES = new Set<MaterialType>(['html', 'pdf']);
 const VALID_CATEGORIES = new Set<MaterialCategory>([
   'Module Questions',
   'Topic-Wise',
+  'MQPs',
   'PYQs',
   'Study Notes',
 ]);
@@ -34,6 +42,9 @@ function normalizeCategory(raw: unknown, type: MaterialType): MaterialCategory {
     }
     const lower = trimmed.toLowerCase();
     if (lower.includes('module')) return 'Module Questions';
+    if (lower.includes('mqp') || lower.includes('model question') || lower.includes('mock')) {
+      return 'MQPs';
+    }
     if (lower.includes('pyq')) return 'PYQs';
     if (lower.includes('note') || lower.includes('pdf')) return 'Study Notes';
     if (lower.includes('topic')) return 'Topic-Wise';
@@ -125,7 +136,12 @@ export function filterMaterials(
       return false;
     }
 
-    if (options?.subSubject && options.subSubject !== 'All' && item.subSubject !== options.subSubject) {
+    if (
+      options?.subSubject &&
+      options.subSubject !== 'All' &&
+      item.subSubject !== options.subSubject &&
+      item.subSubject !== COMBINED_SUB_SUBJECT_LABEL
+    ) {
       return false;
     }
 

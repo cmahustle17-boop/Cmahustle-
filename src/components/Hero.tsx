@@ -31,7 +31,7 @@ export function Hero({
 
           <p className="mt-4 text-base sm:text-lg text-[var(--ledger-muted)] max-w-xl leading-relaxed">
             All 4 Foundation papers and 8 Intermediate papers — structured with two sub-subjects per
-            paper, complete study notes, module banks, topic-wise MCQs, and PYQs.
+            paper, complete study notes, module banks, topic-wise MCQs, MQPs, and PYQs.
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
