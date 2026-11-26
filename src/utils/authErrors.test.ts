@@ -23,15 +23,29 @@ test('parseAuthError handles popup-blocked differently in iframe vs top-level ta
   assert.equal(topLevel.allowRedirectFallback, true);
 });
 
-test('parseAuthError surfaces unauthorized-domain with exact hostname', () => {
+test('parseAuthError surfaces unauthorized-domain with Name & Password fallback hint', () => {
   const parsed = parseAuthError(
     { code: 'auth/unauthorized-domain' },
-    { hostname: 'localhost', inIframe: false },
+    { hostname: 'cmahustle.pages.dev', inIframe: false },
   );
   assert.equal(parsed.silent, false);
   assert.equal(parsed.code, 'auth/unauthorized-domain');
-  assert.ok(parsed.message.includes('"localhost"'));
-  assert.ok(parsed.message.includes('Authorized domains'));
+  assert.ok(parsed.message.includes('"cmahustle.pages.dev"'));
+  assert.ok(parsed.message.includes('Name & Password'));
+});
+
+test('parseAuthError handles Email/Password credential errors clearly', () => {
+  const duplicate = parseAuthError({ code: 'auth/email-already-in-use' }, { method: 'password' });
+  assert.equal(duplicate.silent, false);
+  assert.ok(duplicate.message.includes('already registered'));
+
+  const wrong = parseAuthError({ code: 'auth/invalid-credential' }, { method: 'password' });
+  assert.equal(wrong.silent, false);
+  assert.ok(wrong.message.includes('Incorrect'));
+
+  const disabled = parseAuthError({ code: 'auth/operation-not-allowed' }, { method: 'password' });
+  assert.equal(disabled.silent, false);
+  assert.ok(disabled.message.includes('Email/Password'));
 });
 
 test('parseAuthError keeps user-closed popup silent', () => {

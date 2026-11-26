@@ -21,7 +21,7 @@
           "type": "string",
           "format": "email",
           "maxLength": 160,
-          "description": "Verified student email address (strictly private to owner and admin)."
+          "description": "Student email or generated student account identifier (strictly private to owner and admin)."
         },
         "level": {
           "type": "string",
@@ -321,7 +321,7 @@
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "Private student profile documents containing verified email and personal visit count."
+      "description": "Private student profile documents containing account identifier/email and personal visit count."
     },
     "/leaderboard/{userId}": {
       "schema": { "$ref": "#/entities/LeaderboardEntry" },

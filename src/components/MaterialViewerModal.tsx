@@ -14,7 +14,7 @@ interface MaterialViewerModalProps {
   authBusy: boolean;
   authError: string | null;
   authSuggestNewTab: boolean;
-  onSignIn: () => Promise<User | null>;
+  onSignIn: () => void;
   onSaveAttempt: (item: MaterialItem, result: ParsedQuizResult) => Promise<boolean>;
   onClose: () => void;
 }
@@ -102,7 +102,7 @@ export function MaterialViewerModal({
 
   // If user signs in while holding a detected quiz result, save it immediately
   useEffect(() => {
-    if (item && detectedResult && user?.emailVerified && saveState === 'idle') {
+    if (item && detectedResult && user && !user.isAnonymous && saveState === 'idle') {
       const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
       void persistResult(item, detectedResult, signature);
     }
@@ -151,7 +151,7 @@ export function MaterialViewerModal({
       if (parsed) {
         const signature = `${item.file}:${parsed.correct}:${parsed.wrong}:${parsed.skipped}:${parsed.score}`;
         setDetectedResult(parsed);
-        if (user?.emailVerified && recordedSignatureRef.current !== signature) {
+        if (user && !user.isAnonymous && recordedSignatureRef.current !== signature) {
           void persistResult(item, parsed, signature);
         }
       }
@@ -165,7 +165,7 @@ export function MaterialViewerModal({
       if (parsed && parsed.skipped === 0) {
         const signature = `${item.file}:${parsed.correct}:${parsed.wrong}:${parsed.skipped}:${parsed.score}`;
         setDetectedResult(parsed);
-        if (user?.emailVerified && recordedSignatureRef.current !== signature) {
+        if (user && !user.isAnonymous && recordedSignatureRef.current !== signature) {
           void persistResult(item, parsed, signature);
         }
       } else if (!parsed) {
@@ -205,12 +205,8 @@ export function MaterialViewerModal({
     }
   };
 
-  const handleSignInAndSave = async () => {
-    const signedUser = await onSignIn();
-    if (signedUser && item && detectedResult) {
-      const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
-      await persistResult(item, detectedResult, signature);
-    }
+  const handleSignInAndSave = () => {
+    onSignIn();
   };
 
   const handleClose = () => {
@@ -298,11 +294,11 @@ export function MaterialViewerModal({
                   {!user ? (
                     <button
                       type="button"
-                      onClick={() => void handleSignInAndSave()}
+                      onClick={handleSignInAndSave}
                       disabled={authBusy}
                       className="ledger-focus min-h-[36px] px-3.5 py-1.5 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                     >
-                      {authBusy ? 'Signing in...' : 'Sign in with Google to Save Score'}
+                      {authBusy ? 'Signing in...' : 'Sign in / Create ID to Save Score'}
                     </button>
                   ) : saveState === 'saving' ? (
                     <span className="text-xs font-medium text-[var(--ledger-muted)]">

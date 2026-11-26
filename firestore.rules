@@ -28,6 +28,10 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    function isAuthenticatedAccount() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
@@ -142,14 +146,14 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
-      allow create: if isVerifiedUser()
+      allow create: if isAuthenticatedAccount()
         && isValidId(userId)
         && request.auth.uid == userId
         && isValidUserProfile(incoming(), userId)
         && incoming().visitCount == 1
         && incoming().createdAt == request.time
         && incoming().lastSeenAt == request.time;
-      allow update: if isVerifiedUser()
+      allow update: if isAuthenticatedAccount()
         && isValidId(userId)
         && (isOwner(userId) || isAdmin())
         && isValidUserProfile(incoming(), userId)
@@ -165,7 +169,7 @@ service cloud.firestore {
     match /leaderboard/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin() || (resource != null && existing().isPublic == true));
       allow list: if resource.data.isPublic == true || isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
-      allow create: if isVerifiedUser()
+      allow create: if isAuthenticatedAccount()
         && isValidId(userId)
         && request.auth.uid == userId
         && isValidLeaderboardEntry(incoming(), userId)
@@ -177,7 +181,7 @@ service cloud.firestore {
         && incoming().bestScorePct == 0
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
-      allow update: if isVerifiedUser()
+      allow update: if isAuthenticatedAccount()
         && isValidId(userId)
         && (isOwner(userId) || isAdmin())
         && isValidLeaderboardEntry(incoming(), userId)
@@ -198,7 +202,7 @@ service cloud.firestore {
     match /quizAttempts/{attemptId} {
       allow get: if isValidId(attemptId) && (isAdmin() || (resource != null && (existing().isPublic == true || isOwner(existing().uid))));
       allow list: if resource.data.isPublic == true || isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
-      allow create: if isVerifiedUser()
+      allow create: if isAuthenticatedAccount()
         && isValidId(attemptId)
         && isValidQuizAttempt(incoming())
         && incoming().createdAt == request.time;
@@ -210,12 +214,12 @@ service cloud.firestore {
     match /feedback/{feedbackId} {
       allow get: if isValidId(feedbackId) && (isAdmin() || (resource != null && (existing().isPublic == true || isOwner(existing().uid))));
       allow list: if resource.data.isPublic == true || isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
-      allow create: if isVerifiedUser()
+      allow create: if isAuthenticatedAccount()
         && isValidId(feedbackId)
         && isValidFeedback(incoming())
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
-      allow update: if isVerifiedUser()
+      allow update: if isAuthenticatedAccount()
         && isValidId(feedbackId)
         && (isOwner(existing().uid) || isAdmin())
         && isValidFeedback(incoming())
@@ -230,13 +234,13 @@ service cloud.firestore {
     match /siteStats/{statId} {
       allow get: if statId == 'overview' && (resource == null || resource.data.isPublic == true);
       allow list: if false;
-      allow create: if isVerifiedUser()
+      allow create: if isAuthenticatedAccount()
         && statId == 'overview'
         && isValidSiteStats(incoming())
         && incoming().totalVisits == 1
         && incoming().isPublic == true
         && incoming().updatedAt == request.time;
-      allow update: if isVerifiedUser()
+      allow update: if isAuthenticatedAccount()
         && statId == 'overview'
         && isValidSiteStats(incoming())
         && incoming().totalVisits == existing().totalVisits + 1

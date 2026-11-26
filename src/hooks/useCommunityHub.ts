@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  createUserWithEmailAndPassword,
   getRedirectResult,
   onAuthStateChanged,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
   signOut,
+  updateProfile,
   type User,
 } from 'firebase/auth';
 import {
@@ -49,6 +52,11 @@ import {
   type StudentFeedbackRecord,
   type UserProfileRecord,
 } from '../utils/community';
+import {
+  normalizeFullName,
+  resolveStudentAuthEmail,
+  validatePasswordInput,
+} from '../utils/authCredentials';
 import { parseAuthError } from '../utils/authErrors';
 import type { MaterialItem } from '../utils/materials';
 
@@ -79,6 +87,7 @@ export function useCommunityHub(activeLevel: StudyLevel) {
 
   const sessionRecordedForUidRef = useRef<string | null>(null);
   const inFlightSessionRef = useRef<Map<string, Promise<void>>>(new Map());
+  const pendingAuthSetupRef = useRef(false);
 
   const isAdmin = Boolean(user?.emailVerified && user.email === ADMIN_EMAIL);
 
@@ -88,8 +97,8 @@ export function useCommunityHub(activeLevel: StudyLevel) {
   }, []);
 
   const ensureStudentSession = useCallback(
-    async (firebaseUser: User, preferredLevel: StudyLevel) => {
-      if (!firebaseUser.emailVerified || !firebaseUser.email) {
+    async (firebaseUser: User, preferredLevel: StudyLevel, explicitDisplayName?: string) => {
+      if (firebaseUser.isAnonymous || !firebaseUser.email) {
         return;
       }
 
@@ -108,7 +117,10 @@ export function useCommunityHub(activeLevel: StudyLevel) {
         return existingPromise;
       }
 
-      const displayName = sanitizeDisplayName(firebaseUser.displayName, firebaseUser.email);
+      const displayName = sanitizeDisplayName(
+        explicitDisplayName ?? firebaseUser.displayName,
+        firebaseUser.email,
+      );
       const email = clampString(firebaseUser.email, 160, 'student@cma.local');
 
       const userRef = doc(db, 'users', uid);
@@ -229,11 +241,13 @@ export function useCommunityHub(activeLevel: StudyLevel) {
       setUser(nextUser);
       setAuthReady(true);
       if (nextUser) {
-        setAuthError(null);
-        setAuthSuggestNewTab(false);
-        void ensureStudentSession(nextUser, activeLevel).catch(() => {
-          // Structured error already logged by handleFirestoreError
-        });
+        if (!pendingAuthSetupRef.current) {
+          setAuthError(null);
+          setAuthSuggestNewTab(false);
+          void ensureStudentSession(nextUser, activeLevel).catch(() => {
+            // Structured error already logged by handleFirestoreError
+          });
+        }
       } else {
         setMyProfile(null);
         setAdminUsers([]);
@@ -473,6 +487,116 @@ export function useCommunityHub(activeLevel: StudyLevel) {
     }
   }, [activeLevel, ensureStudentSession]);
 
+  const signUpWithCredentials = useCallback(
+    async (input: {
+      fullName: string;
+      identifier: string;
+      password: string;
+      level: StudyLevel;
+    }) => {
+      setAuthBusy(true);
+      setAuthError(null);
+      setAuthSuggestNewTab(false);
+
+      const nameCheck = normalizeFullName(input.fullName);
+      if (!nameCheck.ok) {
+        setAuthError(nameCheck.error);
+        setAuthBusy(false);
+        return null;
+      }
+
+      const idCheck = resolveStudentAuthEmail(input.identifier);
+      if (!idCheck.ok) {
+        setAuthError(idCheck.error);
+        setAuthBusy(false);
+        return null;
+      }
+
+      const pwdCheck = validatePasswordInput(input.password);
+      if (!pwdCheck.ok) {
+        setAuthError(pwdCheck.error);
+        setAuthBusy(false);
+        return null;
+      }
+
+      const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+      const inIframe = typeof window !== 'undefined' && window.self !== window.top;
+      pendingAuthSetupRef.current = true;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, idCheck.email, pwdCheck.password);
+        await updateProfile(cred.user, { displayName: nameCheck.value });
+        setUser(auth.currentUser ?? cred.user);
+        try {
+          await ensureStudentSession(cred.user, input.level, nameCheck.value);
+        } catch {
+          setAuthError(
+            'Account created, but could not sync your profile to the database. Please refresh and try again.',
+          );
+        }
+        return cred.user;
+      } catch (error) {
+        const parsed = parseAuthError(error, { hostname, inIframe, method: 'password' });
+        if (!parsed.silent) {
+          setAuthError(parsed.message);
+          setAuthSuggestNewTab(parsed.suggestNewTab);
+        }
+        return null;
+      } finally {
+        pendingAuthSetupRef.current = false;
+        setAuthBusy(false);
+      }
+    },
+    [ensureStudentSession],
+  );
+
+  const signInWithCredentials = useCallback(
+    async (input: { identifier: string; password: string }) => {
+      setAuthBusy(true);
+      setAuthError(null);
+      setAuthSuggestNewTab(false);
+
+      const idCheck = resolveStudentAuthEmail(input.identifier);
+      if (!idCheck.ok) {
+        setAuthError(idCheck.error);
+        setAuthBusy(false);
+        return null;
+      }
+
+      const pwdCheck = validatePasswordInput(input.password);
+      if (!pwdCheck.ok) {
+        setAuthError(pwdCheck.error);
+        setAuthBusy(false);
+        return null;
+      }
+
+      const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+      const inIframe = typeof window !== 'undefined' && window.self !== window.top;
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, idCheck.email, pwdCheck.password);
+        try {
+          await ensureStudentSession(cred.user, activeLevel);
+        } catch {
+          setAuthError(
+            'Signed in, but could not sync your profile to the database. Please refresh and try again.',
+          );
+        }
+        return cred.user;
+      } catch (error) {
+        const parsed = parseAuthError(error, { hostname, inIframe, method: 'password' });
+        if (!parsed.silent) {
+          setAuthError(parsed.message);
+          setAuthSuggestNewTab(parsed.suggestNewTab);
+        }
+        return null;
+      } finally {
+        setAuthBusy(false);
+      }
+    },
+    [activeLevel, ensureStudentSession],
+  );
+
   const signOutUser = useCallback(async () => {
     setAuthBusy(true);
     try {
@@ -506,7 +630,7 @@ export function useCommunityHub(activeLevel: StudyLevel) {
   const recordQuizAttempt = useCallback(
     async (item: MaterialItem, result: ParsedQuizResult) => {
       const currentUser = auth.currentUser;
-      if (!currentUser || !currentUser.emailVerified) {
+      if (!currentUser || currentUser.isAnonymous || !currentUser.email) {
         return false;
       }
 
@@ -575,8 +699,8 @@ export function useCommunityHub(activeLevel: StudyLevel) {
   const submitFeedback = useCallback(
     async (input: { message: string; rating: number; level: StudyLevel }) => {
       const currentUser = auth.currentUser;
-      if (!currentUser || !currentUser.emailVerified) {
-        throw new Error('Please sign in with Google before posting feedback.');
+      if (!currentUser || currentUser.isAnonymous || !currentUser.email) {
+        throw new Error('Please sign in or create a student ID before posting feedback.');
       }
 
       const validated = validateFeedbackInput(input.message, input.rating);
@@ -645,6 +769,8 @@ export function useCommunityHub(activeLevel: StudyLevel) {
     overview,
     clearAuthError,
     signInWithGoogle,
+    signUpWithCredentials,
+    signInWithCredentials,
     signOutUser,
     updateStudentLevel,
     recordQuizAttempt,

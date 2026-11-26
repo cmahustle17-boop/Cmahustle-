@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { AuthModal } from './components/AuthModal';
 import { CommunitySection } from './components/CommunitySection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -23,8 +24,20 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const community = useCommunityHub(activeLevel);
+
+  const openAuthModal = useCallback(() => {
+    community.clearAuthError();
+    setAuthModalOpen(true);
+  }, [community]);
+
+  useEffect(() => {
+    if (community.user) {
+      setAuthModalOpen(false);
+    }
+  }, [community.user]);
 
   const loadAllSubjects = useCallback(async () => {
     setLoading(true);
@@ -93,11 +106,11 @@ export default function App() {
       <Header
         user={community.user}
         authBusy={community.authBusy}
-        authError={community.authError}
+        authError={authModalOpen ? null : community.authError}
         authSuggestNewTab={community.authSuggestNewTab}
         onDismissAuthError={community.clearAuthError}
         onSelectLevel={handleSelectLevel}
-        onSignIn={() => void community.signInWithGoogle()}
+        onSignIn={openAuthModal}
       />
 
       {/* Ledger Sheet Container with Continuous Left Red Margin Line */}
@@ -151,7 +164,7 @@ export default function App() {
             myProfile={community.myProfile}
             myLeaderboardEntry={community.myLeaderboardEntry}
             myAttempts={community.myAttempts}
-            onSignIn={community.signInWithGoogle}
+            onSignIn={openAuthModal}
             onSignOut={community.signOutUser}
             onUpdateStudentLevel={community.updateStudentLevel}
             onSubmitFeedback={community.submitFeedback}
@@ -168,9 +181,22 @@ export default function App() {
         authBusy={community.authBusy}
         authError={community.authError}
         authSuggestNewTab={community.authSuggestNewTab}
-        onSignIn={community.signInWithGoogle}
+        onSignIn={openAuthModal}
         onSaveAttempt={community.recordQuizAttempt}
         onClose={() => setSelectedItem(null)}
+      />
+
+      <AuthModal
+        open={authModalOpen}
+        defaultLevel={activeLevel}
+        authBusy={community.authBusy}
+        authError={community.authError}
+        authSuggestNewTab={community.authSuggestNewTab}
+        onDismissError={community.clearAuthError}
+        onSignUp={community.signUpWithCredentials}
+        onSignIn={community.signInWithCredentials}
+        onGoogleSignIn={community.signInWithGoogle}
+        onClose={() => setAuthModalOpen(false)}
       />
     </div>
   );
