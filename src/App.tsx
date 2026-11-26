@@ -93,6 +93,9 @@ export default function App() {
       <Header
         user={community.user}
         authBusy={community.authBusy}
+        authError={community.authError}
+        authSuggestNewTab={community.authSuggestNewTab}
+        onDismissAuthError={community.clearAuthError}
         onSelectLevel={handleSelectLevel}
         onSignIn={() => void community.signInWithGoogle()}
       />
@@ -136,6 +139,7 @@ export default function App() {
             authReady={community.authReady}
             authBusy={community.authBusy}
             authError={community.authError}
+            authSuggestNewTab={community.authSuggestNewTab}
             isAdmin={community.isAdmin}
             dataLoading={community.dataLoading}
             activeLevel={activeLevel}
@@ -162,6 +166,8 @@ export default function App() {
         item={selectedItem}
         user={community.user}
         authBusy={community.authBusy}
+        authError={community.authError}
+        authSuggestNewTab={community.authSuggestNewTab}
         onSignIn={community.signInWithGoogle}
         onSaveAttempt={community.recordQuizAttempt}
         onClose={() => setSelectedItem(null)}

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  getRedirectResult,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -47,6 +49,7 @@ import {
   type StudentFeedbackRecord,
   type UserProfileRecord,
 } from '../utils/community';
+import { parseAuthError } from '../utils/authErrors';
 import type { MaterialItem } from '../utils/materials';
 
 function timestampToMs(value: unknown): number {
@@ -64,6 +67,7 @@ export function useCommunityHub(activeLevel: StudyLevel) {
   const [authReady, setAuthReady] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authSuggestNewTab, setAuthSuggestNewTab] = useState(false);
 
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntryRecord[]>([]);
   const [attempts, setAttempts] = useState<QuizAttemptRecord[]>([]);
@@ -74,8 +78,14 @@ export function useCommunityHub(activeLevel: StudyLevel) {
   const [dataLoading, setDataLoading] = useState(true);
 
   const sessionRecordedForUidRef = useRef<string | null>(null);
+  const inFlightSessionRef = useRef<Map<string, Promise<void>>>(new Map());
 
   const isAdmin = Boolean(user?.emailVerified && user.email === ADMIN_EMAIL);
+
+  const clearAuthError = useCallback(() => {
+    setAuthError(null);
+    setAuthSuggestNewTab(false);
+  }, []);
 
   const ensureStudentSession = useCallback(
     async (firebaseUser: User, preferredLevel: StudyLevel) => {
@@ -93,9 +103,9 @@ export function useCommunityHub(activeLevel: StudyLevel) {
         return;
       }
 
-      sessionRecordedForUidRef.current = uid;
-      if (typeof window !== 'undefined') {
-        window.sessionStorage.setItem(sessionKey, '1');
+      const existingPromise = inFlightSessionRef.current.get(uid);
+      if (existingPromise) {
+        return existingPromise;
       }
 
       const displayName = sanitizeDisplayName(firebaseUser.displayName, firebaseUser.email);
@@ -105,90 +115,122 @@ export function useCommunityHub(activeLevel: StudyLevel) {
       const lbRef = doc(db, 'leaderboard', uid);
       const statsRef = doc(db, 'siteStats', 'overview');
 
-      try {
-        const [userSnap, lbSnap, statsSnap] = await Promise.all([
-          getDoc(userRef),
-          getDoc(lbRef),
-          getDoc(statsRef),
-        ]);
+      const promise = (async () => {
+        try {
+          const [userSnap, lbSnap, statsSnap] = await Promise.all([
+            getDoc(userRef),
+            getDoc(lbRef),
+            getDoc(statsRef),
+          ]);
 
-        const batch = writeBatch(db);
+          const batch = writeBatch(db);
 
-        if (!userSnap.exists()) {
-          batch.set(userRef, {
-            uid,
-            displayName,
-            email,
-            level: preferredLevel,
-            visitCount: 1,
-            createdAt: serverTimestamp(),
-            lastSeenAt: serverTimestamp(),
-          });
-        } else {
-          const prevLevel = userSnap.data().level;
-          const keptLevel: StudyLevel =
-            prevLevel === 'Foundation' || prevLevel === 'Intermediate'
-              ? prevLevel
-              : preferredLevel;
-          batch.update(userRef, {
-            displayName,
-            email,
-            level: keptLevel,
-            visitCount: increment(1),
-            lastSeenAt: serverTimestamp(),
-          });
+          if (!userSnap.exists()) {
+            batch.set(userRef, {
+              uid,
+              displayName,
+              email,
+              level: preferredLevel,
+              visitCount: 1,
+              createdAt: serverTimestamp(),
+              lastSeenAt: serverTimestamp(),
+            });
+          } else {
+            const prevLevel = userSnap.data().level;
+            const keptLevel: StudyLevel =
+              prevLevel === 'Foundation' || prevLevel === 'Intermediate'
+                ? prevLevel
+                : preferredLevel;
+            batch.update(userRef, {
+              displayName,
+              email,
+              level: keptLevel,
+              visitCount: increment(1),
+              lastSeenAt: serverTimestamp(),
+            });
+          }
+
+          if (!lbSnap.exists()) {
+            batch.set(lbRef, {
+              uid,
+              displayName,
+              level: preferredLevel,
+              quizzesAttended: 0,
+              totalCorrect: 0,
+              totalQuestions: 0,
+              totalPoints: 0,
+              averageScorePct: 0,
+              bestScorePct: 0,
+              lastQuizTitle: '',
+              lastScoreLabel: '',
+              isPublic: true,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+          } else if (lbSnap.data().displayName !== displayName) {
+            batch.update(lbRef, {
+              displayName,
+              updatedAt: serverTimestamp(),
+            });
+          }
+
+          if (!statsSnap.exists()) {
+            batch.set(statsRef, {
+              totalVisits: 1,
+              isPublic: true,
+              updatedAt: serverTimestamp(),
+            });
+          } else {
+            batch.update(statsRef, {
+              totalVisits: increment(1),
+              updatedAt: serverTimestamp(),
+            });
+          }
+
+          await batch.commit();
+          sessionRecordedForUidRef.current = uid;
+          if (typeof window !== 'undefined') {
+            window.sessionStorage.setItem(sessionKey, '1');
+          }
+        } catch (error) {
+          handleFirestoreError(error, OperationType.WRITE, `users/${uid}`);
+        } finally {
+          inFlightSessionRef.current.delete(uid);
         }
+      })();
 
-        if (!lbSnap.exists()) {
-          batch.set(lbRef, {
-            uid,
-            displayName,
-            level: preferredLevel,
-            quizzesAttended: 0,
-            totalCorrect: 0,
-            totalQuestions: 0,
-            totalPoints: 0,
-            averageScorePct: 0,
-            bestScorePct: 0,
-            lastQuizTitle: '',
-            lastScoreLabel: '',
-            isPublic: true,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          });
-        } else if (lbSnap.data().displayName !== displayName) {
-          batch.update(lbRef, {
-            displayName,
-            updatedAt: serverTimestamp(),
-          });
-        }
-
-        if (!statsSnap.exists()) {
-          batch.set(statsRef, {
-            totalVisits: 1,
-            isPublic: true,
-            updatedAt: serverTimestamp(),
-          });
-        } else {
-          batch.update(statsRef, {
-            totalVisits: increment(1),
-            updatedAt: serverTimestamp(),
-          });
-        }
-
-        await batch.commit();
-      } catch (error) {
-        handleFirestoreError(error, OperationType.WRITE, `users/${uid}`);
-      }
+      inFlightSessionRef.current.set(uid, promise);
+      return promise;
     },
     [],
   );
 
   useEffect(() => {
+    void getRedirectResult(auth)
+      .then((cred) => {
+        if (cred?.user) {
+          setAuthError(null);
+          setAuthSuggestNewTab(false);
+          return ensureStudentSession(cred.user, activeLevel);
+        }
+        return undefined;
+      })
+      .catch((error) => {
+        const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+        const inIframe = typeof window !== 'undefined' && window.self !== window.top;
+        const parsed = parseAuthError(error, { hostname, inIframe });
+        if (!parsed.silent) {
+          setAuthError(parsed.message);
+          setAuthSuggestNewTab(parsed.suggestNewTab);
+        }
+      });
+
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
       if (nextUser) {
+        setAuthError(null);
+        setAuthSuggestNewTab(false);
         void ensureStudentSession(nextUser, activeLevel).catch(() => {
           // Structured error already logged by handleFirestoreError
         });
@@ -389,14 +431,41 @@ export function useCommunityHub(activeLevel: StudyLevel) {
   const signInWithGoogle = useCallback(async () => {
     setAuthBusy(true);
     setAuthError(null);
+    setAuthSuggestNewTab(false);
+
+    const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+    const inIframe = typeof window !== 'undefined' && window.self !== window.top;
+
     try {
       const cred = await signInWithPopup(auth, googleProvider);
-      await ensureStudentSession(cred.user, activeLevel);
+      if (!cred.user.emailVerified) {
+        setAuthError('Please sign in with a verified Google account to save your student profile.');
+        return cred.user;
+      }
+      try {
+        await ensureStudentSession(cred.user, activeLevel);
+      } catch {
+        setAuthError('Signed in, but could not sync your profile to the database. Please refresh and try again.');
+      }
       return cred.user;
     } catch (error) {
-      const msg = error instanceof Error ? error.message : 'Unable to sign in right now.';
-      if (!msg.includes('popup-closed-by-user')) {
-        setAuthError('Sign-in popup could not complete. Please allow popups and try again.');
+      const parsed = parseAuthError(error, { hostname, inIframe });
+      if (parsed.allowRedirectFallback) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return null;
+        } catch (redirectError) {
+          const fallbackParsed = parseAuthError(redirectError, { hostname, inIframe });
+          if (!fallbackParsed.silent) {
+            setAuthError(fallbackParsed.message);
+            setAuthSuggestNewTab(fallbackParsed.suggestNewTab);
+          }
+          return null;
+        }
+      }
+      if (!parsed.silent) {
+        setAuthError(parsed.message);
+        setAuthSuggestNewTab(parsed.suggestNewTab);
       }
       return null;
     } finally {
@@ -563,6 +632,7 @@ export function useCommunityHub(activeLevel: StudyLevel) {
     authReady,
     authBusy,
     authError,
+    authSuggestNewTab,
     isAdmin,
     dataLoading,
     leaderboard,
@@ -573,6 +643,7 @@ export function useCommunityHub(activeLevel: StudyLevel) {
     myLeaderboardEntry,
     myAttempts,
     overview,
+    clearAuthError,
     signInWithGoogle,
     signOutUser,
     updateStudentLevel,

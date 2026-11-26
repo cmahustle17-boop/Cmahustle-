@@ -12,6 +12,8 @@ interface MaterialViewerModalProps {
   item: MaterialItem | null;
   user: User | null;
   authBusy: boolean;
+  authError: string | null;
+  authSuggestNewTab: boolean;
   onSignIn: () => Promise<User | null>;
   onSaveAttempt: (item: MaterialItem, result: ParsedQuizResult) => Promise<boolean>;
   onClose: () => void;
@@ -21,6 +23,8 @@ export function MaterialViewerModal({
   item,
   user,
   authBusy,
+  authError,
+  authSuggestNewTab,
   onSignIn,
   onSaveAttempt,
   onClose,
@@ -273,53 +277,75 @@ export function MaterialViewerModal({
           </div>
 
           {detectedResult && (
-            <div className="px-4 py-2.5 border-b border-[var(--ledger-rule)] bg-[var(--ledger-bg)] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono tabular-nums text-[var(--ledger-ink)]">
-                <CheckCircle2
-                  className="w-4 h-4 text-[var(--ledger-tag-html-ink)] shrink-0"
-                  aria-hidden="true"
-                />
-                <span className="font-bold">
-                  Score: {detectedResult.score} / {detectedResult.totalQuestions} (
-                  {detectedResult.percentage}%)
-                </span>
-                <span className="text-[var(--ledger-muted)]">
-                  · {detectedResult.correct} Right · {detectedResult.wrong} Wrong ·{' '}
-                  {detectedResult.skipped} Skipped
-                </span>
+            <div className="px-4 py-2.5 border-b border-[var(--ledger-rule)] bg-[var(--ledger-bg)] flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono tabular-nums text-[var(--ledger-ink)]">
+                  <CheckCircle2
+                    className="w-4 h-4 text-[var(--ledger-tag-html-ink)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="font-bold">
+                    Score: {detectedResult.score} / {detectedResult.totalQuestions} (
+                    {detectedResult.percentage}%)
+                  </span>
+                  <span className="text-[var(--ledger-muted)]">
+                    · {detectedResult.correct} Right · {detectedResult.wrong} Wrong ·{' '}
+                    {detectedResult.skipped} Skipped
+                  </span>
+                </div>
+
+                <div className="shrink-0">
+                  {!user ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleSignInAndSave()}
+                      disabled={authBusy}
+                      className="ledger-focus min-h-[36px] px-3.5 py-1.5 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+                    >
+                      {authBusy ? 'Signing in...' : 'Sign in with Google to Save Score'}
+                    </button>
+                  ) : saveState === 'saving' ? (
+                    <span className="text-xs font-medium text-[var(--ledger-muted)]">
+                      Saving score to leaderboard...
+                    </span>
+                  ) : saveState === 'saved' ? (
+                    <span className="text-xs font-semibold text-[var(--ledger-tag-html-ink)]">
+                      Saved to your progress &amp; leaderboard
+                    </span>
+                  ) : saveState === 'error' ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
+                        void persistResult(item, detectedResult, signature);
+                      }}
+                      className="ledger-focus min-h-[34px] px-3 py-1 rounded-md border border-[var(--ledger-margin-red)] text-xs font-semibold text-[var(--ledger-tag-pdf-ink)]"
+                    >
+                      Retry saving score
+                    </button>
+                  ) : null}
+                </div>
               </div>
 
-              <div className="shrink-0">
-                {!user ? (
-                  <button
-                    type="button"
-                    onClick={() => void handleSignInAndSave()}
-                    disabled={authBusy}
-                    className="ledger-focus min-h-[36px] px-3.5 py-1.5 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
-                  >
-                    {authBusy ? 'Signing in...' : 'Sign in with Google to Save Score'}
-                  </button>
-                ) : saveState === 'saving' ? (
-                  <span className="text-xs font-medium text-[var(--ledger-muted)]">
-                    Saving score to leaderboard...
-                  </span>
-                ) : saveState === 'saved' ? (
-                  <span className="text-xs font-semibold text-[var(--ledger-tag-html-ink)]">
-                    Saved to your progress &amp; leaderboard
-                  </span>
-                ) : saveState === 'error' ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
-                      void persistResult(item, detectedResult, signature);
-                    }}
-                    className="ledger-focus min-h-[34px] px-3 py-1 rounded-md border border-[var(--ledger-margin-red)] text-xs font-semibold text-[var(--ledger-tag-pdf-ink)]"
-                  >
-                    Retry saving score
-                  </button>
-                ) : null}
-              </div>
+              {!user && authError && (
+                <div
+                  role="alert"
+                  className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-xs text-[var(--ledger-ink)]"
+                >
+                  <span>{authError}</span>
+                  {authSuggestNewTab && typeof window !== 'undefined' && (
+                    <a
+                      href={window.location.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ledger-focus inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--ledger-marigold)] text-[#12263A] font-semibold whitespace-nowrap"
+                    >
+                      <span>Open in New Tab</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Award, CheckCircle2, LogOut, MessageSquare, ShieldCheck, Star, Trash2, Users } from 'lucide-react';
+import { Award, CheckCircle2, ExternalLink, LogOut, MessageSquare, ShieldCheck, Star, Trash2, Users } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { StudyLevel } from '../data/syllabus';
 import {
@@ -23,6 +23,7 @@ interface CommunitySectionProps {
   authReady: boolean;
   authBusy: boolean;
   authError: string | null;
+  authSuggestNewTab: boolean;
   isAdmin: boolean;
   dataLoading: boolean;
   activeLevel: StudyLevel;
@@ -48,6 +49,7 @@ export function CommunitySection({
   authReady,
   authBusy,
   authError,
+  authSuggestNewTab,
   isAdmin,
   dataLoading,
   activeLevel,
@@ -231,9 +233,20 @@ export function CommunitySection({
       {authError && (
         <div
           role="alert"
-          className="mt-4 px-4 py-3 rounded-md border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)]"
+          className="mt-4 px-4 py-3 rounded-md border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)] flex flex-wrap items-center justify-between gap-3"
         >
-          {authError}
+          <span>{authError}</span>
+          {authSuggestNewTab && typeof window !== 'undefined' && (
+            <a
+              href={window.location.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ledger-focus inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-xs font-semibold whitespace-nowrap shrink-0"
+            >
+              <span>Open in New Tab</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
       )}
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ExternalLink, X } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { StudyLevel } from '../data/syllabus';
 import { sanitizeDisplayName } from '../utils/community';
@@ -6,11 +7,22 @@ import { sanitizeDisplayName } from '../utils/community';
 interface HeaderProps {
   user: User | null;
   authBusy: boolean;
+  authError: string | null;
+  authSuggestNewTab: boolean;
+  onDismissAuthError: () => void;
   onSelectLevel: (level: StudyLevel) => void;
   onSignIn: () => void;
 }
 
-export function Header({ user, authBusy, onSelectLevel, onSignIn }: HeaderProps) {
+export function Header({
+  user,
+  authBusy,
+  authError,
+  authSuggestNewTab,
+  onDismissAuthError,
+  onSelectLevel,
+  onSignIn,
+}: HeaderProps) {
   const [logoLoaded, setLogoLoaded] = useState(false);
   const [logoMissing, setLogoMissing] = useState(false);
 
@@ -110,6 +122,38 @@ export function Header({ user, authBusy, onSelectLevel, onSignIn }: HeaderProps)
           )}
         </div>
       </div>
+
+      {authError && !user && (
+        <div
+          role="alert"
+          className="border-t border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] px-3 sm:px-6 py-2.5"
+        >
+          <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[var(--ledger-ink)]">
+            <p className="min-w-0 flex-1">{authError}</p>
+            <div className="flex items-center gap-2 shrink-0">
+              {authSuggestNewTab && typeof window !== 'undefined' && (
+                <a
+                  href={window.location.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ledger-focus inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-xs font-semibold whitespace-nowrap"
+                >
+                  <span>Open in New Tab</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={onDismissAuthError}
+                aria-label="Dismiss sign-in notice"
+                className="ledger-focus inline-flex items-center justify-center w-8 h-8 rounded border border-[var(--ledger-rule)] hover:bg-[var(--ledger-surface-hover)] text-[var(--ledger-ink)]"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
