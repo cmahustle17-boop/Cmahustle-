@@ -166,8 +166,8 @@ test('computeCommunityOverview computes aggregate counts and rating average clea
   });
 });
 
-test('sanitizeDisplayName falls back safely to email local part or default label', () => {
-  assert.equal(sanitizeDisplayName('  Rishi Hada ', 'rishi@example.com'), 'Rishi Hada');
-  assert.equal(sanitizeDisplayName('', 'student.cma@example.com'), 'student.cma');
+test('sanitizeDisplayName falls back safely to username or default label', () => {
+  assert.equal(sanitizeDisplayName('  Rishi Hada ', 'rishi_cma'), 'Rishi Hada');
+  assert.equal(sanitizeDisplayName('', 'student.cma'), 'student.cma');
   assert.equal(sanitizeDisplayName(null, null), 'CMA Student');
 });

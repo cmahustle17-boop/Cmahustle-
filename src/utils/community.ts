@@ -1,6 +1,6 @@
 import type { StudyLevel } from '../data/syllabus';
 
-// Constants synchronized verbatim with firebase-blueprint.json
+// Shared validation bounds synchronized between frontend and server database
 export const DISPLAY_NAME_MAX_LENGTH = 80;
 export const FEEDBACK_MIN_LENGTH = 3;
 export const FEEDBACK_MAX_LENGTH = 500;
@@ -66,7 +66,7 @@ export interface StudentFeedbackRecord {
 export interface UserProfileRecord {
   uid: string;
   displayName: string;
-  email: string;
+  username: string;
   level: StudyLevel;
   visitCount: number;
   createdAtMs: number;
@@ -98,15 +98,15 @@ export function clampString(value: string, maxLength: number, fallback = ''): st
   return trimmed.slice(0, maxLength);
 }
 
-export function sanitizeDisplayName(name: string | null | undefined, email?: string | null): string {
+export function sanitizeDisplayName(name: string | null | undefined, username?: string | null): string {
   const clean = clampString(name ?? '', DISPLAY_NAME_MAX_LENGTH);
   if (clean) {
     return clean;
   }
-  if (email) {
-    const localPart = email.split('@')[0]?.trim();
-    if (localPart) {
-      return localPart.slice(0, DISPLAY_NAME_MAX_LENGTH);
+  if (username) {
+    const cleanHandle = username.trim();
+    if (cleanHandle) {
+      return cleanHandle.slice(0, DISPLAY_NAME_MAX_LENGTH);
     }
   }
   return 'CMA Student';

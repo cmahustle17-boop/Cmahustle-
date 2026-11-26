@@ -107,7 +107,6 @@ export default function App() {
         user={community.user}
         authBusy={community.authBusy}
         authError={authModalOpen ? null : community.authError}
-        authSuggestNewTab={community.authSuggestNewTab}
         onDismissAuthError={community.clearAuthError}
         onSelectLevel={handleSelectLevel}
         onSignIn={openAuthModal}
@@ -152,8 +151,10 @@ export default function App() {
             authReady={community.authReady}
             authBusy={community.authBusy}
             authError={community.authError}
-            authSuggestNewTab={community.authSuggestNewTab}
             isAdmin={community.isAdmin}
+            adminStatus={community.adminStatus}
+            adminBusy={community.adminBusy}
+            adminError={community.adminError}
             dataLoading={community.dataLoading}
             activeLevel={activeLevel}
             overview={community.overview}
@@ -169,6 +170,10 @@ export default function App() {
             onUpdateStudentLevel={community.updateStudentLevel}
             onSubmitFeedback={community.submitFeedback}
             onDeleteFeedback={community.deleteFeedback}
+            onClaimOwnerPasscode={community.claimOwnerPasscode}
+            onUnlockOwnerView={community.unlockOwnerView}
+            onLockOwnerView={community.lockOwnerView}
+            onClearAdminError={community.clearAdminError}
           />
 
           <Footer onSelectLevel={handleSelectLevel} />
@@ -180,7 +185,6 @@ export default function App() {
         user={community.user}
         authBusy={community.authBusy}
         authError={community.authError}
-        authSuggestNewTab={community.authSuggestNewTab}
         onSignIn={openAuthModal}
         onSaveAttempt={community.recordQuizAttempt}
         onClose={() => setSelectedItem(null)}
@@ -191,11 +195,9 @@ export default function App() {
         defaultLevel={activeLevel}
         authBusy={community.authBusy}
         authError={community.authError}
-        authSuggestNewTab={community.authSuggestNewTab}
         onDismissError={community.clearAuthError}
         onSignUp={community.signUpWithCredentials}
         onSignIn={community.signInWithCredentials}
-        onGoogleSignIn={community.signInWithGoogle}
         onClose={() => setAuthModalOpen(false)}
       />
     </div>

@@ -1,23 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Eye, EyeOff, KeyRound, UserPlus, X } from 'lucide-react';
-import type { User } from 'firebase/auth';
+import { Eye, EyeOff, KeyRound, UserPlus, X } from 'lucide-react';
 import type { StudyLevel } from '../data/syllabus';
+import { suggestUsernameFromName } from '../utils/authCredentials';
+import type { UserProfileRecord } from '../utils/community';
 
 interface AuthModalProps {
   open: boolean;
   defaultLevel: StudyLevel;
   authBusy: boolean;
   authError: string | null;
-  authSuggestNewTab: boolean;
   onDismissError: () => void;
   onSignUp: (input: {
     fullName: string;
-    identifier: string;
+    username: string;
     password: string;
     level: StudyLevel;
-  }) => Promise<User | null>;
-  onSignIn: (input: { identifier: string; password: string }) => Promise<User | null>;
-  onGoogleSignIn: () => Promise<User | null>;
+  }) => Promise<UserProfileRecord | null>;
+  onSignIn: (input: { identifier: string; password: string }) => Promise<UserProfileRecord | null>;
   onClose: () => void;
 }
 
@@ -28,17 +27,17 @@ export function AuthModal({
   defaultLevel,
   authBusy,
   authError,
-  authSuggestNewTab,
   onDismissError,
   onSignUp,
   onSignIn,
-  onGoogleSignIn,
   onClose,
 }: AuthModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [mode, setMode] = useState<AuthMode>('signup');
   const [fullName, setFullName] = useState('');
-  const [identifier, setIdentifier] = useState('');
+  const [username, setUsername] = useState('');
+  const [usernameEdited, setUsernameEdited] = useState(false);
+  const [signInIdentifier, setSignInIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [level, setLevel] = useState<StudyLevel>(defaultLevel);
   const [showPassword, setShowPassword] = useState(false);
@@ -62,6 +61,13 @@ export function AuthModal({
     }
   }, [open]);
 
+  const handleNameChange = (value: string) => {
+    setFullName(value);
+    if (!usernameEdited) {
+      setUsername(suggestUsernameFromName(value));
+    }
+  };
+
   const handleSwitchMode = (nextMode: AuthMode) => {
     setMode(nextMode);
     onDismissError();
@@ -69,17 +75,17 @@ export function AuthModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    let signedUser: User | null = null;
+    let signedUser: UserProfileRecord | null = null;
     if (mode === 'signup') {
       signedUser = await onSignUp({
         fullName,
-        identifier,
+        username,
         password,
         level,
       });
     } else {
       signedUser = await onSignIn({
-        identifier,
+        identifier: signInIdentifier,
         password,
       });
     }
@@ -87,15 +93,6 @@ export function AuthModal({
       setPassword('');
       onClose();
     }
-  };
-
-  const handleGoogleClick = () => {
-    onDismissError();
-    void onGoogleSignIn().then((signedUser) => {
-      if (signedUser) {
-        onClose();
-      }
-    });
   };
 
   return (
@@ -124,7 +121,7 @@ export function AuthModal({
                 Student Account
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-[var(--ledger-muted)]">
-                Create an ID with Name &amp; Password (no Gmail required) or continue with Google.
+                Apna Name aur Password daal kar ID banayein ya direct login karein.
               </p>
             </div>
             <button
@@ -177,71 +174,82 @@ export function AuthModal({
           {authError && (
             <div
               role="alert"
-              className="mt-4 px-3.5 py-2.5 rounded-md border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-xs sm:text-sm text-[var(--ledger-ink)] flex flex-col gap-2"
+              className="mt-4 px-3.5 py-2.5 rounded-md border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-xs sm:text-sm text-[var(--ledger-ink)]"
             >
               <p>{authError}</p>
-              {authSuggestNewTab && typeof window !== 'undefined' && (
-                <a
-                  href={window.location.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ledger-focus self-start inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--ledger-marigold)] text-[#12263A] text-xs font-semibold"
-                >
-                  <span>Open in New Tab</span>
-                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                </a>
-              )}
             </div>
           )}
 
           <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3.5">
-            {mode === 'signup' && (
+            {mode === 'signup' ? (
+              <>
+                <div>
+                  <label
+                    htmlFor="auth-full-name"
+                    className="block text-xs font-semibold text-[var(--ledger-ink)] mb-1"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="auth-full-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    maxLength={80}
+                    value={fullName}
+                    onChange={(e) => handleNameChange(e.target.value)}
+                    placeholder="e.g. SIDDHARTHA"
+                    className="ledger-focus w-full min-h-[42px] px-3 py-2 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)] placeholder:text-[var(--ledger-muted)]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="auth-username"
+                    className="block text-xs font-semibold text-[var(--ledger-ink)] mb-1"
+                  >
+                    Student ID / Username
+                  </label>
+                  <input
+                    id="auth-username"
+                    type="text"
+                    required
+                    autoComplete="username"
+                    maxLength={30}
+                    value={username}
+                    onChange={(e) => {
+                      setUsernameEdited(true);
+                      setUsername(e.target.value);
+                    }}
+                    placeholder="e.g. sidd.12"
+                    className="ledger-focus w-full min-h-[42px] px-3 py-2 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)] placeholder:text-[var(--ledger-muted)]"
+                  />
+                  <p className="mt-1 text-[11px] text-[var(--ledger-muted)]">
+                    Letters, numbers, _, -, ya dot (.) use karein — kisi email ki zarurat nahi hai.
+                  </p>
+                </div>
+              </>
+            ) : (
               <div>
                 <label
-                  htmlFor="auth-full-name"
+                  htmlFor="auth-signin-identifier"
                   className="block text-xs font-semibold text-[var(--ledger-ink)] mb-1"
                 >
-                  Your Name
+                  Your Name or Username
                 </label>
                 <input
-                  id="auth-full-name"
+                  id="auth-signin-identifier"
                   type="text"
                   required
-                  autoComplete="name"
+                  autoComplete="username"
                   maxLength={80}
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Rahul Sharma"
+                  value={signInIdentifier}
+                  onChange={(e) => setSignInIdentifier(e.target.value)}
+                  placeholder="e.g. SIDDHARTHA ya sidd.12"
                   className="ledger-focus w-full min-h-[42px] px-3 py-2 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)] placeholder:text-[var(--ledger-muted)]"
                 />
               </div>
             )}
-
-            <div>
-              <label
-                htmlFor="auth-identifier"
-                className="block text-xs font-semibold text-[var(--ledger-ink)] mb-1"
-              >
-                {mode === 'signup' ? 'Create Username (Gmail optional)' : 'Username or Email'}
-              </label>
-              <input
-                id="auth-identifier"
-                type="text"
-                required
-                autoComplete="username"
-                maxLength={160}
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="e.g. rahul_cma22"
-                className="ledger-focus w-full min-h-[42px] px-3 py-2 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)] placeholder:text-[var(--ledger-muted)]"
-              />
-              {mode === 'signup' && (
-                <p className="mt-1 text-[11px] text-[var(--ledger-muted)]">
-                  No Gmail needed — pick any simple username like{' '}
-                  <span className="font-mono">rahul_cma22</span> (letters, numbers, _, -, .).
-                </p>
-              )}
-            </div>
 
             <div>
               <label
@@ -314,24 +322,9 @@ export function AuthModal({
                 ? 'Please wait...'
                 : mode === 'signup'
                   ? 'Create Student ID'
-                  : 'Sign In with Password'}
+                  : 'Sign In'}
             </button>
           </form>
-
-          <div className="my-4 flex items-center gap-3 text-xs text-[var(--ledger-muted)]">
-            <span className="h-px flex-1 bg-[var(--ledger-rule)]" />
-            <span>OR</span>
-            <span className="h-px flex-1 bg-[var(--ledger-rule)]" />
-          </div>
-
-          <button
-            type="button"
-            onClick={handleGoogleClick}
-            disabled={authBusy}
-            className="ledger-focus w-full min-h-[42px] px-4 py-2 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] hover:bg-[var(--ledger-surface-hover)] text-sm font-semibold text-[var(--ledger-ink)] transition-colors disabled:opacity-60"
-          >
-            Continue with Google
-          </button>
         </div>
       )}
     </dialog>

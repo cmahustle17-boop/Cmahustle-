@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Award, CheckCircle2, ExternalLink, LogOut, MessageSquare, ShieldCheck, Star, Trash2, Users } from 'lucide-react';
-import type { User } from 'firebase/auth';
+import { Award, CheckCircle2, Lock, LogOut, MessageSquare, ShieldCheck, Star, Trash2, Users } from 'lucide-react';
 import type { StudyLevel } from '../data/syllabus';
+import type { AdminConfigStatus } from '../hooks/useCommunityHub';
 import {
   FEEDBACK_MAX_LENGTH,
   formatRelativeTimestamp,
@@ -19,12 +19,14 @@ import {
 type CommunityTab = 'leaderboard' | 'activity' | 'feedback' | 'progress' | 'owner';
 
 interface CommunitySectionProps {
-  user: User | null;
+  user: UserProfileRecord | null;
   authReady: boolean;
   authBusy: boolean;
   authError: string | null;
-  authSuggestNewTab: boolean;
   isAdmin: boolean;
+  adminStatus: AdminConfigStatus;
+  adminBusy: boolean;
+  adminError: string | null;
   dataLoading: boolean;
   activeLevel: StudyLevel;
   overview: CommunityOverviewStats;
@@ -40,6 +42,10 @@ interface CommunitySectionProps {
   onUpdateStudentLevel: (level: StudyLevel) => Promise<void>;
   onSubmitFeedback: (input: { message: string; rating: number; level: StudyLevel }) => Promise<void>;
   onDeleteFeedback: (feedbackId: string) => Promise<void>;
+  onClaimOwnerPasscode: (passcode: string) => Promise<boolean>;
+  onUnlockOwnerView: (passcode: string) => Promise<boolean>;
+  onLockOwnerView: () => void;
+  onClearAdminError: () => void;
 }
 
 const LEVEL_FILTERS: LevelFilter[] = ['All', 'Foundation', 'Intermediate'];
@@ -49,8 +55,10 @@ export function CommunitySection({
   authReady,
   authBusy,
   authError,
-  authSuggestNewTab,
   isAdmin,
+  adminStatus,
+  adminBusy,
+  adminError,
   dataLoading,
   activeLevel,
   overview,
@@ -66,6 +74,10 @@ export function CommunitySection({
   onUpdateStudentLevel,
   onSubmitFeedback,
   onDeleteFeedback,
+  onClaimOwnerPasscode,
+  onUnlockOwnerView,
+  onLockOwnerView,
+  onClearAdminError,
 }: CommunitySectionProps) {
   const [activeTab, setActiveTab] = useState<CommunityTab>('leaderboard');
   const [levelFilter, setLevelFilter] = useState<LevelFilter>('All');
@@ -77,6 +89,8 @@ export function CommunitySection({
   const [feedbackStatus, setFeedbackStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null,
   );
+  const [showOwnerAccessForm, setShowOwnerAccessForm] = useState(false);
+  const [ownerPasscodeInput, setOwnerPasscodeInput] = useState('');
 
   React.useEffect(() => {
     setFeedbackLevel(myProfile?.level ?? activeLevel);
@@ -140,9 +154,21 @@ export function CommunitySection({
   };
 
   const currentStudentName = user
-    ? sanitizeDisplayName(user.displayName, user.email)
+    ? sanitizeDisplayName(user.displayName, user.username)
     : '';
   const currentStudentLevel: StudyLevel = myProfile?.level ?? myLeaderboardEntry?.level ?? activeLevel;
+
+  const handleOwnerPasscodeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const ok = adminStatus.claimed
+      ? await onUnlockOwnerView(ownerPasscodeInput)
+      : await onClaimOwnerPasscode(ownerPasscodeInput);
+    if (ok) {
+      setOwnerPasscodeInput('');
+      setShowOwnerAccessForm(false);
+      setActiveTab('owner');
+    }
+  };
 
   return (
     <section
@@ -171,7 +197,7 @@ export function CommunitySection({
           {!authReady ? (
             <span className="text-xs text-[var(--ledger-muted)]">Checking student session...</span>
           ) : user ? (
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5">
               <div className="text-left sm:text-right">
                 <p className="text-sm font-semibold text-[var(--ledger-ink)]">
                   {currentStudentName}
@@ -233,20 +259,9 @@ export function CommunitySection({
       {authError && (
         <div
           role="alert"
-          className="mt-4 px-4 py-3 rounded-md border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)] flex flex-wrap items-center justify-between gap-3"
+          className="mt-4 px-4 py-3 rounded-md border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-sm text-[var(--ledger-ink)]"
         >
           <span>{authError}</span>
-          {authSuggestNewTab && typeof window !== 'undefined' && (
-            <a
-              href={window.location.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ledger-focus inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-xs font-semibold whitespace-nowrap shrink-0"
-            >
-              <span>Open in New Tab</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          )}
         </div>
       )}
 
@@ -421,7 +436,7 @@ export function CommunitySection({
                       No students on the leaderboard yet.
                     </p>
                     <p className="mt-1 text-xs text-[var(--ledger-muted)]">
-                      Create a student ID with your name &amp; password (or Google) and complete any quiz to claim the top rank.
+                      Create a student ID with your name &amp; password and complete any quiz to claim the top rank.
                     </p>
                   </div>
                 ) : (
@@ -570,7 +585,7 @@ export function CommunitySection({
                   {!user ? (
                     <div className="mt-5 pt-4 border-t border-[var(--ledger-rule)]">
                       <p className="text-sm text-[var(--ledger-muted)]">
-                        Create a student ID (no Gmail needed) or sign in to submit a rating and feedback under your name.
+                        Create a student ID or sign in with your password to submit a rating and feedback under your name.
                       </p>
                       <button
                         type="button"
@@ -832,15 +847,25 @@ export function CommunitySection({
               </div>
             )}
 
-            {/* 5. OWNER INSIGHTS (Admin Only) */}
+            {/* 5. OWNER INSIGHTS (Passcode Protected) */}
             {activeTab === 'owner' && isAdmin && (
               <div className="space-y-6">
-                <div className="flex items-center gap-2 text-xs text-[var(--ledger-muted)]">
-                  <Users className="w-4 h-4 text-[var(--ledger-ink)]" aria-hidden="true" />
-                  <span>
-                    Showing all {adminUsers.length} registered students, email addresses, visit
-                    counts, and quiz attendance (visible only to owner).
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--ledger-muted)]">
+                  <div className="flex items-center gap-2">
+                    <Users className="w-4 h-4 text-[var(--ledger-ink)]" aria-hidden="true" />
+                    <span>
+                      Showing all {adminUsers.length} registered students, usernames, visit counts,
+                      and quiz attendance.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onLockOwnerView}
+                    className="ledger-focus inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] hover:bg-[var(--ledger-surface-hover)] text-xs font-semibold text-[var(--ledger-ink)]"
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Lock Owner View</span>
+                  </button>
                 </div>
 
                 {adminUsers.length === 0 ? (
@@ -855,7 +880,7 @@ export function CommunitySection({
                       <thead>
                         <tr className="border-b border-[var(--ledger-rule)] text-xs font-semibold tracking-wide text-[var(--ledger-muted)]">
                           <th className="py-3 pr-3">Student</th>
-                          <th className="py-3 px-3">Email</th>
+                          <th className="py-3 px-3">Username</th>
                           <th className="py-3 px-3">Level</th>
                           <th className="py-3 px-3 text-right">Visits</th>
                           <th className="py-3 px-3 text-right">Quizzes</th>
@@ -875,7 +900,7 @@ export function CommunitySection({
                                 {student.displayName}
                               </td>
                               <td className="py-3 px-3 text-xs font-mono text-[var(--ledger-muted)]">
-                                {student.email}
+                                @{student.username}
                               </td>
                               <td className="py-3 px-3 text-xs text-[var(--ledger-muted)]">
                                 {student.level}
@@ -902,6 +927,66 @@ export function CommunitySection({
               </div>
             )}
           </>
+        )}
+
+        {/* Subtle Owner Access Toggle / Passcode Claim */}
+        {!isAdmin && (
+          <div className="mt-8 pt-4 border-t border-[var(--ledger-rule)] flex flex-col items-start gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                onClearAdminError();
+                setShowOwnerAccessForm((prev) => !prev);
+              }}
+              className="ledger-focus inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ledger-muted)] hover:text-[var(--ledger-ink)]"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{adminStatus.claimed ? 'Owner Access' : 'Set Owner Passcode'}</span>
+            </button>
+
+            {showOwnerAccessForm && (
+              <form
+                onSubmit={(e) => void handleOwnerPasscodeSubmit(e)}
+                className="w-full max-w-md rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] p-4 space-y-3"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[var(--ledger-ink)]">
+                    {adminStatus.claimed
+                      ? 'Enter Owner Passcode to view student directory'
+                      : 'First-Run Setup: Create your Owner Passcode (minimum 8 characters)'}
+                  </p>
+                  {adminError && (
+                    <p role="alert" className="mt-1.5 text-xs text-[var(--ledger-tag-pdf-ink)]">
+                      {adminError}
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="password"
+                    required
+                    minLength={adminStatus.claimed ? 1 : 8}
+                    value={ownerPasscodeInput}
+                    onChange={(e) => setOwnerPasscodeInput(e.target.value)}
+                    placeholder={adminStatus.claimed ? 'Owner passcode' : 'Choose owner passcode (8+ chars)'}
+                    aria-label="Owner passcode"
+                    className="ledger-focus flex-1 min-w-[180px] min-h-[38px] px-3 py-1.5 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-bg)] text-xs sm:text-sm text-[var(--ledger-ink)]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={adminBusy}
+                    className="ledger-focus min-h-[38px] px-3.5 py-1.5 rounded-md bg-[var(--ledger-ink)] text-[var(--ledger-bg)] text-xs font-semibold disabled:opacity-60"
+                  >
+                    {adminBusy
+                      ? 'Checking...'
+                      : adminStatus.claimed
+                        ? 'Unlock'
+                        : 'Save & Unlock'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         )}
       </div>
     </section>

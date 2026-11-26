@@ -1,19 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, ExternalLink, X } from 'lucide-react';
-import type { User } from 'firebase/auth';
 import {
   parseInlineScoreText,
   parseOfflineQuizValues,
   type ParsedQuizResult,
+  type UserProfileRecord,
 } from '../utils/community';
 import { resolveMaterialPath, type MaterialItem } from '../utils/materials';
 
 interface MaterialViewerModalProps {
   item: MaterialItem | null;
-  user: User | null;
+  user: UserProfileRecord | null;
   authBusy: boolean;
   authError: string | null;
-  authSuggestNewTab: boolean;
   onSignIn: () => void;
   onSaveAttempt: (item: MaterialItem, result: ParsedQuizResult) => Promise<boolean>;
   onClose: () => void;
@@ -24,7 +23,6 @@ export function MaterialViewerModal({
   user,
   authBusy,
   authError,
-  authSuggestNewTab,
   onSignIn,
   onSaveAttempt,
   onClose,
@@ -102,7 +100,7 @@ export function MaterialViewerModal({
 
   // If user signs in while holding a detected quiz result, save it immediately
   useEffect(() => {
-    if (item && detectedResult && user && !user.isAnonymous && saveState === 'idle') {
+    if (item && detectedResult && user && saveState === 'idle') {
       const signature = `${item.file}:${detectedResult.correct}:${detectedResult.wrong}:${detectedResult.skipped}:${detectedResult.score}`;
       void persistResult(item, detectedResult, signature);
     }
@@ -151,7 +149,7 @@ export function MaterialViewerModal({
       if (parsed) {
         const signature = `${item.file}:${parsed.correct}:${parsed.wrong}:${parsed.skipped}:${parsed.score}`;
         setDetectedResult(parsed);
-        if (user && !user.isAnonymous && recordedSignatureRef.current !== signature) {
+        if (user && recordedSignatureRef.current !== signature) {
           void persistResult(item, parsed, signature);
         }
       }
@@ -165,7 +163,7 @@ export function MaterialViewerModal({
       if (parsed && parsed.skipped === 0) {
         const signature = `${item.file}:${parsed.correct}:${parsed.wrong}:${parsed.skipped}:${parsed.score}`;
         setDetectedResult(parsed);
-        if (user && !user.isAnonymous && recordedSignatureRef.current !== signature) {
+        if (user && recordedSignatureRef.current !== signature) {
           void persistResult(item, parsed, signature);
         }
       } else if (!parsed) {
@@ -329,17 +327,6 @@ export function MaterialViewerModal({
                   className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded border border-[var(--ledger-margin-red)] bg-[var(--ledger-surface)] text-xs text-[var(--ledger-ink)]"
                 >
                   <span>{authError}</span>
-                  {authSuggestNewTab && typeof window !== 'undefined' && (
-                    <a
-                      href={window.location.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ledger-focus inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--ledger-marigold)] text-[#12263A] font-semibold whitespace-nowrap"
-                    >
-                      <span>Open in New Tab</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </a>
-                  )}
                 </div>
               )}
             </div>

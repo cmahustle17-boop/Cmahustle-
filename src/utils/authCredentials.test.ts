@@ -2,38 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   normalizeFullName,
-  resolveStudentAuthEmail,
-  STUDENT_AUTH_DOMAIN,
+  normalizeSignInIdentifier,
+  normalizeUsername,
+  suggestUsernameFromName,
   validatePasswordInput,
 } from './authCredentials';
 
 test('normalizeFullName trims extra spaces and enforces minimum length', () => {
-  assert.deepEqual(normalizeFullName('  Rishi   Hada  '), { ok: true, value: 'Rishi Hada' });
-  const tooShort = normalizeFullName(' A ');
-  assert.equal(tooShort.ok, false);
+  assert.deepEqual(normalizeFullName('  SIDDHARTHA  '), { ok: true, value: 'SIDDHARTHA' });
+  assert.equal(normalizeFullName(' A ').ok, false);
 });
 
-test('resolveStudentAuthEmail converts username without Gmail to synthetic student email', () => {
-  const res = resolveStudentAuthEmail('  Rahul_CMA22  ');
-  assert.deepEqual(res, {
-    ok: true,
-    email: `rahul_cma22@${STUDENT_AUTH_DOMAIN}`,
-    isGeneratedUsername: true,
-    displayIdentifier: 'rahul_cma22',
-  });
+test('suggestUsernameFromName creates clean lowercase username handle from full name', () => {
+  assert.equal(suggestUsernameFromName('SIDDHARTHA'), 'siddhartha');
+  assert.equal(suggestUsernameFromName('  Rahul Sharma 22 '), 'rahul_sharma_22');
 });
 
-test('resolveStudentAuthEmail keeps valid email addresses intact and rejects invalid symbols', () => {
-  const emailRes = resolveStudentAuthEmail('student@example.com');
-  assert.equal(emailRes.ok, true);
-  if (emailRes.ok) {
-    assert.equal(emailRes.email, 'student@example.com');
-    assert.equal(emailRes.isGeneratedUsername, false);
-  }
+test('normalizeUsername validates clean handles and rejects leading/trailing dots or invalid symbols', () => {
+  assert.deepEqual(normalizeUsername(' Sidd.12 '), { ok: true, username: 'sidd.12' });
+  assert.equal(normalizeUsername('ab').ok, false);
+  assert.equal(normalizeUsername('.bad').ok, false);
+  assert.equal(normalizeUsername('user@gmail.com').ok, false);
+});
 
-  assert.equal(resolveStudentAuthEmail('ab').ok, false);
-  assert.equal(resolveStudentAuthEmail('bad@email').ok, false);
-  assert.equal(resolveStudentAuthEmail('user!name').ok, false);
+test('normalizeSignInIdentifier accepts student name or username', () => {
+  assert.deepEqual(normalizeSignInIdentifier('  SIDDHARTHA  '), { ok: true, value: 'SIDDHARTHA' });
+  assert.deepEqual(normalizeSignInIdentifier(' sidd.12 '), { ok: true, value: 'sidd.12' });
+  assert.equal(normalizeSignInIdentifier(' ').ok, false);
 });
 
 test('validatePasswordInput enforces minimum and maximum lengths', () => {
