@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 4: Fundamentals of Business Economics and Management — Price Discrimination &amp; Forms of Market (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Price Discrimination & Forms of Market (100 MCQs)","paperLabel":"Paper 4: Fundamentals of Business Economics and Management","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":64,"questions":[{"id":1,"topic":"Business Economics","questionHtml":"Price discrimination is defined as charging different prices for the same product to different buyers when the price differences are NOT based on differences in: [Module 2022]","optionsHtml":["Consumer income","Elasticity of demand","Cost of production","Market structure"],"answer":2,"explanationHtml":""},{"id":2,"topic":"Business Economics","questionHtml":"A monopolist practices Price Discrimination when he sells identical goods at different prices to different buyers. This is possible only when: [Paper 4 Scanner]","optionsHtml":["Different market segments can be kept completely separate","Buyers can easily resell the product among themselves","Elasticity of demand is identical in all markets","The market is perfectly competitive"],"answer":0,"explanationHtml":""},{"id":3,"topic":"Business Economics","questionHtml":"Who classified Price Discrimination into First Degree, Second Degree, and Third Degree? [PAPER 4 MCQ Bank]","optionsHtml":["Alfred Marshall","Paul M. Sweezy","Prof. E. H. Chamberlin","Prof. A. C. Pigou"],"answer":3,"explanationHtml":""},{"id":4,"topic":"Business Economics","questionHtml":"In First Degree Price Discrimination (Perfect Price Discrimination), the monopolist charges: [Module 2022]","optionsHtml":["A uniform price to all consumers","The maximum price each consumer is willing to pay, extracting the entire consumer surplus","Different prices based on block quantities purchased","Lower prices to poor consumers and higher to rich"],"answer":1,"explanationHtml":""},{"id":5,"topic":"Business Economics","questionHtml":"Under First-Degree Price Discrimination, Consumer Surplus is reduced to: [Paper 4 Scanner]","optionsHtml":["Zero","Equal to total revenue","Equal to fixed cost","Maximum"],"answer":0,"explanationHtml":""},{"id":6,"topic":"Business Economics","questionHtml":"Under First-Degree Price Discrimination, the demand curve (AR curve) facing the monopolist becomes identical to his: [PAPER 4 MCQ Bank]","optionsHtml":["Total Cost curve","Marginal Revenue (MR) curve","Average Variable Cost curve","Supply curve"],"answer":1,"explanationHtml":""},{"id":7,"topic":"Business Economics","questionHtml":"Electricity tariff rates where per-unit charges decrease as consumption increases beyond specific block tiers (Block Pricing) is an example of: [Module 2022]","optionsHtml":["Third Degree Price Discrimination","Second Degree Price Discrimination","Personal Price Discrimination","First Degree Price Discrimination"],"answer":1,"explanationHtml":""},{"id":8,"topic":"Business Economics","questionHtml":"In Second Degree Price Discrimination, price varies according to: [Paper 4 Scanner]","optionsHtml":["Personal income of the buyer","Geographic location of the buyer","Time of the day","Quantity or block of output purchased"],"answer":3,"explanationHtml":""},{"id":9,"topic":"Business Economics","questionHtml":"In Third Degree Price Discrimination, the monopolist divides the market into sub-markets based on differences in: [PAPER 4 MCQ Bank]","optionsHtml":["Government subsidies","Production technology","Price elasticity of demand","Cost of raw materials"],"answer":2,"explanationHtml":""},{"id":10,"topic":"Business Economics","questionHtml":"Charging lower cinema ticket rates for students and higher rates for adults is an example of: [Module 2022]","optionsHtml":["Third Degree Price Discrimination","Second Degree Price Discrimination","Peak-load Pricing","First Degree Price Discrimination"],"answer":0,"explanationHtml":""},{"id":11,"topic":"Business Economics","questionHtml":"Which of the following is an ESSENTIAL condition for successful Price Discrimination? [Paper 4 Scanner]","optionsHtml":["All of the above","Existence of monopoly power","Separation of sub-markets to prevent arbitrage/resale","Different price elasticities of demand in sub-markets"],"answer":0,"explanationHtml":""},{"id":12,"topic":"Business Economics","questionHtml":"If the elasticity of demand is identical (|e1| = |e2|) in two sub-markets, a discriminating monopolist will charge: [PAPER 4 MCQ Bank]","optionsHtml":["Higher price in market 1","The same price in both sub-markets (no price discrimination)","Higher price in market 2","Zero price in both markets"],"answer":1,"explanationHtml":""},{"id":13,"topic":"Business Economics","questionHtml":"A discriminating monopolist maximizes total profit by allocating total output between two markets such that: [Module 2022]","optionsHtml":["P1 = P2 = MC","AR1 = AR2 = AC","TR1 = TR2","MR1 = MR2 = MC"],"answer":3,"explanationHtml":""},{"id":14,"topic":"Business Economics","questionHtml":"In Third Degree Price Discrimination, the monopolist charges a HIGHER price in the market where demand is: [Paper 4 Scanner]","optionsHtml":["Unitary elastic (|e| = 1)","Less elastic / Relatively inelastic (|e| &lt; 1)","More elastic (|e| &gt; 1)","Infinitely elastic (|e| = ∞)"],"answer":1,"explanationHtml":""},{"id":15,"topic":"Business Economics","questionHtml":"In Third Degree Price Discrimination, the monopolist charges a LOWER price in the sub-market where demand is: [PAPER 4 MCQ Bank]","optionsHtml":["Relatively elastic (|e| &gt; 1)","Relatively inelastic (|e| &lt; 1)","Zero elasticity","Perfectly inelastic (|e| = 0)"],"answer":0,"explanationHtml":""},{"id":16,"topic":"Business Economics","questionHtml":"Using the formula MR = P(1 - 1/|e|), if market A has |eA| = 2 and market B has |eB| = 4, for MR_A = MR_B = ` 6, what are the prices charged in markets A and B? [Module 2022]","optionsHtml":["PA = ` 8, PB = ` 12","PA = ` 6, PB = ` 4","PA = ` 12, PB = ` 8","PA = ` 10, PB = ` 10"],"answer":2,"explanationHtml":""},{"id":17,"topic":"Business Economics","questionHtml":"If |e1| = 3 and |e2| = 1.5, and the monopolist charges P1 = ` 20 in market 1, what price P2 must he charge in market 2 to equalize MR1 and MR2? [Paper 4 Scanner]","optionsHtml":["` 26.67","` 13.33","` 20.00","` 40.00"],"answer":0,"explanationHtml":""},{"id":18,"topic":"Business Economics","questionHtml":"International price discrimination where a firm sells a product at a high price in the home market and at a very low price in a foreign competitive market is called: [PAPER 4 MCQ Bank]","optionsHtml":["Dumping","Peak-load pricing","Limit pricing","Two-tier pricing"],"answer":0,"explanationHtml":""},{"id":19,"topic":"Business Economics","questionHtml":"Dumping is beneficial and profitable for a firm when the home market demand is _____ and foreign market demand is _____. [Module 2022]","optionsHtml":["Relatively elastic, Relatively inelastic","Relatively inelastic, Perfectly/Relatively elastic","Perfectly elastic, Perfectly inelastic","Unitary elastic in both"],"answer":1,"explanationHtml":""},{"id":20,"topic":"Business Economics","questionHtml":"Dumping practiced temporarily to drive out foreign competitors and establish a monopoly in the foreign market is known as: [Paper 4 Scanner]","optionsHtml":["Sporadic Dumping","Persistent Dumping","Predatory Dumping","Reverse Dumping"],"answer":2,"explanationHtml":""},{"id":21,"topic":"Business Economics","questionHtml":"Occasional disposal of excess unsold domestic stock in foreign markets at reduced prices is termed: [PAPER 4 MCQ Bank]","optionsHtml":["Predatory Dumping","Persistent Dumping","Reciprocal Dumping","Sporadic Dumping"],"answer":3,"explanationHtml":""},{"id":22,"topic":"Business Economics","questionHtml":"Continuous long-term sale of a product at lower prices abroad than domestically is called: [Module 2022]","optionsHtml":["Sporadic Dumping","Predatory Dumping","Persistent Dumping","Cyclical Dumping"],"answer":2,"explanationHtml":""},{"id":23,"topic":"Business Economics","questionHtml":"Which of the following is a key objective of Price Discrimination? [Paper 4 Scanner]","optionsHtml":["To dispose of surplus stock","To capture new markets or conquer competition","All of the above","To maximize total profit and utilize excess capacity"],"answer":2,"explanationHtml":""},{"id":24,"topic":"Business Economics","questionHtml":"Personal Price Discrimination is based on: [PAPER 4 MCQ Bank]","optionsHtml":["Differences in bulk quantity purchased","Different time zones","Differences in distance to foreign country","Differences in the personal income or willingness to pay of individual buyers (e.g. doctor's fee)"],"answer":3,"explanationHtml":""},{"id":25,"topic":"Business Economics","questionHtml":"Geographical Price Discrimination occurs when a seller charges different prices to buyers located in different regions because of: [Module 2022]","optionsHtml":["Transport cost differences or regional demand elasticity variations","Different production plants","Different currency names","Government fixed taxes only"],"answer":0,"explanationHtml":""},{"id":26,"topic":"Business Economics","questionHtml":"Trade Use Price Discrimination occurs when different prices are charged for the same commodity based on its: [Paper 4 Scanner]","optionsHtml":["Color or packaging","Date of manufacture","Weight of packaging","Final end-use (e.g., lower electricity rates for agricultural/industrial use vs commercial/domestic)"],"answer":3,"explanationHtml":""},{"id":27,"topic":"Business Economics","questionHtml":"Time Price Discrimination involves charging different prices for the same service based on time, such as: [PAPER 4 MCQ Bank]","optionsHtml":["Different customer ages","Peak-hour vs off-peak phone call rates / matinee cinema show rates","Bulk purchasing discounts","Different payment modes"],"answer":1,"explanationHtml":""},{"id":28,"topic":"Business Economics","questionHtml":"Price discrimination is IMPOSSIBLE under which market structure? [Module 2022]","optionsHtml":["Perfect Competition","Monopoly","Monopolistic Competition","Oligopoly"],"answer":0,"explanationHtml":""},{"id":29,"topic":"Business Economics","questionHtml":"Why is price discrimination impossible under Perfect Competition? [Paper 4 Scanner]","optionsHtml":["Because consumers know all prices","Because each firm is a price taker selling homogeneous products at a uniform market price","Because government prohibits it","Because products are highly differentiated"],"answer":1,"explanationHtml":""},{"id":30,"topic":"Business Economics","questionHtml":"Equilibrium of a discriminating monopolist in two sub-markets requires which condition to hold? [PAPER 4 MCQ Bank]","optionsHtml":["TR1 + TR2 = TC","P1 + P2 = MC","Aggregate MR = MC, and MR1 = MR2 = MC","AR1 = AR2 = MC"],"answer":2,"explanationHtml":""},{"id":31,"topic":"Business Economics","questionHtml":"A market structure characterized by a very large number of buyers and sellers, homogeneous products, and free entry/exit is: [Module 2022]","optionsHtml":["Monopolistic Competition","Perfect Competition","Oligopoly","Monopoly"],"answer":1,"explanationHtml":""},{"id":32,"topic":"Business Economics","questionHtml":"Under Perfect Competition, an individual firm is a: [Paper 4 Scanner]","optionsHtml":["Price Maker","Price Leader","Price Discriminator","Price Taker"],"answer":3,"explanationHtml":""},{"id":33,"topic":"Business Economics","questionHtml":"The demand curve facing an individual firm under Perfect Competition is: [PAPER 4 MCQ Bank]","optionsHtml":["Vertical straight line","Kinked demand curve","Downward sloping","Horizontal straight line parallel to the X-axis (Perfectly Elastic)"],"answer":3,"explanationHtml":""},{"id":34,"topic":"Business Economics","questionHtml":"For a perfectly competitive firm, which of the following equalities ALWAYS holds true? [Module 2022]","optionsHtml":["Price = AR = MR","MR = TC","Price = ATC = AFC","AR = AFC"],"answer":0,"explanationHtml":""},{"id":35,"topic":"Business Economics","questionHtml":"A perfectly competitive firm achieves short-run profit-maximizing equilibrium at the output where: [Paper 4 Scanner]","optionsHtml":["MC = MR and MC cuts MR from below","P = AVC minimum only","TR = TC only","MR = 0"],"answer":0,"explanationHtml":""},{"id":36,"topic":"Business Economics","questionHtml":"In the short run, a perfectly competitive firm will continue production as long as price (P) is at least equal to: [PAPER 4 MCQ Bank]","optionsHtml":["Average Fixed Cost (AFC)","Minimum Average Variable Cost (AVC)","Marginal Cost","Average Total Cost (ATC)"],"answer":1,"explanationHtml":""},{"id":37,"topic":"Business Economics","questionHtml":"The Shutdown Point for a perfectly competitive firm in the short run occurs when price falls below: [Module 2022]","optionsHtml":["Minimum ATC","AFC","Minimum AVC","MC"],"answer":2,"explanationHtml":""},{"id":38,"topic":"Business Economics","questionHtml":"The short-run supply curve of an individual perfectly competitive firm is represented by: [Paper 4 Scanner]","optionsHtml":["Its Average Total Cost curve above AFC","Its Horizontal AR curve","Its Average Variable Cost curve","That portion of its Marginal Cost (MC) curve lying above minimum AVC"],"answer":3,"explanationHtml":""},{"id":39,"topic":"Business Economics","questionHtml":"In the LONG RUN, a perfectly competitive firm earns: [PAPER 4 MCQ Bank]","optionsHtml":["Supernormal profits","Normal profits only (P = AR = MR = LMC = Minimum LAC)","Economic losses","Monopoly rent"],"answer":1,"explanationHtml":""},{"id":40,"topic":"Business Economics","questionHtml":"Long-run equilibrium in a perfectly competitive industry is established at the point where: [Module 2022]","optionsHtml":["Price = LMC = Minimum LAC","Price &gt; Minimum LAC","MR = AFC","Price &lt; Minimum AVC"],"answer":0,"explanationHtml":""},{"id":41,"topic":"Business Economics","questionHtml":"If market price P = ` 15, and a perfectly competitive firm's MC = 3Q + 3, what is the profit-maximizing output Q? [Paper 4 Scanner]","optionsHtml":["Q = 5 units","Q = 3 units","Q = 4 units","Q = 6 units"],"answer":2,"explanationHtml":""},{"id":42,"topic":"Business Economics","questionHtml":"If price P = ` 20, Total Cost TC = Q^2 + 4Q + 10, the short-run profit-maximizing output Q is: [PAPER 4 MCQ Bank]","optionsHtml":["Q = 10 units","Q = 6 units","Q = 8 units","Q = 12 units"],"answer":2,"explanationHtml":""},{"id":43,"topic":"Business Economics","questionHtml":"Monopoly is a market structure defined by: [Module 2022]","optionsHtml":["A single seller of a product with no close substitutes","Few large sellers with identical goods","Many sellers selling differentiated goods","Two dominant sellers"],"answer":0,"explanationHtml":""},{"id":44,"topic":"Business Economics","questionHtml":"Under Monopoly, the cross-elasticity of demand between the monopolist's product and any other product is: [Paper 4 Scanner]","optionsHtml":["Infinite","Zero or near zero","Negative","Very high positive"],"answer":1,"explanationHtml":""},{"id":45,"topic":"Business Economics","questionHtml":"A monopolist is a: [PAPER 4 MCQ Bank]","optionsHtml":["Price Follower","Cost Taker","Price Taker","Price Maker"],"answer":3,"explanationHtml":""},{"id":46,"topic":"Business Economics","questionHtml":"The AR and MR curves facing a monopolist are both downward sloping, and the MR curve lies: [Module 2022]","optionsHtml":["Above the AR curve","Below the AR curve","Horizontal","Coincident with the AR curve"],"answer":1,"explanationHtml":""},{"id":47,"topic":"Business Economics","questionHtml":"If a monopolist's AR curve is linear, the MR curve cuts the horizontal distance between Y-axis and AR curve: [Paper 4 Scanner]","optionsHtml":["At 1/3rd distance","At 3/4th distance","At exactly half-way (1/2 distance)","At the origin"],"answer":2,"explanationHtml":""},{"id":48,"topic":"Business Economics","questionHtml":"A monopolist will NEVER operate on which portion of his demand curve? [PAPER 4 MCQ Bank]","optionsHtml":["Inelastic portion (|e| &lt; 1)","Elastic portion (|e| &gt; 1)","Infinitely elastic point","Unitary elastic point (|e| = 1)"],"answer":0,"explanationHtml":""},{"id":49,"topic":"Business Economics","questionHtml":"A monopolist maximizes total profit at output where: [Module 2022]","optionsHtml":["Price = MC","TR = TC only","MR = 0 always","MC = MR and slope of MC &gt; slope of MR"],"answer":3,"explanationHtml":""},{"id":50,"topic":"Business Economics","questionHtml":"Can a monopolist earn supernormal profits in the long run? [Paper 4 Scanner]","optionsHtml":["No, entry drives profit to zero","Yes, because strong barriers to entry prevent potential competitors from entering","Only if government subsidizes","Never"],"answer":1,"explanationHtml":""},{"id":51,"topic":"Business Economics","questionHtml":"Monopoly created by government grant of patent rights, copyright, or franchise is known as: [PAPER 4 MCQ Bank]","optionsHtml":["Natural Monopoly","Fiscal Monopoly","Legal / Institutional Monopoly","Pure Monopoly"],"answer":2,"explanationHtml":""},{"id":52,"topic":"Business Economics","questionHtml":"A monopoly arising due to economies of scale where a single firm can supply the entire market at lower cost than multiple firms (e.g. public utilities, railways) is a: [Module 2022]","optionsHtml":["Legal Monopoly","Natural Monopoly","Discriminatory Monopoly","Simple Monopoly"],"answer":1,"explanationHtml":""},{"id":53,"topic":"Business Economics","questionHtml":"Monopolistic Competition was conceptualized by Prof. E. H. Chamberlin in his famous book: [Paper 4 Scanner]","optionsHtml":["Principles of Economics","Wealth of Nations","The Theory of Monopolistic Competition (1933)","General Theory of Employment"],"answer":2,"explanationHtml":""},{"id":54,"topic":"Business Economics","questionHtml":"The key feature distinguishing Monopolistic Competition from Perfect Competition is: [PAPER 4 MCQ Bank]","optionsHtml":["Free entry and exit","Large number of buyers","Product Differentiation","Profit motive"],"answer":2,"explanationHtml":""},{"id":55,"topic":"Business Economics","questionHtml":"Product differentiation under Monopolistic Competition creates: [Module 2022]","optionsHtml":["Brand loyalty and partial control over price for each seller","Perfect price elasticity","Absolute monopoly","Zero advertising cost"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Business Economics","questionHtml":"In Monopolistic Competition, the demand curve (AR curve) facing an individual firm is: [Paper 4 Scanner]","optionsHtml":["Downward sloping and MORE elastic than under pure Monopoly","Horizontal straight line","Downward sloping and LESS elastic than under pure Monopoly","Vertical"],"answer":0,"explanationHtml":""},{"id":57,"topic":"Business Economics","questionHtml":"In the long run, firms in Monopolistic Competition earn: [PAPER 4 MCQ Bank]","optionsHtml":["Supernormal profits","Continuous losses","Zero revenue","Normal profits only (P = LAC, but P &gt; LMC)"],"answer":3,"explanationHtml":""},{"id":58,"topic":"Business Economics","questionHtml":"Excess Capacity under Monopolistic Competition refers to: [Module 2022]","optionsHtml":["Actual output minus zero output","Optimum production capacity at minimum LAC minus Actual long-run output produced","Total sales minus total cost","Maximum storage space"],"answer":1,"explanationHtml":""},{"id":59,"topic":"Business Economics","questionHtml":"Selling costs (advertisements, brand promotion, salesmanship) are a major feature of: [Paper 4 Scanner]","optionsHtml":["Monopolistic Competition and Oligopoly","Perfect Competition","Pure Monopoly","Monopsony"],"answer":0,"explanationHtml":""},{"id":60,"topic":"Business Economics","questionHtml":"Oligopoly is a market structure characterized by: [PAPER 4 MCQ Bank]","optionsHtml":["A few large sellers dominating the market","Single seller","Infinite sellers","Two buyers"],"answer":0,"explanationHtml":""},{"id":61,"topic":"Business Economics","questionHtml":"The most fundamental feature of an Oligopoly market is: [Module 2022]","optionsHtml":["Zero selling cost","Absence of entry barriers","Interdependence among firms in pricing and output decisions","Uniform product quality always"],"answer":2,"explanationHtml":""},{"id":62,"topic":"Business Economics","questionHtml":"Indeterminate demand curve is a feature of Oligopoly because: [Paper 4 Scanner]","optionsHtml":["Rivals' reactions to price/output changes are uncertain and unpredictable","Demand is infinitely elastic","Consumers do not have preferences","Prices are fixed by law"],"answer":0,"explanationHtml":""},{"id":63,"topic":"Business Economics","questionHtml":"Price Rigidity / Sticky Prices in non-collusive oligopoly is explained by: [PAPER 4 MCQ Bank]","optionsHtml":["Cournot's Duopoly Model","Sweezy's Kinked Demand Curve Model","Marshall's Consumer Surplus","Pigou's Discrimination"],"answer":1,"explanationHtml":""},{"id":64,"topic":"Business Economics","questionHtml":"In Sweezy's Kinked Demand Curve model, the upper segment of the demand curve above the kink is ____ and the lower segment below the kink is ____. [Module 2022]","optionsHtml":["Highly Inelastic, Highly Elastic","Unitary Elastic, Perfectly Inelastic","Highly Elastic, Highly Inelastic","Perfectly Elastic, Zero Elastic"],"answer":2,"explanationHtml":""},{"id":65,"topic":"Business Economics","questionHtml":"In Sweezy's model, the Marginal Revenue (MR) curve has a: [Paper 4 Scanner]","optionsHtml":["Continuous upward slope","Horizontal line shape","Vertical discontinuity / gap at the output corresponding to the kink","Circular shape"],"answer":2,"explanationHtml":""},{"id":66,"topic":"Business Economics","questionHtml":"Pure or Perfect Oligopoly exists when firms produce: [PAPER 4 MCQ Bank]","optionsHtml":["Services only","Differentiated products (e.g. cars)","Homogeneous / Standardized products (e.g. cement, aluminum)","Agricultural crops"],"answer":2,"explanationHtml":""},{"id":67,"topic":"Business Economics","questionHtml":"Imperfect or Differentiated Oligopoly exists when firms produce: [Module 2022]","optionsHtml":["Differentiated products (e.g. automobiles, soft drinks)","Identical goods","Raw materials","Public utilities"],"answer":0,"explanationHtml":""},{"id":68,"topic":"Business Economics","questionHtml":"Collusive Oligopoly occurs when firms: [Paper 4 Scanner]","optionsHtml":["Form a cartel or agreement to fix price and output jointly (e.g. OPEC)","Compete aggressively on prices","Operate independently without contact","Shut down plants"],"answer":0,"explanationHtml":""},{"id":69,"topic":"Business Economics","questionHtml":"Duopoly is a limiting case of oligopoly where there are: [PAPER 4 MCQ Bank]","optionsHtml":["Two buyers","One seller and two buyers","Exactly two sellers","Three sellers"],"answer":2,"explanationHtml":""},{"id":70,"topic":"Business Economics","questionHtml":"In Augustin Cournot's Duopoly Model (1838), each firm assumes that its rival will: [Module 2022]","optionsHtml":["Keep its price constant","Keep its output constant","Shut down production","Match price cuts"],"answer":1,"explanationHtml":""},{"id":71,"topic":"Business Economics","questionHtml":"In Cournot's Duopoly Model, each duopolist produces _____ of the total competitive output, so combined output is _____. [Paper 4 Scanner]","optionsHtml":["1/3rd, 2/3rds","1/2, 1","1/4th, 1/2","2/3rds, 1/3rd"],"answer":0,"explanationHtml":""},{"id":72,"topic":"Business Economics","questionHtml":"In Joseph Bertrand's Duopoly Model, firms compete on ____ instead of output, leading price down to ____. [PAPER 4 MCQ Bank]","optionsHtml":["Quantity; Monopoly price","Price; Marginal Cost (P = MC)","Advertising; Zero","Quality; Maximum"],"answer":1,"explanationHtml":""},{"id":73,"topic":"Business Economics","questionHtml":"In Stackelberg's Duopoly Model, firms act in a: [Module 2022]","optionsHtml":["Leader - Follower framework","Price-taking framework","Equal cartel framework","Random framework"],"answer":0,"explanationHtml":""},{"id":74,"topic":"Business Economics","questionHtml":"In which market structure is Price equal to Marginal Cost (P = MC) in long-run equilibrium? [Paper 4 Scanner]","optionsHtml":["Monopoly","Perfect Competition","Monopolistic Competition","Oligopoly"],"answer":1,"explanationHtml":""},{"id":75,"topic":"Business Economics","questionHtml":"In which market structure is Price GREATER than Marginal Cost (P &gt; MC) in equilibrium? [PAPER 4 MCQ Bank]","optionsHtml":["Perfect Competition only","Monopsony only","None","Monopoly, Monopolistic Competition, and Oligopoly"],"answer":3,"explanationHtml":""},{"id":76,"topic":"Business Economics","questionHtml":"Allocative efficiency (P = MC) and Productive efficiency (P = Minimum LAC) are simultaneously achieved under: [Module 2022]","optionsHtml":["Monopoly in the long run","Monopolistic Competition in the long run","Perfect Competition in the long run","Duopoly"],"answer":2,"explanationHtml":""},{"id":77,"topic":"Business Economics","questionHtml":"Deadweight Loss (Social Welfare Loss) occurs under Monopoly because: [Paper 4 Scanner]","optionsHtml":["Price exceeds Marginal Cost (P &gt; MC) and output is lower than under Perfect Competition","Price is equal to Marginal Cost","Output is higher than competitive level","Cost of production is zero"],"answer":0,"explanationHtml":""},{"id":78,"topic":"Business Economics","questionHtml":"Which market structure has NO close substitutes, high entry barriers, and single seller? [PAPER 4 MCQ Bank]","optionsHtml":["Perfect Competition","Monopoly","Monopolistic Competition","Oligopoly"],"answer":1,"explanationHtml":""},{"id":79,"topic":"Business Economics","questionHtml":"Which market structure features many sellers, differentiated products, and free entry/exit? [Module 2022]","optionsHtml":["Monopoly","Oligopoly","Duopoly","Monopolistic Competition"],"answer":3,"explanationHtml":""},{"id":80,"topic":"Business Economics","questionHtml":"Cartels like OPEC are formed under: [Paper 4 Scanner]","optionsHtml":["Perfect Competition","Collusive Oligopoly","Monopolistic Competition","Pure Monopoly"],"answer":1,"explanationHtml":""},{"id":81,"topic":"Business Economics","questionHtml":"When a firm charges different prices in domestic and foreign markets, it practices: [PAPER 4 MCQ Bank]","optionsHtml":["Limit Pricing","Cost-plus Pricing","Peak-load Pricing","Dumping / International Price Discrimination"],"answer":3,"explanationHtml":""},{"id":82,"topic":"Business Economics","questionHtml":"Under Monopoly, Marginal Revenue is given by the formula: [Module 2022]","optionsHtml":["MR = P(1 + 1/|e|)","MR = P / |e|","MR = P(1 - 1/|e|)","MR = P * |e|"],"answer":2,"explanationHtml":""},{"id":83,"topic":"Business Economics","questionHtml":"If price elasticity |e| = 1, then Marginal Revenue (MR) is equal to: [Paper 4 Scanner]","optionsHtml":["Equal to Price","Infinity","Zero","Negative"],"answer":2,"explanationHtml":""},{"id":84,"topic":"Business Economics","questionHtml":"If price elasticity |e| &gt; 1, then Marginal Revenue (MR) is: [PAPER 4 MCQ Bank]","optionsHtml":["Positive","Zero","Negative","Infinite"],"answer":0,"explanationHtml":""},{"id":85,"topic":"Business Economics","questionHtml":"If price elasticity |e| &lt; 1, then Marginal Revenue (MR) is: [Module 2022]","optionsHtml":["Positive","Zero","Equal to price","Negative"],"answer":3,"explanationHtml":""},{"id":86,"topic":"Business Economics","questionHtml":"A monopolist will never produce at an output where elasticity of demand |e| is less than 1 because at that point MR is: [Paper 4 Scanner]","optionsHtml":["Positive","Zero","Negative","Maximum"],"answer":2,"explanationHtml":""},{"id":87,"topic":"Business Economics","questionHtml":"A market with a SINGLE BUYER is known as a: [PAPER 4 MCQ Bank]","optionsHtml":["Monopoly","Duopoly","Monopsony","Oligopsony"],"answer":2,"explanationHtml":""},{"id":88,"topic":"Business Economics","questionHtml":"A market with a FEW BUYERS is known as an: [Module 2022]","optionsHtml":["Oligopsony","Monopsony","Oligopoly","Duopoly"],"answer":0,"explanationHtml":""},{"id":89,"topic":"Business Economics","questionHtml":"A market structure with a Single Seller and a Single Buyer is called a: [Paper 4 Scanner]","optionsHtml":["Duopoly","Monopsony","Duopsony","Bilateral Monopoly"],"answer":3,"explanationHtml":""},{"id":90,"topic":"Business Economics","questionHtml":"The concept of 'Group Equilibrium' replacing industry equilibrium was introduced by Chamberlin for: [PAPER 4 MCQ Bank]","optionsHtml":["Perfect Competition","Monopoly","Monopolistic Competition","Pure Oligopoly"],"answer":2,"explanationHtml":""},{"id":91,"topic":"Business Economics","questionHtml":"Which pricing strategy sets a very low price to drive existing competitors out of the market? [Module 2022]","optionsHtml":["Price Skimming","Predatory Pricing","Peak-load Pricing","Penetration Pricing"],"answer":1,"explanationHtml":""},{"id":92,"topic":"Business Economics","questionHtml":"Which pricing strategy sets a high initial price to extract consumer surplus from early adopters? [Paper 4 Scanner]","optionsHtml":["Penetration Pricing","Limit Pricing","Predatory Pricing","Price Skimming"],"answer":3,"explanationHtml":""},{"id":93,"topic":"Business Economics","questionHtml":"Which pricing strategy sets a low initial price to quickly penetrate a market and gain market share? [PAPER 4 MCQ Bank]","optionsHtml":["Penetration Pricing","Price Skimming","Peak-load Pricing","Discriminatory Pricing"],"answer":0,"explanationHtml":""},{"id":94,"topic":"Business Economics","questionHtml":"Peak-load Pricing is charged during periods of high demand for goods/services that are non-storable, such as: [Module 2022]","optionsHtml":["Electricity, hotel rooms, and airline tickets during peak seasons","Bread and milk","Standard books","Gold coins"],"answer":0,"explanationHtml":""},{"id":95,"topic":"Business Economics","questionHtml":"Which condition must be met for a firm to earn Supernormal Profit in the short run? [Paper 4 Scanner]","optionsHtml":["Price (AR) = ATC","Price (AR) &lt; ATC","AR = AVC","Price (AR) &gt; Average Total Cost (ATC)"],"answer":3,"explanationHtml":""},{"id":96,"topic":"Business Economics","questionHtml":"A firm incurs Normal Profit when: [PAPER 4 MCQ Bank]","optionsHtml":["Price (AR) = Average Total Cost (ATC)","Price (AR) &gt; ATC","Price (AR) &lt; ATC","TR = 0"],"answer":0,"explanationHtml":""},{"id":97,"topic":"Business Economics","questionHtml":"A firm incurs Economic Loss in the short run when: [Module 2022]","optionsHtml":["Price = ATC","AR &gt; ATC","Price (AR) &lt; Average Total Cost (ATC), but Price &gt;= AVC","MR = MC"],"answer":2,"explanationHtml":""},{"id":98,"topic":"Business Economics","questionHtml":"Under Perfect Competition, the slope of the TR curve is constant and equal to: [Paper 4 Scanner]","optionsHtml":["Zero","Market Price (P = AR = MR)","Cost of production","Elasticity"],"answer":1,"explanationHtml":""},{"id":99,"topic":"Business Economics","questionHtml":"Under Monopoly, Total Revenue (TR) reaches its MAXIMUM point when Marginal Revenue (MR) is equal to: [PAPER 4 MCQ Bank]","optionsHtml":["Zero","Price","Average Cost","Infinity"],"answer":0,"explanationHtml":""},{"id":100,"topic":"Business Economics","questionHtml":"When Marginal Revenue (MR) is positive, Total Revenue (TR) is: [Module 2022]","optionsHtml":["Rising / Increasing","At its maximum","Falling","Zero"],"answer":0,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2: Fundamentals of Financial and Cost Accounting — NPO: Balance Sheet, Complete Revision &amp; PYQs (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"NPO: Balance Sheet, Complete Revision & PYQs (100 MCQs)","paperLabel":"Paper 2: Fundamentals of Financial and Cost Accounting","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"PYQs","timeMin":62,"questions":[{"id":1,"topic":"Financial Accounting","questionHtml":"Capital Fund of a Non-Profit Organization is shown on which side of the Balance Sheet? [Module 2022]","optionsHtml":["Debit side","Assets side","Credit side","Liabilities side"],"answer":3,"explanationHtml":""},{"id":2,"topic":"Financial Accounting","questionHtml":"Capital Fund of an NPO is mathematically calculated as: [Paper 2 Scanner]","optionsHtml":["Total Income - Total Expenditure","Total Assets - Total External Liabilities","Total Receipts - Total Cash Payments","Fixed Assets - Current Liabilities"],"answer":1,"explanationHtml":""},{"id":3,"topic":"Financial Accounting","questionHtml":"If opening Capital Fund is not given in an NPO problem, it is calculated by preparing: [PAPER 2 MCQ Bank]","optionsHtml":["Cash Book","Trial Balance","Opening Balance Sheet","Income &amp; Expenditure A/c"],"answer":2,"explanationHtml":""},{"id":4,"topic":"Financial Accounting","questionHtml":"Specific Donations received for Building Fund are shown in the Balance Sheet as: [Module 2022]","optionsHtml":["Current Asset","Capital Receipt on Liabilities side","Revenue Income in I&amp;E A/c","Deduction from Capital Fund"],"answer":1,"explanationHtml":""},{"id":5,"topic":"Financial Accounting","questionHtml":"Life Membership Fees received by an NPO is generally treated as a: [Paper 2 Scanner]","optionsHtml":["Capital Receipt (Capital Fund)","Revenue Expense","Current Liability only","Revenue Income"],"answer":0,"explanationHtml":""},{"id":6,"topic":"Financial Accounting","questionHtml":"Legacy received by an NPO under a will for general purpose is credited to: [PAPER 2 MCQ Bank]","optionsHtml":["Trading Account","Capital Fund / Balance Sheet","Receipts and Payments A/c","Income &amp; Expenditure A/c"],"answer":1,"explanationHtml":""},{"id":7,"topic":"Financial Accounting","questionHtml":"Entrance Fees received by a sports club, unless specified otherwise, is treated as: [Module 2022]","optionsHtml":["Current Liability","Revenue Income in I&amp;E A/c","Capital Expense","Fictitious Asset"],"answer":1,"explanationHtml":""},{"id":8,"topic":"Financial Accounting","questionHtml":"Endowment Fund received by an educational institute is shown in Balance Sheet on: [Paper 2 Scanner]","optionsHtml":["Assets side","I&amp;E A/c credit","Liabilities side","I&amp;E A/c debit"],"answer":2,"explanationHtml":""},{"id":9,"topic":"Financial Accounting","questionHtml":"Tournament Fund balance is shown on which side of the NPO Balance Sheet? [PAPER 2 MCQ Bank]","optionsHtml":["Liabilities side","Assets side","Debit side of I&amp;E","Credit side of I&amp;E"],"answer":0,"explanationHtml":""},{"id":10,"topic":"Financial Accounting","questionHtml":"Tournament expenses incurred by an NPO are deducted from: [Module 2022]","optionsHtml":["Income &amp; Expenditure A/c","Capital Fund","Tournament Fund on Liabilities side","Receipts &amp; Payments A/c"],"answer":2,"explanationHtml":""},{"id":11,"topic":"Financial Accounting","questionHtml":"If Tournament Expenses exceed Tournament Fund balance, the excess amount is: [Paper 2 Scanner]","optionsHtml":["Added to Capital Fund","Shown as Current Asset","Debited to Income &amp; Expenditure A/c","Credited to I&amp;E A/c"],"answer":2,"explanationHtml":""},{"id":12,"topic":"Financial Accounting","questionHtml":"Interest received on Specific Fund Investments is: [PAPER 2 MCQ Bank]","optionsHtml":["Credited to I&amp;E A/c","Added to Specific Fund in Sheet","Deducted from Capital Fund","Debited to R&amp;P A/c"],"answer":1,"explanationHtml":""},{"id":13,"topic":"Financial Accounting","questionHtml":"Specific Fund Investments (e.g. Prize Fund Investments) are shown in Balance Sheet as: [Module 2022]","optionsHtml":["Current Liabilities","Capital Fund deduction","Assets","Revenue Expenses"],"answer":2,"explanationHtml":""},{"id":14,"topic":"Financial Accounting","questionHtml":"Subscriptions received in advance at year-end are shown in NPO Balance Sheet as: [Paper 2 Scanner]","optionsHtml":["Current Liabilities","Current Assets","Capital Fund addition","Revenue Income"],"answer":0,"explanationHtml":""},{"id":15,"topic":"Financial Accounting","questionHtml":"Outstanding Subscriptions at the end of the year are shown in Balance Sheet as: [PAPER 2 MCQ Bank]","optionsHtml":["Current Liabilities","Capital Fund deduction","Current Assets","Revenue Expense"],"answer":2,"explanationHtml":""},{"id":16,"topic":"Financial Accounting","questionHtml":"Accrued interest on Specific Fund Investments is added to Specific Fund and shown as: [Module 2022]","optionsHtml":["Current Asset in Balance Sheet","Current Liability","Revenue Expense","I&amp;E A/c credit"],"answer":0,"explanationHtml":""},{"id":17,"topic":"Financial Accounting","questionHtml":"Surplus derived from Income and Expenditure Account is: [Paper 2 Scanner]","optionsHtml":["Distributed as dividend","Added to Capital Fund in Sheet","Deducted from Capital Fund","Debited to R&amp;P A/c"],"answer":1,"explanationHtml":""},{"id":18,"topic":"Financial Accounting","questionHtml":"Deficit derived from Income and Expenditure Account is: [PAPER 2 MCQ Bank]","optionsHtml":["Added to Capital Fund","Deducted from Capital Fund in Sheet","Shown as Liability","Ignored"],"answer":1,"explanationHtml":""},{"id":19,"topic":"Financial Accounting","questionHtml":"Unconsumed Stock of Sports Material at year-end is shown in NPO Balance Sheet as: [Module 2022]","optionsHtml":["Current Asset","Current Liability","Capital Fund addition","Deferred Expense"],"answer":0,"explanationHtml":""},{"id":20,"topic":"Financial Accounting","questionHtml":"Creditors for Sports Materials at year-end are shown in NPO Balance Sheet under: [Paper 2 Scanner]","optionsHtml":["Fixed Assets","Current Liabilities","Capital Fund","Current Assets"],"answer":1,"explanationHtml":""},{"id":21,"topic":"Financial Accounting","questionHtml":"Outstanding Honorarium to secretary at year-end is shown in Balance Sheet as: [PAPER 2 MCQ Bank]","optionsHtml":["Current Asset","Current Liability","Capital deduction","Revenue income"],"answer":1,"explanationHtml":""},{"id":22,"topic":"Financial Accounting","questionHtml":"Prepaid Insurance premium at year-end is shown in NPO Balance Sheet under: [Module 2022]","optionsHtml":["Current Liabilities","Fixed Assets","Current Assets","Capital Fund"],"answer":2,"explanationHtml":""},{"id":23,"topic":"Financial Accounting","questionHtml":"Government Grant for construction of library building is shown in Balance Sheet as: [Paper 2 Scanner]","optionsHtml":["Revenue Income","Capital Receipt (Building Fund)","Current Liability","Operating Revenue"],"answer":1,"explanationHtml":""},{"id":24,"topic":"Financial Accounting","questionHtml":"Sports Equipment purchased by a club during the year is shown in Balance Sheet under: [PAPER 2 MCQ Bank]","optionsHtml":["Fixed Assets","Current Liabilities","Revenue Expenses","Capital Fund"],"answer":0,"explanationHtml":""},{"id":25,"topic":"Financial Accounting","questionHtml":"Depreciation on Fixed Assets of an NPO reduces asset value and is debited to: [Module 2022]","optionsHtml":["Receipts &amp; Payments A/c","Capital Fund direct","Income and Expenditure Account","Balance Sheet Liabilities"],"answer":2,"explanationHtml":""},{"id":26,"topic":"Financial Accounting","questionHtml":"Special Grant received for organizing a seminar is treated as a: [Paper 2 Scanner]","optionsHtml":["Capital Receipt (Seminar Fund)","Revenue Income in I&amp;E A/c","General Surplus","Current Asset"],"answer":0,"explanationHtml":""},{"id":27,"topic":"Financial Accounting","questionHtml":"If an NPO sells its land at book value for cash, the cash received is recorded as: [PAPER 2 MCQ Bank]","optionsHtml":["Revenue Income in I&amp;E A/c","Capital Gain in I&amp;E A/c","Reduction in Land Asset in Sheet","Increase in Capital Fund"],"answer":2,"explanationHtml":""},{"id":28,"topic":"Financial Accounting","questionHtml":"Book value of furniture Rs 10,000 sold for Rs 12,000. Capital gain Rs 2,000 is credited to: [Module 2022]","optionsHtml":["Receipts &amp; Payments A/c","Income and Expenditure Account","Furniture Account","Capital Fund direct"],"answer":1,"explanationHtml":""},{"id":29,"topic":"Financial Accounting","questionHtml":"Book value of car Rs 50,000 sold for Rs 42,000. Loss on sale Rs 8,000 is debited to: [Paper 2 Scanner]","optionsHtml":["Capital Fund direct","Receipts &amp; Payments A/c","Car Asset A/c","Income and Expenditure Account"],"answer":3,"explanationHtml":""},{"id":30,"topic":"Financial Accounting","questionHtml":"Government Securities purchased by an NPO are classified in Balance Sheet as: [PAPER 2 MCQ Bank]","optionsHtml":["Current Liabilities","Investments (Assets)","Capital Receipts","Revenue Expenses"],"answer":1,"explanationHtml":""},{"id":31,"topic":"Financial Accounting","questionHtml":"Match Fund balance Rs 40,000, Match expenses Rs 32,000. Match Fund in Sheet is: [Module 2022]","optionsHtml":["Rs 8,000","Rs 40,000","Rs 32,000","Rs 72,000"],"answer":0,"explanationHtml":""},{"id":32,"topic":"Financial Accounting","questionHtml":"Prize Fund Rs 50,000, Interest on Prize Fund Inv Rs 4,000, Prizes awarded Rs 10,000. Fund is: [Paper 2 Scanner]","optionsHtml":["Rs 44,000","Rs 54,000","Rs 64,000","Rs 40,000"],"answer":0,"explanationHtml":""},{"id":33,"topic":"Financial Accounting","questionHtml":"Building Fund Rs 2,00,000, Construction spent Rs 1,50,000. Transferred to Capital Fund is: [PAPER 2 MCQ Bank]","optionsHtml":["Rs 50,000","Rs 2,00,000","Rs 1,50,000","Zero"],"answer":2,"explanationHtml":""},{"id":34,"topic":"Financial Accounting","questionHtml":"Total Assets Rs 5,00,000, Total External Liabilities Rs 1,20,000. Capital Fund is: [Module 2022]","optionsHtml":["Rs 6,20,000","Rs 5,00,000","Rs 3,80,000","Rs 1,20,000"],"answer":2,"explanationHtml":""},{"id":35,"topic":"Financial Accounting","questionHtml":"Opening Capital Fund Rs 3,00,000, Surplus Rs 45,000, Life Membership Fees Rs 15,000. Closing is: [Paper 2 Scanner]","optionsHtml":["Rs 3,60,000","Rs 3,45,000","Rs 3,15,000","Rs 3,00,000"],"answer":0,"explanationHtml":""},{"id":36,"topic":"Financial Accounting","questionHtml":"Opening Capital Fund Rs 2,50,000, Deficit Rs 20,000. Closing Capital Fund is: [PAPER 2 MCQ Bank]","optionsHtml":["Rs 2,70,000","Rs 2,30,000","Rs 2,50,000","Rs 20,000"],"answer":1,"explanationHtml":""},{"id":37,"topic":"Financial Accounting","questionHtml":"Specific Donation for Pavilion Fund Rs 5,00,000 is shown on: [Module 2022]","optionsHtml":["Assets side of Balance Sheet","Credit side of I&amp;E A/c","Liabilities side of Balance Sheet","Debit side of R&amp;P A/c only"],"answer":2,"explanationHtml":""},{"id":38,"topic":"Financial Accounting","questionHtml":"Sale of old periodicals Rs 1,200 is treated in NPO Accounts as: [Paper 2 Scanner]","optionsHtml":["Capital Receipt","Revenue Income in I&amp;E A/c","Deduction from Asset","Current Liability"],"answer":1,"explanationHtml":""},{"id":39,"topic":"Financial Accounting","questionHtml":"Life Membership Fee is a capital receipt because it is paid by a member: [PAPER 2 MCQ Bank]","optionsHtml":["Every month","Once in a lifetime","Every year","During tournament"],"answer":1,"explanationHtml":""},{"id":40,"topic":"Financial Accounting","questionHtml":"Receipts and Payments Account of an NPO is a summary of: [Module 2022]","optionsHtml":["Journal","Ledger Accounts","Trial Balance","Cash Book"],"answer":3,"explanationHtml":""},{"id":41,"topic":"Financial Accounting","questionHtml":"Receipts and Payments Account records cash transactions of: [Paper 2 Scanner]","optionsHtml":["Revenue nature only","Capital nature only","Current year only","Capital and Revenue nature both"],"answer":3,"explanationHtml":""},{"id":42,"topic":"Financial Accounting","questionHtml":"Which accounting basis is followed in preparing Income and Expenditure Account? [PAPER 2 MCQ Bank]","optionsHtml":["Accrual basis","Cash basis","Hybrid basis","Single entry basis"],"answer":0,"explanationHtml":""},{"id":43,"topic":"Financial Accounting","questionHtml":"Which accounting basis is followed in preparing Receipts and Payments Account? [Module 2022]","optionsHtml":["Accrual basis","Cash basis","Mercantile basis","Hybrid basis"],"answer":1,"explanationHtml":""},{"id":44,"topic":"Financial Accounting","questionHtml":"Nature of Income and Expenditure Account is: [Paper 2 Scanner]","optionsHtml":["Real Account","Personal Account","Nominal Account","Representative Account"],"answer":2,"explanationHtml":""},{"id":45,"topic":"Financial Accounting","questionHtml":"Nature of Receipts and Payments Account is: [PAPER 2 MCQ Bank]","optionsHtml":["Nominal Account","Real Account","Personal Account","Capital Account"],"answer":1,"explanationHtml":""},{"id":46,"topic":"Financial Accounting","questionHtml":"Non-cash items like Depreciation and Outstanding Expenses are recorded in: [Module 2022]","optionsHtml":["Receipts and Payments A/c","Income and Expenditure Account","Cash Book","Pass Book"],"answer":1,"explanationHtml":""},{"id":47,"topic":"Financial Accounting","questionHtml":"Non-cash items are EXCLUDED from which account? [Paper 2 Scanner]","optionsHtml":["Income and Expenditure A/c","Profit and Loss A/c","Balance Sheet","Receipts and Payments A/c"],"answer":3,"explanationHtml":""},{"id":48,"topic":"Financial Accounting","questionHtml":"Opening and closing balances of Cash and Bank appear in: [PAPER 2 MCQ Bank]","optionsHtml":["Income and Expenditure A/c","Receipts and Payments Account","Capital Fund A/c","Trading A/c"],"answer":1,"explanationHtml":""},{"id":49,"topic":"Financial Accounting","questionHtml":"Opening and closing cash balances are EXCLUDED from: [Module 2022]","optionsHtml":["Receipts and Payments A/c","Cash Book","Income and Expenditure Account","Balance Sheet"],"answer":2,"explanationHtml":""},{"id":50,"topic":"Financial Accounting","questionHtml":"Income and Expenditure Account records revenue items pertaining to: [Paper 2 Scanner]","optionsHtml":["Current accounting period only","Past period only","Future period only","All periods combined"],"answer":0,"explanationHtml":""},{"id":51,"topic":"Financial Accounting","questionHtml":"Receipts and Payments Account records cash receipts pertaining to: [PAPER 2 MCQ Bank]","optionsHtml":["Current period only","Past, present and future periods","Past period only","Future period only"],"answer":1,"explanationHtml":""},{"id":52,"topic":"Financial Accounting","questionHtml":"Honorarium paid to a guest lecturer by an NPO is a: [Module 2022]","optionsHtml":["Capital Expenditure","Revenue Expense in I&amp;E A/c","Deferred Revenue","Capital Loss"],"answer":1,"explanationHtml":""},{"id":53,"topic":"Financial Accounting","questionHtml":"Upkeep of sports ground expenses paid in cash are debited to: [Paper 2 Scanner]","optionsHtml":["Ground Asset A/c","Capital Fund","Receipts and Payments A/c","Income and Expenditure Account"],"answer":3,"explanationHtml":""},{"id":54,"topic":"Financial Accounting","questionHtml":"Audit fees paid by a charitable hospital are debited to: [PAPER 2 MCQ Bank]","optionsHtml":["Receipts and Payments A/c","Income and Expenditure Account","Capital Fund","Auditor Personal A/c"],"answer":1,"explanationHtml":""},{"id":55,"topic":"Financial Accounting","questionHtml":"Subscription received Rs 60,000. Outstanding at end Rs 6,000. Income for I&amp;E is: [Module 2022]","optionsHtml":["Rs 54,000","Rs 60,000","Rs 66,000","Rs 72,000"],"answer":2,"explanationHtml":""},{"id":56,"topic":"Financial Accounting","questionHtml":"Subscription received Rs 45,000. Advance at end Rs 5,000. Income for I&amp;E is: [Paper 2 Scanner]","optionsHtml":["Rs 40,000","Rs 45,000","Rs 50,000","Rs 55,000"],"answer":0,"explanationHtml":""},{"id":57,"topic":"Financial Accounting","questionHtml":"Subscription received Rs 50,000. Outstanding beg Rs 5,000, Outstanding end Rs 8,000. I&amp;E income: [PAPER 2 MCQ Bank]","optionsHtml":["Rs 47,000","Rs 53,000","Rs 58,000","Rs 63,000"],"answer":1,"explanationHtml":""},{"id":58,"topic":"Financial Accounting","questionHtml":"Subscription received Rs 40,000. Advance beg Rs 4,000, Advance end Rs 3,000. I&amp;E income is: [Module 2022]","optionsHtml":["Rs 41,000","Rs 39,000","Rs 47,000","Rs 33,000"],"answer":0,"explanationHtml":""},{"id":59,"topic":"Financial Accounting","questionHtml":"Opening stationery stock Rs 3,000, Purchases Rs 12,000, Closing stock Rs 4,000. Consumed is: [Paper 2 Scanner]","optionsHtml":["Rs 11,000","Rs 15,000","Rs 19,000","Rs 8,000"],"answer":0,"explanationHtml":""},{"id":60,"topic":"Financial Accounting","questionHtml":"Opening sports material Rs 10,000, Closing Rs 6,000, Creditors paid Rs 40,000. Consumed is: [PAPER 2 MCQ Bank]","optionsHtml":["Rs 44,000","Rs 36,000","Rs 56,000","Rs 30,000"],"answer":0,"explanationHtml":""},{"id":61,"topic":"Financial Accounting","questionHtml":"Total Revenue Income Rs 2,00,000, Total Revenue Expenses Rs 1,60,000. Result is: [Module 2022]","optionsHtml":["Deficit Rs 40,000","Surplus Rs 40,000","Net Profit Rs 2,00,000","Gross Profit Rs 1,60,000"],"answer":1,"explanationHtml":""},{"id":62,"topic":"Financial Accounting","questionHtml":"Total Revenue Expenses Rs 1,80,000, Total Revenue Income Rs 1,40,000. Result is: [Paper 2 Scanner]","optionsHtml":["Surplus Rs 40,000","Gross Loss Rs 1,80,000","Deficit Rs 40,000","Net Loss Rs 1,40,000"],"answer":2,"explanationHtml":""},{"id":63,"topic":"Financial Accounting","questionHtml":"Total Receipts Rs 1,20,000, Total Payments Rs 90,000. Opening cash Rs 15,000. Closing cash is: [PAPER 2 MCQ Bank]","optionsHtml":["Rs 30,000","Rs 45,000","Rs 105,000","Rs 225,000"],"answer":1,"explanationHtml":""},{"id":64,"topic":"Financial Accounting","questionHtml":"An NPO prepares which of the following financial statements at year-end? [Module 2022]","optionsHtml":["Trading A/c, P&amp;L A/c, Balance Sheet","Receipts &amp; Payments, I&amp;E, Balance Sheet","Manufacturing A/c and Trial Balance","Fund Flow Statement only"],"answer":1,"explanationHtml":""},{"id":65,"topic":"Financial Accounting","questionHtml":"Main objective of a Non-Profit Organization (NPO) is to: [Paper 2 Scanner]","optionsHtml":["Earn maximum profit","Provide service to society/members","Pay dividend to shareholders","Avoid government taxes"],"answer":1,"explanationHtml":""},{"id":66,"topic":"Financial Accounting","questionHtml":"Which of the following is NOT an NPO? [PAPER 2 MCQ Bank]","optionsHtml":["Sports Club","Public Hospital","Educational Trust","Partnership Firm"],"answer":3,"explanationHtml":""},{"id":67,"topic":"Financial Accounting","questionHtml":"Primary source of recurring revenue for a social club is: [Module 2022]","optionsHtml":["Sale of equity shares","Member subscriptions","Government loan","Bank overdraft"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Financial Accounting","questionHtml":"In NPO accounting, excess of assets over liabilities is known as: [Paper 2 Scanner]","optionsHtml":["Capital Fund / General Fund","Net Profit","Working Capital","Reserves &amp; Surplus"],"answer":0,"explanationHtml":""},{"id":69,"topic":"Financial Accounting","questionHtml":"Receipts and Payments Account is a real account, whereas Income &amp; Expenditure A/c is a: [PAPER 2 MCQ Bank]","optionsHtml":["Personal Account","Nominal Account","Representative Account","Capital Account"],"answer":1,"explanationHtml":""},{"id":70,"topic":"Financial Accounting","questionHtml":"Out of the following, which item is recorded in Income and Expenditure Account? [Module 2022]","optionsHtml":["Purchase of building","Sale of old newspapers","Life membership fees","Legacy received for building"],"answer":1,"explanationHtml":""},{"id":71,"topic":"Financial Accounting","questionHtml":"In Receipts and Payments Account, cash receipts are shown on: [Paper 2 Scanner]","optionsHtml":["Credit side","Debit side","Assets side","Liabilities side"],"answer":1,"explanationHtml":""},{"id":72,"topic":"Financial Accounting","questionHtml":"In Receipts and Payments Account, cash payments are shown on: [PAPER 2 MCQ Bank]","optionsHtml":["Debit side","Credit side","Assets side","Liabilities side"],"answer":1,"explanationHtml":""},{"id":73,"topic":"Financial Accounting","questionHtml":"In Income and Expenditure Account, revenue expenses are shown on: [Module 2022]","optionsHtml":["Debit side","Credit side","Assets side","Liabilities side"],"answer":0,"explanationHtml":""},{"id":74,"topic":"Financial Accounting","questionHtml":"In Income and Expenditure Account, revenue incomes are shown on: [Paper 2 Scanner]","optionsHtml":["Debit side","Credit side","Assets side","Liabilities side"],"answer":1,"explanationHtml":""},{"id":75,"topic":"Financial Accounting","questionHtml":"Are capital receipts credited to Income and Expenditure Account? [PAPER 2 MCQ Bank]","optionsHtml":["Yes, always","No, shown in Balance Sheet liabilities","Yes, if authorized by president","Only in sports clubs"],"answer":1,"explanationHtml":""},{"id":76,"topic":"Financial Accounting","questionHtml":"Are capital expenditures debited to Income and Expenditure Account? [Module 2022]","optionsHtml":["Yes, fully debited","No, shown in Balance Sheet assets","Debited 50% only","Only in hospitals"],"answer":1,"explanationHtml":""},{"id":77,"topic":"Financial Accounting","questionHtml":"Subscription due but not received in current year is an: [Paper 2 Scanner]","optionsHtml":["Asset (Accrued Income)","Liability","Capital Expense","Deferred Expense"],"answer":0,"explanationHtml":""},{"id":78,"topic":"Financial Accounting","questionHtml":"Subscription received in current year for next year is a: [PAPER 2 MCQ Bank]","optionsHtml":["Asset","Liability (Unearned Income)","Capital Fund","Revenue Income"],"answer":1,"explanationHtml":""},{"id":79,"topic":"Financial Accounting","questionHtml":"Subscription received in current year relating to previous year is: [Module 2022]","optionsHtml":["Debited to I&amp;E A/c","Deducted from cash received for I&amp;E","Added to current I&amp;E income","Capitalized"],"answer":1,"explanationHtml":""},{"id":80,"topic":"Financial Accounting","questionHtml":"Stock of medicines in a charitable hospital at year-end is shown in Balance Sheet as: [Paper 2 Scanner]","optionsHtml":["Current Asset","Current Liability","Capital Fund","Revenue Expense"],"answer":0,"explanationHtml":""},{"id":81,"topic":"Financial Accounting","questionHtml":"Creditors for stationery in an NPO at year-end are shown in Balance Sheet as: [PAPER 2 MCQ Bank]","optionsHtml":["Current Assets","Current Liabilities","Capital Fund","Fixed Assets"],"answer":1,"explanationHtml":""},{"id":82,"topic":"Financial Accounting","questionHtml":"General Legacies of small amount are credited to: [Module 2022]","optionsHtml":["Capital Fund direct","Income and Expenditure Account","Receipts &amp; Payments credit","Balance Sheet assets"],"answer":1,"explanationHtml":""},{"id":83,"topic":"Financial Accounting","questionHtml":"Specific Legacies for creating a scholarship fund are credited to: [Paper 2 Scanner]","optionsHtml":["Income and Expenditure A/c","Scholarship Fund (Liabilities)","Receipts &amp; Payments credit","Trading Account"],"answer":1,"explanationHtml":""},{"id":84,"topic":"Financial Accounting","questionHtml":"Entrance fees capitalized as per club rules are added to: [PAPER 2 MCQ Bank]","optionsHtml":["Income and Expenditure A/c","Capital Fund in Balance Sheet","Receipts and Payments A/c","Current Liabilities"],"answer":1,"explanationHtml":""},{"id":85,"topic":"Financial Accounting","questionHtml":"If entrance fees are treated as revenue income, they are credited to: [Module 2022]","optionsHtml":["Capital Fund","Income and Expenditure Account","Balance Sheet liabilities","Asset Account"],"answer":1,"explanationHtml":""},{"id":86,"topic":"Financial Accounting","questionHtml":"Life membership fees are capitalized because they provide benefit to member for: [Paper 2 Scanner]","optionsHtml":["One month","One year","Whole life","Five years"],"answer":2,"explanationHtml":""},{"id":87,"topic":"Financial Accounting","questionHtml":"Endowment fund is a fund arising from a bequest/gift, the income of which is devoted to: [PAPER 2 MCQ Bank]","optionsHtml":["General business profit","A specific purpose","Dividends to members","Tax payments"],"answer":1,"explanationHtml":""},{"id":88,"topic":"Financial Accounting","questionHtml":"Honorarium is a token payment made to a person who has voluntarily rendered: [Module 2022]","optionsHtml":["Commercial goods","Services to NPO (non-employee)","Bank loans","Tax advice"],"answer":1,"explanationHtml":""},{"id":89,"topic":"Financial Accounting","questionHtml":"Is honorarium treated as a revenue expense in NPO? [Paper 2 Scanner]","optionsHtml":["Yes, debited to I&amp;E A/c","No, capitalized in Sheet","No, deducted from Capital Fund","No, shown as asset"],"answer":0,"explanationHtml":""},{"id":90,"topic":"Financial Accounting","questionHtml":"Cost of newspapers and magazines purchased by a library is: [PAPER 2 MCQ Bank]","optionsHtml":["Capital Expenditure","Revenue Expense debited to I&amp;E","Asset in Balance Sheet","Deferred Expense"],"answer":1,"explanationHtml":""},{"id":91,"topic":"Financial Accounting","questionHtml":"Proceeds from sale of old sports materials are credited to: [Module 2022]","optionsHtml":["Income and Expenditure Account","Capital Fund direct","Balance Sheet liabilities","Fixed Assets"],"answer":0,"explanationHtml":""},{"id":92,"topic":"Financial Accounting","questionHtml":"If a specific fund investment earns interest, that interest is: [Paper 2 Scanner]","optionsHtml":["Credited to I&amp;E A/c","Added to that Specific Fund in Sheet","Deducted from Capital Fund","Debited to R&amp;P A/c"],"answer":1,"explanationHtml":""},{"id":93,"topic":"Financial Accounting","questionHtml":"If a specific fund incurs expenses, those expenses are: [PAPER 2 MCQ Bank]","optionsHtml":["Debited to I&amp;E A/c","Deducted from that Specific Fund","Added to Capital Fund","Credited to R&amp;P A/c"],"answer":1,"explanationHtml":""},{"id":94,"topic":"Financial Accounting","questionHtml":"When building construction is completed out of Building Fund, Building Fund balance is transferred to: [Module 2022]","optionsHtml":["Income &amp; Expenditure A/c","Capital Fund","Receipts &amp; Payments A/c","Current Liabilities"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Financial Accounting","questionHtml":"Depreciation on NPO fixed assets is a non-cash expense and is: [Paper 2 Scanner]","optionsHtml":["Debited to I&amp;E A/c","Recorded in R&amp;P A/c","Added to Asset in Sheet","Credited to I&amp;E A/c"],"answer":0,"explanationHtml":""},{"id":96,"topic":"Financial Accounting","questionHtml":"Accrued interest on general investments is shown in NPO Balance Sheet as: [PAPER 2 MCQ Bank]","optionsHtml":["Current Liability","Current Asset","Capital Fund deduction","Revenue Expense"],"answer":1,"explanationHtml":""},{"id":97,"topic":"Financial Accounting","questionHtml":"Unearned income received in advance by an NPO is shown in Balance Sheet as: [Module 2022]","optionsHtml":["Current Asset","Current Liability","Capital Fund addition","Revenue Income"],"answer":1,"explanationHtml":""},{"id":98,"topic":"Financial Accounting","questionHtml":"Opening cash balance + Opening bank balance + Other Assets - Liabilities = [Paper 2 Scanner]","optionsHtml":["Closing Cash Balance","Opening Capital Fund","Net Profit","Surplus"],"answer":1,"explanationHtml":""},{"id":99,"topic":"Financial Accounting","questionHtml":"Closing cash balance + Closing bank balance + Other Assets - Liabilities = [PAPER 2 MCQ Bank]","optionsHtml":["Closing Capital Fund","Opening Capital Fund","Deficit","Gross Profit"],"answer":0,"explanationHtml":""},{"id":100,"topic":"Financial Accounting","questionHtml":"Which of the following is TRUE regarding NPO financial statements? [Module 2022]","optionsHtml":["R&amp;P A/c shows accrual items","I&amp;E A/c includes capital receipts","Balance Sheet includes all assets &amp; liabilities","Deficit is added to Capital Fund"],"answer":2,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

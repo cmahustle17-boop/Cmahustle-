@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2: Fundamentals of Financial and Cost Accounting — Bank Reconciliation Statement (BRS) (101 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Bank Reconciliation Statement (BRS) (101 MCQs)","paperLabel":"Paper 2: Fundamentals of Financial and Cost Accounting","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":61,"questions":[{"id":1,"topic":"Financial Accounting","questionHtml":"Debit balance as per cash book is ₹ 1,500. Cheque deposited, but not cleared ₹ 100. Cheque issued, but not presented ₹ 150. Dividend collected by bank ₹ 50. Interest allowed by bank ₹ 50. Balance as per pass book? [ Scanner 2015 ]","optionsHtml":["₹ 1,550","₹ 1,950","₹ 1,600","₹ 1,650"],"answer":3,"explanationHtml":""},{"id":2,"topic":"Financial Accounting","questionHtml":"Which of the following is not a cause of difference in balance as per cash book and balance as per bank pass book: [ Scanner 2015 ]","optionsHtml":["Errors in pass book","Errors in cash book","Cheques issued but not presented for payment","Cheques deposited and cleared"],"answer":3,"explanationHtml":""},{"id":3,"topic":"Financial Accounting","questionHtml":"Debit balance as per bank pass book means: [ Scanner 2016 ]","optionsHtml":["Surplus cash","None of these","Terms deposits with bank","Bank overdraft"],"answer":3,"explanationHtml":""},{"id":4,"topic":"Financial Accounting","questionHtml":"Overdraft as per cash book means: [ Scanner 2016 ]","optionsHtml":["debit balance in the cash book","credit balance in the pass-book","debit balance in the pass-book","credit balance in the bank column of the cash book"],"answer":3,"explanationHtml":""},{"id":5,"topic":"Financial Accounting","questionHtml":"When preparing a bank reconciliation statement, if you start with debit balance as per cash book, cheques sent to bank but not collected should be: [ Scanner 2017 ]","optionsHtml":["Added","None of the above","Not required to be adjusted","Deducted"],"answer":3,"explanationHtml":""},{"id":6,"topic":"Financial Accounting","questionHtml":"In case of deposit of cheque into bank but not collected, the balance is less as per: [ Scanner 2018 ]","optionsHtml":["Pass book","Both (a) and (b)","Cash book","Pass book overdraft"],"answer":0,"explanationHtml":""},{"id":7,"topic":"Financial Accounting","questionHtml":"From the following details ascertain the adjusted bank balance as per Cash Book - overdraft as per Cash Book ₹ 1,60,000; cheque received entered twice in the Cash Book ₹ 10,000; credit side of bank column cast short by ₹ 1,000; bank charges amounting to ₹ 400 entered twice: [ Scanner 2019 ]","optionsHtml":["₹ 1,71,000","₹ 1,68,600","₹ 1,70,000","₹ 1,70,600"],"answer":3,"explanationHtml":""},{"id":8,"topic":"Financial Accounting","questionHtml":"When credit balance as per pass book is the starting point, bank charges are: [ Scanner 2019 ]","optionsHtml":["None","Added","Neither of the two","Subtracted"],"answer":1,"explanationHtml":""},{"id":9,"topic":"Financial Accounting","questionHtml":"Which one of the following documents is not required for bank reconciliation? [ June 2023 ]","optionsHtml":["Bank column of cash book","Bank pass book","Previous years balance sheet","Bank statement"],"answer":2,"explanationHtml":""},{"id":10,"topic":"Financial Accounting","questionHtml":"A cheque issued to a party of ₹ 44,800 was recorded twice in the Cash Book. How should it be treated while drafting Bank Reconciliation Statement, if the balance as per Cash Book is the starting point? [ June 2024 ]","optionsHtml":["₹ 89,600 is to be added","₹ 89,600 is to be deducted","₹ 44,800 is to be added","₹ 44,800 is to be deducted"],"answer":2,"explanationHtml":""},{"id":11,"topic":"Financial Accounting","questionHtml":"Bank balance as per Pass Book (credit) ₹ 25,000. Cheque issued worth ₹ 9,090, but recorded in cash book as ₹ 9,900. Find the bank balance as per cash book: [ June 2024 ]","optionsHtml":["Cash book (Cr.) ₹ 15,100","Cash book (Dr.) ₹ 15,100","Cash book (Cr.) ₹ 24,190","Cash book (Dr.) ₹ 24,190"],"answer":3,"explanationHtml":""},{"id":12,"topic":"Financial Accounting","questionHtml":"Cheque received from a Debtor for ₹ 22,400, has been recorded as ₹ 24,200 in Cash Book, while the same has been collected and credited by bank as ₹ 22,400. How should it be treated while drafting Bank Reconciliation Statement, if the balance as per Cash Book is the starting point? [ Dec 2024 ]","optionsHtml":["₹ 1,800 is to be added.","₹ 1,800 is to be deducted.","₹ 46,600 is to be added.","₹ 22,400 is to be deducted."],"answer":1,"explanationHtml":""},{"id":13,"topic":"Financial Accounting","questionHtml":"In an overdraft balance as per Cash Book, a cheque of ₹ 3,655 deposited into bank but not recorded in Cash Book is: [ Dec 2024 ]","optionsHtml":["Added by ₹ 3,655.","Added by ₹ 7,310.","Deducted by ₹ 7,310.","Deducted by ₹ 3,655."],"answer":3,"explanationHtml":""},{"id":14,"topic":"Financial Accounting","questionHtml":"Bank balance as per Pass Book (Cr.) ₹ 1,000. Cheque deposited worth ₹ 2,000 but not yet collected. Find the bank balance as per Cash Book: [ June 2025 ]","optionsHtml":["Cash Book (Cr.) ₹ 1,000","Cash Book (Dr.) ₹ 3,000","Cash Book (Dr.) ₹ 1,000","Cash Book (Cr.) ₹ 3,000"],"answer":1,"explanationHtml":""},{"id":15,"topic":"Financial Accounting","questionHtml":"Bank charges entered in the Pass Book but not in the Cash Book will: [ MQP Dec 2025 ]","optionsHtml":["Increase Pass Book balance","Increase Cash Book balance","Decrease Cash Book balance","Decrease Pass Book balance"],"answer":3,"explanationHtml":""},{"id":16,"topic":"Financial Accounting","questionHtml":"Debit side of Bank Pass Book corresponds to: [ MQP June 2025 ]","optionsHtml":["credit side of Balance Sheet","debit side of Trial Balance","credit side of Cash Book","debit side of Cash Book"],"answer":2,"explanationHtml":""},{"id":17,"topic":"Financial Accounting","questionHtml":"From the following details ascertain the adjusted bank balance as per Cash Book – overdraft as per cash book ₹80,000; cheque received entered twice in the Cash Book ₹5,000; credit side of bank column cast short by ₹ 500; bank charges amounting to ₹ 200 entered twice; cheque issued but dishonoured ₹2,000: [ MQP Dec 2025 ]","optionsHtml":["₹85,000","₹83,300","₹80,500","₹85,500"],"answer":1,"explanationHtml":""},{"id":18,"topic":"Financial Accounting","questionHtml":"Bank Reconciliation Statement is prepared by: [ Scanner 2014 ]","optionsHtml":["Bank","Auditor","Supplier","Accountant of the business"],"answer":3,"explanationHtml":""},{"id":19,"topic":"Financial Accounting","questionHtml":"Uncollected cheques are also known as: [ Scanner 2015 ]","optionsHtml":["Unpresented cheques","Outstation cheques / Cheques deposited but not cleared","Bounced cheques","Overdrawn cheques"],"answer":1,"explanationHtml":""},{"id":20,"topic":"Financial Accounting","questionHtml":"Unpresented cheques are those cheques which are: [ Scanner 2015 ]","optionsHtml":["Deposited into bank but not credited","Issued by the firm but not yet presented for payment at the bank","Dishonoured by the bank","Written off in cash book"],"answer":1,"explanationHtml":""},{"id":21,"topic":"Financial Accounting","questionHtml":"A Bank Reconciliation Statement is a statement prepared to reconcile the difference between: [ Scanner 2016 ]","optionsHtml":["Trial Balance and Balance Sheet","Cash Book cash column and Pass Book","Cash Book and Petty Cash Book","Cash Book bank column and Pass Book balance"],"answer":3,"explanationHtml":""},{"id":22,"topic":"Financial Accounting","questionHtml":"Direct payment made by a customer into the bank is recorded in: [ Scanner 2016 ]","optionsHtml":["Pass Book first","Journal Proper first","Cash Book first","Trial Balance"],"answer":0,"explanationHtml":""},{"id":23,"topic":"Financial Accounting","questionHtml":"Interest allowed by bank is: [ Scanner 2017 ]","optionsHtml":["Debited in Cash Book","Debited in Pass Book","Both (a) and (b)","Credited in Pass Book"],"answer":3,"explanationHtml":""},{"id":24,"topic":"Financial Accounting","questionHtml":"Direct debit made by bank for insurance premium on customer's standing instruction results in: [ Scanner 2017 ]","optionsHtml":["Increase in Cash Book balance","No change","Decrease in Pass Book balance","Increase in Pass Book balance"],"answer":2,"explanationHtml":""},{"id":25,"topic":"Financial Accounting","questionHtml":"If starting point is Credit Balance as per Cash Book (Overdraft), cheques issued but not presented should be: [ Scanner 2018 ]","optionsHtml":["Deducted","Added","Ignored","Multiplied"],"answer":0,"explanationHtml":""},{"id":26,"topic":"Financial Accounting","questionHtml":"When overdraft as per Pass Book is the starting point, direct collection by bank is: [ Scanner 2018 ]","optionsHtml":["Credited to Cash Book","Ignored","Deducted","Added"],"answer":3,"explanationHtml":""},{"id":27,"topic":"Financial Accounting","questionHtml":"Discount credited by bank on discounting a bill of exchange but not entered in Cash Book will: [ Scanner 2019 ]","optionsHtml":["Increase Pass Book balance compared to Cash Book","Increase Cash Book balance","Decrease Pass Book balance","Have no effect"],"answer":0,"explanationHtml":""},{"id":28,"topic":"Financial Accounting","questionHtml":"Pass Book is a copy of: [ Scanner 2019 ]","optionsHtml":["Bank column of cash book","Cash column of cash book","Receipts and payments account","Customer's account in the bank's ledger"],"answer":3,"explanationHtml":""},{"id":29,"topic":"Financial Accounting","questionHtml":"A Bank Reconciliation Statement is: [ Scanner 2022 ]","optionsHtml":["A statement prepared on a particular date","A ledger account","A part of Financial Statements","A sub-division of journal"],"answer":0,"explanationHtml":""},{"id":30,"topic":"Financial Accounting","questionHtml":"Cheque dishonoured is debited in: [ Scanner 2022 ]","optionsHtml":["Debtor's Account","Cash Book bank column","Pass Book","Both (a) and (c)"],"answer":3,"explanationHtml":""},{"id":31,"topic":"Financial Accounting","questionHtml":"Closing balance of work in process (WIP) is part of: [ Scanner 2015 ]","optionsHtml":["Assets A/c","Liability A/c","Expenses A/c","Owner’s equity A/c"],"answer":0,"explanationHtml":""},{"id":32,"topic":"Financial Accounting","questionHtml":"Gross profit is the difference between: [ Scanner 2016 ]","optionsHtml":["PAT and Dividends","Net sales and direct costs of production","Net sales and cost of goods sold","Net sales and cost of production"],"answer":2,"explanationHtml":""},{"id":33,"topic":"Financial Accounting","questionHtml":"Which of the following is / are Fixed Assets? [ Scanner 2016 ]","optionsHtml":["Fixed Deposits in a Bank","Closing inventory","Prepaid expenses","Patents"],"answer":3,"explanationHtml":""},{"id":34,"topic":"Financial Accounting","questionHtml":"Research and Development Cost A/c appearing in Balance Sheet is a: [ Scanner 2016 ]","optionsHtml":["Real A/c","Tangible assets","Intangible assets","Personal A/c"],"answer":2,"explanationHtml":""},{"id":35,"topic":"Financial Accounting","questionHtml":"Interest on debt is a / an: [ Scanner 2016 ]","optionsHtml":["Office building rent","Foreman salary","Financial expense","Warehouse charges"],"answer":2,"explanationHtml":""},{"id":36,"topic":"Financial Accounting","questionHtml":"The manufacturing account is prepared: [ Scanner 2017 ]","optionsHtml":["to ascertain the cost of goods manufactured","to ascertain profit or loss on the goods manufactured","to ascertain gross profit","to ascertain the cost of goods sold"],"answer":0,"explanationHtml":""},{"id":37,"topic":"Financial Accounting","questionHtml":"Till the discounted bill is paid by the acceptor, it remains as: [ Scanner 2018 ]","optionsHtml":["an expense","an asset","a current liability","a contingent liability"],"answer":3,"explanationHtml":""},{"id":38,"topic":"Financial Accounting","questionHtml":"Which one of the following is not a financial statement? [ Scanner 2018 ]","optionsHtml":["Trial Balance","Fund Flow statement","Balance Sheet","Profit and Loss account"],"answer":0,"explanationHtml":""},{"id":39,"topic":"Financial Accounting","questionHtml":"Which of the following is not a paper transaction? [ Scanner 2018 ]","optionsHtml":["Bad debts written off","Charge of depreciation","Discount received","Cash stolen from office"],"answer":3,"explanationHtml":""},{"id":40,"topic":"Financial Accounting","questionHtml":"At the time of preparation of financial accounts, balance of Bad Debts Recovered Account will be transferred to: [ Scanner 2019 ]","optionsHtml":["Bad Debts A/c","Profit &amp; Loss Appropriation A/c","Debtor’s Personal A/c","Profit &amp; Loss A/c"],"answer":3,"explanationHtml":""},{"id":41,"topic":"Financial Accounting","questionHtml":"Trade Mark is a: [ June 2024 ]","optionsHtml":["Fixed Tangible Asset","Fictitious Asset","Fixed Intangible Asset","Current Asset"],"answer":2,"explanationHtml":""},{"id":42,"topic":"Financial Accounting","questionHtml":"Madhu's Trial Balance as at March 31, 2024 contains the following information: 12% Bank loan (since July 1, 2022) ₹ 2,00,000; Interest paid ₹ 20,000. What will be total amount of Interest debited to Profit &amp; Loss A/c for the year 2023-24? [ June 2024 ]","optionsHtml":["₹ 24,000","₹ 20,000","₹ 2,20,000","₹ 4,000"],"answer":0,"explanationHtml":""},{"id":43,"topic":"Financial Accounting","questionHtml":"Work-in-progress gets reflected in which of the following component of financial statement of a manufacturing-cum-trading organisation? [ Dec 2024 ]","optionsHtml":["Manufacturing A/c","Profit &amp; Loss A/c","Trading A/c","Both (a) and (b)"],"answer":0,"explanationHtml":""},{"id":44,"topic":"Financial Accounting","questionHtml":"In Arjun's garment business for the year 2023-24: Value of stock-in-trade on 01.04.2023 and 31.03.2024 were ₹ 2,50,000 and ₹ 2,00,000 respectively; Purchases during the year was ₹ 9,50,000; Rate of Gross Profit is 30% on Cost of Goods Sold. What is the Sales for the year 2023-24? [ Dec 2024 ]","optionsHtml":["None of the above","₹ 12,70,000","₹ 13,00,000","₹ 13,60,000"],"answer":2,"explanationHtml":""},{"id":45,"topic":"Financial Accounting","questionHtml":"The revenues and expenses of a company are displayed in which statement? [ MQP June 2024 ]","optionsHtml":["Periodicity","Income Statement","Balance Sheet","Cash Flow Statement"],"answer":1,"explanationHtml":""},{"id":46,"topic":"Financial Accounting","questionHtml":"The purpose of preparing final accounts is to ascertain: [ MQP June 2024 ]","optionsHtml":["Profit &amp; Loss A/c","The value of assets","Capital","Profit or loss and financial position"],"answer":3,"explanationHtml":""},{"id":47,"topic":"Financial Accounting","questionHtml":"A manager is entitled to a commission of 5% on the profit before the deduction of this commission. What will be the commission amount if the profit is ₹ 8,400: [ MQP June 2024 ]","optionsHtml":["None of these","₹ 400","₹ 420","₹ 442.11"],"answer":2,"explanationHtml":""},{"id":48,"topic":"Financial Accounting","questionHtml":"A company wishes to earn a 20% profit margin on selling price. Which of the following is the profit mark upon cost, which will achieve the required profit margin? [ MQP June 2024 ]","optionsHtml":["25%","33%","20%","None of these"],"answer":0,"explanationHtml":""},{"id":49,"topic":"Financial Accounting","questionHtml":"At the time of preparation of financial accounts, bad debts recovered account will be transferred to: [ MQP June 2024 ]","optionsHtml":["Debtor’s Personal A/c","Bad Debts A/c","Profit &amp; Loss Appropriation A/c","Profit &amp; Loss A/c"],"answer":3,"explanationHtml":""},{"id":50,"topic":"Financial Accounting","questionHtml":"Average stock = ₹12,000, closing stock is ₹ 5,000 more than Opening Stock. The value of Closing Stock will be: [ MQP June 2025 ]","optionsHtml":["₹ 12,500","₹ 15,000","₹ 13,500","₹ 14,500"],"answer":3,"explanationHtml":""},{"id":51,"topic":"Financial Accounting","questionHtml":"Gross Profit + Direct Expenses + Purchases + Opening Stock – Closing Stock = [ MQP June 2025 ]","optionsHtml":["None of the above","Sales","Net Profit","Cost of Goods Sold"],"answer":1,"explanationHtml":""},{"id":52,"topic":"Financial Accounting","questionHtml":"In sole trade, income tax is recorded as: [ MQP June 2025 ]","optionsHtml":["Revenue Expense","Revenue Income","Drawings","Capital Expense"],"answer":2,"explanationHtml":""},{"id":53,"topic":"Financial Accounting","questionHtml":"Consider the following data and identify the amount which will be deducted from sundry debtors in Balance sheet. Bad debts (from trial balance): ₹ 1,600; Provision for doubtful debts (old): ₹ 2,000; Current year's provision (new): ₹ 800: [ MQP Dec 2025 ]","optionsHtml":["₹ 400","₹ 2,000","₹ 2,400","₹ 800"],"answer":3,"explanationHtml":""},{"id":54,"topic":"Financial Accounting","questionHtml":"Depreciation on furniture given only in adjustments is: [ MQP Dec 2025 ]","optionsHtml":["Ignored","Debited to P&amp;L A/c and deducted from asset in Balance Sheet","Shown only in P&amp;L A/c","Shown only in Balance Sheet"],"answer":1,"explanationHtml":""},{"id":55,"topic":"Financial Accounting","questionHtml":"Based on which of the following concepts, is share capital account shown on the liabilities side of a balance sheet? [ MQP Dec 2025 ]","optionsHtml":["business entity concept","going concern concept","matching concept","money measurement concept"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Financial Accounting","questionHtml":"Which financial statement represents the accounting equation: Assets = Liabilities + Owner's equity? [ MQP Dec 2025 ]","optionsHtml":["Income Statement","Statement of Cash flows","None","Balance Sheet"],"answer":3,"explanationHtml":""},{"id":57,"topic":"Financial Accounting","questionHtml":"Provision for discount allowed on outstanding debtors balances should be calculated, at an appropriate rate, on: [ Paper2_Syl22_Dec24_Set1.pdf ]","optionsHtml":["doubtful debtors","total debtors after providing provision for bad debts","bad debtors","total debtors"],"answer":1,"explanationHtml":""},{"id":58,"topic":"Financial Accounting","questionHtml":"Jaggu purchased goods of ₹ 80,000 for cash at 10% trade discount and 5% cash discount. Purchase account is to be debited by: [ June 2024 ]","optionsHtml":["₹ 76,000","₹ 80,000","₹ 72,000","₹ 68,000"],"answer":2,"explanationHtml":""},{"id":59,"topic":"Financial Accounting","questionHtml":"Software A/c is a: [ June 2024 ]","optionsHtml":["Personal Account","Tangible Real Account","Nominal Account","Intangible Real Account"],"answer":3,"explanationHtml":""},{"id":60,"topic":"Financial Accounting","questionHtml":"The manager is entitled to a commission of 2% on profits after deducting this commission. If the profits before charging such commission as well as interest on capital of ₹ 6,000 are ₹ 1,08,000, then manager's commission will be: [ June 2024 ]","optionsHtml":["₹ 2,000","₹ 2,160","₹ 2,040","₹ 2,280"],"answer":0,"explanationHtml":""},{"id":61,"topic":"Financial Accounting","questionHtml":"Recovery of bad debts: [ June 2024 ]","optionsHtml":["increases gross profit","decreases gross profit","decreases net profit","increases net profit"],"answer":3,"explanationHtml":""},{"id":62,"topic":"Financial Accounting","questionHtml":"Expenses paid but not accrued means: [ Scanner 2018 ]","optionsHtml":["Prepaid expenses","Capital expenses","Outstanding expenses","Cash"],"answer":0,"explanationHtml":""},{"id":63,"topic":"Financial Accounting","questionHtml":"Expenses due but not yet paid are known as: [ MQP June 2025 ]","optionsHtml":["Outstanding Expenses","Real Expenses","Paid Expenses","None of the above"],"answer":0,"explanationHtml":""},{"id":64,"topic":"Financial Accounting","questionHtml":"A profit and loss appropriation account is used to: [ Paper2_Syl22_Dec24_Set1.pdf ]","optionsHtml":["To compare the profit and loss of the company","To divide the profit and loss between the owners of the company","To show an ideal profit and loss situation of the company","None of the above"],"answer":1,"explanationHtml":""},{"id":65,"topic":"Financial Accounting","questionHtml":"Depreciation appearing in the Trial Balance should be: [ Paper2_Syl22_Dec24_Set1.pdf ]","optionsHtml":["Debited to P &amp; L A/c","Credited to Trading A/c","Deducted from Asset in Balance Sheet","Shown as liability in balance sheet"],"answer":0,"explanationHtml":""},{"id":66,"topic":"Financial Accounting","questionHtml":"Organise the order of the process of final accounting: [ Paper2_Syl22_Dec24_Set1.pdf ]","optionsHtml":["Final accounts, journal, ledger","Journal, ledger, final accounts","Ledger, journal, final accounts","They do not have an order"],"answer":1,"explanationHtml":""},{"id":67,"topic":"Financial Accounting","questionHtml":"Goods returned by customer passed through the books as credit. In the rectification entry, customer account will be: [ Scanner 2017 ]","optionsHtml":["Ignored","Debited","Credited","Subtracted"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Financial Accounting","questionHtml":"If goods worth ₹ 1,750 returned to supplier is wrongly entered in sales returns book as ₹ 1,570, then: [ Scanner 2017 ]","optionsHtml":["Gross Profit will decrease by ₹ 3,320","Net Profit will decrease by ₹ 3,140","Gross Profit will increase by ₹ 3,320","Gross Profit will decrease by ₹ 3,500"],"answer":0,"explanationHtml":""},{"id":69,"topic":"Financial Accounting","questionHtml":"Carriage inward is shown in: [ Scanner 2015 ]","optionsHtml":["Trading Account","Manufacturing Account","Balance Sheet","Profit and Loss Account"],"answer":0,"explanationHtml":""},{"id":70,"topic":"Financial Accounting","questionHtml":"Carriage outward is shown in: [ Scanner 2015 ]","optionsHtml":["Trading Account","Manufacturing Account","Balance Sheet","Profit and Loss Account"],"answer":3,"explanationHtml":""},{"id":71,"topic":"Financial Accounting","questionHtml":"Outstanding wages given in the Trial Balance are shown in: [ Scanner 2016 ]","optionsHtml":["Trading Account only","Both Trading A/c and Balance Sheet","Balance Sheet only","P&amp;L Account"],"answer":2,"explanationHtml":""},{"id":72,"topic":"Financial Accounting","questionHtml":"Prepaid insurance given in the Trial Balance is shown in: [ Scanner 2016 ]","optionsHtml":["P&amp;L Account only","Trading Account","Both P&amp;L A/c and Balance Sheet","Balance Sheet only"],"answer":3,"explanationHtml":""},{"id":73,"topic":"Financial Accounting","questionHtml":"Accrued income appears in the Balance Sheet under: [ Scanner 2017 ]","optionsHtml":["Fixed Assets","Capital","Current Liabilities","Current Assets"],"answer":3,"explanationHtml":""},{"id":74,"topic":"Financial Accounting","questionHtml":"Unearned income (income received in advance) is shown in the Balance Sheet as a: [ Scanner 2017 ]","optionsHtml":["Current Asset","Capital","Current Liability","Fixed Asset"],"answer":2,"explanationHtml":""},{"id":75,"topic":"Financial Accounting","questionHtml":"Bad debts given in adjustments are: [ Scanner 2018 ]","optionsHtml":["Debited to P&amp;L A/c and deducted from Sundry Debtors in Balance Sheet","Shown only in Balance Sheet","Debited to Trading A/c","Deducted from Capital"],"answer":0,"explanationHtml":""},{"id":76,"topic":"Financial Accounting","questionHtml":"Provision for Bad and Doubtful Debts is created by debiting: [ Scanner 2018 ]","optionsHtml":["Profit and Loss Account","Capital Account","Debtors Account","Trading Account"],"answer":0,"explanationHtml":""},{"id":77,"topic":"Financial Accounting","questionHtml":"Closing stock is valued at: [ Scanner 2015 ]","optionsHtml":["Cost price only","Cost price or Net Realisable Value, whichever is lower","Market price only","Cost price or Net Realisable Value, whichever is higher"],"answer":1,"explanationHtml":""},{"id":78,"topic":"Financial Accounting","questionHtml":"If Closing Stock appears in the Trial Balance, it is shown in: [ Scanner 2016 ]","optionsHtml":["Trading Account only","Both Trading A/c and Balance Sheet","Balance Sheet only","Profit &amp; Loss A/c"],"answer":2,"explanationHtml":""},{"id":79,"topic":"Financial Accounting","questionHtml":"Drawings made by the proprietor for personal use are deducted from: [ Scanner 2015 ]","optionsHtml":["Capital in the Balance Sheet","Cash in hand","Gross Profit in Trading A/c","Net Profit in P&amp;L A/c"],"answer":0,"explanationHtml":""},{"id":80,"topic":"Financial Accounting","questionHtml":"Goods taken by the proprietor for personal use are debited to: [ Scanner 2016 ]","optionsHtml":["Purchases Account","Drawings Account","Trading Account","Sales Account"],"answer":1,"explanationHtml":""},{"id":81,"topic":"Financial Accounting","questionHtml":"Goods distributed as free samples are credited to: [ Scanner 2017 ]","optionsHtml":["Purchases Account","Trading Account","Sales Account","Advertisement Account"],"answer":0,"explanationHtml":""},{"id":82,"topic":"Financial Accounting","questionHtml":"Capital expenditure is recorded in: [ Scanner 2015 ]","optionsHtml":["Balance Sheet","Trading Account","Manufacturing Account","Profit and Loss Account"],"answer":0,"explanationHtml":""},{"id":83,"topic":"Financial Accounting","questionHtml":"Revenue expenditure is recorded in: [ Scanner 2015 ]","optionsHtml":["Capital Account","Trial Balance","Balance Sheet","Trading or Profit &amp; Loss Account"],"answer":3,"explanationHtml":""},{"id":84,"topic":"Financial Accounting","questionHtml":"Heavy advertising expenditure spent on introducing a new product is: [ Scanner 2016 ]","optionsHtml":["Revenue Expenditure","Contingent Liability","Capital Expenditure","Deferred Revenue Expenditure"],"answer":3,"explanationHtml":""},{"id":85,"topic":"Financial Accounting","questionHtml":"Custom duty paid on import of machinery is a: [ Scanner 2016 ]","optionsHtml":["Deferred Revenue Expenditure","Capital Expenditure","Revenue Expenditure","Operating Expense"],"answer":1,"explanationHtml":""},{"id":86,"topic":"Financial Accounting","questionHtml":"Repairs to machinery incurred before putting it to use for the first time is a: [ Scanner 2017 ]","optionsHtml":["Capital Expenditure","Financial Expense","Deferred Revenue Expenditure","Revenue Expenditure"],"answer":0,"explanationHtml":""},{"id":87,"topic":"Financial Accounting","questionHtml":"Annual maintenance charges for computer machinery is a: [ Scanner 2017 ]","optionsHtml":["Fictitious Asset","Capital Expenditure","Revenue Expenditure","Deferred Revenue Expenditure"],"answer":2,"explanationHtml":""},{"id":88,"topic":"Financial Accounting","questionHtml":"Preliminary expenses are classified in the Balance Sheet as: [ Scanner 2018 ]","optionsHtml":["Fixed Assets","Current Liabilities","Other Non-Current Assets / Fictitious Assets","Current Assets"],"answer":2,"explanationHtml":""},{"id":89,"topic":"Financial Accounting","questionHtml":"Fictitious assets include: [ Scanner 2018 ]","optionsHtml":["Machinery and Equipment","Stock and Debtors","Patents and Trademarks","Discount on issue of shares and preliminary expenses"],"answer":3,"explanationHtml":""},{"id":90,"topic":"Financial Accounting","questionHtml":"Patent account is an example of: [ Scanner 2019 ]","optionsHtml":["Intangible Real Account","Personal Account","Nominal Account","Tangible Real Account"],"answer":0,"explanationHtml":""},{"id":91,"topic":"Financial Accounting","questionHtml":"Goodwill is a / an: [ Scanner 2019 ]","optionsHtml":["Fictitious Asset","Liquid Asset","Intangible Asset","Current Asset"],"answer":2,"explanationHtml":""},{"id":92,"topic":"Financial Accounting","questionHtml":"Cost of goods sold is equal to: [ Scanner 2015 ]","optionsHtml":["Opening Stock + Net Purchases + Direct Expenses – Closing Stock","Gross Profit + Net Purchases","Purchases – Closing Stock","Opening Stock + Net Sales – Closing Stock"],"answer":0,"explanationHtml":""},{"id":93,"topic":"Financial Accounting","questionHtml":"Operating profit is equal to: [ Scanner 2016 ]","optionsHtml":["Both (a) and (c)","Gross Profit – Total Expenses","Sales – Operating Costs","Net Profit + Non-Operating Expenses – Non-Operating Incomes"],"answer":0,"explanationHtml":""},{"id":94,"topic":"Financial Accounting","questionHtml":"Which of the following is a non-operating expense? [ Scanner 2017 ]","optionsHtml":["Salaries paid to staff","Loss on sale of fixed assets","Printing and stationery","Office rent"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Financial Accounting","questionHtml":"Which of the following is a non-operating income? [ Scanner 2017 ]","optionsHtml":["Sales revenue","Gain on sale of investment","Commission received","Discount received from suppliers"],"answer":1,"explanationHtml":""},{"id":96,"topic":"Financial Accounting","questionHtml":"Discount on issue of debentures is shown in the Balance Sheet as: [ Scanner 2018 ]","optionsHtml":["Unamortised Expenditure / Asset side","Deducted from Capital","Deducted from Debentures","Liability side"],"answer":0,"explanationHtml":""},{"id":97,"topic":"Financial Accounting","questionHtml":"Income Tax paid by a partnership firm is: [ Scanner 2018 ]","optionsHtml":["Credited to Trading A/c","Shown as an asset","Debited to Partner's Capital / Drawings A/c","Debited to Profit &amp; Loss Account"],"answer":2,"explanationHtml":""},{"id":98,"topic":"Financial Accounting","questionHtml":"Marshalling of Balance Sheet refers to: [ Scanner 2019 ]","optionsHtml":["Calculation of net worth","Arrangement of assets and liabilities in a proper order","Totaling of Balance Sheet","Rectification of errors in Balance Sheet"],"answer":1,"explanationHtml":""},{"id":99,"topic":"Financial Accounting","questionHtml":"Under the order of liquidity, assets are arranged in the order of: [ Scanner 2019 ]","optionsHtml":["Their convertibility into cash","Their permanence","Alphabetical order","Their cost of purchase"],"answer":0,"explanationHtml":""},{"id":100,"topic":"Financial Accounting","questionHtml":"Under the order of permanence, the first asset shown in the Balance Sheet is: [ Scanner 2019 ]","optionsHtml":["Land and Building / Goodwill","Sundry Debtors","Stock in trade","Cash in hand"],"answer":0,"explanationHtml":""},{"id":101,"topic":"Financial Accounting","questionHtml":"Bank Overdraft is shown under the head: [ Scanner 2022 ]","optionsHtml":["Non-Current Liabilities","Current Liabilities","Provisions","Capital"],"answer":1,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

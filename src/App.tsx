@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AuthModal } from './components/AuthModal';
-import { CommunitySection } from './components/CommunitySection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { LiveUsageStrip } from './components/LiveUsageStrip';
 import { MaterialViewerModal } from './components/MaterialViewerModal';
 import { NotesSection } from './components/NotesSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { SubjectDirectory } from './components/SubjectDirectory';
 import { SubjectWorkspace } from './components/SubjectWorkspace';
 import {
@@ -14,7 +14,9 @@ import {
   SYLLABUS_SUBJECTS,
   type StudyLevel,
 } from './data/syllabus';
-import { useCommunityHub } from './hooks/useCommunityHub';
+import { useReviews } from './hooks/useReviews';
+import { useSiteStats } from './hooks/useSiteStats';
+import { useThemePreference } from './hooks/useThemePreference';
 import { parseMaterialsPayload, type MaterialItem } from './utils/materials';
 
 export default function App() {
@@ -24,20 +26,15 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(null);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
 
-  const community = useCommunityHub(activeLevel);
-
-  const openAuthModal = useCallback(() => {
-    community.clearAuthError();
-    setAuthModalOpen(true);
-  }, [community]);
-
-  useEffect(() => {
-    if (community.user) {
-      setAuthModalOpen(false);
-    }
-  }, [community.user]);
+  const { reviews, stats, loading: reviewsLoading, submitReview } = useReviews();
+  const {
+    stats: siteStats,
+    loading: siteStatsLoading,
+    trackQuizOpen,
+    trackQuizClose,
+  } = useSiteStats(selectedItem?.type === 'html');
+  const { theme, toggleTheme } = useThemePreference();
 
   const loadAllSubjects = useCallback(async () => {
     setLoading(true);
@@ -79,6 +76,23 @@ export default function App() {
     });
   }, []);
 
+  const handleOpenItem = useCallback(
+    (item: MaterialItem) => {
+      if (item.type === 'html') {
+        trackQuizOpen();
+      }
+      setSelectedItem(item);
+    },
+    [trackQuizOpen],
+  );
+
+  const handleCloseModal = useCallback(() => {
+    if (selectedItem?.type === 'html') {
+      trackQuizClose();
+    }
+    setSelectedItem(null);
+  }, [selectedItem, trackQuizClose]);
+
   const selectedSubject = useMemo(
     () => getSubjectById(selectedSubjectId) ?? SYLLABUS_SUBJECTS[0],
     [selectedSubjectId],
@@ -103,14 +117,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--ledger-bg)] text-[var(--ledger-ink)]">
-      <Header
-        user={community.user}
-        authBusy={community.authBusy}
-        authError={authModalOpen ? null : community.authError}
-        onDismissAuthError={community.clearAuthError}
-        onSelectLevel={handleSelectLevel}
-        onSignIn={openAuthModal}
-      />
+      <Header onSelectLevel={handleSelectLevel} />
 
       {/* Ledger Sheet Container with Continuous Left Red Margin Line */}
       <div className="flex-1 w-full max-w-6xl mx-auto relative px-4 sm:px-6">
@@ -125,6 +132,8 @@ export default function App() {
             totalPdfs={totalPdfs}
             onSelectLevel={handleSelectLevel}
           />
+
+          <LiveUsageStrip stats={siteStats} loading={siteStatsLoading} />
 
           <SubjectDirectory
             activeLevel={activeLevel}
@@ -142,38 +151,18 @@ export default function App() {
             subjectMaterials={activeSubjectMaterials}
             loading={loading}
             error={error}
+            theme={theme}
+            onToggleTheme={toggleTheme}
             onRetry={loadAllSubjects}
-            onOpenItem={setSelectedItem}
+            onOpenItem={handleOpenItem}
           />
 
-          <CommunitySection
-            user={community.user}
-            authReady={community.authReady}
-            authBusy={community.authBusy}
-            authError={community.authError}
-            isAdmin={community.isAdmin}
-            adminStatus={community.adminStatus}
-            adminBusy={community.adminBusy}
-            adminError={community.adminError}
-            dataLoading={community.dataLoading}
+          <ReviewsSection
             activeLevel={activeLevel}
-            overview={community.overview}
-            leaderboard={community.leaderboard}
-            attempts={community.attempts}
-            feedbackList={community.feedbackList}
-            adminUsers={community.adminUsers}
-            myProfile={community.myProfile}
-            myLeaderboardEntry={community.myLeaderboardEntry}
-            myAttempts={community.myAttempts}
-            onSignIn={openAuthModal}
-            onSignOut={community.signOutUser}
-            onUpdateStudentLevel={community.updateStudentLevel}
-            onSubmitFeedback={community.submitFeedback}
-            onDeleteFeedback={community.deleteFeedback}
-            onClaimOwnerPasscode={community.claimOwnerPasscode}
-            onUnlockOwnerView={community.unlockOwnerView}
-            onLockOwnerView={community.lockOwnerView}
-            onClearAdminError={community.clearAdminError}
+            reviews={reviews}
+            stats={stats}
+            loading={reviewsLoading}
+            onSubmitReview={submitReview}
           />
 
           <Footer onSelectLevel={handleSelectLevel} />
@@ -182,23 +171,7 @@ export default function App() {
 
       <MaterialViewerModal
         item={selectedItem}
-        user={community.user}
-        authBusy={community.authBusy}
-        authError={community.authError}
-        onSignIn={openAuthModal}
-        onSaveAttempt={community.recordQuizAttempt}
-        onClose={() => setSelectedItem(null)}
-      />
-
-      <AuthModal
-        open={authModalOpen}
-        defaultLevel={activeLevel}
-        authBusy={community.authBusy}
-        authError={community.authError}
-        onDismissError={community.clearAuthError}
-        onSignUp={community.signUpWithCredentials}
-        onSignIn={community.signInWithCredentials}
-        onClose={() => setAuthModalOpen(false)}
+        onClose={handleCloseModal}
       />
     </div>
   );

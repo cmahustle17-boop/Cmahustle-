@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2: Fundamentals of Financial and Cost Accounting — Depreciation Accounting &amp; Bills of Exchange (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Depreciation Accounting & Bills of Exchange (100 MCQs)","paperLabel":"Paper 2: Fundamentals of Financial and Cost Accounting","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":70,"questions":[{"id":1,"topic":"Financial Accounting","questionHtml":"A machine was purchased on 1-4-2010 for ₹ 14,400 and installation charges amounted to ₹ 1,600. Expected lifetime is 8000 hours. During the year 2010-11, the machine worked for 2500 hours. The depreciation for the year will be: [ Scanner 2015 ]","optionsHtml":["₹ 3,200","₹ 5,000","₹ 6,250","₹ 4,500"],"answer":1,"explanationHtml":""},{"id":2,"topic":"Financial Accounting","questionHtml":"Schedule II of the Companies Act, 2013 specifies ______ as useful life for depreciation on ship fishing vessels. [ Scanner 2015 ]","optionsHtml":["20 Years","25 Years","15 Years","10 Years"],"answer":3,"explanationHtml":""},{"id":3,"topic":"Financial Accounting","questionHtml":"Which of these is an example of accelerated method of depreciation? [ Scanner 2015 ]","optionsHtml":["Straight line method","Written down value method","Sinking fund method","Annuity method"],"answer":1,"explanationHtml":""},{"id":4,"topic":"Financial Accounting","questionHtml":"Under which method of depreciation annual depreciation fluctuates with the volume of production? [ Scanner 2015 ]","optionsHtml":["Sum of Year's Method","None of the above","Production Method","Written Down Value Method"],"answer":2,"explanationHtml":""},{"id":5,"topic":"Financial Accounting","questionHtml":"Profit and Loss on Depreciation Investment Fund A/c is transferred to: [ Scanner 2015 ]","optionsHtml":["Trading A/c","Capital Reserve A/c","General Reserve A/c","Profit and Loss A/c"],"answer":3,"explanationHtml":""},{"id":6,"topic":"Financial Accounting","questionHtml":"The portion of the acquisition cost of the asset, yet to be allocated is known as: [ Scanner 2015 ]","optionsHtml":["Realizable value","Accommodated Value","Written down value","Salvage value"],"answer":2,"explanationHtml":""},{"id":7,"topic":"Financial Accounting","questionHtml":"Original cost = ₹ 1,26,000, Salvage value = ₹ 6,000. Depreciation for 2nd year by units of production method (total estimated units = 5,00,000, 2nd year production = 50,000 units): [ Scanner 2015 ]","optionsHtml":["₹ 12,000","₹ 11,250","₹ 10,000","₹ 12,600"],"answer":0,"explanationHtml":""},{"id":8,"topic":"Financial Accounting","questionHtml":"A second hand car is purchased for ₹ 2,00,000 and sold at ₹ 1,40,000 after two years. If depreciation is charged @ 10% on WDV method find the profit or loss on sale of the second hand car? [ Scanner 2016 ]","optionsHtml":["Profit of ₹ 11,000","Loss of ₹ 11,000","Loss of ₹ 22,000","Loss of ₹ 20,000"],"answer":2,"explanationHtml":""},{"id":9,"topic":"Financial Accounting","questionHtml":"How does depreciation effect basic accounting equation? [ Scanner 2016 ]","optionsHtml":["Leads to decreases in assets and shareholders equity","Leads to increase in liability and decrease in assets","Leads to decrease in asset only","Leads to decrease in shareholder equity"],"answer":0,"explanationHtml":""},{"id":10,"topic":"Financial Accounting","questionHtml":"Total depreciation of an asset cannot exceed its: [ Scanner 2016 ]","optionsHtml":["Depreciable value","Scrap value","Market value","Residual value"],"answer":0,"explanationHtml":""},{"id":11,"topic":"Financial Accounting","questionHtml":"Which of the following is an external cause of depreciation? [ Scanner 2016 ]","optionsHtml":["Wear and tear","Misuse","Routine repair and maintenance","Obsolescence"],"answer":3,"explanationHtml":""},{"id":12,"topic":"Financial Accounting","questionHtml":"Which of the following methods of depreciation results in fixed per unit cost of depreciation? [ Scanner 2016 ]","optionsHtml":["Straight line","Sinking fund","Production unit","Reducing balance"],"answer":2,"explanationHtml":""},{"id":13,"topic":"Financial Accounting","questionHtml":"Purchase price of Machine ₹ 8,90,000, Freight and Cartage ₹ 7,000, Installation charges ₹ 30,000, Insurance charges ₹ 20,000, Residual value is ₹ 40,000, estimated useful life 5 years. The amount of annual depreciation under straight line method will be: [ Scanner 2017 ]","optionsHtml":["₹ 1,77,900","₹ 1,81,400","₹ 1,97,400","₹ 1,77,400"],"answer":1,"explanationHtml":""},{"id":14,"topic":"Financial Accounting","questionHtml":"The value of an asset after deducting depreciation from the historical cost is known as: [ Scanner 2017 ]","optionsHtml":["Net realizable value","Fair value","Market value","Book value"],"answer":3,"explanationHtml":""},{"id":15,"topic":"Financial Accounting","questionHtml":"Reduction in value of asset due to its continuous use is treated as: [ Scanner 2017 ]","optionsHtml":["Loss","Depreciation","Profit","Appreciation"],"answer":1,"explanationHtml":""},{"id":16,"topic":"Financial Accounting","questionHtml":"Which one of the following is an external cause for depreciation? [ Scanner 2018 ]","optionsHtml":["Time element","Abnormal occurrence","Over use","Obsolescence"],"answer":3,"explanationHtml":""},{"id":17,"topic":"Financial Accounting","questionHtml":"Original cost of a machine is ₹ 1,50,000, residual value ₹ 10,000. If depreciation is charged @ 10% per annum under WDV method, then depreciation for 3rd year will be: [ Scanner 2018 ]","optionsHtml":["₹ 12,240","₹ 14,000","₹ 12,150","₹ 11,340"],"answer":2,"explanationHtml":""},{"id":18,"topic":"Financial Accounting","questionHtml":"On which of the following asset, depreciation is charged on 'Depletion method'? [ Scanner 2018 ]","optionsHtml":["Wasting asset like mine and quarries","Goodwill","Land and Building","Plant and Machinery"],"answer":0,"explanationHtml":""},{"id":19,"topic":"Financial Accounting","questionHtml":"The amount of yearly depreciation under written down value method: [ Scanner 2018 ]","optionsHtml":["Remains same over the years","Fluctuates","Decreases year by year","Increases year by year"],"answer":2,"explanationHtml":""},{"id":20,"topic":"Financial Accounting","questionHtml":"In case the depreciable asset is revalued, the provision for depreciation is based on: [ Scanner 2019 ]","optionsHtml":["Historical Cost of the Asset","The revalued amount over the estimate of the remaining useful life of such asset","Market Value of the Asset","Depreciated Value of the Asset"],"answer":1,"explanationHtml":""},{"id":21,"topic":"Financial Accounting","questionHtml":"The Depreciation Account is closed at the end of the year by transfer to the: [ Scanner 2019 ]","optionsHtml":["General Reserve A/c","Provision for Depreciation A/c","Profit and Loss A/c","Fixed Asset A/c"],"answer":2,"explanationHtml":""},{"id":22,"topic":"Financial Accounting","questionHtml":"The original cost of the machine is ₹ 19,00,000; machine installation charges are ₹ 1,00,000; working life of the machine is 5 years and residual value is ₹ 40,000. If the depreciation is charged on Straight Line basis then 4th year's depreciation will be: [ Scanner 2019 ]","optionsHtml":["₹ 3,92,000","₹ 3,52,000","₹ 4,00,000","₹ 3,72,000"],"answer":0,"explanationHtml":""},{"id":23,"topic":"Financial Accounting","questionHtml":"Depreciation is not provided for which of the following asset? [ Scanner 2022 ]","optionsHtml":["Goodwill","Land","Inventory of goods","Both (b) &amp; (c)"],"answer":3,"explanationHtml":""},{"id":24,"topic":"Financial Accounting","questionHtml":"Accumulated depreciation is an example of: [ Scanner 2022 ]","optionsHtml":["An unrecorded revenue","A liability","An income","An expense"],"answer":1,"explanationHtml":""},{"id":25,"topic":"Financial Accounting","questionHtml":"A machine is purchased on 1st July, 2022 for ₹ 14,00,000. Expenses incurred on its carriage and installation ₹ 6,00,000. Calculate the amount of depreciation @ 20% per annum according to Straight Line Method for the first year ending on 31st March, 2023. [ Scanner 2023 ]","optionsHtml":["₹ 2,00,000","₹ 3,00,000","₹ 4,00,000","₹ 1,00,000"],"answer":1,"explanationHtml":""},{"id":26,"topic":"Financial Accounting","questionHtml":"The book value of asset was ₹ 1,45,800, after charging three years depreciation @ 10% per annum on Written Down Value basis. What was the original cost of the machine? [ Scanner 2023 ]","optionsHtml":["₹ 2,20,000","₹ 1,80,000","₹ 2,00,000","₹ 1,60,000"],"answer":2,"explanationHtml":""},{"id":27,"topic":"Financial Accounting","questionHtml":"Purchase price of machine ₹ 8,90,000, freight and cartage ₹ 7,000, installation charges ₹ 30,000, insurance charges ₹ 20,000, estimated useful life 5 years with no residual value. Calculate the amount of second year depreciation under straight line method. [ Scanner 2023 ]","optionsHtml":["₹ 1,77,900","₹ 1,79,400","₹ 1,85,400","₹ 1,69,400"],"answer":2,"explanationHtml":""},{"id":28,"topic":"Financial Accounting","questionHtml":"Under which method, depreciation is calculated on 'Original Cost' of fixed asset? [ Scanner 2024 ]","optionsHtml":["Fixed installment method","Production units method","Depletion method","Reducing balance method"],"answer":0,"explanationHtml":""},{"id":29,"topic":"Financial Accounting","questionHtml":"Obsolescence means decline in value due to: [ Scanner 2024 ]","optionsHtml":["change in taste, fashion, etc.","efflux of time.","fall in market price.","physical wear and tear."],"answer":0,"explanationHtml":""},{"id":30,"topic":"Financial Accounting","questionHtml":"The balance of Depreciation on Plant Account appearing in Trial Balance will be: [ Scanner 2024 ]","optionsHtml":["debited to Profit &amp; Loss A/c only","debited to Trading A/c &amp; also deducted from Plant A/c in Balance Sheet","debited to Trading A/c only","debited to Profit &amp; Loss A/c &amp; also deducted from Plant A/c in Balance Sheet"],"answer":0,"explanationHtml":""},{"id":31,"topic":"Financial Accounting","questionHtml":"____________ occurs only in case of wasting assets. [ Scanner 2025 ]","optionsHtml":["Obsolescence","Depreciation","Amortization","Depletion"],"answer":3,"explanationHtml":""},{"id":32,"topic":"Financial Accounting","questionHtml":"Which of the following is not an internal factor causing depreciation? [ Scanner 2025 ]","optionsHtml":["Exhaustion of asset","Expiry of legal life of asset","Wear and tear of asset","Physical deterioration of asset"],"answer":1,"explanationHtml":""},{"id":33,"topic":"Financial Accounting","questionHtml":"Residual value of an asset is ascertained to know: [ Scanner 2018 ]","optionsHtml":["Book value","Sale value","Total depreciation","Market value"],"answer":2,"explanationHtml":""},{"id":34,"topic":"Financial Accounting","questionHtml":"Depreciation refers to the process of: [ Paper2_Syl22_Dec24_Set1 ]","optionsHtml":["Allocation of cost of the assets over the period of its life","Generating cash flow","Asset valuation","Creating reserves"],"answer":0,"explanationHtml":""},{"id":35,"topic":"Financial Accounting","questionHtml":"A machine is purchased for ₹ 90,000 with ₹ 10,000 installation expenses. Residual value is ₹ 20,000 and life is 8 years. What is the rate of depreciation under SLM? [ MQP Dec 2025 ]","optionsHtml":["12.5%","15%","10%","8%"],"answer":2,"explanationHtml":""},{"id":36,"topic":"Financial Accounting","questionHtml":"Obsolescence is a type of: [ MQP Dec 2025 ]","optionsHtml":["Operating expense","Predictable depreciation","Sudden and unpredictable loss in asset value","Planned maintenance"],"answer":2,"explanationHtml":""},{"id":37,"topic":"Financial Accounting","questionHtml":"Depreciation on furniture given only in adjustments is: [ MQP Dec 2025 ]","optionsHtml":["Debited to P&amp;L A/c and deducted from asset in Balance Sheet","Shown only in P&amp;L A/c","Shown only in Balance Sheet","Ignored"],"answer":0,"explanationHtml":""},{"id":38,"topic":"Financial Accounting","questionHtml":"Depreciation appearing in the Trial Balance should be: [ MQP June 2024 ]","optionsHtml":["both (a) and (c) above","reduced from related asset in balance sheet","Debited to P &amp; L A/c","Shown as liability in balance sheet"],"answer":2,"explanationHtml":""},{"id":39,"topic":"Financial Accounting","questionHtml":"A machine is purchased for ₹ 1,20,000 with ₹ 20,000 installation expenses. Residual value is ₹ 30,000 and life is 10 years. What is the rate of depreciation under the Straight-Line Method (SLM)? [ Paper2 - PTP June 2026 ]","optionsHtml":["15%","10%","12%","8%"],"answer":1,"explanationHtml":""},{"id":40,"topic":"Financial Accounting","questionHtml":"Fixtures with a book value of ₹ 2,500 are sold for ₹ 1,600, and new fixtures of ₹ 4,000 are acquired. Cartage on purchase is ₹ 100. Which of the following statements is correct? [ Paper2 - PTP June 2026 ]","optionsHtml":["Cartage on purchase ₹ 100 → Revenue Expenditure","Loss on sale of old fixtures ₹ 900 → Capital Expenditure","Purchase of new fixtures ₹ 4,000 + Cartage ₹ 100 → Capital Expenditure","Sale of old fixtures ₹ 1,600 → Capital Expenditure"],"answer":2,"explanationHtml":""},{"id":41,"topic":"Financial Accounting","questionHtml":"Under Straight Line Method, the amount of annual depreciation remains: [ Scanner 2017 ]","optionsHtml":["Decreases every year","Constant every year","Fluctuates every year","Increases every year"],"answer":1,"explanationHtml":""},{"id":42,"topic":"Financial Accounting","questionHtml":"The formula to calculate annual depreciation under Straight Line Method is: [ Scanner 2018 ]","optionsHtml":["Original Cost / Estimated Useful Life","(Original Cost - Estimated Scrap Value) / Estimated Useful Life","(Original Cost + Estimated Scrap Value) / Estimated Useful Life","(Written Down Value - Scrap Value) / Estimated Useful Life"],"answer":1,"explanationHtml":""},{"id":43,"topic":"Financial Accounting","questionHtml":"Amortization is the process of writing off the cost of: [ Scanner 2019 ]","optionsHtml":["Intangible assets","Wasting assets","Tangible assets","Current assets"],"answer":0,"explanationHtml":""},{"id":44,"topic":"Financial Accounting","questionHtml":"Depletion method of depreciation is applied in the case of: [ Scanner 2019 ]","optionsHtml":["Mines, quarries and oil wells","Buildings and machinery","Inventories","Goodwill and patents"],"answer":0,"explanationHtml":""},{"id":45,"topic":"Financial Accounting","questionHtml":"Under Written Down Value Method, depreciation is calculated on: [ Scanner 2022 ]","optionsHtml":["Original cost of the asset","Scrap value of the asset","Market value of the asset","Book value / Reducing balance of the asset"],"answer":3,"explanationHtml":""},{"id":46,"topic":"Financial Accounting","questionHtml":"Which method of depreciation is approved by the Income Tax Act in India for general plant and machinery? [ Scanner 2022 ]","optionsHtml":["Written Down Value Method","Sinking Fund Method","Annuity Method","Straight Line Method"],"answer":0,"explanationHtml":""},{"id":47,"topic":"Financial Accounting","questionHtml":"Under the Sinking Fund Method, the amount written off as depreciation is invested in: [ Scanner 2018 ]","optionsHtml":["Fixed deposits with bank","Outside gilt-edged securities","Current assets","Equity shares of the company"],"answer":1,"explanationHtml":""},{"id":48,"topic":"Financial Accounting","questionHtml":"Asset Disposal Account is prepared when: [ Scanner 2023 ]","optionsHtml":["Asset is revalued","Asset is acquired","Asset is fully depreciated","A part or whole of the asset is sold or disposed of"],"answer":3,"explanationHtml":""},{"id":49,"topic":"Financial Accounting","questionHtml":"Loss on sale of plant and machinery is debited to: [ Scanner 2024 ]","optionsHtml":["Provision for Depreciation Account","Trading Account","Profit and Loss Account","Plant and Machinery Account"],"answer":2,"explanationHtml":""},{"id":50,"topic":"Financial Accounting","questionHtml":"Profit on sale of fixed asset is credited to: [ Scanner 2024 ]","optionsHtml":["Profit and Loss Account","Asset Account","Trading Account","Provision Account"],"answer":0,"explanationHtml":""},{"id":51,"topic":"Financial Accounting","questionHtml":"Liability for bill discounted is: [ Scanner 2015 ]","optionsHtml":["Contingent liability","Short term liability","Current liability","No liability"],"answer":0,"explanationHtml":""},{"id":52,"topic":"Financial Accounting","questionHtml":"A draws an accommodation bill on B for 3 months. Proceeds are to be shared equally. A got the bill discounted at 12 % per annum and remitted the proceeds of ₹ 48,500 to B. The amount of the bill is: [ Scanner 2015 ]","optionsHtml":["₹ 97,000","₹ 98,000","₹ 1,10,000","₹ 1,00,000"],"answer":3,"explanationHtml":""},{"id":53,"topic":"Financial Accounting","questionHtml":"On 1.1.2012 A draws a bill on B for ₹ 50,000. At maturity, the bill returned dishonoured as B become insolvent and 40 paise per rupee is received from his estate. The amount received is: [ Scanner 2015 ]","optionsHtml":["₹ 30,000","40 paise","Nil","₹ 20,000"],"answer":3,"explanationHtml":""},{"id":54,"topic":"Financial Accounting","questionHtml":"X draws a bill on Y for ₹ 30,000 on 01.01.2012. Y accepts the same on 04.01.2012. For period of 3 months after date, what will be the maturity date of bill? [ Scanner 2015 ]","optionsHtml":["3.4.2012","8.4.2012","7.4.2012","4.4.2012"],"answer":3,"explanationHtml":""},{"id":55,"topic":"Financial Accounting","questionHtml":"The purpose of accommodation bill is: [ Scanner 2015 ]","optionsHtml":["When both parties are in need of funds","To facilitate trade transmission","To finance actual purchase or sale of goods","None of the above"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Financial Accounting","questionHtml":"X draws a trade bill of ₹ 25,000 for 6 months on Y. After holding the bill for 1.5 months, X discounts the bill with bank @ 10% p.a. The amount of discount on bill is: [ Scanner 2016 ]","optionsHtml":["₹ 625","₹ 937.50","₹ 612.50","₹ 1350"],"answer":1,"explanationHtml":""},{"id":57,"topic":"Financial Accounting","questionHtml":"Under which of the following situation, is journal entry not passed in the book of the drawer? [ Scanner 2016 ]","optionsHtml":["When a discounted bill is honoured by the drawee on the due date","When a debtor accepts a bill drawn by the drawee","When a bill is sent to the bank for collection","When a bill is renewed at the request of the drawee"],"answer":0,"explanationHtml":""},{"id":58,"topic":"Financial Accounting","questionHtml":"When Bills Receivable is returned dishonoured by the drawee, which of these A/c is debited by the drawee? [ Scanner 2016 ]","optionsHtml":["Bills Receivable A/c","Bills Payable A/c","Drawer A/c","Bank A/c"],"answer":1,"explanationHtml":""},{"id":59,"topic":"Financial Accounting","questionHtml":"Payment of Bills of Exchange is received: [ Scanner 2017 ]","optionsHtml":["by holder in due course on due date","by bank","by drawer","by endorsee"],"answer":0,"explanationHtml":""},{"id":60,"topic":"Financial Accounting","questionHtml":"At the time of dishonour of an endorsed bill, which one of these accounts would be credited by the drawee? [ Scanner 2017 ]","optionsHtml":["Drawer","Bank","Bill Dishonoured Account","Bill Payable Account"],"answer":0,"explanationHtml":""},{"id":61,"topic":"Financial Accounting","questionHtml":"If bill drawn on 3rd July, 2017 for 40 days, payment must be made on: [ Scanner 2017 ]","optionsHtml":["12th August, 2017","16th August, 2017","15th August, 2017","14th August, 2017"],"answer":3,"explanationHtml":""},{"id":62,"topic":"Financial Accounting","questionHtml":"Kasi draws a bill on Shyam for ₹ 5,000 and Kasi endorsed it to Ram. Ram endorsed it to Rahul. The payee of the bill will be: [ Scanner 2018 ]","optionsHtml":["Rahul","Kasi","Shyam","Ram"],"answer":0,"explanationHtml":""},{"id":63,"topic":"Financial Accounting","questionHtml":"Noting charges are paid by: [ Scanner 2018 ]","optionsHtml":["the acceptor","the payee","the drawer","the drawee"],"answer":1,"explanationHtml":""},{"id":64,"topic":"Financial Accounting","questionHtml":"If a bill drawn on 13th July 2018 for 60 days, payment must be made on: [ Scanner 2018 ]","optionsHtml":["12th September, 2018","13th September, 2018","15th September, 2018","14th September, 2018"],"answer":3,"explanationHtml":""},{"id":65,"topic":"Financial Accounting","questionHtml":"Retirement of bill means: [ Scanner 2019 ]","optionsHtml":["endorsing the bill in favour of third party.","cancellation of the bill.","making payment before the due date.","sending the bill for collection."],"answer":2,"explanationHtml":""},{"id":66,"topic":"Financial Accounting","questionHtml":"At the end of the accounting year bills receivable discounted were ₹ 32,000 would be shown: [ Scanner 2019 ]","optionsHtml":["by way of a note with Balance Sheet.","on Liabilities side of the Balance Sheet.","on Assets side of the Balance Sheet.","Not appeared anywhere."],"answer":0,"explanationHtml":""},{"id":67,"topic":"Financial Accounting","questionHtml":"Y draws a trade bill of ₹ 12,000 for 6 months on X. After holding the bill for 2.5 months, Y discounts the bill with bank @ 10% p.a. The amount of discount on bill is: [ Scanner 2019 ]","optionsHtml":["₹ 600","₹ 100","₹ 350","₹ 250"],"answer":2,"explanationHtml":""},{"id":68,"topic":"Financial Accounting","questionHtml":"_____________ is used without a trade transaction and is for mutual benefit of parties. [ Scanner 2022 ]","optionsHtml":["Mutual Bill","Non-trade Bill","Accommodation Bill","Exchange Bill"],"answer":2,"explanationHtml":""},{"id":69,"topic":"Financial Accounting","questionHtml":"At the time of dishonour of an endorsed bill which one out of these accounts would be debited by the drawer? [ Scanner 2023 ]","optionsHtml":["Bank Account","Drawee's Account","Bill Receivable Account","Bill Dishonoured Account"],"answer":1,"explanationHtml":""},{"id":70,"topic":"Financial Accounting","questionHtml":"The person other than the original creditor to whom the amount in the bill is made payable to is known as the _________ of the bill. [ Scanner 2023 ]","optionsHtml":["Drawer","Holder","Endorser","Payee"],"answer":3,"explanationHtml":""},{"id":71,"topic":"Financial Accounting","questionHtml":"Anil draws a bill worth ₹ 60,000 on Vijay on March 1, 2024 for '30 days after date'. On which date will the bill mature, given that it was accepted on March 7, 2024? [ Scanner 2024 ]","optionsHtml":["April 3, 2024","March 31, 2024","April 10, 2024","April 1, 2024"],"answer":0,"explanationHtml":""},{"id":72,"topic":"Financial Accounting","questionHtml":"On honour of a Bill of Exchange at maturity, no journal entry is required to be passed in the books of the drawer when: [ Scanner 2024 ]","optionsHtml":["bill is sent for collection.","bill is retained till maturity.","bill is endorsed.","All of the above"],"answer":2,"explanationHtml":""},{"id":73,"topic":"Financial Accounting","questionHtml":"On January 1, 2024 Kalpit draws a bill worth ₹ 3,00,000 on Shivam for 3 months. Kalpit got the bill discounted on January 4, 2024 @ 12% p.a. What is the amount of discount on bill? [ Scanner 2024 ]","optionsHtml":["₹ 18,000","₹ 36,000","₹ 9,000","₹ 27,000"],"answer":2,"explanationHtml":""},{"id":74,"topic":"Financial Accounting","questionHtml":"When a bill of exchange is honoured on the maturity date, in the books of the drawee ______ is to be debited. [ Scanner 2024 ]","optionsHtml":["Bank Account","Bills Payable Account","Drawer's Account","Bills Receivable Account"],"answer":1,"explanationHtml":""},{"id":75,"topic":"Financial Accounting","questionHtml":"Noting charges paid by the ______ of the bill are to be reimbursed by the ______. [ Scanner 2024 ]","optionsHtml":["Holder; Payee","Holder; Acceptor","Holder; Drawer","Drawer; Payee"],"answer":1,"explanationHtml":""},{"id":76,"topic":"Financial Accounting","questionHtml":"On 10.02.2025, Gopal draws a bill of ₹ 2,00,000 on Murari for 3 months. What will be the due date of the bill if the government declared a sudden holiday on 13.05.2025? [ Scanner 2025 ]","optionsHtml":["12.05.2025","14.05.2025","13.05.2025","10.05.2025"],"answer":1,"explanationHtml":""},{"id":77,"topic":"Financial Accounting","questionHtml":"Kabir drew a bill on Suresh for ₹ 6,00,000. Kabir endorsed it to Amar, who further endorsed it to Prem. On the date of maturity, the payee of this bill will be: [ Scanner 2025 ]","optionsHtml":["Prem","Suresh","Kabir","Amar"],"answer":0,"explanationHtml":""},{"id":78,"topic":"Financial Accounting","questionHtml":"A bill of exchange dated 15th March 2025 is drawn payable 3 months after date. What will be the legally due date of the bill, considering the applicable grace period? [ MQP Dec 2025 ]","optionsHtml":["16th June 2025","17th June 2025","18th June 2025","15th June 2025"],"answer":2,"explanationHtml":""},{"id":79,"topic":"Financial Accounting","questionHtml":"On 5.9.2026, A draws a bill on B for 60 days after sight. The bill is accepted on 12.9.2026. What will be the due date of the bill (after adding days of grace)? [ Paper2 - PTP June 2026 ]","optionsHtml":["13th November 2026","14th November 2026","11th November 2026","15th November 2026"],"answer":1,"explanationHtml":""},{"id":80,"topic":"Financial Accounting","questionHtml":"When the notary public notes the bill, it is called: [ Paper2_Syl22_Dec24_Set1 ]","optionsHtml":["Discounting","Noting","Accepting","None of the above options"],"answer":1,"explanationHtml":""},{"id":81,"topic":"Financial Accounting","questionHtml":"X Sold goods to Y for ₹ 3,00,000. 1/2 of the amount will be received in cash and the balance through a B/R. For what amount X should draw a bill on Y? [ Paper2_Syl22_Dec24_Set1 ]","optionsHtml":["₹ 1,50,000","₹ 3,00,000","₹ 1,20,000","₹ 1,00,000"],"answer":0,"explanationHtml":""},{"id":82,"topic":"Financial Accounting","questionHtml":"Kuntal draws a bill on Shyam for ₹ 3,000. Kuntal endorsed it to Ram. Ram endorsed it to Rahim. The payee of the bill will be: [ Paper2_Syl22_Dec24_Set1 ]","optionsHtml":["Ram","Shyam","Kuntal","Rahim"],"answer":3,"explanationHtml":""},{"id":83,"topic":"Financial Accounting","questionHtml":"On 01-08-23, X draws a bill on Y for 30 days after sight. The date of acceptance is 08-08-23. The due date of the bill will be: [ Paper2_Syl22_Dec24_Set1 ]","optionsHtml":["08.09.2023","09.09.2023","11.09.2023","10.09.2023"],"answer":2,"explanationHtml":""},{"id":84,"topic":"Financial Accounting","questionHtml":"A bill of exchange contains a/an: [ Paper1_Syl22_Dec24_Set1 ]","optionsHtml":["conditional order","unconditional order","conditional undertaking","unconditional undertaking"],"answer":1,"explanationHtml":""},{"id":85,"topic":"Financial Accounting","questionHtml":"The standard grace period for payment of a bill of exchange other than those payable on demand is: [ Paper1 - PTP June 2026 ]","optionsHtml":["7 days","1 month","3 days","15 days"],"answer":2,"explanationHtml":""},{"id":86,"topic":"Financial Accounting","questionHtml":"How many parties are involved in a Bill of Exchange? [ Scanner 2018 ]","optionsHtml":["1","3","2","4"],"answer":1,"explanationHtml":""},{"id":87,"topic":"Financial Accounting","questionHtml":"The person who draws a Bill of Exchange is called: [ Scanner 2017 ]","optionsHtml":["Drawer","Acceptor","Drawee","Payee"],"answer":0,"explanationHtml":""},{"id":88,"topic":"Financial Accounting","questionHtml":"The person upon whom a Bill of Exchange is drawn is called: [ Scanner 2017 ]","optionsHtml":["Drawee","Endorser","Drawer","Payee"],"answer":0,"explanationHtml":""},{"id":89,"topic":"Financial Accounting","questionHtml":"When drawee accepts the Bill of Exchange, he is called: [ Scanner 2018 ]","optionsHtml":["Acceptor","Payee","Endorsee","Drawer"],"answer":0,"explanationHtml":""},{"id":90,"topic":"Financial Accounting","questionHtml":"Days of grace are NOT allowed in case of: [ Scanner 2019 ]","optionsHtml":["Bill payable on demand / at sight","Bill payable after date","Time bill","Bill payable after sight"],"answer":0,"explanationHtml":""},{"id":91,"topic":"Financial Accounting","questionHtml":"If the due date of a bill falls on a public holiday, the bill matures on: [ Scanner 2019 ]","optionsHtml":["The preceding business day","Same day","2 days after","The succeeding business day"],"answer":0,"explanationHtml":""},{"id":92,"topic":"Financial Accounting","questionHtml":"If an emergency holiday is declared by the Government on the due date of a bill, the bill matures on: [ Scanner 2022 ]","optionsHtml":["The next succeeding business day","The preceding business day","1 week later","2 days later"],"answer":0,"explanationHtml":""},{"id":93,"topic":"Financial Accounting","questionHtml":"Rebate on bill means: [ Scanner 2022 ]","optionsHtml":["Allowance / discount given for payment of bill before due date","Discounting charges paid to bank","Charges paid to notary public","Interest charged for late payment"],"answer":0,"explanationHtml":""},{"id":94,"topic":"Financial Accounting","questionHtml":"Renewal of a bill involves: [ Scanner 2023 ]","optionsHtml":["Cancellation of old bill and drawing a new bill with interest","Endorsement of bill","Discounting of bill","Payment of bill before due date"],"answer":0,"explanationHtml":""},{"id":95,"topic":"Financial Accounting","questionHtml":"Noting charges are recorded in the books of the drawee by debiting: [ Scanner 2023 ]","optionsHtml":["Noting Charges Account","Bills Payable Account","Drawer's Account","Bank Account"],"answer":0,"explanationHtml":""},{"id":96,"topic":"Financial Accounting","questionHtml":"A bill drawn and payable within India is known as: [ Scanner 2024 ]","optionsHtml":["Inland bill","Foreign bill","Clean bill","Accommodation bill"],"answer":0,"explanationHtml":""},{"id":97,"topic":"Financial Accounting","questionHtml":"A bill drawn in one country and payable in another country is called: [ Scanner 2024 ]","optionsHtml":["Foreign bill","Fictitious bill","Trade bill","Inland bill"],"answer":0,"explanationHtml":""},{"id":98,"topic":"Financial Accounting","questionHtml":"In case of dishonour of a bill, the formal certificate issued by the notary public is called: [ Scanner 2025 ]","optionsHtml":["Protest","Rebate","Noting","Grace Certificate"],"answer":0,"explanationHtml":""},{"id":99,"topic":"Financial Accounting","questionHtml":"When a bill is drawn for 3 months after sight, the period of bill starts from: [ Scanner 2025 ]","optionsHtml":["The date of acceptance of the bill","The end of the month","The date of delivery","The date of drawing the bill"],"answer":0,"explanationHtml":""},{"id":100,"topic":"Financial Accounting","questionHtml":"A bill drawn on 1st January for 1 month 'after date' will mature on: [ Scanner 2025 ]","optionsHtml":["4th February","3rd February","5th February","1st February"],"answer":0,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

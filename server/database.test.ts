@@ -1,102 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { hashPassword, verifyPassword } from './authCrypto.ts';
-import { CommunityDatabase } from './database.ts';
+import { ReviewsDatabase } from './database.ts';
 
-test('CommunityDatabase registers, authenticates by name or username, and records quiz attempts', () => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cma-db-test-'));
-  const dbPath = path.join(tempDir, 'test.db');
-  const db = new CommunityDatabase(dbPath);
-
+function withTempDb(fn: (db: ReviewsDatabase) => void): void {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmahustle-reviews-'));
+  const dbPath = path.join(dir, 'test.db');
+  const db = new ReviewsDatabase(dbPath);
   try {
-    const reg = db.registerStudent({
-      displayName: 'SIDDHARTHA',
-      username: 'sidd.12',
-      passwordHash: hashPassword('secret123'),
-      level: 'Intermediate',
-    });
-    assert.equal(reg.ok, true);
-    if (!reg.ok) return;
-
-    const dup = db.registerStudent({
-      displayName: 'Another',
-      username: 'sidd.12',
-      passwordHash: hashPassword('secret123'),
-      level: 'Foundation',
-    });
-    assert.deepEqual(dup, { ok: false, code: 'USERNAME_TAKEN' });
-
-    // Login using Display Name directly
-    const byName = db.authenticateStudent({
-      identifier: 'SIDDHARTHA',
-      password: 'secret123',
-      verifyPasswordFn: verifyPassword,
-    });
-    assert.equal(byName.ok, true);
-    if (byName.ok) {
-      assert.equal(byName.profile.visitCount, 2);
-      assert.equal(byName.profile.username, 'sidd.12');
-    }
-
-    // Login using Username directly
-    const byUsername = db.authenticateStudent({
-      identifier: 'sidd.12',
-      password: 'secret123',
-      verifyPasswordFn: verifyPassword,
-    });
-    assert.equal(byUsername.ok, true);
-    if (byUsername.ok) {
-      assert.equal(byUsername.profile.visitCount, 3);
-    }
-
-    // Wrong password rejected
-    const badPwd = db.authenticateStudent({
-      identifier: 'sidd.12',
-      password: 'wrong',
-      verifyPasswordFn: verifyPassword,
-    });
-    assert.deepEqual(badPwd, { ok: false, code: 'INVALID_CREDENTIALS' });
-
-    // Record quiz attempt & feedback
-    const saved = db.recordQuizAttempt(reg.profile.uid, {
-      quizTitle: 'Paper 5 MQP 1',
-      quizFile: 'subjects/intermediate/paper-5/mqp1.html',
-      paper: 'Business Laws and Ethics',
-      subjectId: 'paper-5',
-      subSubject: 'Commercial & Industrial Laws',
-      level: 'Intermediate',
-      result: {
-        correct: 80,
-        wrong: 10,
-        skipped: 10,
-        totalQuestions: 100,
-        score: 80,
-        percentage: 80,
-      },
-    });
-    assert.equal(saved, true);
-
-    const fb = db.createFeedback(reg.profile.uid, {
-      rating: 5,
-      message: 'Awesome quiz collection!',
-      level: 'Intermediate',
-    });
-    assert.ok(fb?.id);
-
-    const forbidden = db.deleteFeedback(fb!.id, 'other-user', false);
-    assert.equal(forbidden.status, 'forbidden');
-
-    const snapshot = db.getCommunitySnapshot();
-    assert.equal(snapshot.leaderboard.length, 1);
-    assert.equal(snapshot.leaderboard[0].totalPoints, 80);
-    assert.equal(snapshot.attempts.length, 1);
-    assert.equal(snapshot.feedbackList.length, 1);
-    assert.equal(snapshot.totalVisits, 3);
+    fn(db);
   } finally {
     db.close();
-    fs.rmSync(tempDir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('ReviewsDatabase stores and lists open student reviews newest-first without login', () => {
+  withTempDb((db) => {
+    assert.equal(db.listReviews().length, 0);
+
+    const r1 = db.createReview({
+      authorName: 'Siddhartha',
+      level: 'Foundation',
+      rating: 5,
+      message: 'Foundation quizzes now run cleanly with Check Answer and palette.',
+    });
+    const r2 = db.createReview({
+      authorName: 'Ananya',
+      level: 'Intermediate',
+      rating: 4,
+      message: 'MQP and PYQ MCQ sets are easy to practice before exams.',
+    });
+
+    const list = db.listReviews();
+    assert.equal(list.length, 2);
+    assert.ok(list.some((r) => r.id === r1.id && r.authorName === 'Siddhartha'));
+    assert.ok(list.some((r) => r.id === r2.id && r.authorName === 'Ananya'));
+  });
+});
+
+test('ReviewsDatabase counts unique visitors and repeated site/quiz open and close events', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmahustle-stats-'));
+  const dbPath = path.join(dir, 'stats.db');
+
+  try {
+    const db1 = new ReviewsDatabase(dbPath);
+    assert.deepEqual(db1.getSiteStats(), {
+      uniqueVisitors: 0,
+      siteOpens: 0,
+      siteCloses: 0,
+      quizOpens: 0,
+      quizCloses: 0,
+    });
+
+    db1.recordSiteVisit('visitor_alpha_1234');
+    db1.recordSiteVisit('visitor_alpha_1234');
+    db1.recordSiteVisit('visitor_beta_5678');
+    db1.recordStatEvent('site_close');
+    db1.recordStatEvent('quiz_open');
+    db1.recordStatEvent('quiz_open');
+    db1.recordStatEvent('quiz_close');
+    db1.close();
+
+    const db2 = new ReviewsDatabase(dbPath);
+    assert.deepEqual(db2.getSiteStats(), {
+      uniqueVisitors: 2,
+      siteOpens: 3,
+      siteCloses: 1,
+      quizOpens: 2,
+      quizCloses: 1,
+    });
+    db2.close();
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

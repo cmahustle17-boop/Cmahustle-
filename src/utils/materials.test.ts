@@ -306,5 +306,56 @@ test('all Intermediate manifests parse cleanly, reference existing quiz HTMLs wi
   assert.equal(totalQuestions, 2277);
 });
 
+test('all Foundation manifests parse cleanly, reference system-enabled quiz HTMLs under subjects/foundation, and preserve all 7154 MCQs', () => {
+  const foundationSubjects = getSubjectsByLevel('Foundation');
+  assert.equal(foundationSubjects.length, 4);
+
+  let totalQuizzes = 0;
+  let totalQuestions = 0;
+
+  for (const subject of foundationSubjects) {
+    const manifestFullPath = path.join(process.cwd(), 'public', subject.manifestPath);
+    const raw = JSON.parse(fs.readFileSync(manifestFullPath, 'utf8'));
+    const parsed = parseMaterialsPayload(raw, subject);
+
+    assert.ok(parsed.length >= 11, `${subject.code} should have at least 11 system quizzes`);
+
+    for (const item of parsed) {
+      assert.ok(item.file.startsWith(`subjects/foundation/${subject.slug}/quizzes/`), `${item.file} should live in quizzes folder`);
+      const fileFullPath = path.join(process.cwd(), 'public', resolveMaterialPath(item.file));
+      assert.ok(fs.existsSync(fileFullPath), `Missing file: ${item.file}`);
+
+      const html = fs.readFileSync(fileFullPath, 'utf8');
+      for (const reqId of [
+        'id="screenInstructions"',
+        'id="screenQuiz"',
+        'id="screenResult"',
+        'id="startBtn"',
+        'id="checkBtn"',
+        'id="paletteGrid"',
+        'id="scorePct"',
+        'id="scoreLine"',
+        'id="statCorrect"',
+        'id="statWrong"',
+        'id="statSkipped"',
+        'id="restartBtn"',
+      ]) {
+        assert.ok(html.includes(reqId), `${item.file} missing ${reqId}`);
+      }
+
+      const dataMatch = html.match(/<script id="quiz-data" type="application\/json">([\s\S]*?)<\/script>/);
+      assert.ok(dataMatch, `${item.file} missing #quiz-data`);
+      const quizData = JSON.parse(dataMatch[1]);
+      assert.ok(Array.isArray(quizData.questions) && quizData.questions.length > 0);
+      totalQuizzes++;
+      totalQuestions += quizData.questions.length;
+    }
+  }
+
+  assert.equal(totalQuizzes, 77);
+  assert.equal(totalQuestions, 7154);
+});
+
+
 
 

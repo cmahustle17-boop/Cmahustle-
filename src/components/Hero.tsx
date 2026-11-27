@@ -51,12 +51,12 @@ export function Hero({
           aria-label="Syllabus overview"
           className="rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] p-5 sm:p-6 shadow-sm"
         >
-          <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--ledger-rule)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-3 border-b border-[var(--ledger-rule)]">
             <h2 className="font-heading text-base font-bold text-[var(--ledger-ink)] whitespace-nowrap">
               Study Register Index
             </h2>
             <span className="text-xs font-mono tabular-nums text-[var(--ledger-muted)] whitespace-nowrap">
-              {totalQuizzes} Quizzes · {totalPdfs > 0 ? `${totalPdfs} PDFs` : 'Notes'}
+              {totalQuizzes > 0 ? `${totalQuizzes} Quizzes · ` : ''}9,400+ MCQs
             </span>
           </div>
 
@@ -125,15 +125,15 @@ export function Hero({
 
             <li>
               <a
-                href="#community"
+                href="#reviews"
                 className="ledger-focus group w-full flex items-center justify-between gap-4 pt-3.5 pb-1 text-left hover:opacity-85 transition-opacity"
               >
                 <div>
                   <p className="text-sm font-semibold text-[var(--ledger-ink)]">
-                    Student Leaderboard &amp; Feedback
+                    Student Reviews &amp; Feedback
                   </p>
                   <p className="text-xs text-[var(--ledger-muted)] mt-0.5">
-                    Top Scorers · Quiz Attendance · Live Reviews
+                    Share Your Name &amp; Review · Foundation &amp; Inter
                   </p>
                 </div>
                 <ArrowRight

@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 1: Fundamentals of Business Laws and Business Communication — ICA: Offer, Acceptance &amp; Consideration — Practice Set I (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"ICA: Offer, Acceptance & Consideration — Practice Set I (100 MCQs)","paperLabel":"Paper 1: Fundamentals of Business Laws and Business Communication","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":51,"questions":[{"id":1,"topic":"Business Laws","questionHtml":"Which section of the Indian Contract Act, 1872 defines 'Proposal'?","optionsHtml":["Section 2(a)","Section 2(b)","Section 2(c)","Section 2(d)"],"answer":0,"explanationHtml":""},{"id":2,"topic":"Business Laws","questionHtml":"When the person to whom the proposal is made signifies his assent thereto, the proposal is said to be:","optionsHtml":["Executed","Accepted","Enforced","Considered"],"answer":1,"explanationHtml":""},{"id":3,"topic":"Business Laws","questionHtml":"Every promise and every set of promises, forming the consideration for each other, is an:","optionsHtml":["Contract","Offer","Agreement","Acceptance"],"answer":2,"explanationHtml":""},{"id":4,"topic":"Business Laws","questionHtml":"Which of the following is the correct formula for a Contract?","optionsHtml":["Agreement + Consideration","Offer + Acceptance","Agreement + Enforceability by Law","Proposal + Promise"],"answer":2,"explanationHtml":""},{"id":5,"topic":"Business Laws","questionHtml":"The essence of every agreement is 'meeting of minds', also known as:","optionsHtml":["Quid pro quo","Consensus ad idem","Ab initio","Caveat emptor"],"answer":1,"explanationHtml":""},{"id":6,"topic":"Business Laws","questionHtml":"The person making the proposal is technically called the:","optionsHtml":["Promisee","Acceptor","Promisor","Offeree"],"answer":2,"explanationHtml":""},{"id":7,"topic":"Business Laws","questionHtml":"An offer made by words spoken or written is known as an:","optionsHtml":["Implied Offer","Express Offer","Specific Offer","General Offer"],"answer":1,"explanationHtml":""},{"id":8,"topic":"Business Laws","questionHtml":"A bid at an auction is considered:","optionsHtml":["An acceptance","A contract","An offer","An invitation to offer"],"answer":2,"explanationHtml":""},{"id":9,"topic":"Business Laws","questionHtml":"Display of goods with a price tag in a self-service departmental store is:","optionsHtml":["A specific offer","A general offer","An invitation to offer","An implied offer"],"answer":2,"explanationHtml":""},{"id":10,"topic":"Business Laws","questionHtml":"An offer addressed to a definite person or a particular group of persons is called:","optionsHtml":["General Offer","Specific Offer","Cross Offer","Counter Offer"],"answer":1,"explanationHtml":""},{"id":11,"topic":"Business Laws","questionHtml":"When two persons make identical offers to each other in ignorance of each other's offer, it is a:","optionsHtml":["Counter Offer","Cross Offer","Standing Offer","Express Offer"],"answer":1,"explanationHtml":""},{"id":12,"topic":"Business Laws","questionHtml":"A qualified or conditional acceptance of an offer amounts to a:","optionsHtml":["Cross Offer","Valid Acceptance","Counter Offer","Specific Offer"],"answer":2,"explanationHtml":""},{"id":13,"topic":"Business Laws","questionHtml":"An offer allowed to remain open for acceptance over a period of time is a:","optionsHtml":["Specific Offer","Standing Offer","Cross Offer","Counter Offer"],"answer":1,"explanationHtml":""},{"id":14,"topic":"Business Laws","questionHtml":"According to the rule in Lalman Shukla v. Gauri Dutt, an offer cannot be accepted unless:","optionsHtml":["It is in writing","It is made to the public","The offeree has knowledge of the offer","Consideration is paid immediately"],"answer":2,"explanationHtml":""},{"id":15,"topic":"Business Laws","questionHtml":"Which of the following is NOT an essential of a valid offer?","optionsHtml":["It must be certain","It must be communicated","It must be made with a view to obtain assent","It must be made to the whole world in all cases"],"answer":3,"explanationHtml":""},{"id":16,"topic":"Business Laws","questionHtml":"If an offeror prescribes a specific mode of acceptance, the acceptance must be:","optionsHtml":["In any usual mode","In the prescribed mode","Oral only","Communicated to a third party"],"answer":1,"explanationHtml":""},{"id":17,"topic":"Business Laws","questionHtml":"Silence can be treated as acceptance when:","optionsHtml":["The offeror says so","The offeree is a minor","There is a prior agreement to that effect","Silence is generally never acceptance"],"answer":3,"explanationHtml":""},{"id":18,"topic":"Business Laws","questionHtml":"Communication of a proposal is complete when it comes to the knowledge of:","optionsHtml":["The Promisor","The person to whom it is made","The Post Office","A witness"],"answer":1,"explanationHtml":""},{"id":19,"topic":"Business Laws","questionHtml":"Communication of acceptance is complete as against the 'proposer':","optionsHtml":["When the letter is received by him","When it is put into course of transmission out of the power of the acceptor","When the acceptor signs the letter","When the proposer reads the letter"],"answer":1,"explanationHtml":""},{"id":20,"topic":"Business Laws","questionHtml":"Communication of acceptance is complete as against the 'acceptor':","optionsHtml":["When he posts the letter","When it comes to the knowledge of the proposer","When the offer is made","When he decides to accept"],"answer":1,"explanationHtml":""},{"id":21,"topic":"Business Laws","questionHtml":"A proposal may be revoked at any time before the communication of its acceptance is complete as against the:","optionsHtml":["Acceptor","Proposer","Witness","Banker"],"answer":1,"explanationHtml":""},{"id":22,"topic":"Business Laws","questionHtml":"A 'Revocation of Acceptance' is valid only if it reaches the proposer:","optionsHtml":["After the letter of acceptance","At the same time as the offer","Before or at the same time as the communication of acceptance reaches him","Any time before the contract is executed"],"answer":2,"explanationHtml":""},{"id":23,"topic":"Business Laws","questionHtml":"Consideration is defined in which section of the Act?","optionsHtml":["Section 2(a)","Section 2(b)","Section 2(c)","Section 2(d)"],"answer":3,"explanationHtml":""},{"id":24,"topic":"Business Laws","questionHtml":"The Latin term for consideration, 'something in return', is:","optionsHtml":["Caveat Emptor","Quid pro quo","Consensus ad idem","Nudum Pactum"],"answer":1,"explanationHtml":""},{"id":25,"topic":"Business Laws","questionHtml":"Consideration must move at the desire of:","optionsHtml":["The Promisee","A third party","The Promisor","The Government"],"answer":2,"explanationHtml":""},{"id":26,"topic":"Business Laws","questionHtml":"In India, consideration may move from:","optionsHtml":["The promisee only","The promisor only","The promisee or any other person","The court only"],"answer":2,"explanationHtml":""},{"id":27,"topic":"Business Laws","questionHtml":"Consideration that was given before the date of the promise is called:","optionsHtml":["Present Consideration","Future Consideration","Past Consideration","Void Consideration"],"answer":2,"explanationHtml":""},{"id":28,"topic":"Business Laws","questionHtml":"Present consideration is also known as:","optionsHtml":["Executory Consideration","Executed Consideration","Past Consideration","Conditional Consideration"],"answer":1,"explanationHtml":""},{"id":29,"topic":"Business Laws","questionHtml":"Future or Executory consideration is when:","optionsHtml":["One party has already performed","Consideration is to move at a future date","Consideration is missing","The contract is void"],"answer":1,"explanationHtml":""},{"id":30,"topic":"Business Laws","questionHtml":"The general rule 'Ex nudo pacto non oritur actio' means:","optionsHtml":["Consideration must be adequate","An agreement without consideration is void","A stranger to a contract can sue","Consideration must be real"],"answer":1,"explanationHtml":""},{"id":31,"topic":"Business Laws","questionHtml":"Which of the following is NOT an exception to the rule 'No Consideration, No Contract'?","optionsHtml":["Natural love and affection","Compensation for voluntary services","Promise to pay a time-barred debt","Agreement with a stranger"],"answer":3,"explanationHtml":""},{"id":32,"topic":"Business Laws","questionHtml":"For 'Natural Love and Affection' to be a valid exception, the agreement must be:","optionsHtml":["Oral and registered","Written and registered","With a stranger","Without any relation"],"answer":1,"explanationHtml":""},{"id":33,"topic":"Business Laws","questionHtml":"A promise to pay a time-barred debt is enforceable if it is:","optionsHtml":["Oral","In writing and signed by the debtor","Made to a minor","Accompanied by new consideration"],"answer":1,"explanationHtml":""},{"id":34,"topic":"Business Laws","questionHtml":"Consideration need not be:","optionsHtml":["Real","Lawful","Adequate","Something in value"],"answer":2,"explanationHtml":""},{"id":35,"topic":"Business Laws","questionHtml":"The case of Balfour v. Balfour is a lead case relating to:","optionsHtml":["Invitation to offer","Intention to create legal relationship","Counter offer","Past consideration"],"answer":1,"explanationHtml":""},{"id":36,"topic":"Business Laws","questionHtml":"A mere statement of the lowest price (Harvey v. Facey) constitutes:","optionsHtml":["A valid offer","An implied acceptance","An invitation to offer","A cross offer"],"answer":2,"explanationHtml":""},{"id":37,"topic":"Business Laws","questionHtml":"If a father promises his son a watch if he passes the exam, and later refuses, the son cannot sue because:","optionsHtml":["There is no consideration","The father is a minor","It is a social/domestic agreement lacking legal intent","It is a cross offer"],"answer":2,"explanationHtml":""},{"id":38,"topic":"Business Laws","questionHtml":"A 'Stranger to a Contract' (Privity of Contract rule) generally:","optionsHtml":["Can sue","Cannot sue","Can sue only for damages","Can sue with court permission"],"answer":1,"explanationHtml":""},{"id":39,"topic":"Business Laws","questionHtml":"In India, a 'Stranger to Consideration' _________, but a 'Stranger to a Contract' _________.","optionsHtml":["Can sue; Can sue","Cannot sue; Can sue","Can sue; Cannot sue","Cannot sue; Cannot sue"],"answer":2,"explanationHtml":""},{"id":40,"topic":"Business Laws","questionHtml":"Which of the following is an exception to the 'Stranger to Contract' rule?","optionsHtml":["Natural love and affection","Beneficiary of a trust","Past consideration","Time-barred debt"],"answer":1,"explanationHtml":""},{"id":41,"topic":"Business Laws","questionHtml":"Acceptance must be given:","optionsHtml":["Before the offer","Simultaneously with offer","While the offer is still subsisting","After the offer has lapsed"],"answer":2,"explanationHtml":""},{"id":42,"topic":"Business Laws","questionHtml":"When the offeree offers to qualifiedly accept the offer with modifications, it is a:","optionsHtml":["Specific Offer","Counter Offer","Standing Offer","Invitation to Offer"],"answer":1,"explanationHtml":""},{"id":43,"topic":"Business Laws","questionHtml":"An agreement to discover treasure by magic for a consideration of Rs. 500 is:","optionsHtml":["Valid","Voidable","Void due to impossibility","Enforceable"],"answer":2,"explanationHtml":""},{"id":44,"topic":"Business Laws","questionHtml":"No consideration is necessary to create a/an:","optionsHtml":["Sale","Agency","Lease","Partnership"],"answer":1,"explanationHtml":""},{"id":45,"topic":"Business Laws","questionHtml":"Gifts once made (completed gifts) cannot be recovered on the ground of:","optionsHtml":["Fraud","Absence of consideration","Coercion","Mistake"],"answer":1,"explanationHtml":""},{"id":46,"topic":"Business Laws","questionHtml":"A contract of insurance is technically a:","optionsHtml":["Wagering agreement","Contingent contract","Void agreement","Simple contract"],"answer":1,"explanationHtml":""},{"id":47,"topic":"Business Laws","questionHtml":"In a self-service departmental store, the contract is concluded when:","optionsHtml":["Customer picks up the goods","Customer enters the shop","The cashier accepts the payment","Customer sees the price tag"],"answer":2,"explanationHtml":""},{"id":48,"topic":"Business Laws","questionHtml":"A 'Cross Offer' results in:","optionsHtml":["A valid contract","An implied acceptance","No concluded contract","A counter offer"],"answer":2,"explanationHtml":""},{"id":49,"topic":"Business Laws","questionHtml":"An acceptance given in ignorance of the offer is:","optionsHtml":["Valid","Invalid","A cross offer","An invitation"],"answer":1,"explanationHtml":""},{"id":50,"topic":"Business Laws","questionHtml":"If the offeror dies before acceptance and the offeree knows this fact, the offer:","optionsHtml":["Remains valid","Lapses","Is automatically accepted","Becomes a standing offer"],"answer":1,"explanationHtml":""},{"id":51,"topic":"Business Laws","questionHtml":"A 'Standard Form Contract' is one where:","optionsHtml":["Both parties negotiate terms","Terms are fixed by one party and the other only signs","Terms are oral","The contract is for 1 year"],"answer":1,"explanationHtml":""},{"id":52,"topic":"Business Laws","questionHtml":"Consideration must be:","optionsHtml":["Adequate","Real and not illusory","Impossible","Illegal"],"answer":1,"explanationHtml":""},{"id":53,"topic":"Business Laws","questionHtml":"A promise to contribute to charity is valid if:","optionsHtml":["It is oral","The promisee undertakes liability on the faith of the promise","It is made to a family member","It is over Rs. 10,000"],"answer":1,"explanationHtml":""},{"id":54,"topic":"Business Laws","questionHtml":"Which of these is NOT a mode of revocation of offer?","optionsHtml":["Notice of revocation","Lapse of time","Death of offeror","Acceptance by conduct"],"answer":3,"explanationHtml":""},{"id":55,"topic":"Business Laws","questionHtml":"A proposal when accepted becomes a:","optionsHtml":["Offer","Promise","Consideration","Breach"],"answer":1,"explanationHtml":""},{"id":56,"topic":"Business Laws","questionHtml":"A catalogue of prices is a/an:","optionsHtml":["Specific Offer","Implied Offer","Invitation to Offer","Acceptance"],"answer":2,"explanationHtml":""},{"id":57,"topic":"Business Laws","questionHtml":"Acceptance to be valid must be:","optionsHtml":["Partial","Conditional","Absolute and Unqualified","Vague"],"answer":2,"explanationHtml":""},{"id":58,"topic":"Business Laws","questionHtml":"The rule regarding 'Stranger to Consideration' was established in which case?","optionsHtml":["Balfour v. Balfour","Chinnaya v. Ramayya","Harvey v. Facey","Lalman Shukla v. Gauri Dutt"],"answer":1,"explanationHtml":""},{"id":59,"topic":"Business Laws","questionHtml":"For a 'Time-barred debt' promise to be valid, the debt must have been:","optionsHtml":["Illegal","Recoverable but for the law of limitation","With a minor","Paid already"],"answer":1,"explanationHtml":""},{"id":60,"topic":"Business Laws","questionHtml":"Under the Indian Contract Act, past consideration is:","optionsHtml":["Not recognized","Valid","Illegal","Uncertain"],"answer":1,"explanationHtml":""},{"id":61,"topic":"Business Laws","questionHtml":"If a person puts coins in a vending machine, it is an:","optionsHtml":["Express Offer","Implied Acceptance","Counter Offer","Invitation to Offer"],"answer":1,"explanationHtml":""},{"id":62,"topic":"Business Laws","questionHtml":"An offer made to the public at large is a:","optionsHtml":["Specific Offer","General Offer","Cross Offer","Counter Offer"],"answer":1,"explanationHtml":""},{"id":63,"topic":"Business Laws","questionHtml":"Consideration move 'at the desire of the promisor' was established in:","optionsHtml":["Durga Prasad v. Baldeo","Chinnaya v. Ramayya","Balfour v. Balfour","Carlill v. Carbolic Smoke Ball Co."],"answer":0,"explanationHtml":""},{"id":64,"topic":"Business Laws","questionHtml":"An agreement without consideration is known as:","optionsHtml":["Nudum Pactum","Quid pro quo","Consensus ad idem","Ab initio"],"answer":0,"explanationHtml":""},{"id":65,"topic":"Business Laws","questionHtml":"A promise to pay for past voluntary services (Section 25(2)) is:","optionsHtml":["Void","Voidable","Valid","Illegal"],"answer":2,"explanationHtml":""},{"id":66,"topic":"Business Laws","questionHtml":"Acceptance sent by post is complete against the 'acceptor' when:","optionsHtml":["He posts the letter","The proposer receives the letter","The proposer opens the letter","The court orders so"],"answer":1,"explanationHtml":""},{"id":67,"topic":"Business Laws","questionHtml":"If an acceptance is not made in the prescribed mode, the offeror may:","optionsHtml":["Do nothing and the contract is valid","Reject it within reasonable time and insist on the mode","Sue for damages only","Treat it as a counter offer only"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Business Laws","questionHtml":"Which of the following does NOT constitute a valid offer?","optionsHtml":["Expression of willingness to do something","Intention to obtain assent","Casual inquiry about a price","Statement made with legal intent"],"answer":2,"explanationHtml":""},{"id":69,"topic":"Business Laws","questionHtml":"A general offer can be accepted by:","optionsHtml":["A specific person only","The person to whom it is first told","Any person fulfilling the conditions of the offer","Only the government"],"answer":2,"explanationHtml":""},{"id":70,"topic":"Business Laws","questionHtml":"An agreement for family settlement (maintenance of female members) is:","optionsHtml":["Void","An exception to the rule of Privity of Contract","Illegal","A cross offer"],"answer":1,"explanationHtml":""},{"id":71,"topic":"Business Laws","questionHtml":"Revocation of a proposal by the proposer is complete as against 'the person to whom it is made':","optionsHtml":["When the proposer posts the notice","When it comes to his knowledge","When the offer is accepted","When the contract is signed"],"answer":1,"explanationHtml":""},{"id":72,"topic":"Business Laws","questionHtml":"Acceptance must be communicated by:","optionsHtml":["The acceptor or his authorized agent","Any stranger","The proposer himself","A witness only"],"answer":0,"explanationHtml":""},{"id":73,"topic":"Business Laws","questionHtml":"An agreement toDiscovery of treasure by magic is void because the consideration is:","optionsHtml":["Unlawful","Impossible","Inadequate","Past"],"answer":1,"explanationHtml":""},{"id":74,"topic":"Business Laws","questionHtml":"If the consideration or object of an agreement is forbidden by law, it is:","optionsHtml":["Valid","Voidable","Unlawful and Void","Executed"],"answer":2,"explanationHtml":""},{"id":75,"topic":"Business Laws","questionHtml":"Agreement = Offer + _________?","optionsHtml":["Consideration","Acceptance","Enforceability","Contract"],"answer":1,"explanationHtml":""},{"id":76,"topic":"Business Laws","questionHtml":"A contract where only one party has to perform his promise at the time of formation is:","optionsHtml":["Bilateral","Unilateral","Void","Implied"],"answer":1,"explanationHtml":""},{"id":77,"topic":"Business Laws","questionHtml":"Acceptance of a proposal is the same as:","optionsHtml":["Lighting a match-train of gunpowder","Opening a door","Reading a book","Throwing a stone"],"answer":0,"explanationHtml":""},{"id":78,"topic":"Business Laws","questionHtml":"For a 'Time-barred debt' promise, it must be in respect of a debt which the creditor:","optionsHtml":["Might have enforced but for the law of limitation","Never had a right to","Has already received","Is for an illegal act"],"answer":0,"explanationHtml":""},{"id":79,"topic":"Business Laws","questionHtml":"A 'Promisee' is defined in Section:","optionsHtml":["2(a)","2(b)","2(c)","2(d)"],"answer":2,"explanationHtml":""},{"id":80,"topic":"Business Laws","questionHtml":"In the case of Carlill v. Carbolic Smoke Ball Co., the offer was:","optionsHtml":["Specific","General","Counter","Cross"],"answer":1,"explanationHtml":""},{"id":81,"topic":"Business Laws","questionHtml":"An advertisement for sale of goods by auction is:","optionsHtml":["An offer","An invitation to offer","An acceptance","A contract"],"answer":1,"explanationHtml":""},{"id":82,"topic":"Business Laws","questionHtml":"Which of these is NOT a valid exception to the rule of Privity of Contract?","optionsHtml":["Trust","Family settlement","Natural love and affection","Assignment of contract"],"answer":2,"explanationHtml":""},{"id":83,"topic":"Business Laws","questionHtml":"Consideration may be an act or an:","optionsHtml":["Mistake","Abstinence","Proposal","Acceptance"],"answer":1,"explanationHtml":""},{"id":84,"topic":"Business Laws","questionHtml":"When a proposal is accepted, it becomes a promise. This is stated in Section:","optionsHtml":["2(a)","2(b)","2(c)","2(h)"],"answer":1,"explanationHtml":""},{"id":85,"topic":"Business Laws","questionHtml":"An offer comes to an end if the:","optionsHtml":["Law is changed making the contract illegal","Offeree thinks about it","Offeror buys a new car","Acceptance is absolute"],"answer":0,"explanationHtml":""},{"id":86,"topic":"Business Laws","questionHtml":"Acceptance 'subject to approval of solicitor' is generally treated as:","optionsHtml":["Valid acceptance","Counter offer","Qualified acceptance","No acceptance"],"answer":0,"explanationHtml":""},{"id":87,"topic":"Business Laws","questionHtml":"Revocation of offer by 'Lapse of time' happens when:","optionsHtml":["Offeree dies","No time is prescribed and reasonable time expires","Proposer gets married","The court adjourns"],"answer":1,"explanationHtml":""},{"id":88,"topic":"Business Laws","questionHtml":"Communication of revocation of acceptance is complete as against the 'acceptor':","optionsHtml":["When he posts it","When it reaches the proposer","When he accepts the offer","When the contract is void"],"answer":0,"explanationHtml":""},{"id":89,"topic":"Business Laws","questionHtml":"The 'Executed Consideration' refers to:","optionsHtml":["Past consideration","Present consideration","Future consideration","No consideration"],"answer":1,"explanationHtml":""},{"id":90,"topic":"Business Laws","questionHtml":"If M offers to sell his car to N for Rs. 3 lakhs and N says he will buy for Rs. 2.5 lakhs, the original offer of Rs. 3 lakhs:","optionsHtml":["Remains valid","Terminates","Is accepted partially","Becomes a standing offer"],"answer":1,"explanationHtml":""},{"id":91,"topic":"Business Laws","questionHtml":"An offer of a reward for tracing a missing person is a:","optionsHtml":["Specific Offer","General Offer","Counter Offer","Invitation to Offer"],"answer":1,"explanationHtml":""},{"id":92,"topic":"Business Laws","questionHtml":"A contract is a 'Bilateral Contract' if:","optionsHtml":["Only one party makes a promise","Obligations are outstanding on both sides","It is written","It is oral"],"answer":1,"explanationHtml":""},{"id":93,"topic":"Business Laws","questionHtml":"The rule 'Consideration need not move from the promisee' means:","optionsHtml":["A stranger to the contract can sue","A stranger to consideration can sue","Consideration is not needed","Consideration must move from a minor"],"answer":1,"explanationHtml":""},{"id":94,"topic":"Business Laws","questionHtml":"Which section deals with the 'Effect of refusal to accept offer of performance'?","optionsHtml":["Section 37","Section 38","Section 39","Section 40"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Business Laws","questionHtml":"In the case of Harris v. Nickerson, it was held that an advertisement for auction is:","optionsHtml":["A binding offer to sell","A mere declaration of intention","A concluded contract","An acceptance"],"answer":1,"explanationHtml":""},{"id":96,"topic":"Business Laws","questionHtml":"An offer must be made with the intention to create:","optionsHtml":["Social relations","Moral obligations","Legal obligations","Religious duties"],"answer":2,"explanationHtml":""},{"id":97,"topic":"Business Laws","questionHtml":"A 'Tender' is usually:","optionsHtml":["An acceptance","An invitation to offer","A cross offer","A void agreement"],"answer":1,"explanationHtml":""},{"id":98,"topic":"Business Laws","questionHtml":"If an offeree dies before accepting the offer, the offer:","optionsHtml":["Is valid for his heirs","Lapses","Must be accepted by the court","Becomes a general offer"],"answer":1,"explanationHtml":""},{"id":99,"topic":"Business Laws","questionHtml":"Past consideration is valid in India because of the words 'has done or abstained from doing' in Section:","optionsHtml":["2(a)","2(b)","2(c)","2(d)"],"answer":3,"explanationHtml":""},{"id":100,"topic":"Business Laws","questionHtml":"When an agreement is discovered to be void, any person who has received any advantage under it is:","optionsHtml":["Entitled to keep it","Bound to restore it or make compensation","Liable for criminal prosecution","Ignored by law"],"answer":1,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

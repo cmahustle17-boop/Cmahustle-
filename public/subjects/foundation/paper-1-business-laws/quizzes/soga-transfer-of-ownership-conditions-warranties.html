@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 1: Fundamentals of Business Laws and Business Communication — SOGA: Transfer of Ownership, Conditions &amp; Warranties (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"SOGA: Transfer of Ownership, Conditions & Warranties (100 MCQs)","paperLabel":"Paper 1: Fundamentals of Business Laws and Business Communication","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":53,"questions":[{"id":1,"topic":"Business Laws","questionHtml":"Under Section 11 of the Sale of Goods Act, 1930, unless a different intention appears from the terms of the contract, stipulations as to time of payment are: [Module 2022]","optionsHtml":["Void ab initio","Not deemed to be of the essence of a contract of sale","Always treated as implied conditions","Deemed to be of the essence of a contract of sale"],"answer":1,"explanationHtml":""},{"id":2,"topic":"Business Laws","questionHtml":"Whether any other stipulation as to time (other than time of payment) is of the essence of the contract depends on: [Paper 1 Scanner]","optionsHtml":["The terms of the contract","The discretion of the buyer","Statutory provisions of the Contract Act","Customary trade practices only"],"answer":0,"explanationHtml":""},{"id":3,"topic":"Business Laws","questionHtml":"Under Section 12(2) of the Act, a 'Condition' is a stipulation essential to the: [Paper 1 MCQ Bank]","optionsHtml":["Mode of delivery only","Time of payment only","Collateral purpose of the contract","Main purpose of the contract"],"answer":3,"explanationHtml":""},{"id":4,"topic":"Business Laws","questionHtml":"Breach of a 'Condition' gives the aggrieved party the right to: [Module 2022]","optionsHtml":["Claim damages only without rejecting goods","Demand replacement of goods only","Repudiate the contract and reject the goods","File criminal proceedings against seller"],"answer":2,"explanationHtml":""},{"id":5,"topic":"Business Laws","questionHtml":"Under Section 12(3), a 'Warranty' is a stipulation collateral to the main purpose of the contract, breach of which gives a right to: [Paper 1 Scanner]","optionsHtml":["Claim damages only, but not to reject goods and treat contract as repudiated","Repudiate the contract and reject goods","Cancel the contract unconditionally","Refuse payment of price completely"],"answer":0,"explanationHtml":""},{"id":6,"topic":"Business Laws","questionHtml":"Whether a stipulation in a contract of sale is a condition or a warranty depends in each case on: [Paper 1 MCQ Bank]","optionsHtml":["The date of delivery","The construction of the contract","The name given to it by parties in writing","The market price of goods"],"answer":1,"explanationHtml":""},{"id":7,"topic":"Business Laws","questionHtml":"A stipulation may be a condition, though called a warranty in the contract. Is this statement TRUE under Section 12(4)? [Module 2022]","optionsHtml":["No, the name given by parties is final","Only if price exceeds ₹1,00,000","Only in case of consumer courts","Yes, law looks at intention and effect rather than mere wording"],"answer":3,"explanationHtml":""},{"id":8,"topic":"Business Laws","questionHtml":"Under Section 13(1), when a contract of sale is subject to any condition to be fulfilled by the seller, the buyer may: [Paper 1 Scanner]","optionsHtml":["Waive the condition or elect to treat breach of condition as breach of warranty","Must cancel the contract mandatory","Claim double damages automatically","Forfeit the seller's property"],"answer":0,"explanationHtml":""},{"id":9,"topic":"Business Laws","questionHtml":"Where a contract of sale is NOT severable and the buyer has accepted the goods or part thereof, breach of any condition can only be treated as: [Paper 1 MCQ Bank]","optionsHtml":["Breach of warranty giving right to claim damages only","Unlawful enrichment","Breach of condition giving right to reject goods","Ground for making contract void ab initio"],"answer":0,"explanationHtml":""},{"id":10,"topic":"Business Laws","questionHtml":"Which of the following is a case where breach of condition is COMPULSORY treated as breach of warranty? [Module 2022]","optionsHtml":["When buyer voluntarily waives condition","Where goods perish before contract","Where contract is non-severable and buyer accepted goods or part thereof","Where seller refuses to deliver"],"answer":2,"explanationHtml":""},{"id":11,"topic":"Business Laws","questionHtml":"If a buyer accepts part of non-severable goods delivered under a contract, can he subsequently reject the remaining bulk for breach of condition? [Paper 1 Scanner]","optionsHtml":["Only with court permission","Yes, remaining bulk can be rejected","Yes, if price is unpaid","No, acceptance of part forces him to treat breach of condition as breach of warranty for all"],"answer":3,"explanationHtml":""},{"id":12,"topic":"Business Laws","questionHtml":"In case of voluntary waiver of a condition by the buyer under Section 13(1), the buyer: [Paper 1 MCQ Bank]","optionsHtml":["Loses all rights including damages","Must pay double price","Can still reject goods later","Retains right to claim damages or waives performance completely"],"answer":3,"explanationHtml":""},{"id":13,"topic":"Business Laws","questionHtml":"Implied conditions and warranties under the Sale of Goods Act, 1930: [Module 2022]","optionsHtml":["Are implied by law into every contract of sale unless negated by express agreement or trade usage","Apply only to international contracts","Are expressly written in every contract document","Cannot be negated by express agreement of parties"],"answer":0,"explanationHtml":""},{"id":14,"topic":"Business Laws","questionHtml":"Express terms in a contract of sale override implied terms if they are: [Paper 1 Scanner]","optionsHtml":["Inconsistent with implied terms","Written in red ink","Approved by RBI","Notarized by magistrate"],"answer":0,"explanationHtml":""},{"id":15,"topic":"Business Laws","questionHtml":"A contracts to buy 100 bags of 'Basmati Rice' from B. Upon delivery, the rice is found to be ordinary Parmal rice. B has breached: [Paper 1 MCQ Bank]","optionsHtml":["No legal provision","A collateral agreement","An implied warranty","An implied condition as to description"],"answer":3,"explanationHtml":""},{"id":16,"topic":"Business Laws","questionHtml":"A bought a motor car from B. After 6 months, C proved that he was the true owner of the car and A had to return it to C. A can recover full price from B for breach of: [Module 2022]","optionsHtml":["Implied condition as to title (Sec 14(a))","Implied warranty as to quiet possession","Warranty of quality","Implied condition as to sample"],"answer":0,"explanationHtml":""},{"id":17,"topic":"Business Laws","questionHtml":"Under Section 14(a), in a contract of SALE, there is an implied condition that the seller: [Paper 1 Scanner]","optionsHtml":["Will provide 1 year guarantee","Has a right to sell the goods","Is a registered dealer","Will deliver goods at buyer's doorstep"],"answer":1,"explanationHtml":""},{"id":18,"topic":"Business Laws","questionHtml":"Under Section 14(a), in an AGREEMENT TO SELL, there is an implied condition that the seller: [Paper 1 MCQ Bank]","optionsHtml":["Has a right to sell goods at time of agreement","Is owner of goods at agreement date","Will insure goods","Will have a right to sell goods at the time when property is to pass"],"answer":3,"explanationHtml":""},{"id":19,"topic":"Business Laws","questionHtml":"Under Section 14(b), there is an implied warranty that the buyer shall have and enjoy: [Module 2022]","optionsHtml":["Discount on future purchases","Free repair services","Free delivery of goods","Quiet possession of the goods"],"answer":3,"explanationHtml":""},{"id":20,"topic":"Business Laws","questionHtml":"If the buyer's possession of goods is disturbed by a third party having a superior legal title, the buyer can sue the seller for breach of: [Paper 1 Scanner]","optionsHtml":["Warranty as to merchantability","Condition as to description","Implied warranty as to quiet possession","Implied condition as to fitness"],"answer":2,"explanationHtml":""},{"id":21,"topic":"Business Laws","questionHtml":"Under Section 14(c), there is an implied warranty that the goods shall be free from any charge or encumbrance in favor of any third party NOT declared or known to buyer: [Paper 1 MCQ Bank]","optionsHtml":["Before or at the time when contract is made","At expiry of warranty period","At the time of payment","Within 30 days after sale"],"answer":0,"explanationHtml":""},{"id":22,"topic":"Business Laws","questionHtml":"A pledges his watch with B and then sells it to C without disclosing the pledge. C pays full price. Later B claims watch from C. C pays B to release pledge. C can recover amount from A for breach of: [Module 2022]","optionsHtml":["Condition as to merchantability","Implied warranty as to freedom from encumbrances","Condition as to sample","Warranty as to quiet possession"],"answer":1,"explanationHtml":""},{"id":23,"topic":"Business Laws","questionHtml":"Where there is a contract for the sale of goods BY DESCRIPTION under Section 15, there is an implied condition that goods shall: [Paper 1 Scanner]","optionsHtml":["Be manufactured in India","Be fit for any general purpose","Be sold at wholesale price","Correspond with the description"],"answer":3,"explanationHtml":""},{"id":24,"topic":"Business Laws","questionHtml":"If sale is by SAMPLE as well as by DESCRIPTION (Sec 15), it is NOT sufficient that the bulk of goods corresponds with sample if goods: [Paper 1 MCQ Bank]","optionsHtml":["Do not also correspond with the description","Are not packed in wooden boxes","Are sold on credit","Are delivered late"],"answer":0,"explanationHtml":""},{"id":25,"topic":"Business Laws","questionHtml":"A agreed to buy English hops from B described as '50 sacks of English Hops'. Hops delivered were partly English and partly South American. A can: [Module 2022]","optionsHtml":["Reject the entire consignment for breach of condition as to description","Claim damages only","Be forced to accept at reduced price","Do nothing"],"answer":0,"explanationHtml":""},{"id":26,"topic":"Business Laws","questionHtml":"In a contract of sale BY SAMPLE under Section 17, which of the following is an implied condition? [Paper 1 Scanner]","optionsHtml":["Bulk shall correspond with sample in quality","All of the above","Buyer shall have reasonable opportunity of comparing bulk with sample","Goods shall be free from latent defects rendering them unmerchantable"],"answer":1,"explanationHtml":""},{"id":27,"topic":"Business Laws","questionHtml":"A latent defect in goods sold by sample is a defect which: [Paper 1 MCQ Bank]","optionsHtml":["Is clearly visible on ordinary inspection","Is caused intentionally by buyer","Is not discoverable on reasonable examination of sample","Occurs during transit"],"answer":2,"explanationHtml":""},{"id":28,"topic":"Business Laws","questionHtml":"If a sample of mixed flour is shown, and bulk delivered contains equal mixture but concealed dampness not discoverable by ordinary inspection, buyer can reject goods for breach of: [Module 2022]","optionsHtml":["Condition as to title","Warranty as to quiet possession","Express warranty","Implied condition against latent defect in sale by sample"],"answer":3,"explanationHtml":""},{"id":29,"topic":"Business Laws","questionHtml":"The general maxim of law regarding quality or fitness of goods sold is 'Caveat Emptor', which means: [Paper 1 Scanner]","optionsHtml":["Let the seller beware","Let the owner beware","Let the buyer beware","Let the carrier beware"],"answer":2,"explanationHtml":""},{"id":30,"topic":"Business Laws","questionHtml":"Under the rule of 'Caveat Emptor' (Sec 16), the seller is NOT bound to supply goods: [Paper 1 MCQ Bank]","optionsHtml":["Free from encumbrances","Corresponding to description","Fit for any specific purpose of buyer, unless buyer disclosed purpose and relied on seller's skill/judgment","Owned by seller"],"answer":2,"explanationHtml":""},{"id":31,"topic":"Business Laws","questionHtml":"Which of the following is an EXCEPTION to the rule of Caveat Emptor? [Module 2022]","optionsHtml":["Buyer inspected goods and defect was patent","Goods sold under brand name / patent name","Buyer relies on seller's skill or judgment for specified purpose","Buyer bought generic goods without disclosing purpose"],"answer":2,"explanationHtml":""},{"id":32,"topic":"Business Laws","questionHtml":"If goods are sold under a PATENT or TRADE NAME (Proviso to Sec 16(1)), is there an implied condition as to fitness for any particular purpose? [Paper 1 Scanner]","optionsHtml":["Only if bought on credit","Yes, seller is always responsible","Yes, if price is high","No implied condition as to fitness for particular purpose applies"],"answer":3,"explanationHtml":""},{"id":33,"topic":"Business Laws","questionHtml":"A bought a hot-water bottle from a chemist for his wife. The bottle burst while in use and injured wife because rubber was defective. Chemist is liable for breach of: [Paper 1 MCQ Bank]","optionsHtml":["Warranty as to quiet possession","Condition as to sample","Implied condition as to fitness for purpose (Sec 16(1))","No liability under Caveat Emptor"],"answer":2,"explanationHtml":""},{"id":34,"topic":"Business Laws","questionHtml":"Where goods are bought by description from a seller who deals in goods of that description, there is an implied condition that goods shall be of: [Module 2022]","optionsHtml":["Merchantable Quality (Sec 16(2))","Customized design","Export grade","Wholesale price"],"answer":0,"explanationHtml":""},{"id":35,"topic":"Business Laws","questionHtml":"Goods are said to be of 'Merchantable Quality' if they are: [Paper 1 Scanner]","optionsHtml":["Packed in gold foil","Fit for the ordinary purpose for which such goods are used, commercially saleable under that description","Completely free from any cost","Imported from foreign country"],"answer":1,"explanationHtml":""},{"id":36,"topic":"Business Laws","questionHtml":"If the buyer HAS EXAMINED the goods, the implied condition of Merchantable Quality does NOT apply as regards defects which such examination: [Paper 1 MCQ Bank]","optionsHtml":["Occurred after 1 year","Were unknown to manufacturer","Could not reveal (latent defects)","Ought to have revealed (patent defects)"],"answer":3,"explanationHtml":""},{"id":37,"topic":"Business Laws","questionHtml":"A bought black velvet cloth after examining it. The cloth had visible moth holes which A failed to notice due to careless examination. A cannot reject cloth because of: [Module 2022]","optionsHtml":["Breach of warranty","Condition as to title","Latent defect rule","Proviso to Sec 16(2) - Examination revealed/ought to have revealed patent defect"],"answer":3,"explanationHtml":""},{"id":38,"topic":"Business Laws","questionHtml":"In a contract for sale of EATABLES or PROVISIONS, in addition to merchantability, there is an implied condition that goods shall be: [Paper 1 Scanner]","optionsHtml":["Low in calories","Tasty and spicy","Packed in glass jars","Wholesome (fit for human consumption)"],"answer":3,"explanationHtml":""},{"id":39,"topic":"Business Laws","questionHtml":"F bought milk from A. The milk contained germs of typhoid. F's wife consumed milk, infected, and died. A is liable in damages for breach of implied condition as to: [Paper 1 MCQ Bank]","optionsHtml":["Description","Wholesomeness / Fitness for consumption","Sample","Quiet possession"],"answer":1,"explanationHtml":""},{"id":40,"topic":"Business Laws","questionHtml":"An implied warranty or condition as to quality or fitness for a particular purpose may be annexed by: [Module 2022]","optionsHtml":["Usage of trade (Sec 16(3))","Arbitration award","Oral promise of neighbor","Court decree only"],"answer":0,"explanationHtml":""},{"id":41,"topic":"Business Laws","questionHtml":"An implied warranty by custom/usage of trade requires that: [Paper 1 Scanner]","optionsHtml":["It is 100 years old","Trade usage is widely known and established in that particular market","It is approved by tax officer","It is written in constitution"],"answer":1,"explanationHtml":""},{"id":42,"topic":"Business Laws","questionHtml":"Where seller sells goods by FRAUD or active concealment of defect, the rule of Caveat Emptor: [Paper 1 MCQ Bank]","optionsHtml":["Reduces price by 10%","Transfers risk to carrier","Does NOT apply; buyer can avoid contract and claim damages","Applies strictly to protect seller"],"answer":2,"explanationHtml":""},{"id":43,"topic":"Business Laws","questionHtml":"A sold a horse to B knowing horse had glanders disease, and actively concealed symptoms. Horse infected other horses of B. Rule of Caveat Emptor: [Module 2022]","optionsHtml":["Protects A","Does not apply due to seller's fraud; A is liable for damages","Makes B criminal","Applies partly"],"answer":1,"explanationHtml":""},{"id":44,"topic":"Business Laws","questionHtml":"Disclosure of dangerous nature of goods is an implied: [Paper 1 Scanner]","optionsHtml":["Exemption from liability","Warranty on part of seller to warn buyer if goods are inherently dangerous and buyer is ignorant","Trade discount","Condition as to sample"],"answer":1,"explanationHtml":""},{"id":45,"topic":"Business Laws","questionHtml":"C bought a tin of disinfectant powder from D. D knew tin was dangerous to open without special care, but did not warn C. C opened tin, powder flew into eyes causing injury. D is liable for breach of: [Paper 1 MCQ Bank]","optionsHtml":["Implied warranty to disclose dangerous nature of goods","Condition as to description","Condition as to title","Caveat Emptor rule"],"answer":0,"explanationHtml":""},{"id":46,"topic":"Business Laws","questionHtml":"In which of the following cases does the doctrine of Caveat Emptor APPLY? [Module 2022]","optionsHtml":["Sale by description where goods don't correspond","Sale under patent/trade name where buyer selects on own judgment","Sale of eatables containing poison","Sale by sample with latent defect"],"answer":1,"explanationHtml":""},{"id":47,"topic":"Business Laws","questionHtml":"Under Section 14(b) and 14(c), implied warranties include: [Paper 1 Scanner]","optionsHtml":["Condition as to title &amp; description","Warranty of high profit","Warranty as to quiet possession &amp; freedom from encumbrances","Condition as to merchantability &amp; wholesomeness"],"answer":2,"explanationHtml":""},{"id":48,"topic":"Business Laws","questionHtml":"Which of the following is an implied CONDITION, not an implied warranty? [Paper 1 MCQ Bank]","optionsHtml":["Disclosure of dangerous nature","Freedom from encumbrance","Condition as to Title (Sec 14(a))","Quiet possession"],"answer":2,"explanationHtml":""},{"id":49,"topic":"Business Laws","questionHtml":"Which of the following is an implied WARRANTY, not an implied condition? [Module 2022]","optionsHtml":["Quiet possession (Sec 14(b))","Merchantable quality","Condition as to description","Condition as to sample"],"answer":0,"explanationHtml":""},{"id":50,"topic":"Business Laws","questionHtml":"Can parties to a contract expressly EXCLUDE implied conditions and warranties under Section 62? [Paper 1 Scanner]","optionsHtml":["Only with High Court permission","Only in government tenders","No, implied terms are mandatory statutory rights","Yes, by express agreement, course of dealing, or trade usage"],"answer":3,"explanationHtml":""},{"id":51,"topic":"Business Laws","questionHtml":"Under Section 18 of SOGA, where there is a contract for sale of UNASCERTAINED goods, no property in goods is transferred to buyer unless and until goods are: [Paper 1 MCQ Bank]","optionsHtml":["Paid for in cash","Exported","Insured by seller","Ascertained"],"answer":3,"explanationHtml":""},{"id":52,"topic":"Business Laws","questionHtml":"Under Section 19(1), property in SPECIFIC or ASCERTAINED goods passes to buyer at such time as: [Module 2022]","optionsHtml":["Parties to the contract intend it to be transferred","Contract is registered","Goods are delivered at buyer's godown","Full price is paid"],"answer":0,"explanationHtml":""},{"id":53,"topic":"Business Laws","questionHtml":"For the purpose of ascertaining the intention of parties under Section 19(2), regard shall be had to: [Paper 1 Scanner]","optionsHtml":["Income tax status of buyer","Market price of goods on delivery date","Age of seller","Terms of contract, conduct of parties, and circumstances of case"],"answer":3,"explanationHtml":""},{"id":54,"topic":"Business Laws","questionHtml":"Under Section 20, in an UNCONDITIONAL contract for sale of SPECIFIC goods in a DELIVERABLE state, property passes to buyer when: [Paper 1 MCQ Bank]","optionsHtml":["Price is paid","Goods are delivered","Contract is made","Bill of lading is endorsed"],"answer":2,"explanationHtml":""},{"id":55,"topic":"Business Laws","questionHtml":"Is time of payment or time of delivery material for passing of property in specific goods in deliverable state under Section 20? [Module 2022]","optionsHtml":["Yes, delivery is compulsory","Yes, payment is compulsory","No, property passes when contract is made, whether time of payment or delivery or both be postponed","Yes, property passes only after payment and delivery"],"answer":2,"explanationHtml":""},{"id":56,"topic":"Business Laws","questionHtml":"A buys a specific picture in a shop and agrees to pay and take delivery next week. Shop is destroyed by fire same night. Has property passed to A? [Paper 1 Scanner]","optionsHtml":["No, because delivery was postponed","Yes, property passed immediately on contract (Sec 20); loss falls on buyer A","No, because price was unpaid","Contract was void ab initio"],"answer":1,"explanationHtml":""},{"id":57,"topic":"Business Laws","questionHtml":"Under Section 21, where there is a contract for sale of specific goods and seller IS BOUND TO DO SOMETHING to goods to put them into a deliverable state, property passes when: [Paper 1 MCQ Bank]","optionsHtml":["Buyer pays 50% advance","Goods are loaded on truck","Contract is signed","Such thing is done AND buyer has notice thereof"],"answer":3,"explanationHtml":""},{"id":58,"topic":"Business Laws","questionHtml":"A agrees to sell B timber from trees, and A is to cut off branches to put timber in deliverable state. Branches cut for some trees, B notified. Before remaining branches cut, fire destroys all timber. Property passed for: [Module 2022]","optionsHtml":["50% of total forest","All timber","Only trees whose branches were cut and B notified (Sec 21)","No timber at all"],"answer":2,"explanationHtml":""},{"id":59,"topic":"Business Laws","questionHtml":"Under Section 22, where specific goods are in deliverable state, but seller is bound to WEIGH, MEASURE, TEST or do something to ascertain price, property passes when: [Paper 1 Scanner]","optionsHtml":["Goods arrive at buyer's factory","Such act is done AND buyer has notice thereof","Contract is made","Advance price is paid"],"answer":1,"explanationHtml":""},{"id":60,"topic":"Business Laws","questionHtml":"A buys a stack of bark at a fixed rate per ton. It is agreed that bark will be weighed by A and B to ascertain total price. Before weighing, bark is stolen. Loss falls on: [Paper 1 MCQ Bank]","optionsHtml":["Insurance company","Shared equally","Seller B, because property had not passed as weighing was pending (Sec 22)","Buyer A"],"answer":2,"explanationHtml":""},{"id":61,"topic":"Business Laws","questionHtml":"Under Section 23(1), in a sale of UNASCERTAINED or FUTURE goods by description, property passes when goods in deliverable state are: [Module 2022]","optionsHtml":["Unconditionally appropriated to the contract by seller with assent of buyer or vice versa","Inspected by government officer","Manufactured in factory","Advertised in newspaper"],"answer":0,"explanationHtml":""},{"id":62,"topic":"Business Laws","questionHtml":"The assent for appropriation of goods under Section 23(1) may be: [Paper 1 Scanner]","optionsHtml":["Given before or after appropriation is made","Both (A) and (B)","Written on stamp paper only","Express or implied"],"answer":1,"explanationHtml":""},{"id":63,"topic":"Business Laws","questionHtml":"Under Section 23(2), delivery of goods by seller to a CARRIER or other bailee for transmission to buyer without reserving right of disposal is deemed to be: [Paper 1 MCQ Bank]","optionsHtml":["Conditional pledge","Unconditional appropriation of goods","Constructive delivery only","Bailment for reward"],"answer":1,"explanationHtml":""},{"id":64,"topic":"Business Laws","questionHtml":"A orders 50 bags of sugar from B. B packs 50 bags, marks them with A's name, and hands over to Railway for transport to A, taking Railway Receipt in A's name. Property in sugar passes to A when: [Module 2022]","optionsHtml":["B delivers bags to Railway (unconditional appropriation)","Sugar reaches A's station","A unloads sugar","A pays railway freight"],"answer":0,"explanationHtml":""},{"id":65,"topic":"Business Laws","questionHtml":"Under Section 24, when goods are delivered to buyer ON APPROVAL or 'SALE OR RETURN', property passes to buyer: [Paper 1 Scanner]","optionsHtml":["If he retains goods beyond fixed time or reasonable time without giving notice of rejection","All of the above","When he does any act adopting transaction (e.g. pledges/sells goods)","When he signifies approval or acceptance to seller"],"answer":1,"explanationHtml":""},{"id":66,"topic":"Business Laws","questionHtml":"A delivers a diamond ring to B on 'sale or return'. B pledges ring with C. Has property in ring passed to B? [Paper 1 MCQ Bank]","optionsHtml":["Yes, pledging is an act adopting the transaction under Sec 24(b); B becomes owner","Contract is voidable","No, pledging is not buying","No, title remains with A until price paid"],"answer":0,"explanationHtml":""},{"id":67,"topic":"Business Laws","questionHtml":"A delivers a motor car to B on 'sale or return' for 7 days. B keeps car for 1 month without rejecting or paying. On 8th day, property: [Module 2022]","optionsHtml":["Reverts to manufacturer","Remains with A forever","Becomes stolen property","Passes to B due to retention beyond reasonable/fixed time (Sec 24(c))"],"answer":3,"explanationHtml":""},{"id":68,"topic":"Business Laws","questionHtml":"Under Section 25(1), the seller may reserve the Right of Disposal of goods until certain conditions are fulfilled. In such case, notwithstanding delivery to carrier, property: [Paper 1 Scanner]","optionsHtml":["Passes immediately to buyer","Does NOT pass to buyer until conditions imposed by seller are fulfilled","Becomes void","Passes to carrier"],"answer":1,"explanationHtml":""},{"id":69,"topic":"Business Laws","questionHtml":"Where goods are shipped or dispatched by rail, and Bill of Lading or Railway Receipt is made deliverable to the ORDER OF SELLER or his agent, the seller is deemed to: [Paper 1 MCQ Bank]","optionsHtml":["Have transferred ownership","Reserve right of disposal (Sec 25(2))","Act as buyer's agent","Have abandoned goods"],"answer":1,"explanationHtml":""},{"id":70,"topic":"Business Laws","questionHtml":"Where seller draws a Bill of Exchange on buyer for price and transmits BOE together with Bill of Lading to buyer, buyer is bound to return BL if he does not honor BOE. If buyer wrongly retains BL without honoring BOE, property in goods: [Module 2022]","optionsHtml":["Passes to buyer anyway","Does NOT pass to buyer (Sec 25(3))","Is forfeited","Passes to buyer's bank"],"answer":1,"explanationHtml":""},{"id":71,"topic":"Business Laws","questionHtml":"The general rule regarding passing of RISK under Section 26 is expressed by the Latin maxim 'Res perit domino', which means: [Paper 1 Scanner]","optionsHtml":["Price must be in money","Risk follows ownership / The loss falls on the owner","No one can give what he has not","The buyer beware"],"answer":1,"explanationHtml":""},{"id":72,"topic":"Business Laws","questionHtml":"Under Section 26, unless otherwise agreed, goods remain at SELLER'S risk until: [Paper 1 MCQ Bank]","optionsHtml":["Delivery is made to buyer","Price is paid","Property therein is transferred to buyer","Goods are insured"],"answer":2,"explanationHtml":""},{"id":73,"topic":"Business Laws","questionHtml":"When property in goods is transferred to buyer, the goods are at BUYER'S risk whether: [Module 2022]","optionsHtml":["Goods are in seller's custody or not","Both (A) and (B)","Delivery has been made or not","Price is paid or unpaid"],"answer":1,"explanationHtml":""},{"id":74,"topic":"Business Laws","questionHtml":"Proviso 1 to Section 26 states that where delivery has been DELAYED through the FAULT of either buyer or seller, the goods are at the risk of the party in fault as regards any loss which: [Paper 1 Scanner]","optionsHtml":["Is caused by natural disaster","Exceeds ₹10,000","Is covered by insurance","Might not have occurred but for such fault"],"answer":3,"explanationHtml":""},{"id":75,"topic":"Business Laws","questionHtml":"A contracts to sell 100 bales of cotton to B. B wrongfully delays taking delivery. Fire destroys cotton in A's godown without A's fault. Cotton would not have been burnt if B took delivery on time. Loss falls on: [Paper 1 MCQ Bank]","optionsHtml":["Shared 50-50","Government","Seller A","Buyer B, because delay was due to B's fault (Sec 26 Proviso)"],"answer":3,"explanationHtml":""},{"id":76,"topic":"Business Laws","questionHtml":"The fundamental rule of transfer of title is 'Nemo dat quod non habet', which means: [Module 2022]","optionsHtml":["No one can transfer a better title than he himself has","Ownership passes with risk","Agreement to sell is executory","Let the buyer beware"],"answer":0,"explanationHtml":""},{"id":77,"topic":"Business Laws","questionHtml":"If a thief steals a golden watch and sells it to an innocent buyer B who pays full price in good faith, B gets: [Paper 1 Scanner]","optionsHtml":["Co-ownership with true owner","Title after 30 days","No title, because thief had no title (Nemo dat quod non habet)","A valid title as bona fide purchaser"],"answer":2,"explanationHtml":""},{"id":78,"topic":"Business Laws","questionHtml":"Which Section of the Sale of Goods Act, 1930 embodies the general rule 'Nemo dat quod non habet' and its exceptions? [Paper 1 MCQ Bank]","optionsHtml":["Section 27","Section 19","Section 31","Section 14"],"answer":0,"explanationHtml":""},{"id":79,"topic":"Business Laws","questionHtml":"Under Section 27 Proviso, a sale by a MERCANTILE AGENT conveys a good title to buyer if agent is in possession with consent of owner, sells in ordinary course of business, and buyer acts: [Module 2022]","optionsHtml":["In presence of two witnesses","In good faith without notice of agent's lack of authority","Under court supervision","By paying 50% advance"],"answer":1,"explanationHtml":""},{"id":80,"topic":"Business Laws","questionHtml":"A entrusts his car to a Mercantile Agent for display only, instructing not to sell. Agent sells car to B who buys in good faith without notice of restriction. B gets: [Paper 1 Scanner]","optionsHtml":["A good title under Sec 27 Proviso exception","Title subject to A's approval","Voidable title","No title"],"answer":0,"explanationHtml":""},{"id":81,"topic":"Business Laws","questionHtml":"Under Section 28, a sale by ONE OF SEVERAL JOINT OWNERS conveys a valid title to buyer if joint owner is in sole possession of goods with consent of co-owners and buyer acts: [Paper 1 MCQ Bank]","optionsHtml":["In good faith without notice that seller has no authority to sell","By auction","After paying tax","With written consent of magistrate"],"answer":0,"explanationHtml":""},{"id":82,"topic":"Business Laws","questionHtml":"A, B, and C jointly own a television. With consent of B and C, TV is in sole possession of A. A sells TV to D who buys in good faith without notice. D gets: [Module 2022]","optionsHtml":["Title to 1/3rd share only","No title","Voidable title","A valid title (Sec 28 exception)"],"answer":3,"explanationHtml":""},{"id":83,"topic":"Business Laws","questionHtml":"Under Section 29, a sale by a person in possession of goods under a VOIDABLE CONTRACT (e.g. obtained by fraud/coercion) conveys a good title to buyer provided: [Paper 1 Scanner]","optionsHtml":["Contract has not been rescinded at the time of sale AND buyer acts in good faith without notice","Owner agrees later","Price is paid in cash","Contract was void ab initio"],"answer":0,"explanationHtml":""},{"id":84,"topic":"Business Laws","questionHtml":"A obtains a diamond ring from B by fraud under a voidable contract. Before B rescinds contract, A sells ring to C who buys in good faith without notice of fraud. Title of C is: [Paper 1 MCQ Bank]","optionsHtml":["Voidable at B's option","Good and valid (Sec 29 exception)","Void","Illegal"],"answer":1,"explanationHtml":""},{"id":85,"topic":"Business Laws","questionHtml":"In above case, if B HAD RESCINDED the contract before A sold ring to C, title obtained by C would be: [Module 2022]","optionsHtml":["Good title","Absolute title","Defective / No title, because voidable contract was already terminated","Valid pledge"],"answer":2,"explanationHtml":""},{"id":86,"topic":"Business Laws","questionHtml":"Under Section 30(1), where a SELLER HAVING SOLD GOODS CONTINUES IN POSSESSION of goods or documents of title, a resale by him/his agent to a second buyer acting in good faith without notice conveys: [Paper 1 Scanner]","optionsHtml":["No title to second buyer","Voidable title","Joint title","A good title to second buyer; first buyer's remedy is damages against seller"],"answer":3,"explanationHtml":""},{"id":87,"topic":"Business Laws","questionHtml":"A sells a horse to B, property passes to B, but horse remains in A's possession. A then sells same horse to C who buys in good faith without notice of prior sale. Title of C is: [Paper 1 MCQ Bank]","optionsHtml":["Voidable","Invalid","Valid (Sec 30(1) exception)","Stolen"],"answer":2,"explanationHtml":""},{"id":88,"topic":"Business Laws","questionHtml":"Under Section 30(2), where a BUYER HAVING AGREED TO BUY OBTAINS POSSESSION of goods or documents of title with seller's consent before property passes, a sale/pledge by him to an innocent third party conveys: [Module 2022]","optionsHtml":["Conditional title","Void title","A valid title/pledge against original seller (Sec 30(2) exception)","No title"],"answer":2,"explanationHtml":""},{"id":89,"topic":"Business Laws","questionHtml":"A agrees to buy a furniture set from B, title to pass on paying last installment. A gets possession with B's consent and sells furniture to C who buys in good faith. Title of C is: [Paper 1 Scanner]","optionsHtml":["Illegal","Void","Good and valid against B (Sec 30(2) exception)","Voidable"],"answer":2,"explanationHtml":""},{"id":90,"topic":"Business Laws","questionHtml":"Title by ESTOPPEL (Sec 27) arises when the true owner of goods by his conduct or words leads buyer to believe that seller has authority to sell. True owner is then: [Paper 1 MCQ Bank]","optionsHtml":["Entitled to double price","Arrested for fraud","Precluded (estopped) from denying seller's authority to sell","Allowed to claim goods back anytime"],"answer":2,"explanationHtml":""},{"id":91,"topic":"Business Laws","questionHtml":"A stands by silently while B sells A's goods to C, pretending goods belong to B. C pays B. A later claims goods from C. A is: [Module 2022]","optionsHtml":["Allowed to sue C for conversion","Entitled to recover goods","Estopped from denying B's authority; C gets good title by estoppel","Granted 50% share"],"answer":2,"explanationHtml":""},{"id":92,"topic":"Business Laws","questionHtml":"Can an UNPAID SELLER exercising right of lien or stoppage in transit resell goods and give a good title to new buyer under Section 54(3)? [Paper 1 Scanner]","optionsHtml":["Only if original buyer consents","No, original buyer remains owner","Only with court decree","Yes, new buyer acquires a good title against original buyer"],"answer":3,"explanationHtml":""},{"id":93,"topic":"Business Laws","questionHtml":"A Finder of Lost Goods under Section 169 of Indian Contract Act can sell goods and pass a good title when: [Paper 1 MCQ Bank]","optionsHtml":["Goods are in danger of perishing or losing greater part of value","Owner cannot be found with reasonable diligence OR owner refuses to pay lawful charges","Lawful charges of finder amount to two-thirds (2/3rd) of total value","All of the above"],"answer":3,"explanationHtml":""},{"id":94,"topic":"Business Laws","questionHtml":"A Pawnee / Pledgee under Section 176 of Indian Contract Act can sell pledged goods on default by pledgor and pass good title if he gives: [Module 2022]","optionsHtml":["No notice at all","Reasonable notice of sale to pledgor","Public advertisement in 5 newspapers","Notice to RBI"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Business Laws","questionHtml":"A sale made by an Official Receiver / Assignee of an insolvent person passes a valid title because: [Paper 1 Scanner]","optionsHtml":["He is statutory owner/officer empowered by law","It is exempt from SOGA","Insolvent person approves it","It is barter"],"answer":0,"explanationHtml":""},{"id":96,"topic":"Business Laws","questionHtml":"Which of the following is NOT an exception to the rule 'Nemo dat quod non habet'? [Paper 1 MCQ Bank]","optionsHtml":["Sale by Mercantile Agent","Sale by Seller in possession after sale","Sale by one of Joint Owners","Sale by Thief in possession of goods"],"answer":3,"explanationHtml":""},{"id":97,"topic":"Business Laws","questionHtml":"In which of the following cases does the buyer GET A GOOD TITLE despite seller not being true owner? [Module 2022]","optionsHtml":["Sale by bailee without authority","Sale of lost goods by finder before 2/3rd charge condition met","Sale by person in possession under voidable contract before rescission","Sale of stolen goods by thief"],"answer":2,"explanationHtml":""},{"id":98,"topic":"Business Laws","questionHtml":"The fundamental difference regarding transfer of property under Indian Contract Act (ICA) vs Sale of Goods Act (SOGA) is that SOGA applies exclusively to: [Paper 1 Scanner]","optionsHtml":["Services","Immovable property","Movable Goods only","Actionable claims"],"answer":2,"explanationHtml":""},{"id":99,"topic":"Business Laws","questionHtml":"A bought a coat from B. Coat contained a pocket-book with ₹5,000 cash which neither A nor B knew about at sale time. Does A get title to ₹5,000 cash? [Paper 1 MCQ Bank]","optionsHtml":["Contract is void","No, cash was not subject matter of sale contract; title remains with true owner/B","Yes, as finder","Yes, sale of coat includes contents"],"answer":1,"explanationHtml":""},{"id":100,"topic":"Business Laws","questionHtml":"Under Section 30(1) and 30(2), for the second buyer or transferee to get a good title, the second buyer MUST act: [Module 2022]","optionsHtml":["In good faith and without notice of the previous sale or lack of authority","With approval of District Judge","Under registered contract only","By paying double the market price"],"answer":0,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

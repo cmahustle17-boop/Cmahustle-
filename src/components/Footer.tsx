@@ -39,6 +39,12 @@ export function Footer({ onSelectLevel }: FooterProps) {
           >
             Intermediate Syllabus
           </a>
+          <a
+            href="#top"
+            className="ledger-focus hover:text-[var(--ledger-ink)] hover:underline underline-offset-4"
+          >
+            Back to Top
+          </a>
         </div>
       </div>
     </footer>

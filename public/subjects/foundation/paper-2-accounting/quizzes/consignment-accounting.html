@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2: Fundamentals of Financial and Cost Accounting — Consignment Accounting (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Consignment Accounting (100 MCQs)","paperLabel":"Paper 2: Fundamentals of Financial and Cost Accounting","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":71,"questions":[{"id":1,"topic":"Financial Accounting","questionHtml":"Consignment is a transaction in which the ownership of goods remains with the consignor until sale. [Module]","optionsHtml":["Consignment is always a cash sale","Ownership remains with the consignor","Consignee becomes the owner immediately","Goods are sold outright to the consignee"],"answer":1,"explanationHtml":""},{"id":2,"topic":"Financial Accounting","questionHtml":"In consignment, the relationship between the consignor and consignee is that of: [Module]","optionsHtml":["Principal and Agent","Partner and Partner","Seller and Buyer","Creditor and Debtor"],"answer":0,"explanationHtml":""},{"id":3,"topic":"Financial Accounting","questionHtml":"The document sent by the consignor to the consignee along with the goods detailing description, quantity, and price is called: [Module]","optionsHtml":["Credit Note","Pro-forma Invoice","Account Sales","Tax Invoice"],"answer":1,"explanationHtml":""},{"id":4,"topic":"Financial Accounting","questionHtml":"A statement submitted periodically by the consignee to the consignor giving details of sales, expenses, commission, and net amount due is known as: [Scanner]","optionsHtml":["Sales Statement","Bank Statement","Account Sales","Pro-forma Invoice"],"answer":2,"explanationHtml":""},{"id":5,"topic":"Financial Accounting","questionHtml":"In consignment accounting, risk attached to the goods sent on consignment is borne by: [Module]","optionsHtml":["Transporter","Consignor","Insurance company always","Consignee"],"answer":1,"explanationHtml":""},{"id":6,"topic":"Financial Accounting","questionHtml":"Advance received by the consignor from the consignee is credited in the consignor's books to: [Scanner]","optionsHtml":["Sales Account","Consignee's Personal Account","Consignment Account","Trading Account"],"answer":1,"explanationHtml":""},{"id":7,"topic":"Financial Accounting","questionHtml":"Consignment Account is a: [Module]","optionsHtml":["Nominal Account","Real Account","Representative Personal Account","Personal Account"],"answer":0,"explanationHtml":""},{"id":8,"topic":"Financial Accounting","questionHtml":"The Goods Sent on Consignment Account is finally closed by transferring its balance to: [Scanner]","optionsHtml":["Consignee's Account","Trading Account / Purchases Account","Profit and Loss Account","Consignment Account"],"answer":1,"explanationHtml":""},{"id":9,"topic":"Financial Accounting","questionHtml":"Del-credere commission is paid to the consignee to cover the risk of: [Module]","optionsHtml":["Delay in sales","Bad debts","Normal loss of goods","Abnormal loss of goods"],"answer":1,"explanationHtml":""},{"id":10,"topic":"Financial Accounting","questionHtml":"If del-credere commission is paid to the consignee, any loss arising from bad debts is debited in the books of the consignor to: [Scanner]","optionsHtml":["Bad Debts Account","No entry in consignor's books","Consignment Account","Consignee's Account"],"answer":1,"explanationHtml":""},{"id":11,"topic":"Financial Accounting","questionHtml":"If del-credere commission is NOT allowed, bad debts incurred by the consignee are borne by: [Module]","optionsHtml":["Consignor","Debtors","Consignee","Transporter"],"answer":0,"explanationHtml":""},{"id":12,"topic":"Financial Accounting","questionHtml":"Over-riding commission is generally allowed to the consignee for: [Scanner]","optionsHtml":["Paying cash advance in time","Covering transit insurance","Promoting sales of a new product or selling above invoice price","Bearing the risk of bad debts"],"answer":2,"explanationHtml":""},{"id":13,"topic":"Financial Accounting","questionHtml":"Consignor pays ₹5,000 for freight and insurance on goods sent. This expenditure is debited to: [Module]","optionsHtml":["Goods Sent on Consignment Account","Consignment Account","Consignee Account","Freight Account"],"answer":1,"explanationHtml":""},{"id":14,"topic":"Financial Accounting","questionHtml":"Unsold stock on consignment is valued at: [Scanner]","optionsHtml":["Cost price plus all recurring expenses","Cost or Net Realizable Value, whichever is lower","Invoice price plus consignee's selling expenses","Market price only"],"answer":1,"explanationHtml":""},{"id":15,"topic":"Financial Accounting","questionHtml":"While calculating the value of unsold consignment stock, which of the following expenses of the consignee is included? [Module]","optionsHtml":["Salesman salary","Advertisement expenses","Unloading charges and dock dues","Godown rent"],"answer":2,"explanationHtml":""},{"id":16,"topic":"Financial Accounting","questionHtml":"Which of the following is a non-recurring expense paid by the consignee? [Scanner]","optionsHtml":["Sales promotion expense","Customs duty paid at destination port","Insurance of godown","Godown rent paid monthly"],"answer":1,"explanationHtml":""},{"id":17,"topic":"Financial Accounting","questionHtml":"Recurring expenses incurred by the consignee are: [Module]","optionsHtml":["Debited to Consignment Account but excluded from closing stock valuation","Credited to Trading Account","Added to the cost of closing stock","Debited to Consignee Personal Account only"],"answer":0,"explanationHtml":""},{"id":18,"topic":"Financial Accounting","questionHtml":"Normal loss on consignment arises due to: [Scanner]","optionsHtml":["Theft in transit","Natural causes like evaporation or leakage","Negligence of driver","Fire in godown"],"answer":1,"explanationHtml":""},{"id":19,"topic":"Financial Accounting","questionHtml":"How is normal loss treated in consignment accounting? [Module]","optionsHtml":["Absorbed by the good units by inflating cost per unit","Debited to Consignment Account","Credited to Consignment Account at market value","Debited to Profit and Loss Account"],"answer":0,"explanationHtml":""},{"id":20,"topic":"Financial Accounting","questionHtml":"Abnormal loss on consignment is caused by: [Scanner]","optionsHtml":["Breakage inherent in handling","Accidental fire or theft","Natural shrinkage","Unavoidable evaporation"],"answer":1,"explanationHtml":""},{"id":21,"topic":"Financial Accounting","questionHtml":"The value of abnormal loss is credited to: [Module]","optionsHtml":["Trading Account","Consignee's Account","Consignment Account","Profit and Loss Account"],"answer":2,"explanationHtml":""},{"id":22,"topic":"Financial Accounting","questionHtml":"If insurance company admits a claim for abnormal loss on consignment, the claim amount is credited to: [Scanner]","optionsHtml":["Abnormal Loss Account","Consignee Account","Trading Account","Consignment Account"],"answer":0,"explanationHtml":""},{"id":23,"topic":"Financial Accounting","questionHtml":"Uninsured portion of abnormal loss on consignment is transferred to: [Module]","optionsHtml":["General Profit and Loss Account","Trading Account","Consignee Account","Consignment Account"],"answer":0,"explanationHtml":""},{"id":24,"topic":"Financial Accounting","questionHtml":"When goods are sent on consignment at Invoice Price, the entry to cancel the loading on goods sent is: [Scanner]","optionsHtml":["Goods Sent on Consignment A/c Dr. To Consignment A/c","Stock Reserve A/c Dr. To Consignment A/c","Consignment A/c Dr. To Goods Sent on Consignment A/c","Consignment A/c Dr. To Stock Reserve A/c"],"answer":0,"explanationHtml":""},{"id":25,"topic":"Financial Accounting","questionHtml":"Loading on closing consignment stock is eliminated by creating a Stock Reserve through which entry in consignor's books? [Module]","optionsHtml":["Consignee A/c Dr. To Stock Reserve A/c","Consignment Stock Reserve A/c Dr. To Consignment A/c","Consignment A/c Dr. To Consignment Stock Reserve A/c","Trading A/c Dr. To Stock Reserve A/c"],"answer":2,"explanationHtml":""},{"id":26,"topic":"Financial Accounting","questionHtml":"Goods costing ₹1,00,000 are sent on consignment at 20% above cost. The invoice price of the goods is: [Scanner]","optionsHtml":["₹80,000","₹1,20,000","₹1,25,000","₹1,00,000"],"answer":1,"explanationHtml":""},{"id":27,"topic":"Financial Accounting","questionHtml":"Goods costing ₹80,000 are sent at an invoice price which provides a profit of 20% on invoice price. The invoice price is: [Module]","optionsHtml":["₹1,10,000","₹96,000","₹84,000","₹1,00,000"],"answer":3,"explanationHtml":""},{"id":28,"topic":"Financial Accounting","questionHtml":"If goods sent on consignment invoice price is ₹2,00,000 including a loading of 25% on cost, the cost of goods sent is: [Scanner]","optionsHtml":["₹1,80,000","₹1,60,000","₹1,75,000","₹1,50,000"],"answer":1,"explanationHtml":""},{"id":29,"topic":"Financial Accounting","questionHtml":"A consignor sent 1,000 kg of oil @ ₹100 per kg. Consignor paid freight ₹5,000. 50 kg of oil was lost due to normal leakage. Cost per kg of remaining oil for stock valuation is: [Module]","optionsHtml":["₹100.00","₹115.00","₹110.53","₹105.00"],"answer":2,"explanationHtml":""},{"id":30,"topic":"Financial Accounting","questionHtml":"100 cases of goods costing ₹1,000 per case were consigned. Consignor spent ₹10,000 on freight. 10 cases were completely destroyed in transit by fire. What is the value of abnormal loss? [Scanner]","optionsHtml":["₹12,000","₹11,000","₹9,000","₹10,000"],"answer":1,"explanationHtml":""},{"id":31,"topic":"Financial Accounting","questionHtml":"In the books of the consignee, expenses paid on consignment are debited to: [Module]","optionsHtml":["Consignor's Account","Trading Account","Expenses Account","Consignment Account"],"answer":0,"explanationHtml":""},{"id":32,"topic":"Financial Accounting","questionHtml":"In the books of the consignee, commission earned on consignment sales is credited to: [Scanner]","optionsHtml":["Profit and Loss Account directly","Commission Received Account","Consignment Account","Consignor's Account"],"answer":1,"explanationHtml":""},{"id":33,"topic":"Financial Accounting","questionHtml":"Does the consignee record unsold consignment stock in his balance sheet? [Module]","optionsHtml":["Yes, if del-credere commission is paid","No, because ownership rests with the consignor","Yes, under Current Assets","Yes, at invoice price"],"answer":1,"explanationHtml":""},{"id":34,"topic":"Financial Accounting","questionHtml":"When the consignee sells goods for cash, which account is debited in the consignee's books? [Scanner]","optionsHtml":["Sales Account","Cash / Bank Account","Consignment Account","Consignor's Account"],"answer":1,"explanationHtml":""},{"id":35,"topic":"Financial Accounting","questionHtml":"When the consignee accepts a bill of exchange drawn by the consignor as advance, the entry in the consignee's books is: [Module]","optionsHtml":["Consignment A/c Dr. To Bills Payable A/c","Bank A/c Dr. To Consignor A/c","Consignor A/c Dr. To Bills Payable A/c","Bills Receivable A/c Dr. To Consignor A/c"],"answer":2,"explanationHtml":""},{"id":36,"topic":"Financial Accounting","questionHtml":"Which of the following statements regarding Consignment is INCORRECT? [Scanner]","optionsHtml":["Unsold goods belong to the consignor","Consignee receives commission for his services","Consignee acts as an agent of the consignor","Goods are sent to consignee for sale on profit-sharing basis unless commission is agreed"],"answer":3,"explanationHtml":""},{"id":37,"topic":"Financial Accounting","questionHtml":"In consignment, if goods are sold on credit and del-credere commission is NOT paid, the entry in the consignee's books for credit sale is: [Module]","optionsHtml":["Cash A/c Dr. To Consignor A/c","Consignment Debtors A/c Dr. To Consignor A/c","Consignment Debtors A/c Dr. To Sales A/c","Consignor A/c Dr. To Consignment Debtors A/c"],"answer":1,"explanationHtml":""},{"id":38,"topic":"Financial Accounting","questionHtml":"If del-credere commission is paid to the consignee, bad debts in the consignee's books are debited to: [Scanner]","optionsHtml":["Commission Received Account / Bad Debts Account","Consignment Account","Trading Account","Consignor's Account"],"answer":0,"explanationHtml":""},{"id":39,"topic":"Financial Accounting","questionHtml":"Profit or loss on consignment transaction is determined by preparing: [Module]","optionsHtml":["Trading and Profit &amp; Loss Account","Goods Sent on Consignment Account","Consignment Account","Consignee's Personal Account"],"answer":2,"explanationHtml":""},{"id":40,"topic":"Financial Accounting","questionHtml":"Consignment stock is shown on the asset side of the balance sheet of: [Scanner]","optionsHtml":["Neither","Both Consignor and Consignee","Consignor","Consignee"],"answer":2,"explanationHtml":""},{"id":41,"topic":"Financial Accounting","questionHtml":"Goods sent on consignment costing ₹1,50,000 were invoiced at cost plus 33.33%. What is the amount of loading contained in the goods sent? [Module]","optionsHtml":["₹37,500","₹45,000","₹50,000","₹30,000"],"answer":2,"explanationHtml":""},{"id":42,"topic":"Financial Accounting","questionHtml":"If invoice price of unsold stock is ₹50,000 and goods were consigned at a margin of 20% on invoice price, the Stock Reserve credited to Consignment Account is: [Scanner]","optionsHtml":["₹12,500","₹8,000","₹20,000","₹10,000"],"answer":3,"explanationHtml":""},{"id":43,"topic":"Financial Accounting","questionHtml":"Consignor dispatched 500 units costing ₹200 each. Freight paid by consignor was ₹5,000. Consignee paid unloading charges ₹2,500 and godown rent ₹1,500. Consignee sold 400 units. Value of closing stock is: [Module]","optionsHtml":["₹22,300","₹20,000","₹21,500","₹22,000"],"answer":2,"explanationHtml":""},{"id":44,"topic":"Financial Accounting","questionHtml":"Why are recurring expenses of the consignee excluded while valuing closing consignment stock? [Scanner]","optionsHtml":["Because consignee pays them from his own pocket permanently","Because they are incurred after the goods reach the godown and do not add to location/condition value","Because they are abnormal expenses","Because they are covered by del-credere commission"],"answer":1,"explanationHtml":""},{"id":45,"topic":"Financial Accounting","questionHtml":"Pro-forma invoice is prepared by: [Module]","optionsHtml":["Transporter and sent to Consignor","Consignor and sent to Consignee","Customer and sent to Consignee","Consignee and sent to Consignor"],"answer":1,"explanationHtml":""},{"id":46,"topic":"Financial Accounting","questionHtml":"Account Sales is prepared by: [Scanner]","optionsHtml":["Debtor and sent to Consignee","Consignee and sent to Consignor","Banker and sent to Consignor","Consignor and sent to Consignee"],"answer":1,"explanationHtml":""},{"id":47,"topic":"Financial Accounting","questionHtml":"Which of the following is recorded in Account Sales? [Module]","optionsHtml":["All of the above","Gross sales proceeds realized by consignee","Commission charged by consignee","Expenses incurred by consignee"],"answer":0,"explanationHtml":""},{"id":48,"topic":"Financial Accounting","questionHtml":"1,000 units are consigned @ ₹100 per unit. Consignor's non-recurring expenses ₹10,000. 100 units are lost in transit (abnormal loss). Value of abnormal loss is: [Scanner]","optionsHtml":["₹10,500","₹11,000","₹9,000","₹10,000"],"answer":1,"explanationHtml":""},{"id":49,"topic":"Financial Accounting","questionHtml":"In continuation of Q48, 800 units were sold by consignee. Consignee paid unloading charges ₹4,500 (non-recurring) for 900 received units. What is the value of 100 unsold units? [Module]","optionsHtml":["₹10,500","₹12,000","₹11,500","₹11,000"],"answer":2,"explanationHtml":""},{"id":50,"topic":"Financial Accounting","questionHtml":"When consignee pays advance by bank draft to consignor, the entry in consignor's books is: [Scanner]","optionsHtml":["Bank A/c Dr. To Consignee A/c","Bank A/c Dr. To Consignment A/c","Consignee A/c Dr. To Bank A/c","Consignment A/c Dr. To Consignee A/c"],"answer":0,"explanationHtml":""},{"id":51,"topic":"Financial Accounting","questionHtml":"When goods sent on consignment are returned by the consignee to consignor, entry in consignor's books is: [Module]","optionsHtml":["Consignee A/c Dr. To Consignment A/c","Sales Return A/c Dr. To Consignee A/c","Goods Sent on Consignment A/c Dr. To Consignment A/c","Consignment A/c Dr. To Goods Sent on Consignment A/c"],"answer":2,"explanationHtml":""},{"id":52,"topic":"Financial Accounting","questionHtml":"Consignee is entitled to receive commission on: [Scanner]","optionsHtml":["Goods sent on consignment","Closing stock value only","Net profit of consignment only","Gross sales unless agreed otherwise"],"answer":3,"explanationHtml":""},{"id":53,"topic":"Financial Accounting","questionHtml":"Special commission granted to consignee for achieving sales beyond a specified target price is known as: [Module]","optionsHtml":["Special Discount","Over-riding Commission","Ordinary Commission","Del-credere Commission"],"answer":1,"explanationHtml":""},{"id":54,"topic":"Financial Accounting","questionHtml":"If del-credere commission is 5% on total sales, cash sales = ₹40,000, credit sales = ₹60,000. Total del-credere commission payable is: [Scanner]","optionsHtml":["₹3,000","₹1,000","₹5,000","₹2,000"],"answer":2,"explanationHtml":""},{"id":55,"topic":"Financial Accounting","questionHtml":"If ordinary commission is 10% on sales and del-credere commission is 2% on credit sales, given Cash Sales = ₹50,000, Credit Sales = ₹1,000,000. Total commission is: [Module]","optionsHtml":["₹1,20,000","₹1,15,000","₹1,05,000","₹1,25,000"],"answer":3,"explanationHtml":""},{"id":56,"topic":"Financial Accounting","questionHtml":"Goods consigned costing ₹60,000 are invoiced at 25% on invoice price. The loading amount is: [Scanner]","optionsHtml":["₹18,000","₹12,000","₹20,000","₹15,000"],"answer":2,"explanationHtml":""},{"id":57,"topic":"Financial Accounting","questionHtml":"If cost is ₹100 and margin is 20% on sales, then margin on cost is: [Module]","optionsHtml":["30%","25%","16.67%","20%"],"answer":1,"explanationHtml":""},{"id":58,"topic":"Financial Accounting","questionHtml":"If margin is 25% on cost, then margin on invoice price is: [Scanner]","optionsHtml":["15%","20%","33.33%","25%"],"answer":1,"explanationHtml":""},{"id":59,"topic":"Financial Accounting","questionHtml":"Which of the following is NOT credited to Consignment Account? [Module]","optionsHtml":["Consignee's expenses","Closing consignment stock at invoice price","Sales made by consignee","Abnormal loss at valuation"],"answer":0,"explanationHtml":""},{"id":60,"topic":"Financial Accounting","questionHtml":"Consignment Account is debited with: [Scanner]","optionsHtml":["All of the above","Cost/Invoice price of goods sent","Consignee's expenses and commission","Consignor's expenses"],"answer":0,"explanationHtml":""},{"id":61,"topic":"Financial Accounting","questionHtml":"The balance of Consignment Account represents: [Module]","optionsHtml":["Closing stock value","Profit or loss on consignment","Total sales proceeds","Amount due from consignee"],"answer":1,"explanationHtml":""},{"id":62,"topic":"Financial Accounting","questionHtml":"Balance of Consignee's Personal Account in consignor's ledger indicates: [Scanner]","optionsHtml":["Amount due from or due to consignee","Total commission paid","Closing stock value","Profit on consignment"],"answer":0,"explanationHtml":""},{"id":63,"topic":"Financial Accounting","questionHtml":"Loss of goods due to fire in consignee's godown after unloading is an example of: [Module]","optionsHtml":["Operating Loss","Abnormal Loss","Capital Loss","Normal Loss"],"answer":1,"explanationHtml":""},{"id":64,"topic":"Financial Accounting","questionHtml":"While calculating valuation of abnormal loss in godown, which expenses are included? [Scanner]","optionsHtml":["Cost of goods + Consignee's selling expenses","Cost of goods + Consignor's non-recurring expenses + Consignee's non-recurring expenses up to godown","Cost of goods only","Invoice price + godown rent"],"answer":1,"explanationHtml":""},{"id":65,"topic":"Financial Accounting","questionHtml":"If abnormal loss occurs in transit before reaching the consignee, which expenses are included in its valuation? [Module]","optionsHtml":["Cost of goods + Consignee's non-recurring expenses","Cost of goods + Proportional Consignor's expenses","Cost of goods only","Cost of goods + Proportional Consignee's godown rent"],"answer":1,"explanationHtml":""},{"id":66,"topic":"Financial Accounting","questionHtml":"Normal loss affects the consignment accounting by: [Scanner]","optionsHtml":["Crediting Trading account","Debiting abnormal loss account","Decreasing quantity of good units and increasing per unit cost of remaining units","Increasing total cost credited to consignment account"],"answer":2,"explanationHtml":""},{"id":67,"topic":"Financial Accounting","questionHtml":"Total goods sent = 1,000 units costing ₹50,000. Consignor expenses = ₹5,000. 100 units destroyed in transit. Consignee received 900 units and sold 750 units. Unsold stock quantity is: [Module]","optionsHtml":["100 units","150 units","200 units","250 units"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Financial Accounting","questionHtml":"In Q67, the cost per unit for valuing closing stock (150 units) before consignee expenses is: [Scanner]","optionsHtml":["₹105","₹60","₹50","₹55"],"answer":3,"explanationHtml":""},{"id":69,"topic":"Financial Accounting","questionHtml":"What is the total value of 150 unsold units in Q67 if consignee paid ₹1,800 on clearing charges for 900 units? [Module]","optionsHtml":["₹8,450","₹8,250","₹9,000","₹8,550"],"answer":3,"explanationHtml":""},{"id":70,"topic":"Financial Accounting","questionHtml":"Goods sent on consignment ₹2,00,000. Sales = ₹2,40,000. Consignor expenses = ₹10,000. Consignee expenses = ₹8,000. Consignee commission = ₹12,000. Closing stock = ₹30,000. Profit on consignment is: [Scanner]","optionsHtml":["₹38,000","₹50,000","₹40,000","₹30,000"],"answer":2,"explanationHtml":""},{"id":71,"topic":"Financial Accounting","questionHtml":"If Consignment Account shows a debit total of ₹1,80,000 and credit total of ₹2,10,000, the result is: [Module]","optionsHtml":["Closing stock ₹30,000","Profit of ₹30,000","Loss of ₹30,000","Amount due from consignee ₹30,000"],"answer":1,"explanationHtml":""},{"id":72,"topic":"Financial Accounting","questionHtml":"Goods sent on consignment at invoice price of ₹1,20,000 (Cost + 20%). 1/5th of goods remain unsold. The Stock Reserve to be credited to Consignment Account is: [Scanner]","optionsHtml":["₹20,000","₹4,800","₹24,000","₹4,000"],"answer":3,"explanationHtml":""},{"id":73,"topic":"Financial Accounting","questionHtml":"In consignor's ledger, Stock Reserve Account balance is shown in Balance Sheet under: [Module]","optionsHtml":["Current Assets as separate head","Capital Account addition","Deduction from Consignment Stock on Asset side","Liabilities side directly"],"answer":2,"explanationHtml":""},{"id":74,"topic":"Financial Accounting","questionHtml":"In the books of consignee, for sale of goods on credit (where del-credere commission IS allowed), entry is: [Scanner]","optionsHtml":["Consignment Debtors A/c Dr. To Sales A/c","Cash A/c Dr. To Debtors A/c","Consignor A/c Dr. To Consignment Debtors A/c","Consignment Debtors A/c Dr. To Consignor A/c"],"answer":0,"explanationHtml":""},{"id":75,"topic":"Financial Accounting","questionHtml":"When consignee remits final balance to consignor by cheque, entry in consignee's books is: [Module]","optionsHtml":["Bank A/c Dr. To Consignor A/c","Consignment A/c Dr. To Bank A/c","Consignor A/c Dr. To Bank A/c","Bills Payable A/c Dr. To Consignor A/c"],"answer":2,"explanationHtml":""},{"id":76,"topic":"Financial Accounting","questionHtml":"When consignor receives final settlement cheque from consignee, entry in consignor's books is: [Scanner]","optionsHtml":["Bank A/c Dr. To Consignee A/c","Consignment A/c Dr. To Consignee A/c","Bank A/c Dr. To Consignment A/c","Consignee A/c Dr. To Bank A/c"],"answer":0,"explanationHtml":""},{"id":77,"topic":"Financial Accounting","questionHtml":"Which of the following is an example of recurring selling expense incurred by consignee? [Module]","optionsHtml":["Advertisement and carriage outwards","Import duty","Octroi duty","Freight inward"],"answer":0,"explanationHtml":""},{"id":78,"topic":"Financial Accounting","questionHtml":"Consignment stock is valued on the principle of: [Scanner]","optionsHtml":["Consistency concept","Prudence / Conservatism concept","Matching concept","Going concern concept"],"answer":1,"explanationHtml":""},{"id":79,"topic":"Financial Accounting","questionHtml":"Discount on discounting a bill of exchange received as advance from consignee is debited to: [Module]","optionsHtml":["Consignment Account (or P&amp;L A/c as per policy)","Discount Received Account","Consignee Account","Goods Sent on Consignment Account"],"answer":0,"explanationHtml":""},{"id":80,"topic":"Financial Accounting","questionHtml":"If discount on bill discounted is treated as consignment expense, it is debited to: [Scanner]","optionsHtml":["Consignee Account","Discount Received Account","Consignment Account","Profit and Loss Account"],"answer":2,"explanationHtml":""},{"id":81,"topic":"Financial Accounting","questionHtml":"Consignor sent 100 units at invoice price of ₹120 per unit (cost ₹100). Consignor paid freight ₹1,000. 20 units unsold. What is the value of closing stock at invoice price including freight? [Module]","optionsHtml":["₹2,500","₹2,200","₹2,600","₹2,400"],"answer":2,"explanationHtml":""},{"id":82,"topic":"Financial Accounting","questionHtml":"In Q81, what is the Stock Reserve amount for loading on unsold stock? [Scanner]","optionsHtml":["₹300","₹200","₹400","₹500"],"answer":2,"explanationHtml":""},{"id":83,"topic":"Financial Accounting","questionHtml":"What is the net cost value of closing stock in Q81 after deducting stock reserve? [Module]","optionsHtml":["₹2,100","₹2,000","₹2,400","₹2,200"],"answer":3,"explanationHtml":""},{"id":84,"topic":"Financial Accounting","questionHtml":"If goods are sent on consignment at cost plus 25%, and invoice price is ₹5,000, what is the cost? [Scanner]","optionsHtml":["₹4,250","₹4,000","₹4,500","₹3,750"],"answer":1,"explanationHtml":""},{"id":85,"topic":"Financial Accounting","questionHtml":"Consignment Account is a nominal account prepared to ascertain: [Module]","optionsHtml":["Total sales of the firm","Cash balance with consignee","Profit or loss on a particular consignment","Financial position of consignee"],"answer":2,"explanationHtml":""},{"id":86,"topic":"Financial Accounting","questionHtml":"In the books of consignor, Goods Sent on Consignment Account is a: [Scanner]","optionsHtml":["Representative Personal Account","Dummy Account","Nominal Account / Real Account","Personal Account"],"answer":2,"explanationHtml":""},{"id":87,"topic":"Financial Accounting","questionHtml":"Is consignee liable to pay for unsold goods remaining in his godown? [Module]","optionsHtml":["Yes, if invoice price method is used","No, unsold goods belong to consignor and are returned or held on consignor's behalf","Yes, immediately","Yes, after 30 days"],"answer":1,"explanationHtml":""},{"id":88,"topic":"Financial Accounting","questionHtml":"When del-credere commission is NOT given, who bears the risk of bad debts? [Scanner]","optionsHtml":["Customer","Consignor","Bank","Consignee"],"answer":1,"explanationHtml":""},{"id":89,"topic":"Financial Accounting","questionHtml":"Which statement is TRUE regarding Account Sales? [Module]","optionsHtml":["It is a statement sent by consignee to consignor summarizing consignment transactions","It is prepared at the time of sending goods","It is an account in the ledger of consignor","It is a voucher for cash sales"],"answer":0,"explanationHtml":""},{"id":90,"topic":"Financial Accounting","questionHtml":"Non-recurring expenses are those expenses which are incurred: [Scanner]","optionsHtml":["For customer entertainment","To bring goods to the godown / place of sale","Monthly for godown rent","Repeatedly on daily sales"],"answer":1,"explanationHtml":""},{"id":91,"topic":"Financial Accounting","questionHtml":"500 units consigned @ ₹80 per unit. Consignor spent ₹2,000 on packing. Consignee spent ₹1,000 on carriage inward and ₹1,500 on rent. 400 units sold. Closing stock value is: [Module]","optionsHtml":["₹8,000","₹8,900","₹9,200","₹8,600"],"answer":3,"explanationHtml":""},{"id":92,"topic":"Financial Accounting","questionHtml":"If normal loss is 10% of quantity consigned (1,000 units costing ₹90,000), total cost of 900 good units is: [Scanner]","optionsHtml":["₹99,000","₹90,000","₹81,000","₹85,000"],"answer":1,"explanationHtml":""},{"id":93,"topic":"Financial Accounting","questionHtml":"In Q92, cost per good unit becomes: [Module]","optionsHtml":["₹95","₹105","₹100","₹90"],"answer":2,"explanationHtml":""},{"id":94,"topic":"Financial Accounting","questionHtml":"Under consignment, relationship between consignor and consignee comes to an end when: [Scanner]","optionsHtml":["Goods reach consignee godown","Accounts are settled for the consignment","Advance is paid","Goods are dispatched"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Financial Accounting","questionHtml":"In books of consignee, Consignor's Account is a: [Module]","optionsHtml":["Nominal Account","Impression Account","Personal Account","Real Account"],"answer":2,"explanationHtml":""},{"id":96,"topic":"Financial Accounting","questionHtml":"If consignee sells goods at a price higher than the target invoice price, the additional profit is shared or compensated via: [Scanner]","optionsHtml":["Trade Discount","Normal Commission","Over-riding Commission","Del-credere Commission"],"answer":2,"explanationHtml":""},{"id":97,"topic":"Financial Accounting","questionHtml":"If 10% of goods sent on consignment are lost in transit (abnormal loss) and 20% remain unsold, percentage of goods sold is: [Module]","optionsHtml":["65%","75%","70%","80%"],"answer":2,"explanationHtml":""},{"id":98,"topic":"Financial Accounting","questionHtml":"Goods sent on consignment = ₹1,00,000. Consignor expenses = ₹5,000. Consignee sold 80% goods for ₹1,10,000. Consignee commission = 10% on sales. Value of closing stock (20%) is: [Scanner]","optionsHtml":["₹22,000","₹20,000","₹21,000","₹25,000"],"answer":2,"explanationHtml":""},{"id":99,"topic":"Financial Accounting","questionHtml":"Profit on consignment in Q98 is: [Module]","optionsHtml":["₹20,000","₹11,000","₹15,000","₹13,000"],"answer":2,"explanationHtml":""},{"id":100,"topic":"Financial Accounting","questionHtml":"Consignment accounting differs from normal sale because: [Scanner]","optionsHtml":["Normal sale involves agent only","Ownership passes on delivery in normal sale, but stays with consignor in consignment","Consignment is always on credit","Consignment does not involve money"],"answer":1,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

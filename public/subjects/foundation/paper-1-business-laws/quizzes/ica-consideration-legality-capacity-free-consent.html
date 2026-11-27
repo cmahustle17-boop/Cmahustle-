@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 1: Fundamentals of Business Laws and Business Communication — ICA: Consideration, Legality, Capacity &amp; Free Consent (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"ICA: Consideration, Legality, Capacity & Free Consent (100 MCQs)","paperLabel":"Paper 1: Fundamentals of Business Laws and Business Communication","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":55,"questions":[{"id":1,"topic":"Business Laws","questionHtml":"Under Section 2(d) of the Indian Contract Act, 1872, consideration must move at the desire of: [Module]","optionsHtml":["The promisee","A third party stranger","The promisor","Any member of the public"],"answer":2,"explanationHtml":""},{"id":2,"topic":"Business Laws","questionHtml":"In the landmark case Chinnayya v. Ramayya, consideration was furnished by the mother of the defendant. The court held that: [Scanner]","optionsHtml":["The agreement was void for want of direct consideration from the plaintiff","Consideration may move from the promisee or any other person","The contract was voidable at the option of the daughter","An stranger to consideration can never enforce a contract in India"],"answer":1,"explanationHtml":""},{"id":3,"topic":"Business Laws","questionHtml":"An agreement made without consideration is void under Section 25. This general rule is based on the Latin maxim: [Module]","optionsHtml":["Consensus ad idem","Uberrimae fidei","Ignorantia juris non excusat","Ex nudo pacto non oritur actio"],"answer":3,"explanationHtml":""},{"id":4,"topic":"Business Laws","questionHtml":"Which of the following is NOT an exception to the rule 'No Consideration, No Contract' under Section 25? [Scanner]","optionsHtml":["A verbal promise to pay a friend for voluntary services","Written and registered agreement based on natural love and affection between near relations","A written promise signed by the debtor to pay a time-barred debt","Completed gift actually made by a donor to a donee"],"answer":0,"explanationHtml":""},{"id":5,"topic":"Business Laws","questionHtml":"Under Section 25(1), a promise made without consideration is valid if it is in writing, registered, and made on account of natural love and affection between: [Module]","optionsHtml":["Parties standing in a near relation to each other","Employer and employee","Principal and agent","Total strangers in emergency"],"answer":0,"explanationHtml":""},{"id":6,"topic":"Business Laws","questionHtml":"A finds B's lost dog and restores it to B. B promises to give A ₹1,000. Under Section 25(2), this promise is: [Scanner]","optionsHtml":["Void for want of consideration","Voidable at B's option","Enforceable as a promise to compensate for past voluntary service","An illegal agreement"],"answer":2,"explanationHtml":""},{"id":7,"topic":"Business Laws","questionHtml":"Under Section 25(3), a promise to pay a time-barred debt is enforceable if: [Module]","optionsHtml":["It is made orally in front of two witnesses","The creditor agrees to reduce the principal by 50%","It is attested by a Notary Public","It is in writing and signed by the person to be charged therewith or his agent"],"answer":3,"explanationHtml":""},{"id":8,"topic":"Business Laws","questionHtml":"According to Section 185 of the Indian Contract Act, 1872, consideration is: [Scanner]","optionsHtml":["Not necessary to create an agency","Essential for creating an agency","Required to be paid in advance","Presumed to be at least ₹100"],"answer":0,"explanationHtml":""},{"id":9,"topic":"Business Laws","questionHtml":"Consideration must be something which the promisor is not already legally bound to do. Therefore, a promise to pay extra money to a police officer to perform his statutory duty is: [Module]","optionsHtml":["Valid consideration","Enforceable in equity","Not good consideration","A valid contingent promise"],"answer":2,"explanationHtml":""},{"id":10,"topic":"Business Laws","questionHtml":"Regarding the adequacy of consideration, which of the following statements is correct under Indian Law? [Scanner]","optionsHtml":["Consideration must be equal in value to the promise","Consideration need not be adequate, but it must be real and of some value in the eyes of law","Inadequacy of consideration makes the contract void ab initio","Courts will declare a contract void if consideration is less than 50% of market value"],"answer":1,"explanationHtml":""},{"id":11,"topic":"Business Laws","questionHtml":"Under the Doctrine of Privity of Contract, a stranger to a contract: [Module]","optionsHtml":["Cannot sue on the contract, subject to certain recognized exceptions","Can always sue on the contract","Can sue provided consideration was paid by him","Is legally liable for all contractual obligations"],"answer":0,"explanationHtml":""},{"id":12,"topic":"Business Laws","questionHtml":"Which of the following is a recognized EXCEPTION to the rule that 'a stranger to a contract cannot sue'? [Scanner]","optionsHtml":["A guest attending a marriage ceremony","Beneficiary under a trust or family settlement","A general customer in a retail shop","An assignee of a non-assignable personal contract"],"answer":1,"explanationHtml":""},{"id":13,"topic":"Business Laws","questionHtml":"Under Section 11 of the Indian Contract Act, 1872, every person is competent to contract who is of the age of majority, of sound mind, and is: [Module]","optionsHtml":["A citizen of India only","A registered taxpayer","Capable of writing in English","Not disqualified from contracting by any law to which he is subject"],"answer":3,"explanationHtml":""},{"id":14,"topic":"Business Laws","questionHtml":"According to the Indian Majority Act, 1875, a person attains the age of majority on completing: [Scanner]","optionsHtml":["16 years","18 years","21 years","25 years"],"answer":1,"explanationHtml":""},{"id":15,"topic":"Business Laws","questionHtml":"In the landmark case Mohori Bibee v. Dharmodas Ghose (1903), the Privy Council held that a minor's agreement is: [Module]","optionsHtml":["Void ab initio (absolutely void from the beginning)","Voidable at the option of the minor","Valid and binding on both parties","Unenforceable due to technical defect"],"answer":0,"explanationHtml":""},{"id":16,"topic":"Business Laws","questionHtml":"Can a minor ratify an agreement made by him during his minority after attaining majority? [Scanner]","optionsHtml":["Yes, if he receives fresh consideration","Yes, provided it is done within 3 years","No, because a void agreement cannot be validated by subsequent ratification","Yes, with the permission of the court"],"answer":2,"explanationHtml":""},{"id":17,"topic":"Business Laws","questionHtml":"Under Section 68 of the Act, if necessaries of life are supplied to a minor or his dependents, the supplier is entitled to be reimbursed from: [Module]","optionsHtml":["The minor personally","The property of the minor, if any","The guardian of the minor personally","The State Welfare Fund"],"answer":1,"explanationHtml":""},{"id":18,"topic":"Business Laws","questionHtml":"A minor can be admitted to the benefits of a partnership firm under Section 30 of the Indian Partnership Act with the consent of all partners, but he: [Scanner]","optionsHtml":["Is personally liable for all debts of the firm","Can be adjudicated insolvent if the firm fails","Is not personally liable for the firm's debts or losses beyond his share in partnership property","Can vote on all policy decisions of the firm"],"answer":2,"explanationHtml":""},{"id":19,"topic":"Business Laws","questionHtml":"If a minor fraudulently misrepresents his age and induces another party to enter into a contract, can the principle of estoppel be applied against the minor? [Module]","optionsHtml":["Yes, estoppel applies to minors under Section 115 of Evidence Act","Yes, provided the contract is for loan of money","No, but the minor can be sent to prison for fraud","No, there is no estoppel against a minor"],"answer":3,"explanationHtml":""},{"id":20,"topic":"Business Laws","questionHtml":"A contract entered into by a person of unsound mind during a lucid interval (a period when he is of sound mind) is: [Scanner]","optionsHtml":["Void ab initio","Voidable at his option","Valid and enforceable","Illegal"],"answer":2,"explanationHtml":""},{"id":21,"topic":"Business Laws","questionHtml":"A person who is usually of sound mind, but occasionally of unsound mind, MAY NOT make a contract when: [Module]","optionsHtml":["He is of sound mind","He is in the presence of his guardian","He is under 21 years of age","He is of unsound mind"],"answer":3,"explanationHtml":""},{"id":22,"topic":"Business Laws","questionHtml":"Which of the following persons is disqualified from contracting by law? [Scanner]","optionsHtml":["An alien enemy during the pendency of war","An insolvent person in respect of his property","All of the above","A convicted felon during the period of his sentence"],"answer":2,"explanationHtml":""},{"id":23,"topic":"Business Laws","questionHtml":"According to Section 13, two or more persons are said to consent when they: [Module]","optionsHtml":["Sign the same written agreement","Agree to perform a lawful act without taking money","Agree upon the same thing in the same sense (consensus ad idem)","Exchange valuable consideration"],"answer":2,"explanationHtml":""},{"id":24,"topic":"Business Laws","questionHtml":"Consent is defined as 'Free Consent' under Section 14 when it is NOT caused by: [Scanner]","optionsHtml":["Coercion, Undue Influence, Fraud, Misrepresentation, or Mistake","Inadequacy of consideration or lack of profit","Absence of written documentation or stamp","Silence of one of the contracting parties"],"answer":0,"explanationHtml":""},{"id":25,"topic":"Business Laws","questionHtml":"Under Section 15, 'Coercion' is defined as committing or threatening to commit any act forbidden by the Indian Penal Code, or the unlawful detaining or threatening to detain any property, with the intention of: [Module]","optionsHtml":["Deceiving a party into a transaction","Gaining an unfair advantage over a relative","Inducing a mistake of fact","Causing any person to enter into an agreement"],"answer":3,"explanationHtml":""},{"id":26,"topic":"Business Laws","questionHtml":"A threatens to shoot B if B does not sell his car to A for ₹50,000. B agrees under fear. This contract is caused by: [Scanner]","optionsHtml":["Undue Influence","Fraud","Misrepresentation","Coercion"],"answer":3,"explanationHtml":""},{"id":27,"topic":"Business Laws","questionHtml":"Threatening to commit suicide under Indian Contract law is treated as an act amounting to: [Module]","optionsHtml":["Undue Influence","Coercion","Fraud","Mistake of Law"],"answer":1,"explanationHtml":""},{"id":28,"topic":"Business Laws","questionHtml":"Under Section 16, a contract is said to be induced by 'Undue Influence' where the relations subsisting between the parties are such that one of the parties is in a position to: [Scanner]","optionsHtml":["Physically overpower the other party","Threaten criminal prosecution","Dominate the will of the other and uses that position to obtain an unfair advantage","Deceive the other party by active concealment"],"answer":2,"explanationHtml":""},{"id":29,"topic":"Business Laws","questionHtml":"In which of the following relationships is a person PRESUMED to be in a position to dominate the will of the other under Section 16(2)? [Module]","optionsHtml":["Parent and Child / Guardian and Ward","Doctor and Patient / Medical Attendant","All of the above","Solicitor and Client / Spiritual Adviser and Disciple"],"answer":2,"explanationHtml":""},{"id":30,"topic":"Business Laws","questionHtml":"Between which of the following pairs of parties is there NO statutory presumption of undue influence? [Scanner]","optionsHtml":["Trustee and Beneficiary","Religious Guru and Disciple","Fiance and Fiancee","Landlord and Tenant"],"answer":3,"explanationHtml":""},{"id":31,"topic":"Business Laws","questionHtml":"Where a transaction is entered into with a 'Pardanashin' woman, the burden of proving that no undue influence was used lies on: [Module]","optionsHtml":["The Pardanashin woman herself","The Court officer","The state prosecutor","The person who entered into the transaction with the Pardanashin woman"],"answer":3,"explanationHtml":""},{"id":32,"topic":"Business Laws","questionHtml":"Under Section 17, 'Fraud' includes which of the following acts committed by a party to a contract with intent to deceive another party? [Scanner]","optionsHtml":["The suggestion as a fact of that which is not true, by one who does not believe it to be true","Active concealment of a fact by one having knowledge or belief of the fact","A promise made without any intention of performing it","All of the above"],"answer":3,"explanationHtml":""},{"id":33,"topic":"Business Laws","questionHtml":"Does mere silence as to facts likely to affect the willingness of a person to enter into a contract amount to fraud? [Module]","optionsHtml":["Yes, silence is always fraud","Yes, under Section 18 of the Act","No, silence makes the contract void ab initio","No, mere silence is not fraud, unless it is the duty of the person keeping silence to speak, or unless his silence is equivalent to speech"],"answer":3,"explanationHtml":""},{"id":34,"topic":"Business Laws","questionHtml":"Contracts 'Uberrimae Fidei' are contracts of utmost good faith where full disclosure of material facts is obligatory. An example of such a contract is: [Scanner]","optionsHtml":["Contract of Insurance","Contract of Sale of Goods","Contract of Guarantee","Contract of Bailment"],"answer":0,"explanationHtml":""},{"id":35,"topic":"Business Laws","questionHtml":"Under Section 18, 'Misrepresentation' means and includes: [Module]","optionsHtml":["Positive assertion, in a manner not warranted by the information of the person making it, of that which is not true, though he believes it to be true","Any breach of duty which, without an intent to deceive, gains an advantage to the person committing it","Causing, however innocently, a party to an agreement to make a mistake as to the substance of the thing which is the subject of the agreement","All of the above"],"answer":3,"explanationHtml":""},{"id":36,"topic":"Business Laws","questionHtml":"What is the primary distinguishing factor between Fraud (Section 17) and Misrepresentation (Section 18)? [Scanner]","optionsHtml":["Fraud is punishable with imprisonment, misrepresentation is not","Fraud makes a contract void, misrepresentation makes it voidable","In fraud there is an intention to deceive, whereas in misrepresentation there is no intention to deceive","Fraud applies only to goods, misrepresentation applies only to land"],"answer":2,"explanationHtml":""},{"id":37,"topic":"Business Laws","questionHtml":"When consent to an agreement is caused by coercion, fraud, or misrepresentation, the agreement is a contract: [Module]","optionsHtml":["Void ab initio","Illegal and non-enforceable","Voidable at the option of the party whose consent was so caused","Valid and binding without remedy"],"answer":2,"explanationHtml":""},{"id":38,"topic":"Business Laws","questionHtml":"Under Section 19, if a party whose consent was caused by misrepresentation or silence amounting to fraud had the MEANS OF DISCOVERING THE TRUTH with ordinary diligence: [Scanner]","optionsHtml":["The contract is still voidable","The contract becomes illegal","The court will award treble damages","The contract is NOT voidable"],"answer":3,"explanationHtml":""},{"id":39,"topic":"Business Laws","questionHtml":"Where both parties to an agreement are under a mistake as to a matter of FACT essential to the agreement (Section 20), the agreement is: [Module]","optionsHtml":["Voidable at option of buyer","Void","Valid","Illegal"],"answer":1,"explanationHtml":""},{"id":40,"topic":"Business Laws","questionHtml":"A agrees to buy from B a specific cargo of goods supposed to be on its way from England to Mumbai. Unbeknownst to both parties, the ship had sunk before the day of the bargain. This agreement is void due to: [Scanner]","optionsHtml":["Unilateral mistake of law","Fraud by the ship captain","Bilateral mistake of fact regarding existence of subject matter","Coercion by sea pirates"],"answer":2,"explanationHtml":""},{"id":41,"topic":"Business Laws","questionHtml":"Under Section 22, a contract is NOT voidable merely because it was caused by one of the parties being under a mistake as to a matter of fact. Such a mistake is called a: [Module]","optionsHtml":["Bilateral mistake","Mistake of foreign law","Mutual mistake","Unilateral mistake"],"answer":3,"explanationHtml":""},{"id":42,"topic":"Business Laws","questionHtml":"Under Section 21, a contract is NOT voidable because it was caused by a mistake as to any law in force in India. This rule is based on the legal maxim: [Scanner]","optionsHtml":["Caveat emptor","Ignorantia juris non excusat (Ignorance of law is no excuse)","Ex nudo pacto non oritur actio","Res ipsa loquitur"],"answer":1,"explanationHtml":""},{"id":43,"topic":"Business Laws","questionHtml":"A mistake as to a FOREIGN LAW is treated in Indian Contract law as a: [Module]","optionsHtml":["Mistake of Indian law","Criminal offense","Ground for mandatory compensation","Mistake of fact (making bilateral mistake void under Sec 20)"],"answer":3,"explanationHtml":""},{"id":44,"topic":"Business Laws","questionHtml":"Under Section 23 of the Act, the consideration or object of an agreement is unlawful if: [Scanner]","optionsHtml":["It is forbidden by law","It is of such a nature that, if permitted, it would defeat the provisions of any law","It is fraudulent or involves injury to the person or property of another","All of the above"],"answer":3,"explanationHtml":""},{"id":45,"topic":"Business Laws","questionHtml":"An agreement, the consideration or object of which is regarded by the Court as IMMORAL or opposed to PUBLIC POLICY, is: [Module]","optionsHtml":["Voidable","Valid","Void","Unenforceable due to stamp defect"],"answer":2,"explanationHtml":""},{"id":46,"topic":"Business Laws","questionHtml":"Which of the following agreements is expressly declared VOID as being opposed to public policy? [Scanner]","optionsHtml":["Trading with an alien enemy","Agreement to stifle criminal prosecution for a non-compoundable offense","Agreement for sale of public offices or titles","All of the above"],"answer":3,"explanationHtml":""},{"id":47,"topic":"Business Laws","questionHtml":"An agreement in the nature of 'Champerty' under English law involves assisting a party in litigation in consideration of a share in the proceeds. In India, a champertous agreement is: [Module]","optionsHtml":["Void ab initio in all cases","Illegal and punishable under IPC","Voidable at option of defendant","Valid, provided it is fair, reasonable, and not made for extortionate or improper objects"],"answer":3,"explanationHtml":""},{"id":48,"topic":"Business Laws","questionHtml":"An agreement by a debtor not to plead the law of limitation in a lawsuit is: [Scanner]","optionsHtml":["Valid and binding","Voidable at debtor's option","Void, as it defeats the provisions of the Limitation Act under Section 23","Enforceable with court approval"],"answer":2,"explanationHtml":""},{"id":49,"topic":"Business Laws","questionHtml":"Under Section 24, if any part of a single consideration for one or more objects, or any part of several considerations for a single object, is unlawful: [Module]","optionsHtml":["The legal part can be enforced","The agreement is void","The whole contract becomes voidable","The illegal portion is ignored by court"],"answer":1,"explanationHtml":""},{"id":50,"topic":"Business Laws","questionHtml":"Under Section 26, every agreement in restraint of the marriage of any person, OTHER THAN A ______, is void. [Scanner]","optionsHtml":["Widow","Minor","Divorcee","Senior citizen"],"answer":1,"explanationHtml":""},{"id":51,"topic":"Business Laws","questionHtml":"Under Section 27, every agreement by which anyone is restrained from exercising a lawful profession, trade, or business of any kind is: [Module]","optionsHtml":["Voidable at option of employee","Void to that extent","Illegal and criminal","Valid if time period is under 5 years"],"answer":1,"explanationHtml":""},{"id":52,"topic":"Business Laws","questionHtml":"Which of the following is a recognized STATUTORY EXCEPTION to Section 27 (Agreement in Restraint of Trade)? [Scanner]","optionsHtml":["Sale of Goodwill of a business with reasonable restrictions","Agreement between outgoing partners not to carry on competing business","Agreement among partners during continuation of partnership not to carry on other business","All of the above"],"answer":3,"explanationHtml":""},{"id":53,"topic":"Business Laws","questionHtml":"An agreement between manufacturers to fix the minimum selling price of goods to avoid price wars and unhealthy competition is: [Module]","optionsHtml":["Void as restraint of trade","Valid and not in restraint of trade","Illegal under Indian Contract Act","Voidable at consumer's instance"],"answer":1,"explanationHtml":""},{"id":54,"topic":"Business Laws","questionHtml":"Under Section 28, an agreement which restricts a party absolutely from enforcing his rights under or in respect of any contract by usual legal proceedings is: [Scanner]","optionsHtml":["Voidable","Void","Valid","Contingent"],"answer":1,"explanationHtml":""},{"id":55,"topic":"Business Laws","questionHtml":"Which of the following is a valid EXCEPTION to Section 28 (Restraint of Legal Proceedings)? [Module]","optionsHtml":["An agreement to refer existing or future disputes to arbitration","An agreement reducing the statutory period of limitation from 3 years to 1 year","An agreement barring appeal to High Court permanently","An agreement waiving criminal liability"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Business Laws","questionHtml":"Under Section 29, an agreement, the meaning of which is not certain, or capable of being made certain, is: [Scanner]","optionsHtml":["Voidable","Valid","Void","Illegal"],"answer":2,"explanationHtml":""},{"id":57,"topic":"Business Laws","questionHtml":"A agrees to sell to B '100 tons of oil'. A is a dealer in coconut oil, mustard oil, and kerosene oil. There is nothing to show what kind of oil was intended. This agreement is: [Module]","optionsHtml":["Valid","Voidable at B's option","A valid contingent contract","Void for uncertainty under Section 29"],"answer":3,"explanationHtml":""},{"id":58,"topic":"Business Laws","questionHtml":"A agrees to sell to B 'all the grain in my granary at Ramnagar at ₹2,000 per quintal'. This agreement is: [Scanner]","optionsHtml":["Void for uncertainty","Valid, as the quantity is capable of being made certain","Voidable","An illegal wager"],"answer":1,"explanationHtml":""},{"id":59,"topic":"Business Laws","questionHtml":"Under Section 30, an agreement to pay money or money's worth on the happening or non-happening of an uncertain event, where neither party has any other interest, is a: [Module]","optionsHtml":["Contingent contract","Quasi contract","Wagering agreement","Contract of indemnity"],"answer":2,"explanationHtml":""},{"id":60,"topic":"Business Laws","questionHtml":"What is the legal status of a Wagering Agreement in India under Section 30? [Scanner]","optionsHtml":["Void, and no suit can be brought for recovering anything alleged to be won on any wager","Valid and enforceable","Voidable at option of winner","Illegal throughout India without exception"],"answer":0,"explanationHtml":""},{"id":61,"topic":"Business Laws","questionHtml":"In the states of MAHARASHTRA and GUJARAT, wagering agreements are by local statutory amendments: [Module]","optionsHtml":["Valid and recognized","Voidable","Illegal, making collateral transactions also void","Subject to 18% GST"],"answer":2,"explanationHtml":""},{"id":62,"topic":"Business Laws","questionHtml":"Which of the following transactions is NOT a wagering agreement? [Scanner]","optionsHtml":["A commercial contract for actual delivery of goods or shares","A contract of insurance","A skill-based athletic competition or cross-word puzzle testing talent","All of the above"],"answer":3,"explanationHtml":""},{"id":63,"topic":"Business Laws","questionHtml":"If A borrows ₹10,000 from B to enter into a wagering transaction with C in Delhi (where wagers are void but not illegal), the loan agreement between A and B is: [Module]","optionsHtml":["Void as a collateral transaction to a wager","Illegal","Voidable","Valid and enforceable by B against A"],"answer":3,"explanationHtml":""},{"id":64,"topic":"Business Laws","questionHtml":"Under Section 64, when a person at whose option a contract is voidable rescinds it, he must: [Scanner]","optionsHtml":["Pay punitive damages to the other party","File an affidavit in the Supreme Court","Restore any benefit received by him under the contract to the person from whom it was received","Forfeit all his legal property"],"answer":2,"explanationHtml":""},{"id":65,"topic":"Business Laws","questionHtml":"Under Section 65, when an agreement is discovered to be void, or when a contract becomes void, any person who has received any advantage under such agreement or contract is: [Module]","optionsHtml":["Bound to restore it or make compensation for it to the person from whom he received it","Entitled to keep it as damages","Liable to criminal prosecution","Allowed to sell it at public auction"],"answer":0,"explanationHtml":""},{"id":66,"topic":"Business Laws","questionHtml":"Can a supplier recover the value of goods supplied to a minor under Section 65 (Obligation to restore advantage when agreement is discovered void)? [Scanner]","optionsHtml":["Yes, Section 65 applies to minor agreements","No, Section 65 does not apply to minor agreements which are void ab initio (as held in Leslie v. Sheill)","Yes, provided the minor gave a written promise","Yes, up to 50% of market price"],"answer":1,"explanationHtml":""},{"id":67,"topic":"Business Laws","questionHtml":"A contract entered into by a person who is temporarily intoxicated (drunk) to such an extent that he cannot understand the terms or form a rational judgment is: [Module]","optionsHtml":["Valid and fully binding","Voidable at the option of the sober party","Illegal under IPC","Void for lack of mental capacity at the time of contracting"],"answer":3,"explanationHtml":""},{"id":68,"topic":"Business Laws","questionHtml":"Where a guardian enters into a contract on behalf of a minor for the minor's benefit within the scope of his authority: [Scanner]","optionsHtml":["The contract is void ab initio","The guardian is personally liable for imprisonment","The contract is valid and can be enforced by or against the minor's estate","The contract becomes voidable when minor turns 18"],"answer":2,"explanationHtml":""},{"id":69,"topic":"Business Laws","questionHtml":"An agreement in restraint of trade is valid under the Sale of Goodwill exception ONLY IF the restriction imposed is: [Module]","optionsHtml":["Unlimited in geographic scope and time","Approved by the Reserve Bank of India","Reasonable as to local limits and duration, having regard to the nature of business","Drawn on a ₹500 stamp paper"],"answer":2,"explanationHtml":""},{"id":70,"topic":"Business Laws","questionHtml":"A promises to pay B ₹50,000 if B will procure for A an executive job in a public sector bank. This agreement is void because its object is: [Scanner]","optionsHtml":["Uncertain under Section 29","Opposed to public policy (Sale of public office)","A wagering contract under Section 30","Without free consent"],"answer":1,"explanationHtml":""},{"id":71,"topic":"Business Laws","questionHtml":"A, a rich moneylender, advances money to B, an indigent agricultural tenant, at an exorbitant interest rate of 100% per annum by taking advantage of B's distress. This contract is voidable on the ground of: [Module]","optionsHtml":["Coercion","Fraud","Undue Influence (unconscionable bargain)","Misrepresentation"],"answer":2,"explanationHtml":""},{"id":72,"topic":"Business Laws","questionHtml":"A sells a horse to B which A knows to be unsound. A says nothing to B about the horse's unsoundness. Is A guilty of fraud? [Scanner]","optionsHtml":["Yes, because selling an unsound horse is illegal","No, because mere silence as to quality of goods does not amount to fraud (Rule of Caveat Emptor)","Yes, under Section 15 coercion","No, but the contract is void ab initio"],"answer":1,"explanationHtml":""},{"id":73,"topic":"Business Laws","questionHtml":"In continuation of the above case, if B says to A: 'If you do not deny it, I shall assume that the horse is sound', and A remains silent. Here, A's silence: [Module]","optionsHtml":["Does not amount to fraud","Is an undue influence","Makes the contract void for uncertainty","Amounts to speech and constitutes Fraud"],"answer":3,"explanationHtml":""},{"id":74,"topic":"Business Laws","questionHtml":"Where consent to a contract is obtained by coercion, the contract is voidable under Section 19A or Section 19. If rescinded, who bears the burden of proof? [Scanner]","optionsHtml":["The party who exercised coercion","The magistrate automatically","The state attorney","The aggrieved party seeking rescission to show consent was coerced"],"answer":3,"explanationHtml":""},{"id":75,"topic":"Business Laws","questionHtml":"A contract made under a unilateral mistake as to the IDENTITY of the person contracted with (where identity is material, as in Cundy v. Lindsay) is: [Module]","optionsHtml":["Valid","Voidable","Void","Illegal"],"answer":2,"explanationHtml":""},{"id":76,"topic":"Business Laws","questionHtml":"A contract made under a unilateral mistake as to the NATURE of the document signed (e.g., an illiterate person signing a deed of sale believing it to be a power of attorney) is: [Scanner]","optionsHtml":["Valid and non-alterable","Voidable at option of buyer","Void ab initio under the plea of 'Non est factum'","Illegal"],"answer":2,"explanationHtml":""},{"id":77,"topic":"Business Laws","questionHtml":"Consideration MUST be executed or executory. An 'Executed Consideration' means: [Module]","optionsHtml":["A promise to perform an act in the future","Consideration that has been declared illegal by court","An act performed simultaneously with the making of the promise","A past unrequested favor"],"answer":2,"explanationHtml":""},{"id":78,"topic":"Business Laws","questionHtml":"Past consideration (an act done before the making of the promise at the desire of the promisor) is valid consideration under: [Scanner]","optionsHtml":["English law only","Neither Indian nor English law","American law exclusively","Indian Law under Section 2(d)"],"answer":3,"explanationHtml":""},{"id":79,"topic":"Business Laws","questionHtml":"Under English law, past consideration is: [Module]","optionsHtml":["Valid consideration","Voidable consideration","No consideration","Always illegal"],"answer":2,"explanationHtml":""},{"id":80,"topic":"Business Laws","questionHtml":"Which of the following is NOT a necessary element of valid consideration under Section 2(d)? [Scanner]","optionsHtml":["It must move at the desire of the promisor","It must be physically or legally impossible","It may be given by promisee or any other person","It may be past, present, or future"],"answer":1,"explanationHtml":""},{"id":81,"topic":"Business Laws","questionHtml":"A, in consideration of ₹10,000 paid by B, agrees to restore B's house which was damaged by flood. This is an example of: [Module]","optionsHtml":["Past consideration","Present/Executed consideration","Illegal consideration","Uncertain consideration"],"answer":1,"explanationHtml":""},{"id":82,"topic":"Business Laws","questionHtml":"An agreement to pay money to a witness to give evidence in a civil court over and above his statutory allowance is void because: [Scanner]","optionsHtml":["It lacks consideration","It is a wagering contract","It is an unconscionable agreement","It is opposed to public policy (interfering with administration of justice)"],"answer":3,"explanationHtml":""},{"id":83,"topic":"Business Laws","questionHtml":"An agreement to refer an existing dispute to arbitration is valid under Exception 1 to Section 28. Such an agreement: [Module]","optionsHtml":["Must be in writing","Can be oral or informal","Requires court registration within 24 hours","Is voidable by either party at any time"],"answer":0,"explanationHtml":""},{"id":84,"topic":"Business Laws","questionHtml":"A agrees to pay B ₹1,00,000 if B marries C. C is already married to D. This agreement is: [Scanner]","optionsHtml":["Valid","Voidable at B's option","A valid contingent contract","Void as being immoral and impossible of performance"],"answer":3,"explanationHtml":""},{"id":85,"topic":"Business Laws","questionHtml":"Where a agreement has two parts, one legal and the other illegal, and the legal part CANNOT be separated from the illegal part, the entire agreement is: [Module]","optionsHtml":["Valid","Voidable","Void","Enforceable in part"],"answer":2,"explanationHtml":""},{"id":86,"topic":"Business Laws","questionHtml":"If the legal part of an agreement CAN be cleanly separated from the illegal part, the court will: [Scanner]","optionsHtml":["Declare the entire agreement void","Convert the illegal part into damages","Pardon both parties","Enforce the legal part and reject the illegal part"],"answer":3,"explanationHtml":""},{"id":87,"topic":"Business Laws","questionHtml":"A contract induced by Fraud differs from a contract induced by Coercion in that: [Module]","optionsHtml":["Fraud involves physical force, coercion involves deceit","Fraud involves mental deceit/cheating, whereas coercion involves physical force or threat to property/person","Fraud makes contract void, coercion makes it valid","Fraud applies only to minors"],"answer":1,"explanationHtml":""},{"id":88,"topic":"Business Laws","questionHtml":"Under Section 19A, when a contract is caused by Undue Influence, the court may set it aside: [Scanner]","optionsHtml":["Either absolutely or upon such terms and conditions as to the court may seem just","Only if criminal charges are filed","Without allowing any restitution","Only within 24 hours of signing"],"answer":0,"explanationHtml":""},{"id":89,"topic":"Business Laws","questionHtml":"Is a contract with a minor for the purchase of non-necessary luxury goods enforceable against the minor? [Module]","optionsHtml":["Yes, if signed by minor","Yes, if minor gave a post-dated cheque","No, it is void ab initio and unenforceable","Yes, at 50% discount"],"answer":2,"explanationHtml":""},{"id":90,"topic":"Business Laws","questionHtml":"If a minor who borrowed money during minority executes a fresh promissory note after attaining majority to repay the loan, the promissory note is: [Scanner]","optionsHtml":["Valid because of majority","Voidable at lender's option","Void for want of consideration (past minor consideration is no consideration)","Enforceable up to principal amount"],"answer":2,"explanationHtml":""},{"id":91,"topic":"Business Laws","questionHtml":"An agreement by a father to give his daughter in marriage in consideration of receiving a sum of money from the groom is void because it is: [Module]","optionsHtml":["A wagering agreement","A contract of guarantee","Void for uncertainty","Opposed to public policy (Marriage Brokerage / Sale of child)"],"answer":3,"explanationHtml":""},{"id":92,"topic":"Business Laws","questionHtml":"A promise to pay a reward offered in a newspaper for finding a lost child creates a valid contract when: [Scanner]","optionsHtml":["The newspaper is printed","A person finds the child without knowing about the reward","The police trace the child","A person finds the child with knowledge of the reward offer"],"answer":3,"explanationHtml":""},{"id":93,"topic":"Business Laws","questionHtml":"Under Section 17(5), any act or omission as the law specially declares to be fraudulent is treated as Fraud. An example under insolvency law is: [Module]","optionsHtml":["Fraudulent preference of a creditor by an insolvent debtor","Paying statutory taxes on time","Opening a savings account in a bank","Gifting property to charity"],"answer":0,"explanationHtml":""},{"id":94,"topic":"Business Laws","questionHtml":"A contract of fire insurance is a contract of 'Uberrimae Fidei'. If the insured fails to disclose that the building stores explosives, the insurer can: [Scanner]","optionsHtml":["Ignore the non-disclosure","Avoid the contract on ground of non-disclosure/fraud","Double the premium automatically","Imprison the insured"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Business Laws","questionHtml":"Can a person who is not a party to a contract enforce a covenant attached to land (running with land)? [Module]","optionsHtml":["No, never","Only if he pays cash consideration to court","Yes, a successor-in-title can enforce covenants running with land as an exception to privity of contract","Only with RBI permission"],"answer":2,"explanationHtml":""},{"id":96,"topic":"Business Laws","questionHtml":"An agreement to share the profits of a business in equal proportions without sharing losses is: [Scanner]","optionsHtml":["Void ab initio","Illegal","Voidable","Valid, as sharing of losses is not an essential requirement for partnership/agreement"],"answer":3,"explanationHtml":""},{"id":97,"topic":"Business Laws","questionHtml":"Where a party agrees not to carry on a similar business within the same city for 2 years after selling his business goodwill, the restriction is: [Module]","optionsHtml":["Void under Section 27","Illegal under Indian Penal Code","Valid if the restriction is reasonable","Voidable at option of buyer"],"answer":2,"explanationHtml":""},{"id":98,"topic":"Business Laws","questionHtml":"A contract entered into by a person under the influence of alcohol is voidable if he was: [Scanner]","optionsHtml":["Slightly happy","Drinking in a licensed bar","Incapable of understanding the nature of the contract and forming a rational judgment","Accompanied by a friend"],"answer":2,"explanationHtml":""},{"id":99,"topic":"Business Laws","questionHtml":"An agreement to pay ₹10,000 to a public servant to procure a government contract is void because: [Module]","optionsHtml":["It lacks consideration","The object is unlawful and opposed to public policy (corruption/bribery)","It is a wagering agreement","It is uncertain"],"answer":1,"explanationHtml":""},{"id":100,"topic":"Business Laws","questionHtml":"Which of the following elements is ESSENTIAL for a valid agreement under the Indian Contract Act, 1872? [Scanner]","optionsHtml":["Free consent of competent parties for a lawful object and consideration","Writing and registration in all cases","Court attestation on stamp paper","Minimum 3 witnesses"],"answer":0,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

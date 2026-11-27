@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2: Fundamentals of Financial and Cost Accounting — Module 2 Combined Revision II: Consignment Valuation, Offer &amp; Monopoly (70 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Module 2 Combined Revision II: Consignment Valuation, Offer & Monopoly (70 MCQs)","paperLabel":"Paper 2: Fundamentals of Financial and Cost Accounting","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":40,"questions":[{"id":1,"topic":"Financial Accounting","questionHtml":"Which of the following expenses incurred by the consignee is considered a non-recurring expense for the purpose of valuation of closing stock?","optionsHtml":["Godown rent","Loading and unloading charges","Godown insurance","Selling expenses"],"answer":1,"explanationHtml":""},{"id":2,"topic":"Financial Accounting","questionHtml":"An advertisement for the sale of goods in a newspaper is legally classified as:","optionsHtml":["A general offer","A specific offer","An invitation to offer","A counter proposal"],"answer":2,"explanationHtml":""},{"id":3,"topic":"Financial Accounting","questionHtml":"In a monopoly market, the relationship between the Average Revenue (AR) curve and the Marginal Revenue (MR) curve is:","optionsHtml":["AR is always equal to MR","AR stays above MR","MR is always above AR","AR and MR are horizontal"],"answer":1,"explanationHtml":""},{"id":4,"topic":"Financial Accounting","questionHtml":"If a consignee is entitled to a del credere commission, the loss of bad debts will be borne by:","optionsHtml":["The Consignor","The Consignee","Both equally","The insurance company"],"answer":1,"explanationHtml":""},{"id":5,"topic":"Financial Accounting","questionHtml":"Which of the following statements is true regarding a &quot;Counter Offer&quot;?","optionsHtml":["It is a valid acceptance of the original offer.","It leads to the lapse of the original offer.","It is an invitation to treat.","It makes the contract voidable."],"answer":1,"explanationHtml":""},{"id":6,"topic":"Financial Accounting","questionHtml":"A monopolist is a:","optionsHtml":["Price taker","Price maker","Price follower","Price stabilizer"],"answer":1,"explanationHtml":""},{"id":7,"topic":"Financial Accounting","questionHtml":"Normal loss in consignment is treated in the accounts by:","optionsHtml":["Debiting it to the Profit and Loss Account","Crediting it to the Consignment Account","Inflating the unit cost of the remaining goods","Debiting it to the Consignee’s Account"],"answer":2,"explanationHtml":""},{"id":8,"topic":"Financial Accounting","questionHtml":"Acceptance of an offer must be:","optionsHtml":["Conditional and qualified","Absolute and unqualified","Partial and oral","Written and registered in all cases"],"answer":1,"explanationHtml":""},{"id":9,"topic":"Financial Accounting","questionHtml":"In a monopoly, the cross-elasticity of demand for the product is:","optionsHtml":["Infinite","High","Zero","Unitary"],"answer":2,"explanationHtml":""},{"id":10,"topic":"Financial Accounting","questionHtml":"X of Mumbai sends goods costing ₹1,50,000 to Y at an invoice price of cost + 25%. What is the amount of loading (stock reserve) to be adjusted?","optionsHtml":["₹37,500","₹30,000","₹25,000","₹40,000"],"answer":0,"explanationHtml":""},{"id":11,"topic":"Financial Accounting","questionHtml":"A proposal when accepted becomes a:","optionsHtml":["Contract","Agreement","Promise","Consideration"],"answer":2,"explanationHtml":""},{"id":12,"topic":"Financial Accounting","questionHtml":"Equilibrium for a monopolist is reached at the point where:","optionsHtml":["Average Cost = Average Revenue","Marginal Cost = Marginal Revenue","Total Cost = Total Revenue","Fixed Cost = Average Variable Cost"],"answer":1,"explanationHtml":""},{"id":13,"topic":"Financial Accounting","questionHtml":"Abnormal loss in consignment is valued on the basis of:","optionsHtml":["Only the cost of the goods","Cost plus proportionate expenses of the consignor only","Cost plus proportionate expenses of both consignor and consignee","Invoice price plus all recurring expenses"],"answer":1,"explanationHtml":""},{"id":14,"topic":"Financial Accounting","questionHtml":"In a self-service shop, a customer picking up an article and taking it to the cashier's desk to pay is:","optionsHtml":["An acceptance of an offer","An offer to buy","An invitation to treat","A specific offer"],"answer":1,"explanationHtml":""},{"id":15,"topic":"Financial Accounting","questionHtml":"Under monopoly, the firm's demand curve is the same as the:","optionsHtml":["Supply curve","Marginal Cost curve","Average Revenue curve","Marginal Revenue curve"],"answer":2,"explanationHtml":""},{"id":16,"topic":"Financial Accounting","questionHtml":"Valuation of consignment stock should include which of the following?","optionsHtml":["Proportionate recurring expenses of the consignee","Proportionate non-recurring expenses of the consignor and consignee","All expenses mentioned in the Account Sales","Only the market value of the goods"],"answer":1,"explanationHtml":""},{"id":17,"topic":"Financial Accounting","questionHtml":"Which of the following is NOT a mode of revocation of an offer?","optionsHtml":["By communication of notice of revocation","By lapse of time","By death or insanity of the offeree if the offeror knows it","By failure of the acceptor to fulfill a condition precedent"],"answer":2,"explanationHtml":""},{"id":18,"topic":"Financial Accounting","questionHtml":"In the long run, a monopolist can earn:","optionsHtml":["Only normal profits","Super-normal profits","Sub-normal profits","No profits"],"answer":1,"explanationHtml":""},{"id":19,"topic":"Financial Accounting","questionHtml":"Goods costing ₹2,00,000 were sent on consignment. Consignor's expenses were ₹10,000. 1/10th of the goods were lost in transit (abnormal loss). The value of abnormal loss is:","optionsHtml":["₹20,000","₹21,000","₹19,000","₹22,000"],"answer":1,"explanationHtml":""},{"id":20,"topic":"Financial Accounting","questionHtml":"A catalogue of books enlisting the price of each book is:","optionsHtml":["An offer","An invitation to offer","A promise","A specific offer"],"answer":1,"explanationHtml":""},{"id":21,"topic":"Financial Accounting","questionHtml":"Price discrimination of the third degree under monopoly is based on:","optionsHtml":["The quantity of goods purchased","Different prices for different uses of the same product","Different prices for different markets or groups of consumers","Maximum price a consumer is willing to pay"],"answer":2,"explanationHtml":""},{"id":22,"topic":"Financial Accounting","questionHtml":"Over-riding commission is an extra commission allowed to the consignee for:","optionsHtml":["Taking the risk of bad debts","Selling goods at a price higher than the specified price","Handling the storage of goods","Promoting the brand in a new territory"],"answer":1,"explanationHtml":""},{"id":23,"topic":"Financial Accounting","questionHtml":"When an offer is made to the world at large, it is known as a:","optionsHtml":["Specific offer","Standing offer","General offer","Cross offer"],"answer":2,"explanationHtml":""},{"id":24,"topic":"Financial Accounting","questionHtml":"A monopoly market is characterized by:","optionsHtml":["Many sellers and many buyers","A single firm and no close substitutes","A few large sellers and many buyers","Homogeneous products and free entry"],"answer":1,"explanationHtml":""},{"id":25,"topic":"Financial Accounting","questionHtml":"If the Consignee is not responsible for bad debts, the loss from bad debts is debited in the books of the Consignor to:","optionsHtml":["Consignment Account","Consignee's Personal Account","Profit and Loss Account","Bad Debts Recovered Account"],"answer":0,"explanationHtml":""},{"id":26,"topic":"Financial Accounting","questionHtml":"Specific offer can be accepted by:","optionsHtml":["Any person who has notice of the offer","Any person to whom the offer is made","Only the person who makes the offer","The public at large"],"answer":1,"explanationHtml":""},{"id":27,"topic":"Financial Accounting","questionHtml":"The AR curve and the industry demand curve are identical in the case of:","optionsHtml":["Perfect Competition","Monopoly","Oligopoly","Monopolistic Competition"],"answer":1,"explanationHtml":""},{"id":28,"topic":"Financial Accounting","questionHtml":"Proforma invoice is sent by:","optionsHtml":["The Consignee to the Consignor","The Consignor to the Consignee","The Debtor to the Consignee","The Creditor to the Consignor"],"answer":1,"explanationHtml":""},{"id":29,"topic":"Financial Accounting","questionHtml":"Acceptance is to an offer what a lighted match is to a train of gunpowder. This observation was made by:","optionsHtml":["Anson","Pollock","Salmond","Cheshire"],"answer":0,"explanationHtml":""},{"id":30,"topic":"Financial Accounting","questionHtml":"Under monopoly, the Marginal Revenue (MR) is ________ when the total revenue is maximum.","optionsHtml":["Positive","Negative","Zero","Infinite"],"answer":2,"explanationHtml":""},{"id":31,"topic":"Financial Accounting","questionHtml":"Account Sales is a statement prepared by:","optionsHtml":["The Consignor","The Consignee","The Bank","The Auditor"],"answer":1,"explanationHtml":""},{"id":32,"topic":"Financial Accounting","questionHtml":"When two parties make identical offers to each other in ignorance of each other's offer, such offers are called:","optionsHtml":["Counter offers","Cross offers","General offers","Specific offers"],"answer":1,"explanationHtml":""},{"id":33,"topic":"Financial Accounting","questionHtml":"A market state where there is only one buyer is called:","optionsHtml":["Monopoly","Monopsony","Duopoly","Oligopoly"],"answer":1,"explanationHtml":""},{"id":34,"topic":"Financial Accounting","questionHtml":"Consignment stock is shown on the Balance Sheet of the Consignor as:","optionsHtml":["A current liability","A part of current assets","A fixed asset","An investment"],"answer":1,"explanationHtml":""},{"id":35,"topic":"Financial Accounting","questionHtml":"For an acceptance to be valid, it must be:","optionsHtml":["Communicated to the offeror","In the mind of the offeree only","Given after the offer has lapsed","Conditional upon more favorable terms"],"answer":0,"explanationHtml":""},{"id":36,"topic":"Financial Accounting","questionHtml":"Which of the following is NOT an essential feature of a monopoly?","optionsHtml":["Single seller","No close substitutes","Free entry and exit","Price maker"],"answer":2,"explanationHtml":""},{"id":37,"topic":"Financial Accounting","questionHtml":"Goods of the invoice value of ₹2,40,000 were sent to a consignee at 20% profit on cost. The loading amount is:","optionsHtml":["₹48,000","₹40,000","₹60,000","₹30,000"],"answer":1,"explanationHtml":""},{"id":38,"topic":"Financial Accounting","questionHtml":"Acceptance of an offer must be given within:","optionsHtml":["24 hours","A reasonable time if no time is specified","One month","The time prescribed by the offeree"],"answer":1,"explanationHtml":""},{"id":39,"topic":"Financial Accounting","questionHtml":"Electricity supply in a city is generally an example of:","optionsHtml":["Perfect competition","Monopolistic competition","Monopoly","Oligopoly"],"answer":2,"explanationHtml":""},{"id":40,"topic":"Financial Accounting","questionHtml":"The nature of the Consignment Account is:","optionsHtml":["Personal Account","Real Account","Nominal Account","Representative Personal Account"],"answer":2,"explanationHtml":""},{"id":41,"topic":"Financial Accounting","questionHtml":"An offer does not lapse if the:","optionsHtml":["Offeror dies and the offeree has no knowledge of death before acceptance","Offeree rejects the offer","Counter offer is made","Time specified for acceptance expires"],"answer":0,"explanationHtml":""},{"id":42,"topic":"Financial Accounting","questionHtml":"In a monopoly, if the demand curve is elastic, then the Marginal Revenue (MR) will be:","optionsHtml":["Negative","Zero","Positive","Infinite"],"answer":2,"explanationHtml":""},{"id":43,"topic":"Financial Accounting","questionHtml":"Valuation of closing stock of 200 units (Cost ₹100 each) when consignor paid ₹1,000 for freight and consignee paid ₹500 for unloading and ₹200 for godown rent:","optionsHtml":["₹21,500","₹21,700","₹21,200","₹21,000"],"answer":0,"explanationHtml":""},{"id":44,"topic":"Financial Accounting","questionHtml":"Section 2(a) of the Indian Contract Act, 1872 defines:","optionsHtml":["Agreement","Acceptance","Offer","Contract"],"answer":2,"explanationHtml":""},{"id":45,"topic":"Financial Accounting","questionHtml":"Monopoly fixes lower prices if the demand for the product is:","optionsHtml":["More elastic","Less elastic","Inelastic","Unitary elastic"],"answer":0,"explanationHtml":""},{"id":46,"topic":"Financial Accounting","questionHtml":"The pictorial representation of the relationship between two or more sets using closed curves is known as:","optionsHtml":["Bar Diagram","Venn Diagram","Histogram","Pie Chart"],"answer":1,"explanationHtml":""},{"id":47,"topic":"Financial Accounting","questionHtml":"In a Venn Diagram, the Universal Set is traditionally represented by which geometric shape?","optionsHtml":["Circle","Triangle","Rectangle","Square"],"answer":2,"explanationHtml":""},{"id":48,"topic":"Financial Accounting","questionHtml":"In the context of Venn Diagrams, the region where two circles overlap represents which operation?","optionsHtml":["Intersection (∩)","Union (∪)","Complement","Difference"],"answer":0,"explanationHtml":""},{"id":49,"topic":"Financial Accounting","questionHtml":"Which of the following Venn Diagram layouts represents two &quot;Disjoint Sets&quot;?","optionsHtml":["A small circle completely inside a larger circle","Two circles overlapping in the center","A circle with a shaded outer region","Two separate circles with no points in common"],"answer":3,"explanationHtml":""},{"id":50,"topic":"Financial Accounting","questionHtml":"If n(A) = 20, n(B) = 30, and n(A ∩ B) = 10, find the number of elements in the Union of A and B using the inclusion-exclusion principle.","optionsHtml":["50","40","60","10"],"answer":1,"explanationHtml":""},{"id":51,"topic":"Financial Accounting","questionHtml":"The &quot;Complement of Set A&quot; in a Venn Diagram is represented by:","optionsHtml":["The area inside circle A only","The area common to circle A and another circle","The area inside the rectangle but outside circle A","The entire area inside the rectangle including circle A"],"answer":2,"explanationHtml":""},{"id":52,"topic":"Financial Accounting","questionHtml":"In a class of 100 students, 45 study Physics, 52 study Chemistry, and 15 study both. How many study neither Physics nor Chemistry?","optionsHtml":["21","82","15","18"],"answer":3,"explanationHtml":""},{"id":53,"topic":"Financial Accounting","questionHtml":"According to De Morgan’s Laws, the complement of the Union of two sets (A ∪ B)' is pictorially equivalent to:","optionsHtml":["A' ∩ B'","A' ∪ B'","A ∩ B","(A ∩ B)'"],"answer":0,"explanationHtml":""},{"id":54,"topic":"Financial Accounting","questionHtml":"Numerical: Given n(A) = 24 and n(A ∩ B) = 8, find the number of elements that belong to Set A but NOT to Set B, denoted as n(A - B).","optionsHtml":["32","16","8","24"],"answer":1,"explanationHtml":""},{"id":55,"topic":"Financial Accounting","questionHtml":"Which representation shows that B is a &quot;Proper Subset&quot; of A?","optionsHtml":["Circle B is drawn entirely inside Circle A","Circle A and B are drawn as disjoint entities","Circle A is drawn entirely inside Circle B","Circle A and B overlap partially"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Financial Accounting","questionHtml":"Case Study: Out of 20 members in a family, 11 like tea and 14 like coffee. If every member likes at least one drink, how many like both?","optionsHtml":["3","7","5","9"],"answer":2,"explanationHtml":""},{"id":57,"topic":"Financial Accounting","questionHtml":"The &quot;Symmetric Difference&quot; of two sets A and B is represented in a Venn Diagram by shading:","optionsHtml":["Only the overlapping region","The entire region of both circles","The region outside both circles","The regions of A and B excluding their intersection"],"answer":3,"explanationHtml":""},{"id":58,"topic":"Financial Accounting","questionHtml":"In a survey of 1000 families, 454 use electricity, 502 use gas, and 448 use kerosene. 158 use gas and electricity, 160 use gas and kerosene, and 134 use electricity and kerosene. If everyone uses at least one, how many use all three?","optionsHtml":["52","48","44","40"],"answer":1,"explanationHtml":""},{"id":59,"topic":"Financial Accounting","questionHtml":"In a customer survey of 60 people, it was found that 24 liked Coke, 27 liked Fanta, and 18 liked both. How many people liked &quot;any one&quot; (either) of the two products?","optionsHtml":["33","51","45","18"],"answer":0,"explanationHtml":""},{"id":60,"topic":"Financial Accounting","questionHtml":"According to De Morgan’s Law, the shaded region representing (B ∩ C)' is equal to:","optionsHtml":["B' ∩ C'","B ∪ C","B' ∪ C'","B ∩ C"],"answer":2,"explanationHtml":""},{"id":61,"topic":"Financial Accounting","questionHtml":"Which financial institution was established in 1955 to develop industries under the private sector?","optionsHtml":["IFCI","ICICI","IDBI","NABARD"],"answer":1,"explanationHtml":""},{"id":62,"topic":"Financial Accounting","questionHtml":"Which institution is known as the apex body in agricultural credit?","optionsHtml":["NABARD","EXIM Bank","SEBI","LIC"],"answer":0,"explanationHtml":""},{"id":63,"topic":"Financial Accounting","questionHtml":"The Securities and Exchange Board of India (SEBI) was established in:","optionsHtml":["1982","1972","1988","1969"],"answer":2,"explanationHtml":""},{"id":64,"topic":"Financial Accounting","questionHtml":"Which institution was created by merging 245 private insurance companies?","optionsHtml":["GIC","UTI","ICICI","LIC"],"answer":3,"explanationHtml":""},{"id":65,"topic":"Financial Accounting","questionHtml":"The headquarters of the Asian Development Bank (ADB) is located in:","optionsHtml":["New Delhi","Manila, Philippines","Singapore","Washington D.C."],"answer":1,"explanationHtml":""},{"id":66,"topic":"Financial Accounting","questionHtml":"Which financial institution was established in July 1969 and is known as the apex bank in industrial credit?","optionsHtml":["IFCI","ICICI","IDBI","State Finance Corporation"],"answer":2,"explanationHtml":""},{"id":67,"topic":"Financial Accounting","questionHtml":"Which institution provides loans for business, manufacturing, trading and services up to ₹10 lakh?","optionsHtml":["EXIM Bank","MUDRA Bank","NABARD","LIC"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Financial Accounting","questionHtml":"The main objective of the International Monetary Fund (IMF) is to:","optionsHtml":["Regulate the stock market","Promote exports","Provide agricultural credit","Make loans to economies facing deficits"],"answer":3,"explanationHtml":""},{"id":69,"topic":"Financial Accounting","questionHtml":"Which institution was established in 1964 to encourage and mobilize the savings of small investors?","optionsHtml":["Unit Trust of India (UTI)","SEBI","IFCI","IDA"],"answer":0,"explanationHtml":""},{"id":70,"topic":"Financial Accounting","questionHtml":"Which financial institution was established in 1947 to help in the reconstruction of member countries after the Second World War?","optionsHtml":["Asian Development Bank","World Bank (IBRD)","IMF","EXIM Bank"],"answer":1,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

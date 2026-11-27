@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 1: Fundamentals of Business Laws and Business Communication — ICA: Quasi Contracts &amp; Contingent Contracts (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"ICA: Quasi Contracts & Contingent Contracts (100 MCQs)","paperLabel":"Paper 1: Fundamentals of Business Laws and Business Communication","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":52,"questions":[{"id":1,"topic":"Business Laws","questionHtml":"A contract created by law rather than express agreement of parties is called a: [Module]","optionsHtml":["Void contract","Quasi contract","Contingent contract","Wagering contract"],"answer":1,"explanationHtml":""},{"id":2,"topic":"Business Laws","questionHtml":"Quasi contracts are based on the principle of equity and preventing: [Paper 1 Scanner]","optionsHtml":["Promissory estoppel","Double jeopardy","Unjust enrichment","Strict liability"],"answer":2,"explanationHtml":""},{"id":3,"topic":"Business Laws","questionHtml":"Under Section 68, necessaries supplied to a minor or incapable person are recoverable from: [Paper 1 MCQ Bank]","optionsHtml":["No one at all","His guardian personally","His personal income","His estate / property"],"answer":3,"explanationHtml":""},{"id":4,"topic":"Business Laws","questionHtml":"Under Section 69, a person who pays money which another is bound by law to pay can recover if he is: [Module]","optionsHtml":["Interested in payment","A volunteer only","A government officer","A relative of debtor"],"answer":0,"explanationHtml":""},{"id":5,"topic":"Business Laws","questionHtml":"A tenant pays government taxes on land to prevent its sale by auction. Under Sec 69, he can recover from: [Paper 1 Scanner]","optionsHtml":["The landlord","The auctioneer","The local municipality","The government"],"answer":0,"explanationHtml":""},{"id":6,"topic":"Business Laws","questionHtml":"Under Section 70, where a person lawfully does anything for another non-gratuitously, the receiver must: [Paper 1 MCQ Bank]","optionsHtml":["Make compensation","Return it in 24 hours","Pay double value","File an affidavit"],"answer":0,"explanationHtml":""},{"id":7,"topic":"Business Laws","questionHtml":"A tradesman leaves goods at B's house by mistake. B treats goods as his own. Under Sec 70, B must: [Module]","optionsHtml":["Pay 50% value","Surrender to police","Keep goods for free","Pay for the goods"],"answer":3,"explanationHtml":""},{"id":8,"topic":"Business Laws","questionHtml":"Under Section 71, the position and responsibility of a finder of lost goods is that of a: [Paper 1 Scanner]","optionsHtml":["Pledgee","Bailee","Agent","Unpaid seller"],"answer":1,"explanationHtml":""},{"id":9,"topic":"Business Laws","questionHtml":"Under Section 72, money paid or anything delivered by mistake or under coercion must be: [Paper 1 MCQ Bank]","optionsHtml":["Repaid or returned","Adjusted as tax","Forfeited to State","Divided equally"],"answer":0,"explanationHtml":""},{"id":10,"topic":"Business Laws","questionHtml":"A and B jointly owe Rs 100 to C. A alone pays Rs 100 to C. B, not knowing this, pays Rs 100 to C again. C must: [Module]","optionsHtml":["Pay Rs 100 to A","Donate Rs 100","Refund Rs 100 to B","Keep both payments"],"answer":2,"explanationHtml":""},{"id":11,"topic":"Business Laws","questionHtml":"Under Section 31, a contract to do or not do something if some collateral event happens or not is a: [Module]","optionsHtml":["Absolute contract","Contingent contract","Voidable contract","Wagering contract"],"answer":1,"explanationHtml":""},{"id":12,"topic":"Business Laws","questionHtml":"A contract of insurance is a classic example of a: [Paper 1 Scanner]","optionsHtml":["Wagering contract","Unlawful agreement","Quasi contract","Contingent contract"],"answer":3,"explanationHtml":""},{"id":13,"topic":"Business Laws","questionHtml":"A contracts to pay B Rs 10,000 if B's house is burnt. This contract is: [Paper 1 MCQ Bank]","optionsHtml":["Valid contingent contract","Void ab initio","Wagering agreement","Illegal contract"],"answer":0,"explanationHtml":""},{"id":14,"topic":"Business Laws","questionHtml":"Contracts contingent upon the happening of a future uncertain event can be enforced when event: [Module]","optionsHtml":["Is declared void","Becomes impossible","Happens","Is postponed"],"answer":2,"explanationHtml":""},{"id":15,"topic":"Business Laws","questionHtml":"If a contract is contingent upon an event happening, and the event becomes impossible, the contract becomes: [Paper 1 Scanner]","optionsHtml":["Voidable","Illegal","Void","Valid"],"answer":2,"explanationHtml":""},{"id":16,"topic":"Business Laws","questionHtml":"Contracts contingent on an event NOT happening can be enforced when the happening of that event becomes: [Paper 1 MCQ Bank]","optionsHtml":["Impossible","Certain","Probable","Illegal"],"answer":0,"explanationHtml":""},{"id":17,"topic":"Business Laws","questionHtml":"A agrees to pay B Rs 1,000 if a certain ship does not return. The ship is sunk. The contract can be enforced: [Module]","optionsHtml":["Never","When ship sinks","When ship returns","After 10 years"],"answer":1,"explanationHtml":""},{"id":18,"topic":"Business Laws","questionHtml":"Under Section 36, contingent agreements to do or not do anything if an impossible event happens are: [Paper 1 Scanner]","optionsHtml":["Enforceable","Voidable","Valid","Void"],"answer":3,"explanationHtml":""},{"id":19,"topic":"Business Laws","questionHtml":"A agrees to pay B Rs 1,000 if two parallel lines enclose a space. This agreement is: [Paper 1 MCQ Bank]","optionsHtml":["Valid","Unenforceable","Voidable","Void"],"answer":3,"explanationHtml":""},{"id":20,"topic":"Business Laws","questionHtml":"Which of the following is a major distinction between Contingent Contract and Wagering Agreement? [Module]","optionsHtml":["Both are void","Wager is valid","Contingent is valid; Wager is void","Both are illegal"],"answer":2,"explanationHtml":""},{"id":21,"topic":"Business Laws","questionHtml":"Under Section 37, parties to a contract must either perform or: [Module]","optionsHtml":["Offer to perform","Rescind contract","Pay penalty","Alter terms"],"answer":0,"explanationHtml":""},{"id":22,"topic":"Business Laws","questionHtml":"An offer of performance by a promisor is legally known as: [Paper 1 Scanner]","optionsHtml":["Tender","Novation","Breach","Waiver"],"answer":0,"explanationHtml":""},{"id":23,"topic":"Business Laws","questionHtml":"An attempted performance or tender of performance, if refused by promisee, discharges the: [Paper 1 MCQ Bank]","optionsHtml":["Promisor from liability","Contract completely","Third party","Promisee only"],"answer":0,"explanationHtml":""},{"id":24,"topic":"Business Laws","questionHtml":"For a valid tender of performance, the offer must be unconditional and made at a: [Module]","optionsHtml":["Proper time and place","Any midnight hour","Foreign bank","Court premises"],"answer":0,"explanationHtml":""},{"id":25,"topic":"Business Laws","questionHtml":"When a promisor dies before performance, his legal representatives are bound unless contract involves: [Paper 1 Scanner]","optionsHtml":["Delivery of goods","Personal skill or skill","Payment of money","Sale of land"],"answer":1,"explanationHtml":""},{"id":26,"topic":"Business Laws","questionHtml":"Under Section 41, if a promisee accepts performance of the promise from a third person, he cannot afterwards enforce it against: [Paper 1 MCQ Bank]","optionsHtml":["The third person","The court","His agent","The promisor"],"answer":3,"explanationHtml":""},{"id":27,"topic":"Business Laws","questionHtml":"Under Section 43, when two or more persons make a joint promise, the promisee may compel: [Module]","optionsHtml":["All promisors together only","First promisor only","Any one of joint promisors","None of them"],"answer":2,"explanationHtml":""},{"id":28,"topic":"Business Laws","questionHtml":"Under Section 44, release of one joint promisor by the promisee does NOT discharge: [Paper 1 Scanner]","optionsHtml":["The contract","The court fee","The other joint promisors","The promisee"],"answer":2,"explanationHtml":""},{"id":29,"topic":"Business Laws","questionHtml":"If no time for performance is specified in a contract, the agreement must be performed within a: [Paper 1 MCQ Bank]","optionsHtml":["Period of 3 years","Fixed 24 hours","Period of 10 days","Reasonable time"],"answer":3,"explanationHtml":""},{"id":30,"topic":"Business Laws","questionHtml":"Promises which form the consideration or part of consideration for each other are called: [Module]","optionsHtml":["Quasi promises","Conditional promises","Reciprocal promises","Contingent promises"],"answer":2,"explanationHtml":""},{"id":31,"topic":"Business Laws","questionHtml":"Where order of performance of reciprocal promises is fixed by contract, they must be performed in: [Paper 1 Scanner]","optionsHtml":["Random order","Alphabetical order","Reverse order","That fixed order"],"answer":3,"explanationHtml":""},{"id":32,"topic":"Business Laws","questionHtml":"Under Section 59, when a debtor owes several distinct debts and makes payment with express instruction, payment must be applied to: [Paper 1 MCQ Bank]","optionsHtml":["The oldest debt","Interest component","The smallest debt","That indicated debt"],"answer":3,"explanationHtml":""},{"id":33,"topic":"Business Laws","questionHtml":"Where neither party makes appropriation of payment, law applies payment to debts in order of: [Module]","optionsHtml":["Time (Clayton's Rule)","Magnitude","Debtor choice","Creditor interest"],"answer":0,"explanationHtml":""},{"id":34,"topic":"Business Laws","questionHtml":"Under Section 62, substitution of a new contract in place of an existing old contract is called: [Paper 1 Scanner]","optionsHtml":["Rescission","Novation","Alteration","Remission"],"answer":1,"explanationHtml":""},{"id":35,"topic":"Business Laws","questionHtml":"Under Section 63, a promisee may dispense with or remit performance of a promise. This is called: [Paper 1 MCQ Bank]","optionsHtml":["Novation","Waiver / Remission","Alteration","Breach"],"answer":1,"explanationHtml":""},{"id":36,"topic":"Business Laws","questionHtml":"Under Section 124, a contract by which one party promises to save another from loss caused by conduct of promisor or third person is: [Module]","optionsHtml":["Contract of Indemnity","Contract of Guarantee","Contract of Bailment","Contract of Pledge"],"answer":0,"explanationHtml":""},{"id":37,"topic":"Business Laws","questionHtml":"In a Contract of Indemnity, how many parties are involved? [Paper 1 Scanner]","optionsHtml":["Two parties","Three parties","Four parties","One party"],"answer":0,"explanationHtml":""},{"id":38,"topic":"Business Laws","questionHtml":"The party who promises to make good the loss in a contract of indemnity is called the: [Paper 1 MCQ Bank]","optionsHtml":["Principal debtor","Surety","Indemnifier","Indemnity holder"],"answer":2,"explanationHtml":""},{"id":39,"topic":"Business Laws","questionHtml":"The liability of an indemnifier in a contract of indemnity is: [Module]","optionsHtml":["Secondary and contingent","Primary and independent","Collateral only","Nil"],"answer":1,"explanationHtml":""},{"id":40,"topic":"Business Laws","questionHtml":"Under Section 126, a Contract of Guarantee is a contract to perform promise or discharge liability of a third person in case of his: [Paper 1 Scanner]","optionsHtml":["Default","Death","Insolvency only","Success"],"answer":0,"explanationHtml":""},{"id":41,"topic":"Business Laws","questionHtml":"How many parties are involved in a Contract of Guarantee? [Paper 1 MCQ Bank]","optionsHtml":["Two parties","Three parties","Four parties","Five parties"],"answer":1,"explanationHtml":""},{"id":42,"topic":"Business Laws","questionHtml":"The person in respect of whose default the guarantee is given is called the: [Module]","optionsHtml":["Indemnifier","Surety","Principal Debtor","Creditor"],"answer":2,"explanationHtml":""},{"id":43,"topic":"Business Laws","questionHtml":"The person who gives the guarantee is called the: [Paper 1 Scanner]","optionsHtml":["Principal Debtor","Surety / Guarantor","Creditor","Bailee"],"answer":1,"explanationHtml":""},{"id":44,"topic":"Business Laws","questionHtml":"Under Section 128, the liability of the surety is co-extensive with that of the: [Paper 1 MCQ Bank]","optionsHtml":["Creditor","Indemnifier","Agent","Principal Debtor"],"answer":3,"explanationHtml":""},{"id":45,"topic":"Business Laws","questionHtml":"Under Section 127, anything done or promise made for benefit of principal debtor is sufficient consideration to: [Module]","optionsHtml":["The surety","The creditor","The court","Third party"],"answer":0,"explanationHtml":""},{"id":46,"topic":"Business Laws","questionHtml":"A guarantee which extends to a series of transactions is called a: [Paper 1 Scanner]","optionsHtml":["Specific guarantee","Continuing guarantee","Absolute guarantee","Fidelity guarantee"],"answer":1,"explanationHtml":""},{"id":47,"topic":"Business Laws","questionHtml":"Under Section 130, a continuing guarantee may at any time be revoked by the surety as to future transactions by giving: [Paper 1 MCQ Bank]","optionsHtml":["Notice to court","Public advertisement","Notice to debtor","Notice to creditor"],"answer":3,"explanationHtml":""},{"id":48,"topic":"Business Laws","questionHtml":"Under Section 131, the death of the surety operates as revocation of a continuing guarantee as to future transactions unless: [Module]","optionsHtml":["Contract provides otherwise","He leaves no property","Creditor agrees","Debtor is minor"],"answer":0,"explanationHtml":""},{"id":49,"topic":"Business Laws","questionHtml":"Under Section 133, any variance made without surety's consent in terms of contract between principal debtor and creditor discharges surety as to: [Paper 1 Scanner]","optionsHtml":["Subsequent transactions","Past transactions","All transactions","No transactions"],"answer":0,"explanationHtml":""},{"id":50,"topic":"Business Laws","questionHtml":"Under Section 134, the surety is discharged by any contract between creditor and principal debtor by which principal debtor is: [Paper 1 MCQ Bank]","optionsHtml":["Sued in court","Released / Discharged","Given additional loan","Warned in writing"],"answer":1,"explanationHtml":""},{"id":51,"topic":"Business Laws","questionHtml":"Under Section 137, mere forbearance on the part of creditor to sue the principal debtor does NOT discharge: [Module]","optionsHtml":["The surety","The principal debtor","The contract","The debt"],"answer":0,"explanationHtml":""},{"id":52,"topic":"Business Laws","questionHtml":"Under Section 140, upon payment or performance of all that he is liable for, the surety is invested with all rights of: [Paper 1 Scanner]","optionsHtml":["The principal debtor","The indemnifier","The bailee","The creditor (Subrogation)"],"answer":3,"explanationHtml":""},{"id":53,"topic":"Business Laws","questionHtml":"Under Section 141, a surety is entitled to the benefit of every security which the creditor has against the principal debtor at time contract is made, whether surety: [Paper 1 MCQ Bank]","optionsHtml":["Signed it or not","Knows of it or not","Paid for it or not","Demanded it or not"],"answer":1,"explanationHtml":""},{"id":54,"topic":"Business Laws","questionHtml":"Under Section 142, any guarantee obtained by means of misrepresentation made by creditor or with his knowledge is: [Module]","optionsHtml":["Valid","Voidable at surety option","Unenforceable","Invalid / Void"],"answer":3,"explanationHtml":""},{"id":55,"topic":"Business Laws","questionHtml":"Under Section 143, any guarantee which the creditor has obtained by means of keeping silence as to material circumstance is: [Paper 1 Scanner]","optionsHtml":["Valid","Invalid / Void","Voidable at debtor option","Illegal"],"answer":1,"explanationHtml":""},{"id":56,"topic":"Business Laws","questionHtml":"Under Section 148, delivery of goods by one person to another for some purpose upon a contract that they shall be returned is: [Module]","optionsHtml":["Pledge","Sale","Bailment","Mortgage"],"answer":2,"explanationHtml":""},{"id":57,"topic":"Business Laws","questionHtml":"The person delivering the goods in a contract of bailment is called the: [Paper 1 Scanner]","optionsHtml":["Bailee","Pawnor","Bailor","Agent"],"answer":2,"explanationHtml":""},{"id":58,"topic":"Business Laws","questionHtml":"The person to whom goods are delivered under a contract of bailment is called the: [Paper 1 MCQ Bank]","optionsHtml":["Bailor","Bailee","Pawnee","Principal"],"answer":1,"explanationHtml":""},{"id":59,"topic":"Business Laws","questionHtml":"Under Section 151, in all cases of bailment, the bailee is bound to take as much care of goods bailed as a man of: [Module]","optionsHtml":["Extraordinary skill","Legal qualifications","Zero care","Ordinary prudence"],"answer":3,"explanationHtml":""},{"id":60,"topic":"Business Laws","questionHtml":"Right of a bailee to retain goods bailed until his lawful charges regarding those specific goods are paid is: [Paper 1 Scanner]","optionsHtml":["General Lien","Particular Lien","Pledge","Hypothecation"],"answer":1,"explanationHtml":""},{"id":61,"topic":"Business Laws","questionHtml":"Under Section 171, bankers, factors, wharfingers, and attorneys of High Court have a right of: [Paper 1 MCQ Bank]","optionsHtml":["Particular Lien","General Lien","Pledge","Distraint"],"answer":1,"explanationHtml":""},{"id":62,"topic":"Business Laws","questionHtml":"Under Section 172, the bailment of goods as security for payment of a debt or performance of a promise is: [Module]","optionsHtml":["Bailment","Pledge / Pawn","Hypothecation","Mortgage"],"answer":1,"explanationHtml":""},{"id":63,"topic":"Business Laws","questionHtml":"In a contract of pledge, the bailor is called the Pawnor and the bailee is called the: [Paper 1 Scanner]","optionsHtml":["Pawnee","Pledgeholder","Agent","Guarantor"],"answer":0,"explanationHtml":""},{"id":64,"topic":"Business Laws","questionHtml":"Can a person in possession of goods under a voidable contract pledge them before contract is rescinded? [Paper 1 MCQ Bank]","optionsHtml":["No, never","Only with court permission","Yes, if pawnee acts in good faith","Only if price is paid"],"answer":2,"explanationHtml":""},{"id":65,"topic":"Business Laws","questionHtml":"Under Section 182, a person employed to do any act for another or to represent another in dealings with third persons is an: [Module]","optionsHtml":["Principal","Agent","Bailee","Servant"],"answer":1,"explanationHtml":""},{"id":66,"topic":"Business Laws","questionHtml":"The person for whom an act is done by an agent or who is represented by an agent is called the: [Paper 1 Scanner]","optionsHtml":["Agent","Principal","Pawnee","Indemnifier"],"answer":1,"explanationHtml":""},{"id":67,"topic":"Business Laws","questionHtml":"Under Section 185, for the creation of an agency, consideration is: [Paper 1 MCQ Bank]","optionsHtml":["Compulsory in writing","Not necessary","Must be in cash","Minimum Rs 1,000"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Business Laws","questionHtml":"Who among the following CANNOT employ an agent under Section 183? [Module]","optionsHtml":["A major of sound mind","A minor / person of unsound mind","A company","A firm"],"answer":1,"explanationHtml":""},{"id":69,"topic":"Business Laws","questionHtml":"Agency created by subsequent acceptance of an unauthorized act done on behalf of principal is agency by: [Paper 1 Scanner]","optionsHtml":["Estoppel","Necessity","Ratification","Express grant"],"answer":2,"explanationHtml":""},{"id":70,"topic":"Business Laws","questionHtml":"Under Section 191, a person employed by and acting under control of original agent in business of agency is a: [Paper 1 MCQ Bank]","optionsHtml":["Sub-agent","Substituted agent","Special agent","General agent"],"answer":0,"explanationHtml":""},{"id":71,"topic":"Business Laws","questionHtml":"Under Section 194, a person named by agent to act for principal in business of agency with principal knowledge is a: [Module]","optionsHtml":["Sub-agent","Universal agent","Del credere agent","Substituted agent"],"answer":3,"explanationHtml":""},{"id":72,"topic":"Business Laws","questionHtml":"An agent who guarantees performance of buyer and receives extra commission for bearing risk of bad debts is a: [Paper 1 Scanner]","optionsHtml":["Del credere agent","Pakka adatia","Factor","Broker"],"answer":0,"explanationHtml":""},{"id":73,"topic":"Business Laws","questionHtml":"Under Section 201, an agency is terminated by the principal revoking his authority, or by: [Paper 1 MCQ Bank]","optionsHtml":["Death of principal or agent","Renunciation by agent","Insolvency of principal","All of the above"],"answer":3,"explanationHtml":""},{"id":74,"topic":"Business Laws","questionHtml":"Under Section 221, an agent is entitled to retain goods and papers of principal until his commission/expenses are paid. This is: [Module]","optionsHtml":["Agent's Pledge","Agent's Lien","Agent's Mortgage","Agent's Bailment"],"answer":1,"explanationHtml":""},{"id":75,"topic":"Business Laws","questionHtml":"Where an agent acts without authority, but principal accepts and approves the act, the doctrine applied is: [Paper 1 Scanner]","optionsHtml":["Estoppel","Quantum meruit","Ratification (Sec 196)","Caveat emptor"],"answer":2,"explanationHtml":""},{"id":76,"topic":"Business Laws","questionHtml":"Contracts entered into through electronic means or internet platforms are legally known as: [Module]","optionsHtml":["Virtual deeds","Paperless wagers","E-Contracts","Implied torts"],"answer":2,"explanationHtml":""},{"id":77,"topic":"Business Laws","questionHtml":"Which Indian Act gives statutory legal recognition to electronic contracts and digital signatures? [Paper 1 Scanner]","optionsHtml":["Information Technology Act, 2000","Companies Act, 2013","Consumer Protection Act","Indian Stamp Act"],"answer":0,"explanationHtml":""},{"id":78,"topic":"Business Laws","questionHtml":"An online agreement where user accepts terms by clicking 'I Agree' button is a: [Paper 1 MCQ Bank]","optionsHtml":["Shrink-wrap contract","Browse-wrap contract","Click-wrap contract","Oral contract"],"answer":2,"explanationHtml":""},{"id":79,"topic":"Business Laws","questionHtml":"Agreements packaged with software where opening plastic wrapping signifies acceptance are: [Module]","optionsHtml":["Click-wrap contracts","Shrink-wrap contracts","Browse-wrap contracts","Unilateral wagers"],"answer":1,"explanationHtml":""},{"id":80,"topic":"Business Laws","questionHtml":"Discharge of contract means termination of the contractual relationship between: [Paper 1 Scanner]","optionsHtml":["Court and parties","Sellers and buyers only","Third parties","Parties to contract"],"answer":3,"explanationHtml":""},{"id":81,"topic":"Business Laws","questionHtml":"When both parties perform their respective contractual obligations, the contract is discharged by: [Paper 1 MCQ Bank]","optionsHtml":["Agreement","Breach","Lapse of time","Performance"],"answer":3,"explanationHtml":""},{"id":82,"topic":"Business Laws","questionHtml":"Discharge by mutual agreement includes Novation, Rescission, Alteration, and: [Module]","optionsHtml":["Coercion","Fraud","Remission / Waiver","Anticipatory breach"],"answer":2,"explanationHtml":""},{"id":83,"topic":"Business Laws","questionHtml":"Under Section 56, an agreement to do an act impossible in itself is: [Paper 1 Scanner]","optionsHtml":["Valid","Voidable","Void ab initio","Illegal"],"answer":2,"explanationHtml":""},{"id":84,"topic":"Business Laws","questionHtml":"A contract becomes void after formation due to subsequent impossibility or change of law under doctrine of: [Paper 1 MCQ Bank]","optionsHtml":["Restitution","Frustration (Sec 56)","Subrogation","Quantum meruit"],"answer":1,"explanationHtml":""},{"id":85,"topic":"Business Laws","questionHtml":"Which of the following events DOES NOT excuse performance under doctrine of frustration? [Module]","optionsHtml":["Destruction of subject matter","Death of promisor in personal skill","Outbreak of war","Commercial impossibility / Price rise"],"answer":3,"explanationHtml":""},{"id":86,"topic":"Business Laws","questionHtml":"Strikes, lock-outs, and commercial unprofitability generally: [Paper 1 Scanner]","optionsHtml":["Discharge contract automatically","Do NOT discharge contract","Make contract voidable","Cancel contract by law"],"answer":1,"explanationHtml":""},{"id":87,"topic":"Business Laws","questionHtml":"If a music hall hired for a concert is destroyed by fire before concert date, contract is discharged by: [Paper 1 MCQ Bank]","optionsHtml":["Breach of contract","Supervening impossibility","Novation","Lapse of time"],"answer":1,"explanationHtml":""},{"id":88,"topic":"Business Laws","questionHtml":"A contract is discharged by lapse of time under Limitation Act if suit is not filed within: [Module]","optionsHtml":["100 years","Prescribed limitation period","6 months mandatory","Life of promisor"],"answer":1,"explanationHtml":""},{"id":89,"topic":"Business Laws","questionHtml":"When a promisor refuses to perform or disables himself from performing before performance date, it is: [Paper 1 Scanner]","optionsHtml":["Actual breach","Partial breach","Constructive breach","Anticipatory breach"],"answer":3,"explanationHtml":""},{"id":90,"topic":"Business Laws","questionHtml":"Under Section 39, in case of anticipatory breach, the aggrieved party may choose to: [Paper 1 MCQ Bank]","optionsHtml":["Must wait till due date mandatory","File criminal case immediately","Rescind immediately or wait till due date","Pay double price"],"answer":2,"explanationHtml":""},{"id":91,"topic":"Business Laws","questionHtml":"Breach of contract occurring on the due date or during performance is called: [Module]","optionsHtml":["Anticipatory breach","Actual breach","Constructive breach","Mutual breach"],"answer":1,"explanationHtml":""},{"id":92,"topic":"Business Laws","questionHtml":"Which of the following is NOT a remedy for breach of contract? [Paper 1 Scanner]","optionsHtml":["Damages","Quantum Meruit","Imprisonment of promisor","Injunction"],"answer":2,"explanationHtml":""},{"id":93,"topic":"Business Laws","questionHtml":"Monetary compensation allowed to injured party for loss suffered due to breach of contract is: [Paper 1 MCQ Bank]","optionsHtml":["Penalty","Damages","Fines","Restitution"],"answer":1,"explanationHtml":""},{"id":94,"topic":"Business Laws","questionHtml":"The fundamental rule regarding assessment of ordinary damages was laid down in the famous case of: [Module]","optionsHtml":["Salomon v. Salomon","Hadley v. Baxendale","Balfour v. Balfour","Carlill v. Carbolic"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Business Laws","questionHtml":"Special damages can be recovered for breach of contract ONLY if special circumstances were: [Paper 1 Scanner]","optionsHtml":["Decided by magistrate","Published in newspaper","Communicated at time of contract","Known after breach"],"answer":2,"explanationHtml":""},{"id":96,"topic":"Business Laws","questionHtml":"Vindictive or Exemplary damages are awarded by courts in cases of breach of promise to marry or: [Paper 1 MCQ Bank]","optionsHtml":["Sale of goods delay","Non-payment of rent","Lend of money delay","Wrongful dishonor of cheque by banker"],"answer":3,"explanationHtml":""},{"id":97,"topic":"Business Laws","questionHtml":"Damages awarded very small in amount (e.g. Re 1) to establish legal right where no real loss is suffered are: [Module]","optionsHtml":["Nominal damages","Exemplary damages","Special damages","Liquidated damages"],"answer":0,"explanationHtml":""},{"id":98,"topic":"Business Laws","questionHtml":"Under Section 74, if contract names a sum payable on breach as liquidated damages/penalty, court awards: [Paper 1 Scanner]","optionsHtml":["Double the named sum","Reasonable compensation up to named sum","Zero compensation","Exact penalty mandatory"],"answer":1,"explanationHtml":""},{"id":99,"topic":"Business Laws","questionHtml":"The phrase 'Quantum Meruit' literally means: [Paper 1 MCQ Bank]","optionsHtml":["As much as earned / deserved","As much as promised","Equal value for money","Void from beginning"],"answer":0,"explanationHtml":""},{"id":100,"topic":"Business Laws","questionHtml":"An order of the court restraining a person from doing a particular act in breach of negative covenant is: [Module]","optionsHtml":["Quantum meruit","Specific performance","Rescission","Injunction"],"answer":3,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

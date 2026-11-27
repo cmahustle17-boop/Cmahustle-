@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 3: Fundamentals of Business Mathematics and Statistics — Averages, Central Tendency &amp; Percentage (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Averages, Central Tendency & Percentage (100 MCQs)","paperLabel":"Paper 3: Fundamentals of Business Mathematics and Statistics","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":97,"questions":[{"id":1,"topic":"Business Statistics","questionHtml":"A Laptop depreciated in value each year at 20% of its previous value and at the end of third year, the value was ₹ 12,288. Find its original value. [MQP_Paper_3_June25_Syllabus2022 - Q2]","optionsHtml":["₹ 24,000","₹ 18,000","₹ 30,000","₹ 20,000"],"answer":0,"explanationHtml":""},{"id":2,"topic":"Business Statistics","questionHtml":"The mean daily salary paid to all employees in a certain company was ₹ 600. The mean daily salaries paid to the male and female employees were ₹ 620 and ₹ 520 respectively. Find the ratio of male to female employees in the company. [MQP_Paper_3_Dec25_Syllabus2022_Set2 - Q24]","optionsHtml":["3:2","4:1","4:5","5:7"],"answer":1,"explanationHtml":""},{"id":3,"topic":"Business Statistics","questionHtml":"The weighted average from the following observation is ₹ 46.23. Find the simple average of the observation if price per tonne values are 45.60, 50.70, and 42.49. [MQP_Paper_3_Dec25_Syllabus2022_Set2 - Q29]","optionsHtml":["₹ 46.26","₹ 66.63","₹ 46.23","₹ 45.60"],"answer":2,"explanationHtml":""},{"id":4,"topic":"Business Statistics","questionHtml":"A person walks 8 km at 4 km/h, 6 km at 3 km/h and 4 km at 2 km/h. Average speed per hour is: [MQP_Paper_3_Dec25_Syllabus2022_Set2 - Q38]","optionsHtml":["0.33 km/h","2 km/h","0.5 km/h","3 km/h"],"answer":3,"explanationHtml":""},{"id":5,"topic":"Business Statistics","questionHtml":"In a certain factory a unit of work is completed by A in 4 minutes, by B in 5 minutes, by C in 6 minutes, by D in 10 minutes, and by E in 12 minutes. Average number of units of work completed per minute is: [MQP_Paper_3_June24_Syllabus2022 - Q26]","optionsHtml":["25/4","5/48","4/25","25/48"],"answer":3,"explanationHtml":""},{"id":6,"topic":"Business Statistics","questionHtml":"Which one of the following is a Positional Average? [MQP_Paper_3_Dec25_Syllabus2022_Set2 - Q23]","optionsHtml":["Geometric Mean","Mode","Progressive Average","Harmonic Mean"],"answer":1,"explanationHtml":""},{"id":7,"topic":"Business Statistics","questionHtml":"The mean of 20 terms was found to be 35. But afterwards it was detected that two terms 42 and 34 were misread as 46 and 39 respectively. Find correct mean. [MQP_Paper_3_June25_Syllabus2022 - Q24]","optionsHtml":["34.55","36.67","31.63","35.51"],"answer":0,"explanationHtml":""},{"id":8,"topic":"Business Statistics","questionHtml":"The mean of 2 numbers is 20 and their S.D. is 5. What are the two numbers? [MQP_Paper_3_June25_Syllabus2022 - Q25]","optionsHtml":["20 and 12","22 and 18","30 and 10","25 and 15"],"answer":3,"explanationHtml":""},{"id":9,"topic":"Business Statistics","questionHtml":"The mean of wages in factory A of 100 workers is ₹ 720 per week. The mean wages of 30 female workers in the factory is ₹ 650 per week. Find out the average wage of male workers in the factory: [MQP_Paper_3_June25_Syllabus2022 - Q29]","optionsHtml":["₹ 750","₹ 800","₹ 850","₹ 700"],"answer":0,"explanationHtml":""},{"id":10,"topic":"Business Statistics","questionHtml":"The mean of a certain number of items is 42. If one more item 64 is added to the data, the mean becomes 44. The number of items in the original data is: [MQP_Paper_3_June25_Syllabus2022 - Q30]","optionsHtml":["10","40","20","30"],"answer":0,"explanationHtml":""},{"id":11,"topic":"Business Statistics","questionHtml":"There were 50 students in a class. 10 failed whose average marks were 2.5. The total marks of the class were 200. Find the average marks of passed students: [Paper3 (1).pdf - Q28]","optionsHtml":["16.67","4.375","15.83","12.5"],"answer":3,"explanationHtml":""},{"id":12,"topic":"Business Statistics","questionHtml":"In a scenario where A speaks the truth 70% of the time and B speaks the truth 80% of the time, what percentage of the time are they likely to contradict each other? [MQP_Paper_3_June25_Syllabus2022 - Q43]","optionsHtml":["36%","50%","38%","45%"],"answer":3,"explanationHtml":""},{"id":13,"topic":"Business Statistics","questionHtml":"Which one of the following is not a feature of Arithmetic Mean (AM)? [MQP_Paper_3_Dec25_Syllabus2022_Set2 - Q22]","optionsHtml":["AM is affected very much by extreme values","AM provides a good basis for comparison","AM is rigidly defined so different interpretation by different people are not possible","AM is widely used in the study of qualitative phenomenon"],"answer":3,"explanationHtml":""},{"id":14,"topic":"Business Statistics","questionHtml":"The average marks of all ten students in a test is 42. The marks of five students are 42, 68, 55, 52 and 53. Find the average marks of the remaining five students. [CMA L1 Paper-3.pdf - PYQ]","optionsHtml":["28","25","30","35"],"answer":2,"explanationHtml":""},{"id":15,"topic":"Business Statistics","questionHtml":"The sum of deviations of n observations measured from their arithmetic mean is always equal to: [MQP_Paper_3_Dec25_Syllabus2022_Set2 - Q25]","optionsHtml":["0","1","-1","Infinity"],"answer":0,"explanationHtml":""},{"id":16,"topic":"Business Statistics","questionHtml":"Which measure of central tendency is most suitable when it is desired to give greater weight to smaller observations and less weight to larger ones? [MQP_Paper_3_Dec25_Syllabus2022_Set2 - Q46]","optionsHtml":["Geometric Mean","Harmonic Mean","Arithmetic Mean","Median"],"answer":1,"explanationHtml":""},{"id":17,"topic":"Business Statistics","questionHtml":"The arithmetic mean of the first n natural numbers is: [CMA L1 Paper-3.pdf - PYQ]","optionsHtml":["(n + 1) / 2","(n - 1) / 2","n (n + 1) / 2","n / 2"],"answer":0,"explanationHtml":""},{"id":18,"topic":"Business Statistics","questionHtml":"The average of lower and upper class limits is called: [CMA L1 Paper-3.pdf - PYQ]","optionsHtml":["Class-boundary","Class-width","Class frequency","Class-mark"],"answer":3,"explanationHtml":""},{"id":19,"topic":"Business Statistics","questionHtml":"The algebraic sum of the deviations of 10 observations measured from 30 is 20. The arithmetic mean of the observations is: [CMA L1 Paper-3.pdf - PYQ]","optionsHtml":["28","36.5","42.4","32"],"answer":3,"explanationHtml":""},{"id":20,"topic":"Business Statistics","questionHtml":"If the arithmetic mean of n natural numbers with respective weights 1, 2, 3, ..., n be 15, then the value of n is: [CMA L1 Paper-3.pdf - PYQ]","optionsHtml":["23","24","18","22"],"answer":3,"explanationHtml":""},{"id":21,"topic":"Business Statistics","questionHtml":"If A's income is 25% more than B's income, by what percentage is B's income less than A's income? [From Hustle Notes - AI Generated]","optionsHtml":["15%","30%","20%","25%"],"answer":2,"explanationHtml":""},{"id":22,"topic":"Business Statistics","questionHtml":"If the price of sugar increases by 20%, by what percentage should a household reduce its consumption so that the expenditure remains unchanged? [From Hustle Notes - AI Generated]","optionsHtml":["25%","15%","16.67%","20%"],"answer":2,"explanationHtml":""},{"id":23,"topic":"Business Statistics","questionHtml":"In an examination, 35% of total candidates failed in Hindi, 45% failed in English and 20% failed in both. Find the percentage of candidates who passed in both subjects. [From Hustle Notes - AI Generated]","optionsHtml":["50%","60%","40%","30%"],"answer":2,"explanationHtml":""},{"id":24,"topic":"Business Statistics","questionHtml":"A student has to secure 40% marks to pass an exam. He gets 178 marks and fails by 22 marks. What are the maximum marks for the examination. [From Hustle Notes - AI Generated]","optionsHtml":["400","600","450","500"],"answer":3,"explanationHtml":""},{"id":25,"topic":"Business Statistics","questionHtml":"The population of a town increases by 10% annually. If its present population is 50,000, what will be its population after 2 years? [From Hustle Notes - AI Generated]","optionsHtml":["60,500","60,000","61,000","55,000"],"answer":0,"explanationHtml":""},{"id":26,"topic":"Business Statistics","questionHtml":"If 60% of the students in a school are boys and the number of girls is 460, find the total number of boys in the school. [From Hustle Notes - AI Generated]","optionsHtml":["460","750","690","1150"],"answer":2,"explanationHtml":""},{"id":27,"topic":"Business Statistics","questionHtml":"A salary is first increased by 20% and then decreased by 20%. What is the net percentage change in the salary? [From Hustle Notes - AI Generated]","optionsHtml":["4% increase","No change","4% decrease","2% decrease"],"answer":2,"explanationHtml":""},{"id":28,"topic":"Business Statistics","questionHtml":"Express 3/8 as a percentage. [From Hustle Notes - AI Generated]","optionsHtml":["35%","40%","32.5%","37.5%"],"answer":3,"explanationHtml":""},{"id":29,"topic":"Business Statistics","questionHtml":"What is 15% of 20% of 4000? [From Hustle Notes - AI Generated]","optionsHtml":["120","150","100","80"],"answer":0,"explanationHtml":""},{"id":30,"topic":"Business Statistics","questionHtml":"If x is 80% of y, what percentage of x is y? [From Hustle Notes - AI Generated]","optionsHtml":["125%","80%","150%","100%"],"answer":0,"explanationHtml":""},{"id":31,"topic":"Business Statistics","questionHtml":"In a mixture of 60 liters, the ratio of milk and water is 2:1. If this ratio is to be 1:2, then the percentage of water in the new mixture will be: [From Hustle Notes - AI Generated]","optionsHtml":["50%","33.33%","75%","66.67%"],"answer":3,"explanationHtml":""},{"id":32,"topic":"Business Statistics","questionHtml":"An item listed at ₹ 800 is sold for ₹ 680. What is the percentage discount allowed? [From Hustle Notes - AI Generated]","optionsHtml":["12%","15%","20%","10%"],"answer":1,"explanationHtml":""},{"id":33,"topic":"Business Statistics","questionHtml":"A number is increased by 10% and then the increased number is decreased by 10%. The net result is: [From Hustle Notes - AI Generated]","optionsHtml":["1% decrease","1% increase","No change","0.5% decrease"],"answer":0,"explanationHtml":""},{"id":34,"topic":"Business Statistics","questionHtml":"Two numbers are respectively 20% and 50% more than a third number. What percentage is the first number of the second number? [From Hustle Notes - AI Generated]","optionsHtml":["70%","85%","80%","60%"],"answer":2,"explanationHtml":""},{"id":35,"topic":"Business Statistics","questionHtml":"If the numerator of a fraction is increased by 200% and the denominator is increased by 350%, the resultant fraction is 5/12. What was the original fraction? [From Hustle Notes - AI Generated]","optionsHtml":["5/6","5/8","3/4","7/12"],"answer":1,"explanationHtml":""},{"id":36,"topic":"Business Statistics","questionHtml":"In a college election between two candidates, one candidate secured 60% of the valid votes and won by a majority of 1800 votes. Find the total number of valid votes polled. [From Hustle Notes - AI Generated]","optionsHtml":["9000","8000","7500","10000"],"answer":0,"explanationHtml":""},{"id":37,"topic":"Business Statistics","questionHtml":"A man spends 75% of his income. His income increases by 20% and his expenditure increases by 10%. By what percentage do his savings increase? [From Hustle Notes - AI Generated]","optionsHtml":["40%","25%","37.5%","50%"],"answer":3,"explanationHtml":""},{"id":38,"topic":"Business Statistics","questionHtml":"If A's height is 40% less than that of B, how much percent is B's height more than that of A? [From Hustle Notes - AI Generated]","optionsHtml":["60%","40%","50%","66.67%"],"answer":3,"explanationHtml":""},{"id":39,"topic":"Business Statistics","questionHtml":"What percent of 1 day is 36 minutes? [From Hustle Notes - AI Generated]","optionsHtml":["2.5%","3%","1.5%","5%"],"answer":0,"explanationHtml":""},{"id":40,"topic":"Business Statistics","questionHtml":"If 120 is 20% of a number, then 120% of that number will be: [From Hustle Notes - AI Generated]","optionsHtml":["600","360","480","720"],"answer":3,"explanationHtml":""},{"id":41,"topic":"Business Statistics","questionHtml":"In a test, a candidate secured 33% marks and failed by 10 marks, while another candidate secured 40% marks and got 11 marks more than the minimum pass marks. Find the maximum marks. [From Hustle Notes - AI Generated]","optionsHtml":["350","250","400","300"],"answer":3,"explanationHtml":""},{"id":42,"topic":"Business Statistics","questionHtml":"The price of an article is reduced by 25%. In order to restore it to the original price, the present price must be increased by: [From Hustle Notes - AI Generated]","optionsHtml":["20%","50%","33.33%","25%"],"answer":2,"explanationHtml":""},{"id":43,"topic":"Business Statistics","questionHtml":"If the radius of a circle is increased by 10%, by what percentage does its area increase? [From Hustle Notes - AI Generated]","optionsHtml":["20%","10%","22%","21%"],"answer":3,"explanationHtml":""},{"id":44,"topic":"Business Statistics","questionHtml":"If the side of a square is increased by 20%, its area is increased by: [From Hustle Notes - AI Generated]","optionsHtml":["40%","48%","44%","20%"],"answer":2,"explanationHtml":""},{"id":45,"topic":"Business Statistics","questionHtml":"Out of an income of ₹ 20,000, a person spends 80%. His savings in rupees is: [From Hustle Notes - AI Generated]","optionsHtml":["₹ 4,000","₹ 16,000","₹ 2,000","₹ 5,000"],"answer":0,"explanationHtml":""},{"id":46,"topic":"Business Statistics","questionHtml":"If 15% of X is equal to 20% of Y, then X : Y is: [From Hustle Notes - AI Generated]","optionsHtml":["3:4","5:3","4:3","3:5"],"answer":2,"explanationHtml":""},{"id":47,"topic":"Business Statistics","questionHtml":"A reduction of 20% in the price of apples enables a man to buy 10 kg more for ₹ 600. Find the reduced price per kg. [From Hustle Notes - AI Generated]","optionsHtml":["₹ 15","₹ 12","₹ 10","₹ 14"],"answer":1,"explanationHtml":""},{"id":48,"topic":"Business Statistics","questionHtml":"A town's population was 8,000. In one year, male population increased by 10% and female population by 8%, but total population increased by 9%. Find the number of males originally. [From Hustle Notes - AI Generated]","optionsHtml":["4,000","4,500","3,500","5,000"],"answer":0,"explanationHtml":""},{"id":49,"topic":"Business Statistics","questionHtml":"In an examination, 80% of candidates passed in English and 85% passed in Mathematics. If 73% passed in both, what percentage failed in both subjects? [From Hustle Notes - AI Generated]","optionsHtml":["15%","10%","12%","8%"],"answer":3,"explanationHtml":""},{"id":50,"topic":"Business Statistics","questionHtml":"A number is mistakenly multiplied by 3/5 instead of 5/3. What is the percentage error in the calculation? [From Hustle Notes - AI Generated]","optionsHtml":["36%","45%","50%","64%"],"answer":0,"explanationHtml":""},{"id":51,"topic":"Business Statistics","questionHtml":"Find the average of first 50 natural numbers. [From Hustle Notes - AI Generated]","optionsHtml":["25","26","50.5","25.5"],"answer":3,"explanationHtml":""},{"id":52,"topic":"Business Statistics","questionHtml":"Find the average of first 20 even natural numbers. [From Hustle Notes - AI Generated]","optionsHtml":["20","22","10.5","21"],"answer":3,"explanationHtml":""},{"id":53,"topic":"Business Statistics","questionHtml":"Find the average of first 30 odd natural numbers. [From Hustle Notes - AI Generated]","optionsHtml":["31","15","29","30"],"answer":3,"explanationHtml":""},{"id":54,"topic":"Business Statistics","questionHtml":"The average of 5 consecutive numbers is 20. The largest of these numbers is: [From Hustle Notes - AI Generated]","optionsHtml":["21","20","22","24"],"answer":3,"explanationHtml":""},{"id":55,"topic":"Business Statistics","questionHtml":"The average age of a class of 30 students is 15 years. If the teacher's age is included, the average becomes 16 years. What is the teacher's age? [From Hustle Notes - AI Generated]","optionsHtml":["46 years","45 years","50 years","40 years"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Business Statistics","questionHtml":"The average weight of 8 men is increased by 1.5 kg when a new man comes in place of one of them weighing 65 kg. What is the weight of the new man? [From Hustle Notes - AI Generated]","optionsHtml":["75 kg","80 kg","76 kg","77 kg"],"answer":3,"explanationHtml":""},{"id":57,"topic":"Business Statistics","questionHtml":"The average temperature for Monday, Tuesday and Wednesday was 40°C. The average for Tuesday, Wednesday and Thursday was 41°C. If Thursday's temperature was 42°C, find Monday's temperature. [From Hustle Notes - AI Generated]","optionsHtml":["39°C","40°C","38°C","41°C"],"answer":0,"explanationHtml":""},{"id":58,"topic":"Business Statistics","questionHtml":"The average marks obtained by 120 candidates was 35. If the average marks of passed candidates was 39 and that of failed candidates was 15, find the number of candidates who passed the examination. [From Hustle Notes - AI Generated]","optionsHtml":["90","110","100","80"],"answer":2,"explanationHtml":""},{"id":59,"topic":"Business Statistics","questionHtml":"A car covers the first 30 km at a speed of 60 km/h and the next 30 km at a speed of 40 km/h. What is the average speed of the car for the entire journey? [From Hustle Notes - AI Generated]","optionsHtml":["50 km/h","45 km/h","52 km/h","48 km/h"],"answer":3,"explanationHtml":""},{"id":60,"topic":"Business Statistics","questionHtml":"The average of 10 numbers is 7. If each number is multiplied by 12, then the average of the new set of numbers is: [From Hustle Notes - AI Generated]","optionsHtml":["84","70","82","19"],"answer":0,"explanationHtml":""},{"id":61,"topic":"Business Statistics","questionHtml":"The average score of a cricketer in 10 innings was 32. How many runs must he make in his next innings so as to increase his average score by 4 runs? [From Hustle Notes - AI Generated]","optionsHtml":["72","80","70","76"],"answer":3,"explanationHtml":""},{"id":62,"topic":"Business Statistics","questionHtml":"The average of 5 numbers is 27. If one number is excluded, the average becomes 25. The excluded number is: [From Hustle Notes - AI Generated]","optionsHtml":["35","30","40","25"],"answer":0,"explanationHtml":""},{"id":63,"topic":"Business Statistics","questionHtml":"The average monthly income of P and Q is ₹ 5050. The average monthly income of Q and R is ₹ 6250 and the average monthly income of P and R is ₹ 5200. The monthly income of P is: [From Hustle Notes - AI Generated]","optionsHtml":["₹ 3500","₹ 4000","₹ 4500","₹ 5000"],"answer":1,"explanationHtml":""},{"id":64,"topic":"Business Statistics","questionHtml":"The average weight of 3 men A, B and C is 84 kg. Another man D joins the group and the average now becomes 80 kg. If another man E whose weight is 3 kg more than D, replaces A, then the average weight of B, C, D and E becomes 79 kg. The weight of A is: [From Hustle Notes - AI Generated]","optionsHtml":["75 kg","70 kg","80 kg","72 kg"],"answer":0,"explanationHtml":""},{"id":65,"topic":"Business Statistics","questionHtml":"Find the geometric mean of 2, 4, 8. [From Hustle Notes - AI Generated]","optionsHtml":["4.67","4","3.5","5"],"answer":1,"explanationHtml":""},{"id":66,"topic":"Business Statistics","questionHtml":"Find the harmonic mean of 2 and 4. [From Hustle Notes - AI Generated]","optionsHtml":["3","3.33","2.67","2.5"],"answer":2,"explanationHtml":""},{"id":67,"topic":"Business Statistics","questionHtml":"If the Arithmetic Mean of two numbers is 10 and their Geometric Mean is 8, find their Harmonic Mean. [From Hustle Notes - AI Generated]","optionsHtml":["6","6.4","7.2","8"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Business Statistics","questionHtml":"The average of 11 numbers is 60. If the average of first six numbers is 58 and that of last six numbers is 63, find the sixth number. [From Hustle Notes - AI Generated]","optionsHtml":["64","70","66","62"],"answer":2,"explanationHtml":""},{"id":69,"topic":"Business Statistics","questionHtml":"The average age of 5 members of a family is 24 years. If the age of the youngest member is 8 years, what was the average age of the family at the time of the birth of the youngest member? [From Hustle Notes - AI Generated]","optionsHtml":["20 years","16 years","22 years","18 years"],"answer":0,"explanationHtml":""},{"id":70,"topic":"Business Statistics","questionHtml":"A batsman in his 17th innings makes a score of 85, and thereby increases his average by 3. What is his average after 17 innings? [From Hustle Notes - AI Generated]","optionsHtml":["37","34","38","35"],"answer":0,"explanationHtml":""},{"id":71,"topic":"Business Statistics","questionHtml":"Out of 4 numbers, the average of the first three is 16 and that of the last three is 15. If the last number is 20, the first number is: [From Hustle Notes - AI Generated]","optionsHtml":["25","23","21","22"],"answer":0,"explanationHtml":""},{"id":72,"topic":"Business Statistics","questionHtml":"If the mean of x, x+3, x+6, x+9 and x+12 is 10, then the value of x is: [From Hustle Notes - AI Generated]","optionsHtml":["6","4","5","3"],"answer":1,"explanationHtml":""},{"id":73,"topic":"Business Statistics","questionHtml":"The average weight of a group of 20 boys was calculated to be 89.4 kg and it was later discovered that one weight was misread as 78 kg instead of 87 kg. The correct average weight is: [From Hustle Notes - AI Generated]","optionsHtml":["89.85 kg","90 kg","89.25 kg","88.95 kg"],"answer":0,"explanationHtml":""},{"id":74,"topic":"Business Statistics","questionHtml":"A library has an average of 510 visitors on Sundays and 240 on other days. The average number of visitors per day in a month of 30 days beginning with a Sunday is: [From Hustle Notes - AI Generated]","optionsHtml":["290","285","275","300"],"answer":0,"explanationHtml":""},{"id":75,"topic":"Business Statistics","questionHtml":"The average expenditure of a man for the first 5 months is ₹ 1200 and for the next 7 months is ₹ 1300. If he saves ₹ 2900 in that year, his average monthly income is: [From Hustle Notes - AI Generated]","optionsHtml":["₹ 1400","₹ 1600","₹ 1500","₹ 1450"],"answer":2,"explanationHtml":""},{"id":76,"topic":"Business Statistics","questionHtml":"Find the average of squares of first 5 natural numbers. [From Hustle Notes - AI Generated]","optionsHtml":["10","12","15","11"],"answer":0,"explanationHtml":""},{"id":77,"topic":"Business Statistics","questionHtml":"If 20% of a number is 50, what is 50% of that number? [From Hustle Notes - AI Generated]","optionsHtml":["100","150","200","125"],"answer":0,"explanationHtml":""},{"id":78,"topic":"Business Statistics","questionHtml":"If the price of petrol increases by 25%, by how much percent must a user reduce his consumption so that expenditure on petrol does not increase? [From Hustle Notes - AI Generated]","optionsHtml":["25%","15%","20%","16.67%"],"answer":0,"explanationHtml":""},{"id":79,"topic":"Business Statistics","questionHtml":"In a class of 60 students, 40% are girls. How many boys are there in the class? [From Hustle Notes - AI Generated]","optionsHtml":["24","30","40","36"],"answer":3,"explanationHtml":""},{"id":80,"topic":"Business Statistics","questionHtml":"The population of a city grows from 1,00,000 to 1,25,000 in a year. What is the percentage growth rate? [From Hustle Notes - AI Generated]","optionsHtml":["25%","15%","30%","20%"],"answer":0,"explanationHtml":""},{"id":81,"topic":"Business Statistics","questionHtml":"What is the simple average (Arithmetic Mean) of 10, 20, 30, 40 and 50? [From Hustle Notes - AI Generated]","optionsHtml":["25","35","20","30"],"answer":0,"explanationHtml":""},{"id":82,"topic":"Business Statistics","questionHtml":"If the average of 4 numbers is 15, what is their total sum? [From Hustle Notes - AI Generated]","optionsHtml":["50","75","60","45"],"answer":2,"explanationHtml":""},{"id":83,"topic":"Business Statistics","questionHtml":"If 10% is added to 200, the result is: [From Hustle Notes - AI Generated]","optionsHtml":["230","220","205","210"],"answer":3,"explanationHtml":""},{"id":84,"topic":"Business Statistics","questionHtml":"If 20% is subtracted from 150, the result is: [From Hustle Notes - AI Generated]","optionsHtml":["130","125","110","120"],"answer":3,"explanationHtml":""},{"id":85,"topic":"Business Statistics","questionHtml":"What percent of 500 is 75? [From Hustle Notes - AI Generated]","optionsHtml":["15%","20%","12%","10%"],"answer":0,"explanationHtml":""},{"id":86,"topic":"Business Statistics","questionHtml":"The average of three numbers is 12. If two of the numbers are 9 and 15, find the third number. [From Hustle Notes - AI Generated]","optionsHtml":["14","10","15","12"],"answer":3,"explanationHtml":""},{"id":87,"topic":"Business Statistics","questionHtml":"The average of first 5 multiples of 3 is: [From Hustle Notes - AI Generated]","optionsHtml":["6","9","15","12"],"answer":1,"explanationHtml":""},{"id":88,"topic":"Business Statistics","questionHtml":"If the average age of 4 students is 12 years and the age of a new student is 17 years, what is the new average age? [From Hustle Notes - AI Generated]","optionsHtml":["13.5 years","13 years","12.5 years","14 years"],"answer":1,"explanationHtml":""},{"id":89,"topic":"Business Statistics","questionHtml":"A worker's salary was ₹ 10,000. It was increased by 10% in the first year and by 20% in the second year. What is his final salary? [From Hustle Notes - AI Generated]","optionsHtml":["₹ 13,000","₹ 14,000","₹ 13,200","₹ 12,500"],"answer":2,"explanationHtml":""},{"id":90,"topic":"Business Statistics","questionHtml":"Find the single discount equivalent to two successive discounts of 10% and 20%. [From Hustle Notes - AI Generated]","optionsHtml":["25%","30%","26%","28%"],"answer":3,"explanationHtml":""},{"id":91,"topic":"Business Statistics","questionHtml":"The average weight of 5 students is 50 kg. If one student weighing 60 kg leaves the group, what is the average weight of the remaining students? [From Hustle Notes - AI Generated]","optionsHtml":["46.5 kg","47.5 kg","48 kg","45 kg"],"answer":1,"explanationHtml":""},{"id":92,"topic":"Business Statistics","questionHtml":"If 25% of a number is 75, what is the number? [From Hustle Notes - AI Generated]","optionsHtml":["300","400","250","350"],"answer":0,"explanationHtml":""},{"id":93,"topic":"Business Statistics","questionHtml":"What percentage is equivalent to the fraction 4/5? [From Hustle Notes - AI Generated]","optionsHtml":["75%","80%","70%","85%"],"answer":1,"explanationHtml":""},{"id":94,"topic":"Business Statistics","questionHtml":"The average of 6 numbers is 18. If 2 is subtracted from each number, what will be the new average? [From Hustle Notes - AI Generated]","optionsHtml":["14","18","20","16"],"answer":3,"explanationHtml":""},{"id":95,"topic":"Business Statistics","questionHtml":"The average of 8 numbers is 25. If each number is divided by 5, what is the new average? [From Hustle Notes - AI Generated]","optionsHtml":["5","10","20","15"],"answer":0,"explanationHtml":""},{"id":96,"topic":"Business Statistics","questionHtml":"In a class test, 20% of students failed. If 40 students passed, how many total students appeared for the test? [From Hustle Notes - AI Generated]","optionsHtml":["50","60","48","45"],"answer":0,"explanationHtml":""},{"id":97,"topic":"Business Statistics","questionHtml":"If a number is reduced by 30%, it becomes 140. What is the number? [From Hustle Notes - AI Generated]","optionsHtml":["180","200","220","210"],"answer":1,"explanationHtml":""},{"id":98,"topic":"Business Statistics","questionHtml":"Find the average of 15, 25, 35 and 45. [From Hustle Notes - AI Generated]","optionsHtml":["20","35","25","30"],"answer":2,"explanationHtml":""},{"id":99,"topic":"Business Statistics","questionHtml":"A typist types 45 words per minute on average. How many words will he type in 20 minutes? [From Hustle Notes - AI Generated]","optionsHtml":["900","850","950","1000"],"answer":0,"explanationHtml":""},{"id":100,"topic":"Business Statistics","questionHtml":"If 0.05 is expressed as a percentage, it is equal to: [From Hustle Notes - AI Generated]","optionsHtml":["0.5%","0.05%","50%","5%"],"answer":3,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

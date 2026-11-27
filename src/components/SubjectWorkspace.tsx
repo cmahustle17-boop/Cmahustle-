@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { BookOpen, ExternalLink, FileText, Search, X } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, Moon, Search, Sun, X } from 'lucide-react';
 import {
   filterNoteCollections,
   getNotesCollectionByLevel,
   STUDY_NOTES_COLLECTIONS,
 } from '../data/notes';
 import type { SubjectDefinition } from '../data/syllabus';
+import type { ThemeMode } from '../hooks/useThemePreference';
 import {
   filterMaterials,
   type MaterialItem,
@@ -18,6 +19,8 @@ interface SubjectWorkspaceProps {
   subjectMaterials: MaterialItem[];
   loading: boolean;
   error: boolean;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
   onRetry: () => void;
   onOpenItem: (item: MaterialItem) => void;
 }
@@ -69,7 +72,7 @@ function LedgerRows({
                   ·
                 </span>
                 <span
-                  className="font-semibold tracking-wide uppercase"
+                  className="font-semibold"
                   style={{
                     color: isHtml ? 'var(--ledger-tag-html-ink)' : 'var(--ledger-tag-pdf-ink)',
                   }}
@@ -114,6 +117,8 @@ export function SubjectWorkspace({
   subjectMaterials,
   loading,
   error,
+  theme,
+  onToggleTheme,
   onRetry,
   onOpenItem,
 }: SubjectWorkspaceProps) {
@@ -190,51 +195,67 @@ export function SubjectWorkspace({
           </p>
         </div>
 
-        {/* Clean Section Switcher (All / Quizzes / PDF Notes) */}
-        {!loading && !error && (
-          <div
-            role="group"
-            aria-label="Material section view"
-            className="inline-flex items-center p-1 rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] self-start lg:self-auto"
+        <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light paper theme' : 'Switch to dark theme'}
+            className="ledger-focus inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] hover:bg-[var(--ledger-surface-hover)] text-xs font-semibold text-[var(--ledger-ink)] transition-colors whitespace-nowrap shrink-0"
           >
-            <button
-              type="button"
-              aria-pressed={sectionView === 'all'}
-              onClick={() => setSectionView('all')}
-              className={`ledger-focus min-h-[38px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
-                sectionView === 'all'
-                  ? 'bg-[var(--ledger-ink)] text-[var(--ledger-bg)]'
-                  : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
-              }`}
+            {theme === 'dark' ? (
+              <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            <span>{theme === 'dark' ? 'Light Paper' : 'Dark Mode'}</span>
+          </button>
+
+          {/* Clean Section Switcher (All / Quizzes / PDF Notes) */}
+          {!loading && !error && (
+            <div
+              role="group"
+              aria-label="Material section view"
+              className="inline-flex items-center p-1 rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)]"
             >
-              All ({scopedQuizzesForCounts.length + totalNotesCount})
-            </button>
-            <button
-              type="button"
-              aria-pressed={sectionView === 'quizzes'}
-              onClick={() => setSectionView('quizzes')}
-              className={`ledger-focus min-h-[38px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
-                sectionView === 'quizzes'
-                  ? 'bg-[var(--ledger-ink)] text-[var(--ledger-bg)]'
-                  : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
-              }`}
-            >
-              Quizzes ({scopedQuizzesForCounts.length})
-            </button>
-            <button
-              type="button"
-              aria-pressed={sectionView === 'pdfs'}
-              onClick={() => setSectionView('pdfs')}
-              className={`ledger-focus min-h-[38px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
-                sectionView === 'pdfs'
-                  ? 'bg-[var(--ledger-ink)] text-[var(--ledger-bg)]'
-                  : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
-              }`}
-            >
-              Notes ({totalNotesCount})
-            </button>
-          </div>
-        )}
+              <button
+                type="button"
+                aria-pressed={sectionView === 'all'}
+                onClick={() => setSectionView('all')}
+                className={`ledger-focus min-h-[38px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                  sectionView === 'all'
+                    ? 'bg-[var(--ledger-ink)] text-[var(--ledger-bg)]'
+                    : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
+                }`}
+              >
+                All ({scopedQuizzesForCounts.length + totalNotesCount})
+              </button>
+              <button
+                type="button"
+                aria-pressed={sectionView === 'quizzes'}
+                onClick={() => setSectionView('quizzes')}
+                className={`ledger-focus min-h-[38px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                  sectionView === 'quizzes'
+                    ? 'bg-[var(--ledger-ink)] text-[var(--ledger-bg)]'
+                    : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
+                }`}
+              >
+                Quizzes ({scopedQuizzesForCounts.length})
+              </button>
+              <button
+                type="button"
+                aria-pressed={sectionView === 'pdfs'}
+                onClick={() => setSectionView('pdfs')}
+                className={`ledger-focus min-h-[38px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                  sectionView === 'pdfs'
+                    ? 'bg-[var(--ledger-ink)] text-[var(--ledger-bg)]'
+                    : 'text-[var(--ledger-ink)] hover:bg-[var(--ledger-surface-hover)]'
+                }`}
+              >
+                Notes ({totalNotesCount})
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Sub-subject Filter & Search Bar */}

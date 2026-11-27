@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 3: Fundamentals of Business Mathematics and Statistics — Business Mathematics Full Syllabus Mock Test (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Business Mathematics Full Syllabus Mock Test (100 MCQs)","paperLabel":"Paper 3: Fundamentals of Business Mathematics and Statistics","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":110,"questions":[{"id":1,"topic":"Business Mathematics","questionHtml":"If A:B=2:3, B:C=4:5 and C:D=7:9, find the continued ratio A:B:C:D.","optionsHtml":["56:84:105:135","56:84:115:135","15:20:25:30","2:3:4:5"],"answer":0,"explanationHtml":""},{"id":2,"topic":"Business Mathematics","questionHtml":"If (5a−2b):(2a+b)=(6a−b):(8a−b), the ratio a:b is:","optionsHtml":["2:3 or 3:4","1:7 or 3:4","5:6 or 2:1","1:2 or 3:5"],"answer":1,"explanationHtml":""},{"id":3,"topic":"Business Mathematics","questionHtml":"The prime cost of an article was three times the value of material used. Raw material cost increased in ratio 3:4 and productive wage increased in ratio 4:5. If the original cost was ₹180, find the new prime cost.","optionsHtml":["₹210","₹230","₹250","₹190"],"answer":1,"explanationHtml":""},{"id":4,"topic":"Business Mathematics","questionHtml":"If x varies inversely as y and x=3 when y=4. Find x when y=6.","optionsHtml":["2","1","3","2.5"],"answer":0,"explanationHtml":""},{"id":5,"topic":"Business Mathematics","questionHtml":"A sum of money becomes 27 times itself in 3 years at compound interest. What is the rate of interest per annum?","optionsHtml":["100%","200%","150%","300%"],"answer":1,"explanationHtml":""},{"id":6,"topic":"Business Mathematics","questionHtml":"Calculate the Effective Rate of Interest for a nominal rate of 8% p.a. compounded quarterly.","optionsHtml":["8.00%","8.15%","8.24%","8.32%"],"answer":2,"explanationHtml":""},{"id":7,"topic":"Business Mathematics","questionHtml":"The difference between simple and compound interest on a sum for 5 years at 3% is ₹46.80. Find the sum.","optionsHtml":["₹4,680","₹5,000","₹4,500","₹4,800"],"answer":0,"explanationHtml":""},{"id":8,"topic":"Business Mathematics","questionHtml":"If a sum doubles itself in 10 years at Simple Interest, in how many years will it triple itself?","optionsHtml":["15 years","25 years","20 years","30 years"],"answer":2,"explanationHtml":""},{"id":9,"topic":"Business Mathematics","questionHtml":"According to the Rule of 69, the doubling period of an investment is calculated as:","optionsHtml":["72/Rate","0.35+(69/Rate)","69/Rate","(72+69)/2"],"answer":1,"explanationHtml":""},{"id":10,"topic":"Business Mathematics","questionHtml":"Find the present value of an annuity of ₹1,500 at the end of every year for 5 years if the interest rate is 10% p.a.","optionsHtml":["₹5,686","₹6,105","₹4,500","₹7,500"],"answer":0,"explanationHtml":""},{"id":11,"topic":"Business Mathematics","questionHtml":"In an Arithmetic Progression (AP), if the 8th term is 15, find the sum of the first 15 terms.","optionsHtml":["120","225","240","210"],"answer":1,"explanationHtml":""},{"id":12,"topic":"Business Mathematics","questionHtml":"If the mth term of an AP is 1/n and the nth term is 1/m, what is the first term?","optionsHtml":["1/(mn)","m/n","n/m","mn"],"answer":0,"explanationHtml":""},{"id":13,"topic":"Business Mathematics","questionHtml":"Find the sum of all natural numbers between 100 and 1000 which are multiples of 5.","optionsHtml":["98,450","95,000","1,00,000","90,450"],"answer":0,"explanationHtml":""},{"id":14,"topic":"Business Mathematics","questionHtml":"The sum of an infinite GP series a+ar+ar²+... is given by a/(1−r) provided:","optionsHtml":["r&gt;1","r=1","|r|&lt;1","r=0"],"answer":2,"explanationHtml":""},{"id":15,"topic":"Business Mathematics","questionHtml":"Find the 8th term of the GP: 256, 128, 64, 32...","optionsHtml":["2","4","1","8"],"answer":0,"explanationHtml":""},{"id":16,"topic":"Business Mathematics","questionHtml":"If x=1+1/3+1/3²+...∞ and y=1+1/4+1/4²+...∞, find the value of xy.","optionsHtml":["2","3","1.5","4"],"answer":0,"explanationHtml":""},{"id":17,"topic":"Business Mathematics","questionHtml":"A man saves ₹1 on day 1, ₹3 on day 2, ₹5 on day 3 and so on. What is the saving on the 20th day?","optionsHtml":["₹39","₹42","₹400","₹390"],"answer":0,"explanationHtml":""},{"id":18,"topic":"Business Mathematics","questionHtml":"If (x−1), (x+1), and (2x+3) are in AP, what is the value of x?","optionsHtml":["-2","0","2","4"],"answer":1,"explanationHtml":""},{"id":19,"topic":"Business Mathematics","questionHtml":"A car travels 100 km in 5 hours. How much time is required to cover 90 km at the same speed?","optionsHtml":["4.3 hr","4.5 hr","4.2 hr","4.8 hr"],"answer":1,"explanationHtml":""},{"id":20,"topic":"Business Mathematics","questionHtml":"If distance is doubled and speed is halved, the new time taken (T′) in relation to original time (T) is:","optionsHtml":["2T","T","4T","1/2T"],"answer":2,"explanationHtml":""},{"id":21,"topic":"Business Mathematics","questionHtml":"For a set A={0,1,2}, how many elements are in its Power Set P(A)?","optionsHtml":["3","6","8","9"],"answer":2,"explanationHtml":""},{"id":22,"topic":"Business Mathematics","questionHtml":"According to De Morgan’s Law, (A∩B)' is equal to:","optionsHtml":["A'∩B'","A∪B","A'∪B'","(A∪B)'"],"answer":2,"explanationHtml":""},{"id":23,"topic":"Business Mathematics","questionHtml":"If n(A)=10, n(B)=6 and n(A∩B)=2, find n(A∪B).","optionsHtml":["16","14","12","18"],"answer":1,"explanationHtml":""},{"id":24,"topic":"Business Mathematics","questionHtml":"In a survey of 1000 families, 454 use electricity, 502 use gas, and 448 use kerosene. If everyone uses at least one, and intersections are G∩E=158, G∩K=160, E∩K=134, how many use all three?","optionsHtml":["40","48","52","38"],"answer":1,"explanationHtml":""},{"id":25,"topic":"Business Mathematics","questionHtml":"The set A∪A is equal to:","optionsHtml":["Universal Set U","Null Set ∅","Set A","A'"],"answer":2,"explanationHtml":""},{"id":26,"topic":"Business Mathematics","questionHtml":"If A={1,2} and B={a,b,c}, the number of elements in the product set A×B is:","optionsHtml":["5","6","3","2"],"answer":1,"explanationHtml":""},{"id":27,"topic":"Business Mathematics","questionHtml":"A set with exactly one element is called a:","optionsHtml":["Null Set","Finite Set","Singleton Set","Subset"],"answer":2,"explanationHtml":""},{"id":28,"topic":"Business Mathematics","questionHtml":"The number of proper subsets of a set with 5 elements {a,e,i,o,u} is:","optionsHtml":["32","31","30","28"],"answer":1,"explanationHtml":""},{"id":29,"topic":"Business Mathematics","questionHtml":"The value of log₂[log₃(log₂x)]=1 is:","optionsHtml":["256","512","64","128"],"answer":1,"explanationHtml":""},{"id":30,"topic":"Business Mathematics","questionHtml":"Solve for x if 3ˣ=1/243.","optionsHtml":["5","-5","4","-4"],"answer":1,"explanationHtml":""},{"id":31,"topic":"Business Mathematics","questionHtml":"Find the value of log₂₂64.","optionsHtml":["3","4","6","2"],"answer":1,"explanationHtml":""},{"id":32,"topic":"Business Mathematics","questionHtml":"If x=log2 and y=log3, then log1.5 is expressed as:","optionsHtml":["x+y","x−y","y−x","xy"],"answer":2,"explanationHtml":""},{"id":33,"topic":"Business Mathematics","questionHtml":"The value of logₐa (logarithm of a number to the same base) is:","optionsHtml":["0","1","Infinity","Undefined"],"answer":1,"explanationHtml":""},{"id":34,"topic":"Business Mathematics","questionHtml":"In how many ways can the letters of the word 'APPLE' be arranged?","optionsHtml":["120","60","24","720"],"answer":1,"explanationHtml":""},{"id":35,"topic":"Business Mathematics","questionHtml":"How many 3-letter words can be formed from 'SQUARE' with no repetition?","optionsHtml":["120","20","60","720"],"answer":0,"explanationHtml":""},{"id":36,"topic":"Business Mathematics","questionHtml":"In how many ways can 6 books be gifted to 6 employees?","optionsHtml":["36","720","60","12"],"answer":1,"explanationHtml":""},{"id":37,"topic":"Business Mathematics","questionHtml":"A committee of 3 ladies and 4 gentlemen is to be appointed from 8 ladies and 7 gentlemen. In how many ways can this be done?","optionsHtml":["1960","1540","420","56"],"answer":0,"explanationHtml":""},{"id":38,"topic":"Business Mathematics","questionHtml":"A polygon has 27 diagonals. How many sides (n) does it have?","optionsHtml":["6","8","9","12"],"answer":2,"explanationHtml":""},{"id":39,"topic":"Business Mathematics","questionHtml":"If nPr=720 and nCr=120, find the value of r.","optionsHtml":["3","4","5","6"],"answer":3,"explanationHtml":""},{"id":40,"topic":"Business Mathematics","questionHtml":"The value of 0! (factorial zero) is:","optionsHtml":["0","1","Infinity","Undefined"],"answer":1,"explanationHtml":""},{"id":41,"topic":"Business Mathematics","questionHtml":"For the Quadratic Equation ax²+bx+c=0, if c=0, what is true about the roots?","optionsHtml":["Both roots are equal.","One root is always zero.","Roots are imaginary.","Roots are reciprocal."],"answer":1,"explanationHtml":""},{"id":42,"topic":"Business Mathematics","questionHtml":"If the discriminant D=b²−4ac&gt;0 and is a perfect square, the roots are:","optionsHtml":["Real and Equal","Imaginary","Real, Unequal and Rational","Irrational"],"answer":2,"explanationHtml":""},{"id":43,"topic":"Business Mathematics","questionHtml":"Find the Quadratic Equation if the sum of roots is -7 and the product of roots is -14.","optionsHtml":["x²−7x−14=0","x²+7x−14=0","x²+7x+14=0","x²−7x+14=0"],"answer":1,"explanationHtml":""},{"id":44,"topic":"Business Mathematics","questionHtml":"If one root of the equation x²−3x+k=0 is 2, find the value of k.","optionsHtml":["2","-2","1","0"],"answer":0,"explanationHtml":""},{"id":45,"topic":"Business Mathematics","questionHtml":"Determine the nature of roots for the equation 3y²−5y+3=0.","optionsHtml":["Real and Equal","Real and Unequal","Imaginary","Rational"],"answer":2,"explanationHtml":""},{"id":46,"topic":"Business Mathematics","questionHtml":"The Arithmetic Mean of the roots of x²−16x+25=0 is:","optionsHtml":["16","25","8","5"],"answer":2,"explanationHtml":""},{"id":47,"topic":"Business Mathematics","questionHtml":"If the Geometric Mean of two numbers is 5 and their Arithmetic Mean is 8, find their Quadratic Equation.","optionsHtml":["x²−8x+5=0","x²−16x+25=0","x²−5x+8=0","x²−10x+16=0"],"answer":1,"explanationHtml":""},{"id":48,"topic":"Business Mathematics","questionHtml":"Find the degree of the expression x⁴+3x³y⁴+2xy+1.","optionsHtml":["4","3","7","5"],"answer":2,"explanationHtml":""},{"id":49,"topic":"Business Mathematics","questionHtml":"In Calculus, Marginal Cost (MC) is mathematically defined as:","optionsHtml":["TC/Q","d(TC)/dQ","TFC/Q","TR−TC"],"answer":1,"explanationHtml":""},{"id":50,"topic":"Business Mathematics","questionHtml":"For profit maximization, the 'Second Order Condition' (SOC) is:","optionsHtml":["d²(Profit)/dQ²&gt;0","d(Profit)/dQ=0","d²(Profit)/dQ²&lt;0","MR=MC"],"answer":2,"explanationHtml":""},{"id":51,"topic":"Business Mathematics","questionHtml":"If the cost function is C(x)=2x³+15x²+36x+15, at what value of x is the cost minimum?","optionsHtml":["3","2","1","4"],"answer":0,"explanationHtml":""},{"id":52,"topic":"Business Mathematics","questionHtml":"The derivative of y=x⋅eˣ is:","optionsHtml":["eˣ","(x+1)eˣ","x+eˣ","1+eˣ"],"answer":1,"explanationHtml":""},{"id":53,"topic":"Business Mathematics","questionHtml":"What is the slope of the tangent to the curve y=(x−1)/(x+2) at x=2?","optionsHtml":["3/16","-3/16","1/4","-1/4"],"answer":0,"explanationHtml":""},{"id":54,"topic":"Business Mathematics","questionHtml":"For the function f(x)=(x²−9)/(x−3) to be continuous at x=3, find the value of k.","optionsHtml":["3","0","6","9"],"answer":2,"explanationHtml":""},{"id":55,"topic":"Business Mathematics","questionHtml":"Total Revenue (TR) is maximized when:","optionsHtml":["MR=0","MR=MC","AR=AC","MR&gt;0"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Business Mathematics","questionHtml":"Find the derivative of y=x⋅logx.","optionsHtml":["logx","1+logx","1/x","x"],"answer":1,"explanationHtml":""},{"id":57,"topic":"Business Mathematics","questionHtml":"A Break-even point occurs when:","optionsHtml":["TR&gt;TC","TR&lt;TC","TR=TC (or Profit = 0)","MC=MR"],"answer":2,"explanationHtml":""},{"id":58,"topic":"Business Mathematics","questionHtml":"If y=(2x+3)⁴, find dy/dx at x=0.","optionsHtml":["108","32","216","8"],"answer":2,"explanationHtml":""},{"id":59,"topic":"Business Mathematics","questionHtml":"If 3X=5Y=(225)Z, then Z in terms of X and Y is:","optionsHtml":["xy/(x+y)","2xy/(x+y)","2(X+Y)","xy"],"answer":1,"explanationHtml":""},{"id":60,"topic":"Business Mathematics","questionHtml":"The sub-duplicate ratio of 49:81 is:","optionsHtml":["2401:6561","7:9","343:729","9:7"],"answer":1,"explanationHtml":""},{"id":61,"topic":"Business Mathematics","questionHtml":"Find the fourth proportional to 6, 8, and 9.","optionsHtml":["18","12","7","10"],"answer":1,"explanationHtml":""},{"id":62,"topic":"Business Mathematics","questionHtml":"If a:b=3:4 and b:c=2:5, find a:b:c.","optionsHtml":["3:4:5","3:4:10","6:8:10","3:2:5"],"answer":1,"explanationHtml":""},{"id":63,"topic":"Business Mathematics","questionHtml":"Two numbers are in ratio 7:9 and their sum is 288. The smaller number is:","optionsHtml":["126","162","144","128"],"answer":0,"explanationHtml":""},{"id":64,"topic":"Business Mathematics","questionHtml":"If A/3=B/4=C/7, then (A+B+C)/C is:","optionsHtml":["7","2","1/2","14"],"answer":1,"explanationHtml":""},{"id":65,"topic":"Business Mathematics","questionHtml":"The mean proportional between 80 and 5 is:","optionsHtml":["16","20","4","40"],"answer":1,"explanationHtml":""},{"id":66,"topic":"Business Mathematics","questionHtml":"Find the value of (2!+3!)×0!.","optionsHtml":["0","5","8","120"],"answer":2,"explanationHtml":""},{"id":67,"topic":"Business Mathematics","questionHtml":"In how many ways can 5 boys sit around a round table?","optionsHtml":["120","24","60","10"],"answer":1,"explanationHtml":""},{"id":68,"topic":"Business Mathematics","questionHtml":"If nC₁₂ = nC₈, then n is:","optionsHtml":["12","8","20","4"],"answer":2,"explanationHtml":""},{"id":69,"topic":"Business Mathematics","questionHtml":"How many ways can 4 laptops be purchased from 7 available?","optionsHtml":["28","840","35","210"],"answer":1,"explanationHtml":""},{"id":70,"topic":"Business Mathematics","questionHtml":"If the roots of ax²+bx+c=0 are reciprocal, then:","optionsHtml":["a=b","b=c","a=c","ac=1"],"answer":2,"explanationHtml":""},{"id":71,"topic":"Business Mathematics","questionHtml":"The sum of the first 50 natural numbers is:","optionsHtml":["1275","2550","2549","1250"],"answer":0,"explanationHtml":""},{"id":72,"topic":"Business Mathematics","questionHtml":"In an AP, if Sn=3n²−n, find the first term (a).","optionsHtml":["3","2","6","1"],"answer":1,"explanationHtml":""},{"id":73,"topic":"Business Mathematics","questionHtml":"Find the 10th term of the AP: 3, 6, 9, 12...","optionsHtml":["20","25","23","30"],"answer":3,"explanationHtml":""},{"id":74,"topic":"Business Mathematics","questionHtml":"If the common difference of an AP is 6 and Sn=3n²−n, what is the first term?","optionsHtml":["2","6","4","8"],"answer":0,"explanationHtml":""},{"id":75,"topic":"Business Mathematics","questionHtml":"The sum of the first 6 terms of the GP: 3, 9, 27...","optionsHtml":["1092","1029","1290","1209"],"answer":0,"explanationHtml":""},{"id":76,"topic":"Business Mathematics","questionHtml":"Evaluate: log₁₀ 0.0001.","optionsHtml":["-4","-3","4","1/4"],"answer":0,"explanationHtml":""},{"id":77,"topic":"Business Mathematics","questionHtml":"According to logarithm rules, log(m/n) is:","optionsHtml":["logm+logn","logm−logn","logm×logn","n⋅logm"],"answer":1,"explanationHtml":""},{"id":78,"topic":"Business Mathematics","questionHtml":"Simplify x=log₂[log₃(log₂512)].","optionsHtml":["1","0","2","3"],"answer":0,"explanationHtml":""},{"id":79,"topic":"Business Mathematics","questionHtml":"If log₂x+log₄x+log₁₆x=21/4, find x.","optionsHtml":["16","4","8","32"],"answer":0,"explanationHtml":""},{"id":80,"topic":"Business Mathematics","questionHtml":"What is the value of log₁₀10?","optionsHtml":["0","1","10","Infinity"],"answer":1,"explanationHtml":""},{"id":81,"topic":"Business Mathematics","questionHtml":"In set theory, the expression (A')' (complement of a complement) is:","optionsHtml":["U","∅","A","A'"],"answer":2,"explanationHtml":""},{"id":82,"topic":"Business Mathematics","questionHtml":"If sets P and Q are disjoint, then P∩Q is:","optionsHtml":["{0}","Universal Set","Null Set (∅)","{1}"],"answer":2,"explanationHtml":""},{"id":83,"topic":"Business Mathematics","questionHtml":"A set with exactly n elements has how many subsets?","optionsHtml":["n²","2n","2ⁿ","n!"],"answer":2,"explanationHtml":""},{"id":84,"topic":"Business Mathematics","questionHtml":"If A={1,2,3} and B={2,3,4}, find A−B.","optionsHtml":["{1}","{4}","{1,4}","∅"],"answer":0,"explanationHtml":""},{"id":85,"topic":"Business Mathematics","questionHtml":"Find the value of n if nP₃=120.","optionsHtml":["8","4","6","10"],"answer":2,"explanationHtml":""},{"id":86,"topic":"Business Mathematics","questionHtml":"In how many ways can letters of 'BANANA' be arranged?","optionsHtml":["720","120","60","40"],"answer":2,"explanationHtml":""},{"id":87,"topic":"Business Mathematics","questionHtml":"How many triangles can be formed by joining 8 points, where no three are collinear?","optionsHtml":["56","28","24","336"],"answer":0,"explanationHtml":""},{"id":88,"topic":"Business Mathematics","questionHtml":"Find the sum of the first 15 terms of the series: 1, -1/2, 1/4, -1/8...","optionsHtml":["10923/16384","1/2","2/3","1024/2048"],"answer":0,"explanationHtml":""},{"id":89,"topic":"Business Mathematics","questionHtml":"If 3x=9y, find the value of x/y−1.","optionsHtml":["1","2","1/2","0"],"answer":1,"explanationHtml":""},{"id":90,"topic":"Business Mathematics","questionHtml":"Solve the system: 5x+3y=15 and 2x−2y=−6.","optionsHtml":["(1, 5)","(2, 5)","(1, 2)","(0, 5)"],"answer":2,"explanationHtml":""},{"id":91,"topic":"Business Mathematics","questionHtml":"What sum of money will yield ₹1,407 as interest in 1.5 years at 14% p.a. simple interest?","optionsHtml":["₹6,700","₹7,600","₹6,600","₹6,500"],"answer":0,"explanationHtml":""},{"id":92,"topic":"Business Mathematics","questionHtml":"A bank offers 8% nominal rate with quarterly compounding. The effective rate is:","optionsHtml":["8.00%","8.24%","8.15%","8.32%"],"answer":1,"explanationHtml":""},{"id":93,"topic":"Business Mathematics","questionHtml":"A sum doubles in 8 years at compound interest. In how many years will it become 16 times?","optionsHtml":["32 years","24 years","16 years","30 years"],"answer":0,"explanationHtml":""},{"id":94,"topic":"Business Mathematics","questionHtml":"Find the maturity amount of ₹10,000 after 10 years at 10% p.a. compounded semi-annually.","optionsHtml":["₹26,533","₹25,937","₹20,000","₹15,000"],"answer":0,"explanationHtml":""},{"id":95,"topic":"Business Mathematics","questionHtml":"The derivative of x^(1/2) is:","optionsHtml":["1/(2√x)","3/(4x^(1/4))","2√x(1+1/√x)","x^(3/4)"],"answer":0,"explanationHtml":""},{"id":96,"topic":"Business Mathematics","questionHtml":"Average Revenue (AR) is always identical to:","optionsHtml":["Marginal Revenue","Total Cost","Price (P)","Total Revenue"],"answer":2,"explanationHtml":""},{"id":97,"topic":"Business Mathematics","questionHtml":"Profit is maximized at the output level where:","optionsHtml":["MC=MR and MC curve cuts MR from below.","MC=MR and MC curve cuts MR from above.","AC=AR.","TC=TR."],"answer":0,"explanationHtml":""},{"id":98,"topic":"Business Mathematics","questionHtml":"Marginal Revenue is zero when:","optionsHtml":["Total Revenue is maximum.","Total Revenue is minimum.","Average Revenue is zero.","Profit is zero."],"answer":0,"explanationHtml":""},{"id":99,"topic":"Business Mathematics","questionHtml":"The duplicate ratio of 3:4 is:","optionsHtml":["√3:√4","9:16","27:64","4:3"],"answer":1,"explanationHtml":""},{"id":100,"topic":"Business Mathematics","questionHtml":"If 3ˣ=1/243, then x is:","optionsHtml":["5","4","-5","-4"],"answer":2,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

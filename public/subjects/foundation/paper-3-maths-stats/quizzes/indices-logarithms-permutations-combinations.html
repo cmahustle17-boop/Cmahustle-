@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 3: Fundamentals of Business Mathematics and Statistics — Indices, Logarithms, Permutations &amp; Combinations (100 MCQs) — CMA Foundation Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"Indices, Logarithms, Permutations & Combinations (100 MCQs)","paperLabel":"Paper 3: Fundamentals of Business Mathematics and Statistics","groupLabel":"CMA Foundation · ICMAI Syllabus 2022","category":"Topic-Wise","timeMin":88,"questions":[{"id":1,"topic":"Business Mathematics","questionHtml":"If x^a = y, y^b = z, and z^c = x, then the value of abc is: [Module]","optionsHtml":["-1","1","2","0"],"answer":1,"explanationHtml":""},{"id":2,"topic":"Business Mathematics","questionHtml":"The value of (256)^0.16 * (256)^0.09 is equal to: [Scanner]","optionsHtml":["2","4","64","16"],"answer":1,"explanationHtml":""},{"id":3,"topic":"Business Mathematics","questionHtml":"If 2^(x+2) + 2^(x+1) = 48, then the value of x is: [Module]","optionsHtml":["2","5","4","3"],"answer":3,"explanationHtml":""},{"id":4,"topic":"Business Mathematics","questionHtml":"Simplified value of (x^a / x^b)^(a+b) * (x^b / x^c)^(b+c) * (x^c / x^a)^(c+a) is: [Scanner]","optionsHtml":["1","x^(a+b+c)","x","0"],"answer":0,"explanationHtml":""},{"id":5,"topic":"Business Mathematics","questionHtml":"If 3^x = 5^y = (75)^z, then which of the following relations is correct? [Module]","optionsHtml":["1/z = 1/x + 1/y","z = x + y","1/z = 1/x + 2/y","1/z = 2/x + 1/y"],"answer":2,"explanationHtml":""},{"id":6,"topic":"Business Mathematics","questionHtml":"The value of (x^a / x^-b)^(a-b) * (x^b / x^-c)^(b-c) * (x^c / x^-a)^(c-a) is: [Scanner]","optionsHtml":["x^(a+b+c)","0","1","x^(a^2+b^2+c^2)"],"answer":2,"explanationHtml":""},{"id":7,"topic":"Business Mathematics","questionHtml":"If a = b^(2/3) and b = c^(3/4), then the relation between a and c is: [Module]","optionsHtml":["a = c^(1/2)","a = c^(2/3)","a = c^(8/9)","a = c^2"],"answer":0,"explanationHtml":""},{"id":8,"topic":"Business Mathematics","questionHtml":"If 2^x = 3^y = 6^-z, then the value of 1/x + 1/y + 1/z is: [Scanner]","optionsHtml":["1","-1","0","6"],"answer":2,"explanationHtml":""},{"id":9,"topic":"Business Mathematics","questionHtml":"The simplified form of (2^(n+4) - 2 * 2^n) / (2 * 2^(n+3)) is: [Module]","optionsHtml":["7/8","1","1/2","3/4"],"answer":0,"explanationHtml":""},{"id":10,"topic":"Business Mathematics","questionHtml":"If x = 3^(1/3) + 3^(-1/3), then 3x^3 - 9x is equal to: [Scanner]","optionsHtml":["0","9","12","10"],"answer":3,"explanationHtml":""},{"id":11,"topic":"Business Mathematics","questionHtml":"Which of the following is equivalent to x^0 for any non-zero real number x? [Module]","optionsHtml":["x","Undefined","1","0"],"answer":2,"explanationHtml":""},{"id":12,"topic":"Business Mathematics","questionHtml":"If (64)^(-2/3) * (1/4)^(-2) is evaluated, the result is: [Scanner]","optionsHtml":["1","16","1/4","4"],"answer":0,"explanationHtml":""},{"id":13,"topic":"Business Mathematics","questionHtml":"If 9^x * 3^2 * (3^(-x/2))^(-2) - 27^x = 3^3 * 2^3, then the value of x is: [Module]","optionsHtml":["3","2","1","0"],"answer":2,"explanationHtml":""},{"id":14,"topic":"Business Mathematics","questionHtml":"The value of 1 / (1 + x^(a-b)) + 1 / (1 + x^(b-a)) is equal to: [Scanner]","optionsHtml":["0","x","1","x^(a+b)"],"answer":2,"explanationHtml":""},{"id":15,"topic":"Business Mathematics","questionHtml":"If 2^x * 3^y * 5^z = 360, then the values of x, y, z are respectively: [Module]","optionsHtml":["1, 2, 3","2, 3, 1","3, 2, 1","3, 1, 2"],"answer":2,"explanationHtml":""},{"id":16,"topic":"Business Mathematics","questionHtml":"Find x if 8^(x-1) = 2^(x+5): [Scanner]","optionsHtml":["3","4","5","2"],"answer":1,"explanationHtml":""},{"id":17,"topic":"Business Mathematics","questionHtml":"If a^x = b, b^y = c, c^z = a, then xyz is equal to: [Module]","optionsHtml":["0","1","abc","a+b+c"],"answer":1,"explanationHtml":""},{"id":18,"topic":"Business Mathematics","questionHtml":"The value of (x^b / x^c)^(1/bc) * (x^c / x^a)^(1/ca) * (x^a / x^b)^(1/ab) is: [Scanner]","optionsHtml":["0","x","x^(abc)","1"],"answer":3,"explanationHtml":""},{"id":19,"topic":"Business Mathematics","questionHtml":"If 2^(x+y) = 2^(x-y) = sqrt(8), then the values of x and y are: [Module]","optionsHtml":["x = 3, y = 3","x = 0, y = 3/2","x = 1, y = 1","x = 3/2, y = 0"],"answer":3,"explanationHtml":""},{"id":20,"topic":"Business Mathematics","questionHtml":"The value of (16)^(3/4) is: [Scanner]","optionsHtml":["12","8","4","16"],"answer":1,"explanationHtml":""},{"id":21,"topic":"Business Mathematics","questionHtml":"If x = 2 + 2^(1/3) + 2^(2/3), then the value of x^3 - 6x^2 + 6x is: [Module]","optionsHtml":["1","2","0","4"],"answer":1,"explanationHtml":""},{"id":22,"topic":"Business Mathematics","questionHtml":"If a = x^(q+r) y^p, b = x^(r+p) y^q, c = x^(p+q) y^r, then a^(q-r) b^(r-p) c^(p-q) is equal to: [Scanner]","optionsHtml":["1","0","xy","x+y"],"answer":0,"explanationHtml":""},{"id":23,"topic":"Business Mathematics","questionHtml":"If 5^(sqrt(x)) + 12^(sqrt(x)) = 13^(sqrt(x)), then the value of x is: [Module]","optionsHtml":["16","4","9","2"],"answer":1,"explanationHtml":""},{"id":24,"topic":"Business Mathematics","questionHtml":"If 3^x = 9^y = 27^z and 1/(2x) + 1/(4y) + 1/(6z) = 24/7, then x is equal to: [Scanner]","optionsHtml":["7/48","7/24","1/4","7/16"],"answer":3,"explanationHtml":""},{"id":25,"topic":"Business Mathematics","questionHtml":"The Expression sqrt(x^-1 * y) * sqrt(y^-1 * z) * sqrt(z^-1 * x) simplifies to: [Module]","optionsHtml":["0","xyz","sqrt(xyz)","1"],"answer":3,"explanationHtml":""},{"id":26,"topic":"Business Mathematics","questionHtml":"The value of log_2 (64) is: [Module]","optionsHtml":["5","6","8","32"],"answer":1,"explanationHtml":""},{"id":27,"topic":"Business Mathematics","questionHtml":"If log_10 (x) = -2, then the value of x is: [Scanner]","optionsHtml":["-20","0.1","100","0.01"],"answer":3,"explanationHtml":""},{"id":28,"topic":"Business Mathematics","questionHtml":"The value of log_3 (1/81) is: [Module]","optionsHtml":["-3","-4","4","1/4"],"answer":1,"explanationHtml":""},{"id":29,"topic":"Business Mathematics","questionHtml":"If log_a (sqrt(2)) = 1/6, then the value of a is: [Scanner]","optionsHtml":["2","4","16","8"],"answer":3,"explanationHtml":""},{"id":30,"topic":"Business Mathematics","questionHtml":"The value of log_2 (log_2 (log_2 16)) is: [Module]","optionsHtml":["2","1","0","4"],"answer":1,"explanationHtml":""},{"id":31,"topic":"Business Mathematics","questionHtml":"If log_2 x + log_4 x + log_16 x = 21/4, then x is equal to: [Scanner]","optionsHtml":["8","2","16","4"],"answer":0,"explanationHtml":""},{"id":32,"topic":"Business Mathematics","questionHtml":"The expression log(a^2 / bc) + log(b^2 / ca) + log(c^2 / ab) is equal to: [Module]","optionsHtml":["abc","0","log(abc)","1"],"answer":1,"explanationHtml":""},{"id":33,"topic":"Business Mathematics","questionHtml":"If log_10 2 = 0.3010 and log_10 3 = 0.4771, then the value of log_10 24 is: [Scanner]","optionsHtml":["1.2301","1.4771","1.3801","0.9030"],"answer":2,"explanationHtml":""},{"id":34,"topic":"Business Mathematics","questionHtml":"The change of base formula states that log_b a is equal to: [Module]","optionsHtml":["(log_c b) / (log_c a)","log_c a * log_c b","(log_c a) / (log_c b)","log_c (a - b)"],"answer":2,"explanationHtml":""},{"id":35,"topic":"Business Mathematics","questionHtml":"If log_10 (x^2 - 6x + 45) = 2, then x can be: [Scanner]","optionsHtml":["5 or -1","9 or -3","11 or -5","10 or -4"],"answer":2,"explanationHtml":""},{"id":36,"topic":"Business Mathematics","questionHtml":"The value of 1 / log_a(ab) + 1 / log_b(ab) is equal to: [Module]","optionsHtml":["log(ab)","1","0","ab"],"answer":1,"explanationHtml":""},{"id":37,"topic":"Business Mathematics","questionHtml":"If log_2 [ log_3 (log_2 x) ] = 1, then x is equal to: [Scanner]","optionsHtml":["128","64","256","512"],"answer":3,"explanationHtml":""},{"id":38,"topic":"Business Mathematics","questionHtml":"The characteristic of the logarithm of 0.000456 to the base 10 is: [Module]","optionsHtml":["-2","-3","-4","4"],"answer":2,"explanationHtml":""},{"id":39,"topic":"Business Mathematics","questionHtml":"If a^x = b^y, then (log a) / (log b) is equal to: [Scanner]","optionsHtml":["y - x","xy","x/y","y/x"],"answer":3,"explanationHtml":""},{"id":40,"topic":"Business Mathematics","questionHtml":"The value of 7^(log_7 5) is: [Module]","optionsHtml":["5","35","1","7"],"answer":0,"explanationHtml":""},{"id":41,"topic":"Business Mathematics","questionHtml":"If log_8 x + log_8 (1/6) = 1/3, then x is equal to: [Scanner]","optionsHtml":["6","12","18","24"],"answer":1,"explanationHtml":""},{"id":42,"topic":"Business Mathematics","questionHtml":"If log(x+y) = log x + log y, then x can be expressed in terms of y as: [Module]","optionsHtml":["y / (y - 1)","(y - 1) / y","y / (1 - y)","y - 1"],"answer":0,"explanationHtml":""},{"id":43,"topic":"Business Mathematics","questionHtml":"The value of log_10 1 + log_10 10 + log_10 100 + ... + log_10 1000000 is: [Scanner]","optionsHtml":["15","21","28","10"],"answer":1,"explanationHtml":""},{"id":44,"topic":"Business Mathematics","questionHtml":"If (log a)/(y-z) = (log b)/(z-x) = (log c)/(x-y), then a * b * c is equal to: [Module]","optionsHtml":["xyz","1","abc","0"],"answer":1,"explanationHtml":""},{"id":45,"topic":"Business Mathematics","questionHtml":"The value of log_3 2 * log_4 3 * log_5 4 * ... * log_(n+1) n is: [Scanner]","optionsHtml":["1 / log_2 (n+1)","log_2 (n+1)","n","1"],"answer":0,"explanationHtml":""},{"id":46,"topic":"Business Mathematics","questionHtml":"If log_2 x = p and log_2 y = q, then log_2 (8x^3 / y^2) in terms of p and q is: [Module]","optionsHtml":["3p - 2q","3 + p - q","3 + 3p - 2q","8 + 3p - 2q"],"answer":2,"explanationHtml":""},{"id":47,"topic":"Business Mathematics","questionHtml":"The mantissa of a logarithm is always: [Scanner]","optionsHtml":["An integer","Greater than 1","Positive and less than 1","Negative"],"answer":2,"explanationHtml":""},{"id":48,"topic":"Business Mathematics","questionHtml":"If log_10 2 = 0.3010, the number of digits in 2^20 is: [Module]","optionsHtml":["8","20","7","6"],"answer":2,"explanationHtml":""},{"id":49,"topic":"Business Mathematics","questionHtml":"If log_10 x + log_10 (x-3) = 1, then x is equal to: [Scanner]","optionsHtml":["5","-2","10","2"],"answer":0,"explanationHtml":""},{"id":50,"topic":"Business Mathematics","questionHtml":"If log_a b * log_b c * log_c a is evaluated, the result is: [Module]","optionsHtml":["log(abc)","1","0","abc"],"answer":1,"explanationHtml":""},{"id":51,"topic":"Business Mathematics","questionHtml":"The value of P(5, 3) or 5P3 is: [Module]","optionsHtml":["120","20","15","60"],"answer":3,"explanationHtml":""},{"id":52,"topic":"Business Mathematics","questionHtml":"If nP4 = 12 * nP2, then the value of n is: [Scanner]","optionsHtml":["5","6","7","8"],"answer":1,"explanationHtml":""},{"id":53,"topic":"Business Mathematics","questionHtml":"In how many different ways can the letters of the word 'DELHI' be arranged? [Module]","optionsHtml":["120","60","720","24"],"answer":0,"explanationHtml":""},{"id":54,"topic":"Business Mathematics","questionHtml":"In how many different ways can the letters of the word 'ACCOUNTANT' be arranged? [Scanner]","optionsHtml":["453,600","113,400","226,800","50,400"],"answer":2,"explanationHtml":""},{"id":55,"topic":"Business Mathematics","questionHtml":"In how many ways can 6 persons sit around a circular table? [Module]","optionsHtml":["120","60","24","720"],"answer":0,"explanationHtml":""},{"id":56,"topic":"Business Mathematics","questionHtml":"In how many ways can 7 different beads be strung together to form a necklace? [Scanner]","optionsHtml":["180","360","5040","720"],"answer":1,"explanationHtml":""},{"id":57,"topic":"Business Mathematics","questionHtml":"How many 3-digit numbers can be formed using the digits 1, 2, 3, 4, 5 without repetition? [Module]","optionsHtml":["20","24","60","125"],"answer":2,"explanationHtml":""},{"id":58,"topic":"Business Mathematics","questionHtml":"How many 3-digit EVEN numbers can be formed using digits 1, 2, 3, 4, 5, 6 without repetition? [Scanner]","optionsHtml":["120","90","60","30"],"answer":2,"explanationHtml":""},{"id":59,"topic":"Business Mathematics","questionHtml":"If n! = 720, then the value of n is: [Module]","optionsHtml":["6","7","8","5"],"answer":0,"explanationHtml":""},{"id":60,"topic":"Business Mathematics","questionHtml":"In how many ways can 5 boys and 3 girls be seated in a row so that all 3 girls are always together? [Scanner]","optionsHtml":["720","1,440","4,320","40,320"],"answer":2,"explanationHtml":""},{"id":61,"topic":"Business Mathematics","questionHtml":"In how many ways can 5 boys and 3 girls be seated in a row so that no two girls sit together? [Module]","optionsHtml":["14,400","2,880","7,200","4,320"],"answer":0,"explanationHtml":""},{"id":62,"topic":"Business Mathematics","questionHtml":"The number of permutations of n distinct objects taken all at a time is: [Scanner]","optionsHtml":["n!","n(n-1)","n^n","2^n"],"answer":0,"explanationHtml":""},{"id":63,"topic":"Business Mathematics","questionHtml":"If (n+1)P3 = 10 * nP2, then n is equal to: [Module]","optionsHtml":["9","10","11","8"],"answer":0,"explanationHtml":""},{"id":64,"topic":"Business Mathematics","questionHtml":"How many 4-digit numbers greater than 5000 can be formed using digits 3, 5, 6, 7, 8 without repetition? [Scanner]","optionsHtml":["72","120","96","48"],"answer":2,"explanationHtml":""},{"id":65,"topic":"Business Mathematics","questionHtml":"In how many ways can 4 men and 4 women sit around a circular table so that no two women sit together? [Module]","optionsHtml":["576","288","720","144"],"answer":3,"explanationHtml":""},{"id":66,"topic":"Business Mathematics","questionHtml":"The total number of 4-letter words that can be formed from the letters of the word 'ARTICLE' is: [Scanner]","optionsHtml":["840","5040","240","360"],"answer":0,"explanationHtml":""},{"id":67,"topic":"Business Mathematics","questionHtml":"In how many ways can the letters of the word 'LOGARITHM' be arranged so that vowels always occupy odd places? [Module]","optionsHtml":["15,120","120,960","30,240","60,480"],"answer":3,"explanationHtml":""},{"id":68,"topic":"Business Mathematics","questionHtml":"If 5Pr = 2 * 6P(r-1), then the value of r is: [Scanner]","optionsHtml":["2","3","4","5"],"answer":1,"explanationHtml":""},{"id":69,"topic":"Business Mathematics","questionHtml":"There are 10 train stations on a route. How many different single tickets must be printed to cover all journeys from any station to another? [Module]","optionsHtml":["180","100","45","90"],"answer":3,"explanationHtml":""},{"id":70,"topic":"Business Mathematics","questionHtml":"How many different signals can be given using 5 flags of different colors by hoisting one or more flags at a time? [Scanner]","optionsHtml":["325","120","31","240"],"answer":0,"explanationHtml":""},{"id":71,"topic":"Business Mathematics","questionHtml":"The number of arrangements of n items of which p are of one kind, q of another kind, and r of a third kind is: [Module]","optionsHtml":["n! / (p! * q! * r!)","n! - (p!q!r!)","p! * q! * r!","n! / (p+q+r)"],"answer":0,"explanationHtml":""},{"id":72,"topic":"Business Mathematics","questionHtml":"In how many ways can 4 different books be distributed among 3 students if each student can receive any number of books? [Scanner]","optionsHtml":["24","12","64","81"],"answer":3,"explanationHtml":""},{"id":73,"topic":"Business Mathematics","questionHtml":"How many numbers between 100 and 1000 can be formed using digits 0, 1, 2, 3, 4, 5 without repetition? [Module]","optionsHtml":["80","120","100","60"],"answer":2,"explanationHtml":""},{"id":74,"topic":"Business Mathematics","questionHtml":"If nPr = 720 and nCr = 120, then the value of r is: [Scanner]","optionsHtml":["6","5","4","3"],"answer":3,"explanationHtml":""},{"id":75,"topic":"Business Mathematics","questionHtml":"In how many ways can the letters of the word 'MATHEMATICS' be arranged? [Module]","optionsHtml":["39,916,800","1,247,400","4,989,600","9,979,200"],"answer":2,"explanationHtml":""},{"id":76,"topic":"Business Mathematics","questionHtml":"The value of 8C3 is equal to: [Module]","optionsHtml":["112","336","28","56"],"answer":3,"explanationHtml":""},{"id":77,"topic":"Business Mathematics","questionHtml":"If nC8 = nC6, then the value of n is: [Scanner]","optionsHtml":["10","14","16","12"],"answer":1,"explanationHtml":""},{"id":78,"topic":"Business Mathematics","questionHtml":"If nC8 = nC6, then the value of nC2 is: [Module]","optionsHtml":["78","105","91","120"],"answer":2,"explanationHtml":""},{"id":79,"topic":"Business Mathematics","questionHtml":"The formula relating nPr and nCr is: [Scanner]","optionsHtml":["nPr = nCr / r","nCr = nPr + r!","nCr = r! * nPr","nPr = r! * nCr"],"answer":3,"explanationHtml":""},{"id":80,"topic":"Business Mathematics","questionHtml":"The value of nCr + nC(r-1) is equal to: [Module]","optionsHtml":["(n+1)C(r+1)","nCr","nC(r+1)","(n+1)Cr"],"answer":3,"explanationHtml":""},{"id":81,"topic":"Business Mathematics","questionHtml":"Out of 7 men and 4 ladies, a committee of 5 is to be formed. In how many ways can this be done so that committee includes at least 3 ladies? [Scanner]","optionsHtml":["84","120","91","140"],"answer":2,"explanationHtml":""},{"id":82,"topic":"Business Mathematics","questionHtml":"In how many ways can a person choose 5 questions out of 8 questions in an examination paper? [Module]","optionsHtml":["40","56","28","672"],"answer":1,"explanationHtml":""},{"id":83,"topic":"Business Mathematics","questionHtml":"The number of diagonals that can be drawn in a polygon of 10 sides is: [Scanner]","optionsHtml":["90","35","20","45"],"answer":1,"explanationHtml":""},{"id":84,"topic":"Business Mathematics","questionHtml":"The number of straight lines that can be formed by joining 12 points in a plane, where 4 of them are collinear, is: [Module]","optionsHtml":["60","55","66","61"],"answer":3,"explanationHtml":""},{"id":85,"topic":"Business Mathematics","questionHtml":"The number of triangles that can be formed by joining 10 non-collinear points in a plane is: [Scanner]","optionsHtml":["90","720","240","120"],"answer":3,"explanationHtml":""},{"id":86,"topic":"Business Mathematics","questionHtml":"At a farewell party, 15 students shake hands with each other once. The total number of handshakes is: [Module]","optionsHtml":["105","210","150","120"],"answer":0,"explanationHtml":""},{"id":87,"topic":"Business Mathematics","questionHtml":"If nC(r-1) = 36, nCr = 84, and nC(r+1) = 126, then r is equal to: [Scanner]","optionsHtml":["2","5","3","4"],"answer":2,"explanationHtml":""},{"id":88,"topic":"Business Mathematics","questionHtml":"The total number of ways to select one or more items out of n distinct items is: [Module]","optionsHtml":["2^n","n! - 1","n^2 - 1","2^n - 1"],"answer":3,"explanationHtml":""},{"id":89,"topic":"Business Mathematics","questionHtml":"In how many ways can 12 books be divided equally among 3 students? [Scanner]","optionsHtml":["12! / ((4!)^3)","12! / 4!","12C4","12! / ((4!)^3 * 3!)"],"answer":0,"explanationHtml":""},{"id":90,"topic":"Business Mathematics","questionHtml":"In how many ways can 12 books be divided into 3 equal parcels of 4 books each? [Module]","optionsHtml":["3^12","12! / ((4!)^3)","12! / ((4!)^3 * 3!)","12! / 3!"],"answer":2,"explanationHtml":""},{"id":91,"topic":"Business Mathematics","questionHtml":"A box contains 5 red, 4 white, and 3 blue balls. In how many ways can 3 balls be drawn such that all 3 are of different colors? [Scanner]","optionsHtml":["12","120","220","60"],"answer":3,"explanationHtml":""},{"id":92,"topic":"Business Mathematics","questionHtml":"If 15C(3r) = 15C(r+3), then the value of r is: [Module]","optionsHtml":["3","4","2","5"],"answer":0,"explanationHtml":""},{"id":93,"topic":"Business Mathematics","questionHtml":"How many parallel lines intersections can form parallelograms if 4 parallel lines intersect another set of 3 parallel lines? [Scanner]","optionsHtml":["18","24","36","12"],"answer":0,"explanationHtml":""},{"id":94,"topic":"Business Mathematics","questionHtml":"A candidate is required to answer 6 out of 10 questions which are divided into two groups A and B, each containing 5 questions. He cannot attempt more than 4 from either group. Number of choices is: [Module]","optionsHtml":["100","200","150","210"],"answer":1,"explanationHtml":""},{"id":95,"topic":"Business Mathematics","questionHtml":"The value of nC0 + nC1 + nC2 + ... + nCn is equal to: [Scanner]","optionsHtml":["n!","2^n","2^(n-1)","2n"],"answer":1,"explanationHtml":""},{"id":96,"topic":"Business Mathematics","questionHtml":"If nC0 = 1, then nCn is equal to: [Module]","optionsHtml":["0","1","n!","n"],"answer":1,"explanationHtml":""},{"id":97,"topic":"Business Mathematics","questionHtml":"The number of ways in which 52 playing cards can be dealt equally among 4 players is: [Scanner]","optionsHtml":["52! / 13!","52C13","52! / ((13!)^4 * 4!)","52! / ((13!)^4)"],"answer":3,"explanationHtml":""},{"id":98,"topic":"Business Mathematics","questionHtml":"How many different combinations of 4 letters can be formed from the letters of the word 'EXAMINATION'? [Module]","optionsHtml":["136","120","210","252"],"answer":0,"explanationHtml":""},{"id":99,"topic":"Business Mathematics","questionHtml":"If nCr = 10 and nC(r+1) = 10, then n and r are respectively: [Scanner]","optionsHtml":["n=5, r=2","n=6, r=3","n=4, r=2","n=5, r=3"],"answer":0,"explanationHtml":""},{"id":100,"topic":"Business Mathematics","questionHtml":"The maximum number of points of intersection of 8 lines in a plane, no two of which are parallel, is: [Module]","optionsHtml":["16","56","64","28"],"answer":3,"explanationHtml":""}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

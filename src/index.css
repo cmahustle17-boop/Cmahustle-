@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  color-scheme: light dark;
+:root,
+:root.light {
+  color-scheme: light;
   --ledger-bg: #EEF3EA;
   --ledger-surface: #F6F9F3;
   --ledger-surface-hover: #E5ECE0;
@@ -19,8 +21,28 @@
   --ledger-tag-pdf-ink: #7F231E;
 }
 
+:root.dark {
+  color-scheme: dark;
+  --ledger-bg: #111A16;
+  --ledger-surface: #18241E;
+  --ledger-surface-hover: #1E2D25;
+  --ledger-ink: #ECF2E9;
+  --ledger-muted: #A9B8AE;
+  --ledger-rule: rgba(236, 242, 233, 0.16);
+  --ledger-rule-faint: rgba(236, 242, 233, 0.055);
+  --ledger-margin-red: #E05A52;
+  --ledger-marigold: #F2A900;
+  --ledger-marigold-hover: #FFB81C;
+  --ledger-header-bg: rgba(17, 26, 22, 0.92);
+  --ledger-tag-html-bg: #1E3A28;
+  --ledger-tag-html-ink: #B7E4C4;
+  --ledger-tag-pdf-bg: #3D1F1D;
+  --ledger-tag-pdf-ink: #F5B8B4;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.light) {
+    color-scheme: dark;
     --ledger-bg: #111A16;
     --ledger-surface: #18241E;
     --ledger-surface-hover: #1E2D25;
