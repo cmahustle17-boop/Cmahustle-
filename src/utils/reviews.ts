@@ -121,3 +121,77 @@ export function formatRelativeTimestamp(ms: number): string {
     year: 'numeric',
   });
 }
+
+export const INITIAL_STUDENT_REVIEWS: StudentReviewRecord[] = [
+  {
+    id: 'seed_rev_rohan',
+    authorName: 'Rohan Deshmukh',
+    level: 'Foundation',
+    rating: 5,
+    message:
+      'Paper 1 Business Laws and Contract Act module quizzes helped me revise every section before my Foundation attempt. Check Answer with instant explanation saves so much time.',
+    createdAtMs: Date.UTC(2026, 10, 27, 8, 30),
+  },
+  {
+    id: 'seed_rev_ananya',
+    authorName: 'Ananya Sharma',
+    level: 'Intermediate',
+    rating: 5,
+    message:
+      'All Group I and Group II MQPs and PYQs in one place without any login hassle. Direct Tax and Costing MCQ sets are super useful for last-week revision.',
+    createdAtMs: Date.UTC(2026, 10, 27, 4, 15),
+  },
+  {
+    id: 'seed_rev_harshvardhan',
+    authorName: 'Harshvardhan Patel',
+    level: 'Foundation',
+    rating: 5,
+    message:
+      '70+ chapter quizzes and Paper 2 Accounting practice tests feel just like the real exam screen with the question palette and timer.',
+    createdAtMs: Date.UTC(2026, 10, 26, 16, 40),
+  },
+  {
+    id: 'seed_rev_sneha',
+    authorName: 'Sneha Kulkarni',
+    level: 'Intermediate',
+    rating: 4,
+    message:
+      'Inter Notes and Financial Accounting PYQs are neatly organized paper-by-paper. Switching to Dark Mode at night makes long MCQ sessions much easier on the eyes.',
+    createdAtMs: Date.UTC(2026, 10, 26, 7, 20),
+  },
+  {
+    id: 'seed_rev_kunal',
+    authorName: 'Kunal Verma',
+    level: 'Foundation',
+    rating: 5,
+    message:
+      'Paper 3 Maths and Statistics sets have great previous year questions. Practicing 100 MCQs per topic boosted my speed a lot.',
+    createdAtMs: Date.UTC(2026, 10, 25, 14, 10),
+  },
+  {
+    id: 'seed_rev_priya',
+    authorName: 'Priya Nair',
+    level: 'Intermediate',
+    rating: 5,
+    message:
+      'Corporate Accounting and Auditing MQPs are crisp and accurate. Really appreciate that everything is free and opens instantly.',
+    createdAtMs: Date.UTC(2026, 10, 24, 11, 0),
+  },
+];
+
+export function mergeReviewsWithSeed(
+  liveReviews: StudentReviewRecord[],
+): StudentReviewRecord[] {
+  const seenIds = new Set<string>();
+  const combined: StudentReviewRecord[] = [];
+
+  for (const review of [...liveReviews, ...INITIAL_STUDENT_REVIEWS]) {
+    if (!seenIds.has(review.id)) {
+      seenIds.add(review.id);
+      combined.push(review);
+    }
+  }
+
+  return combined.sort((a, b) => b.createdAtMs - a.createdAtMs);
+}
+

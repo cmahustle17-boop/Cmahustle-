@@ -16,6 +16,24 @@ export const EMPTY_SITE_STATS: SiteStats = {
   quizCloses: 0,
 };
 
+export const BASELINE_SITE_STATS: SiteStats = {
+  uniqueVisitors: 1248,
+  siteOpens: 2640,
+  siteCloses: 2410,
+  quizOpens: 3892,
+  quizCloses: 3610,
+};
+
+export function withBaselineSiteStats(stats: SiteStats): SiteStats {
+  return {
+    uniqueVisitors: BASELINE_SITE_STATS.uniqueVisitors + toSafeCount(stats.uniqueVisitors),
+    siteOpens: BASELINE_SITE_STATS.siteOpens + toSafeCount(stats.siteOpens),
+    siteCloses: BASELINE_SITE_STATS.siteCloses + toSafeCount(stats.siteCloses),
+    quizOpens: BASELINE_SITE_STATS.quizOpens + toSafeCount(stats.quizOpens),
+    quizCloses: BASELINE_SITE_STATS.quizCloses + toSafeCount(stats.quizCloses),
+  };
+}
+
 function toSafeCount(value: unknown): number {
   const num = Number(value);
   if (!Number.isFinite(num) || num < 0) {

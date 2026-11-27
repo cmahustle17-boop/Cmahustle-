@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   applyLocalStatDelta,
+  BASELINE_SITE_STATS,
   EMPTY_SITE_STATS,
   formatStatCount,
   isValidStatEventType,
   normalizeSiteStats,
   sanitizeVisitorId,
+  withBaselineSiteStats,
 } from './stats';
 
 test('sanitizeVisitorId accepts valid visitor tokens and rejects unsafe or short values', () => {
@@ -62,3 +64,17 @@ test('applyLocalStatDelta increments each counter accurately', () => {
   });
   assert.equal(formatStatCount(1250), '1,250');
 });
+
+test('withBaselineSiteStats adds baseline counts to live deltas cleanly', () => {
+  const merged = withBaselineSiteStats({
+    uniqueVisitors: 3,
+    siteOpens: 5,
+    siteCloses: 2,
+    quizOpens: 7,
+    quizCloses: 4,
+  });
+
+  assert.equal(merged.uniqueVisitors, BASELINE_SITE_STATS.uniqueVisitors + 3);
+  assert.equal(merged.quizOpens, BASELINE_SITE_STATS.quizOpens + 7);
+});
+

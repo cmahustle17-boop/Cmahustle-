@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   computeReviewStats,
   filterReviewsByLevel,
+  INITIAL_STUDENT_REVIEWS,
+  mergeReviewsWithSeed,
   validateReviewInput,
   type StudentReviewRecord,
 } from './reviews';
@@ -61,3 +63,22 @@ test('computeReviewStats and filterReviewsByLevel summarize and filter open revi
   assert.equal(filterReviewsByLevel(sample, 'Foundation').length, 1);
   assert.equal(filterReviewsByLevel(sample, 'Intermediate').length, 1);
 });
+
+test('mergeReviewsWithSeed combines live reviews with initial student reviews newest-first', () => {
+  const live: StudentReviewRecord[] = [
+    {
+      id: 'live_1',
+      authorName: 'Siddhartha',
+      level: 'Foundation',
+      rating: 5,
+      message: 'Newest student review goes to the top.',
+      createdAtMs: Date.UTC(2026, 11, 1, 12, 0),
+    },
+    INITIAL_STUDENT_REVIEWS[0],
+  ];
+
+  const merged = mergeReviewsWithSeed(live);
+  assert.equal(merged.length, INITIAL_STUDENT_REVIEWS.length + 1);
+  assert.equal(merged[0].id, 'live_1');
+});
+

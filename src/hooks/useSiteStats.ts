@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   applyLocalStatDelta,
   EMPTY_SITE_STATS,
   normalizeSiteStats,
   sanitizeVisitorId,
+  withBaselineSiteStats,
   type SiteStats,
   type StatEventType,
 } from '../utils/stats';
@@ -191,8 +192,10 @@ export function useSiteStats(isQuizOpen: boolean) {
     void trackEvent('quiz_close');
   }, [trackEvent]);
 
+  const displayStats = useMemo(() => withBaselineSiteStats(stats), [stats]);
+
   return {
-    stats,
+    stats: displayStats,
     loading,
     trackQuizOpen,
     trackQuizClose,

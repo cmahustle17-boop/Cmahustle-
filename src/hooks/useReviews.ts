@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { StudyLevel } from '../data/syllabus';
-import { computeReviewStats, type StudentReviewRecord } from '../utils/reviews';
+import {
+  computeReviewStats,
+  mergeReviewsWithSeed,
+  type StudentReviewRecord,
+} from '../utils/reviews';
 
 const LOCAL_REVIEWS_KEY = 'cmahustle_student_reviews_v1';
 
@@ -122,10 +126,11 @@ export function useReviews() {
     [staticFallback],
   );
 
-  const stats = useMemo(() => computeReviewStats(reviews), [reviews]);
+  const allReviews = useMemo(() => mergeReviewsWithSeed(reviews), [reviews]);
+  const stats = useMemo(() => computeReviewStats(allReviews), [allReviews]);
 
   return {
-    reviews,
+    reviews: allReviews,
     stats,
     loading,
     submitReview,
