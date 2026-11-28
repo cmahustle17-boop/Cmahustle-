@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { BookOpenCheck, Users } from 'lucide-react';
 import { formatStatCount, type SiteStats } from '../utils/stats';
 
 interface LiveUsageStripProps {
@@ -6,26 +7,67 @@ interface LiveUsageStripProps {
   loading: boolean;
 }
 
-interface CounterCellConfig {
-  id: string;
-  label: string;
-  sublabel: string;
-  value: number;
+function AnimatedNumber({ value, loading }: { value: number; loading: boolean }) {
+  const [displayValue, setDisplayValue] = useState(value);
+
+  useEffect(() => {
+    if (loading) {
+      return;
+    }
+    const start = displayValue;
+    const diff = value - start;
+    if (diff === 0) {
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setDisplayValue(value);
+      return;
+    }
+
+    let rafId = 0;
+    const duration = 360;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      setDisplayValue(Math.round(start + diff * eased));
+      if (elapsed < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [value, loading]);
+
+  if (loading) {
+    return <span>—</span>;
+  }
+
+  return <span>{formatStatCount(displayValue)}</span>;
 }
 
 export function LiveUsageStrip({ stats, loading }: LiveUsageStripProps) {
-  const cells: CounterCellConfig[] = [
+  const cards = [
     {
       id: 'visitors',
       label: 'People Visited',
-      sublabel: 'Total unique visitors',
-      value: stats.uniqueVisitors,
+      sublabel: 'Total website visits',
+      value: stats.siteOpens,
+      Icon: Users,
     },
     {
       id: 'quiz-taken',
       label: 'Quiz Taken',
       sublabel: 'Total quizzes opened',
       value: stats.quizOpens,
+      Icon: BookOpenCheck,
     },
   ];
 
@@ -33,31 +75,36 @@ export function LiveUsageStrip({ stats, loading }: LiveUsageStripProps) {
     <section
       id="activity-counts"
       aria-label="Website visitor and quiz count"
-      className="py-5 sm:py-6 border-b border-[var(--ledger-rule)]"
+      className="studio-enter-delay-2 py-6 border-b border-[var(--studio-rule)]"
     >
-      <div className="rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] overflow-hidden">
-        <dl className="grid grid-cols-2 gap-px bg-[var(--ledger-rule)]">
-          {cells.map((cell) => (
-            <div
-              key={cell.id}
-              data-testid={`counter-${cell.id}`}
-              className="bg-[var(--ledger-surface)] px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4"
-            >
-              <div>
-                <dt className="text-xs sm:text-sm font-semibold text-[var(--ledger-ink)] whitespace-nowrap">
-                  {cell.label}
-                </dt>
-                <p className="text-[11px] sm:text-xs text-[var(--ledger-muted)] whitespace-nowrap">
-                  {cell.sublabel}
-                </p>
+      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {cards.map(({ id, label, sublabel, value, Icon }) => (
+          <div
+            key={id}
+            data-testid={`counter-${id}`}
+            className="studio-card-hover rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] px-5 sm:px-6 py-4 flex items-center justify-between gap-4"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div
+                aria-hidden="true"
+                className="w-11 h-11 rounded-xl bg-[var(--studio-accent-soft)] text-[var(--studio-accent)] flex items-center justify-center shrink-0"
+              >
+                <Icon className="w-5 h-5" />
               </div>
-              <dd className="font-heading text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[var(--ledger-ink)] leading-tight">
-                {loading ? '—' : formatStatCount(cell.value)}
-              </dd>
+              <div className="min-w-0">
+                <dt className="text-sm font-semibold text-[var(--studio-ink)] whitespace-nowrap">
+                  {label}
+                </dt>
+                <p className="text-xs text-[var(--studio-muted)] whitespace-nowrap">{sublabel}</p>
+              </div>
             </div>
-          ))}
-        </dl>
-      </div>
+
+            <dd className="font-heading text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[var(--studio-ink)] leading-none shrink-0">
+              <AnimatedNumber value={value} loading={loading} />
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

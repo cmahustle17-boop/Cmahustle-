@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { IcmaiNoticeTicker } from './components/IcmaiNoticeTicker';
 import { LiveUsageStrip } from './components/LiveUsageStrip';
 import { MaterialViewerModal } from './components/MaterialViewerModal';
 import { NotesSection } from './components/NotesSection';
 import { ReviewsSection } from './components/ReviewsSection';
+import { SiteOpeningIntro } from './components/SiteOpeningIntro';
 import { SubjectDirectory } from './components/SubjectDirectory';
 import { SubjectWorkspace } from './components/SubjectWorkspace';
 import {
@@ -14,6 +16,7 @@ import {
   SYLLABUS_SUBJECTS,
   type StudyLevel,
 } from './data/syllabus';
+import { useIcmaiNotices } from './hooks/useIcmaiNotices';
 import { useReviews } from './hooks/useReviews';
 import { useSiteStats } from './hooks/useSiteStats';
 import { useThemePreference } from './hooks/useThemePreference';
@@ -27,6 +30,7 @@ export default function App() {
   const [error, setError] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(null);
 
+  const icmaiNotices = useIcmaiNotices();
   const { reviews, stats, loading: reviewsLoading, submitReview } = useReviews();
   const {
     stats: siteStats,
@@ -116,17 +120,13 @@ export default function App() {
   const activeSubjectMaterials = materialsBySubject[selectedSubject.id] ?? [];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--ledger-bg)] text-[var(--ledger-ink)]">
+    <div className="min-h-screen flex flex-col bg-[var(--studio-bg)] text-[var(--studio-ink)] studio-ambient-bg">
+      <SiteOpeningIntro />
       <Header onSelectLevel={handleSelectLevel} />
+      <IcmaiNoticeTicker notices={icmaiNotices} />
 
-      {/* Ledger Sheet Container with Continuous Left Red Margin Line */}
-      <div className="flex-1 w-full max-w-6xl mx-auto relative px-4 sm:px-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 left-3.5 sm:left-6 w-[1.5px] bg-[var(--ledger-margin-red)] opacity-85"
-        />
-
-        <main className="pl-5 sm:pl-10">
+      <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <main>
           <Hero
             totalQuizzes={totalQuizzes}
             totalPdfs={totalPdfs}

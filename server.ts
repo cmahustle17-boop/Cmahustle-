@@ -2,6 +2,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import type { StudyLevel } from './src/data/syllabus.ts';
+import {
+  DEFAULT_ICMAI_NOTICES,
+  mergeIcmaiNotices,
+  parseIcmaiNoticeHtml,
+  type IcmaiNoticeItem,
+  type IcmaiNoticeTag,
+} from './src/utils/icmaiNotices.ts';
 import { validateReviewInput } from './src/utils/reviews.ts';
 import { isValidStatEventType } from './src/utils/stats.ts';
 import { ReviewsDatabase } from './server/database.ts';
@@ -10,6 +17,55 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const db = new ReviewsDatabase();
+
+const ICMAI_SOURCES: Array<{ url: string; tag: IcmaiNoticeTag }> = [
+  { url: 'https://icmai.in/ClntStudents/UpdateandAnnouncements', tag: 'Exam' },
+  { url: 'https://icmai.in/ClntStudents/Result', tag: 'Result' },
+  { url: 'https://icmai.in/ClntStudents/Student_Notifications', tag: 'Notice' },
+];
+
+const NOTICE_CACHE_TTL_MS = 30 * 60 * 1000;
+let cachedNotices: { items: IcmaiNoticeItem[]; fetchedAt: number } | null = null;
+
+async function fetchLiveIcmaiNotices(): Promise<{
+  notices: IcmaiNoticeItem[];
+  source: 'live' | 'cached' | 'fallback';
+}> {
+  const now = Date.now();
+  if (cachedNotices && now - cachedNotices.fetchedAt < NOTICE_CACHE_TTL_MS) {
+    return { notices: cachedNotices.items, source: 'cached' };
+  }
+
+  try {
+    const fetchedSets = await Promise.all(
+      ICMAI_SOURCES.map(async ({ url, tag }) => {
+        const res = await fetch(url, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; CMAHustle/1.0)' },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!res.ok) {
+          return [];
+        }
+        const html = await res.text();
+        return parseIcmaiNoticeHtml(html, url, tag);
+      }),
+    );
+
+    const combinedLive = fetchedSets.flat();
+    if (combinedLive.length > 0) {
+      const merged = mergeIcmaiNotices(combinedLive, DEFAULT_ICMAI_NOTICES, 14);
+      cachedNotices = { items: merged, fetchedAt: now };
+      return { notices: merged, source: 'live' };
+    }
+  } catch {
+    // Fall back gracefully when offline or upstream is unreachable
+  }
+
+  if (cachedNotices) {
+    return { notices: cachedNotices.items, source: 'cached' };
+  }
+  return { notices: DEFAULT_ICMAI_NOTICES, source: 'fallback' };
+}
 
 function parseStudyLevel(value: unknown, fallback: StudyLevel = 'Foundation'): StudyLevel {
   return value === 'Intermediate' ? 'Intermediate' : fallback;
@@ -35,6 +91,14 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  app.get('/api/icmai-notices', async (_req, res) => {
+    const result = await fetchLiveIcmaiNotices();
+    res.json({
+      notices: result.notices,
+      source: result.source,
+    });
   });
 
   app.get('/api/stats', (_req, res) => {

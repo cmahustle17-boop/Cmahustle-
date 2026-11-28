@@ -59,19 +59,19 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
           handleClose();
         }
       }}
-      className="m-auto w-[calc(100vw-1rem)] sm:w-[calc(100vw-3rem)] max-w-5xl h-[88vh] max-h-[820px] p-0 rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-bg)] text-[var(--ledger-ink)] shadow-xl backdrop:bg-black/60"
+      className="m-auto w-[calc(100vw-1rem)] sm:w-[calc(100vw-3rem)] max-w-5xl h-[88vh] max-h-[820px] p-0 rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] text-[var(--studio-ink)] shadow-2xl backdrop:bg-slate-950/70 backdrop:backdrop-blur-xs"
     >
       {item && (
         <div className="flex flex-col h-full">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[var(--ledger-rule)] bg-[var(--ledger-surface)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--studio-rule)] bg-[var(--studio-surface)]">
             <div className="min-w-0 flex-1">
               <h2
                 id="material-viewer-title"
-                className="font-heading text-base sm:text-lg font-bold text-[var(--ledger-ink)] truncate"
+                className="font-heading text-base sm:text-lg font-bold text-[var(--studio-ink)] truncate"
               >
                 {item.title}
               </h2>
-              <p className="text-xs text-[var(--ledger-muted)] truncate">
+              <p className="text-xs text-[var(--studio-muted)] truncate">
                 {item.level} · {item.paper}
               </p>
             </div>
@@ -81,7 +81,7 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
                 href={resolvedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ledger-focus inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-md border border-[var(--ledger-rule)] bg-[var(--ledger-bg)] hover:bg-[var(--ledger-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--ledger-ink)] whitespace-nowrap shrink-0 transition-colors"
+                className="studio-focus inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] whitespace-nowrap shrink-0 transition-colors"
               >
                 <span>Open in new tab</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
                 type="button"
                 onClick={handleClose}
                 aria-label="Close material viewer"
-                className="ledger-focus inline-flex items-center gap-1 min-h-[40px] px-3 py-1.5 rounded-md bg-[var(--ledger-ink)] text-[var(--ledger-bg)] hover:opacity-90 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-opacity"
+                className="studio-focus inline-flex items-center gap-1 min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[var(--studio-ink)] text-[var(--studio-bg)] hover:opacity-90 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-opacity"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
                 <span>Close</span>
@@ -99,7 +99,7 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
             </div>
           </div>
 
-          <div className="flex-1 min-h-0 bg-white">
+          <div className="flex-1 min-h-0 bg-[var(--studio-bg)]">
             <iframe
               ref={iframeRef}
               key={resolvedUrl}

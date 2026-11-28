@@ -18,8 +18,8 @@ export const EMPTY_SITE_STATS: SiteStats = {
 
 export const BASELINE_SITE_STATS: SiteStats = {
   uniqueVisitors: 1248,
-  siteOpens: 2640,
-  siteCloses: 2410,
+  siteOpens: 1248,
+  siteCloses: 1180,
   quizOpens: 3892,
   quizCloses: 3610,
 };

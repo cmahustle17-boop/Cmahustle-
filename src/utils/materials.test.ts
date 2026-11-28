@@ -331,7 +331,6 @@ test('all Foundation manifests parse cleanly, reference system-enabled quiz HTML
         'id="screenQuiz"',
         'id="screenResult"',
         'id="startBtn"',
-        'id="checkBtn"',
         'id="paletteGrid"',
         'id="scorePct"',
         'id="scoreLine"',
@@ -342,6 +341,7 @@ test('all Foundation manifests parse cleanly, reference system-enabled quiz HTML
       ]) {
         assert.ok(html.includes(reqId), `${item.file} missing ${reqId}`);
       }
+      assert.equal(html.includes('id="checkBtn"'), false, `${item.file} should not expose checkBtn`);
 
       const dataMatch = html.match(/<script id="quiz-data" type="application\/json">([\s\S]*?)<\/script>/);
       assert.ok(dataMatch, `${item.file} missing #quiz-data`);

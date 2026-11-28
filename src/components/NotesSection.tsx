@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BookMarked, ExternalLink } from 'lucide-react';
 import { STUDY_NOTES_COLLECTIONS } from '../data/notes';
 import type { StudyLevel } from '../data/syllabus';
@@ -7,26 +7,65 @@ interface NotesSectionProps {
   activeLevel: StudyLevel;
 }
 
+const NOTES_BANNER_IMAGE = '/src/assets/images/banner_notes_archive_1795889082199.jpg';
+
 export function NotesSection({ activeLevel }: NotesSectionProps) {
+  const [bannerImgFailed, setBannerImgFailed] = useState(false);
+
   return (
     <section
       id="notes"
       aria-labelledby="notes-heading"
-      className="scroll-mt-20 py-10 sm:py-12 border-b border-[var(--ledger-rule)]"
+      className="scroll-mt-20 py-10 sm:py-14 border-b border-[var(--studio-rule)]"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
         <div>
           <div className="flex items-center gap-2">
-            <BookMarked className="w-5 h-5 text-[var(--ledger-ink)]" aria-hidden="true" />
+            <BookMarked className="w-5 h-5 text-[var(--studio-accent)]" aria-hidden="true" />
             <h2
               id="notes-heading"
-              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ledger-ink)]"
+              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[var(--studio-ink)]"
             >
               Study Notes
             </h2>
           </div>
-          <p className="mt-1 text-sm sm:text-base text-[var(--ledger-muted)]">
-            Complete subject-wise notes and revision material organized by course level.
+          <p className="mt-1 text-sm sm:text-base text-[var(--studio-muted)]">
+            Complete subject-wise chapter notes and revision packs organized by course level.
+          </p>
+        </div>
+      </div>
+
+      {/* Editorial Study Archive Visual Banner */}
+      <div className="group relative rounded-2xl overflow-hidden border border-[var(--studio-rule)] mb-6 min-h-[168px] sm:min-h-[196px] flex items-end">
+        {!bannerImgFailed ? (
+          <img
+            src={NOTES_BANNER_IMAGE}
+            alt="Reference library study table with bound volumes and desk lamp"
+            referrerPolicy="no-referrer"
+            onError={() => setBannerImgFailed(true)}
+            className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/20"
+        />
+        <div className="relative z-10 w-full p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
+          <div>
+            <p className="text-xs font-mono text-amber-300">
+              Complete Revision Archive · Free Student Access
+            </p>
+            <h3 className="mt-1 font-heading text-lg sm:text-xl font-bold">
+              Foundation Notes &amp; Inter Notes Library
+            </h3>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-200 max-w-md">
+            Handwritten summaries, statutory notes, and formula sheets ready for direct download.
           </p>
         </div>
       </div>
@@ -37,30 +76,30 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
           return (
             <article
               key={collection.id}
-              className={`rounded-lg border p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors ${
+              className={`studio-card-hover rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-5 ${
                 isCurrentLevel
-                  ? 'bg-[var(--ledger-surface)] border-[var(--ledger-ink)] shadow-sm'
-                  : 'bg-transparent border-[var(--ledger-rule)] hover:bg-[var(--ledger-surface)]'
+                  ? 'bg-[var(--studio-surface)] border-[var(--studio-accent)] ring-1 ring-[var(--studio-accent)] shadow-sm'
+                  : 'bg-[var(--studio-surface)] border-[var(--studio-rule)]'
               }`}
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-[var(--ledger-muted)]">
-                  <span className="font-semibold text-[var(--ledger-ink)] whitespace-nowrap">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-[var(--studio-muted)]">
+                  <span className="font-semibold text-[var(--studio-accent)] whitespace-nowrap">
                     {collection.scopeLabel}
                   </span>
                   <span className="whitespace-nowrap">Complete Notes</span>
                 </div>
 
-                <h3 className="mt-2 font-heading text-xl font-bold text-[var(--ledger-ink)]">
+                <h3 className="mt-2 font-heading text-xl font-bold text-[var(--studio-ink)]">
                   {collection.title}
                 </h3>
 
-                <p className="mt-2 text-sm text-[var(--ledger-muted)] leading-relaxed">
+                <p className="mt-2 text-sm text-[var(--studio-muted)] leading-relaxed">
                   {collection.description}
                 </p>
 
-                <p className="mt-3 pt-3 border-t border-[var(--ledger-rule)] text-xs text-[var(--ledger-muted)] leading-relaxed">
-                  <span className="font-semibold text-[var(--ledger-ink)]">Includes: </span>
+                <p className="mt-3 pt-3 border-t border-[var(--studio-rule)] text-xs text-[var(--studio-muted)] leading-relaxed">
+                  <span className="font-semibold text-[var(--studio-ink)]">Includes: </span>
                   {collection.subjectsCovered}
                 </p>
               </div>
@@ -71,7 +110,7 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${collection.title}`}
-                  className="ledger-focus inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                  className="studio-focus inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--studio-cta)] hover:bg-[var(--studio-cta-hover)] text-[var(--studio-cta-ink)] text-sm font-semibold transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
                 >
                   <span>Open {collection.title}</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />

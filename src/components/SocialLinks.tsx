@@ -53,10 +53,10 @@ export function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="CMA Hustle Instagram"
-          className="ledger-focus inline-flex items-center justify-center sm:justify-start gap-3 w-full sm:w-auto min-h-[48px] px-4 py-2.5 rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] hover:bg-[var(--ledger-surface-hover)] text-[var(--ledger-ink)] font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0"
+          className="studio-focus studio-card-hover inline-flex items-center justify-center sm:justify-start gap-2.5 w-full sm:w-auto min-h-[48px] px-4 py-2.5 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] hover:bg-[var(--studio-surface-hover)] text-[var(--studio-ink)] font-semibold text-sm sm:text-base whitespace-nowrap shrink-0"
         >
           <span
-            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-white shrink-0"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white shrink-0"
             style={{ background: INSTAGRAM_GRADIENT }}
           >
             <InstagramSvg className="w-4 h-4" />
@@ -69,10 +69,10 @@ export function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="CMA Hustle WhatsApp channel"
-          className="ledger-focus inline-flex items-center justify-center sm:justify-start gap-3 w-full sm:w-auto min-h-[48px] px-4 py-2.5 rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] hover:bg-[var(--ledger-surface-hover)] text-[var(--ledger-ink)] font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0"
+          className="studio-focus studio-card-hover inline-flex items-center justify-center sm:justify-start gap-2.5 w-full sm:w-auto min-h-[48px] px-4 py-2.5 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] hover:bg-[var(--studio-surface-hover)] text-[var(--studio-ink)] font-semibold text-sm sm:text-base whitespace-nowrap shrink-0"
         >
           <span
-            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-white shrink-0"
+            className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-white shrink-0"
             style={{ backgroundColor: '#25D366' }}
           >
             <WhatsAppSvg className="w-4 h-4" />
@@ -84,13 +84,13 @@ export function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
   }
 
   return (
-    <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+    <div className="flex items-center gap-2.5 shrink-0">
       <a
         href={INSTAGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="CMA Hustle Instagram"
-        className="ledger-focus inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full text-white transition-transform hover:scale-105"
+        className="studio-focus inline-flex items-center justify-center w-9 h-9 rounded-xl text-white transition-transform duration-150 hover:-translate-y-0.5"
         style={{ background: INSTAGRAM_GRADIENT }}
       >
         <InstagramSvg className="w-4 h-4" />
@@ -100,7 +100,7 @@ export function SocialLinks({ variant = 'compact' }: SocialLinksProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="CMA Hustle WhatsApp channel"
-        className="ledger-focus inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full text-white transition-transform hover:scale-105"
+        className="studio-focus inline-flex items-center justify-center w-9 h-9 rounded-xl text-white transition-transform duration-150 hover:-translate-y-0.5"
         style={{ backgroundColor: '#25D366' }}
       >
         <WhatsAppSvg className="w-4 h-4" />

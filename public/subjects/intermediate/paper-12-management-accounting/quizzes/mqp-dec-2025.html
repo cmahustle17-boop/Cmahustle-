@@ -721,7 +721,6 @@
             <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
           </div>
           <div class="actions-right">
-            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
             <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
           </div>
         </div>
@@ -1145,11 +1144,6 @@
 
   document.getElementById('markBtn').addEventListener('click', function () {
     state.marked[state.current] = !state.marked[state.current];
-    renderQuestion();
-  });
-
-  document.getElementById('checkBtn').addEventListener('click', function () {
-    state.checked[state.current] = true;
     renderQuestion();
   });
 

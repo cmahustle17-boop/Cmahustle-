@@ -33,16 +33,16 @@ export class ErrorBoundary extends React.Component<
   override render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[var(--ledger-bg)] text-[var(--ledger-ink)] px-4">
-          <div className="max-w-md w-full rounded-lg border border-[var(--ledger-rule)] bg-[var(--ledger-surface)] p-6">
+        <div className="min-h-screen flex items-center justify-center bg-[var(--studio-bg)] text-[var(--studio-ink)] px-4">
+          <div className="max-w-md w-full rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] p-6 shadow-sm">
             <h1 className="font-heading text-xl font-bold">CMA Hustle</h1>
-            <p className="mt-2 text-sm text-[var(--ledger-muted)] leading-relaxed">
+            <p className="mt-2 text-sm text-[var(--studio-muted)] leading-relaxed">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="ledger-focus mt-5 min-h-[44px] px-5 py-2 rounded-md bg-[var(--ledger-marigold)] hover:bg-[var(--ledger-marigold-hover)] text-[#12263A] font-semibold text-sm transition-colors"
+              className="studio-focus mt-5 min-h-[44px] px-5 py-2 rounded-xl bg-[var(--studio-cta)] hover:bg-[var(--studio-cta-hover)] text-[var(--studio-cta-ink)] font-semibold text-sm transition-colors"
             >
               Reload page
             </button>
