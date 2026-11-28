@@ -1,7 +1,16 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import type { StudyLevel } from './src/data/syllabus.ts';
+import {
+  buildCmaConversationContents,
+  buildCmaTutorSystemInstruction,
+  classifyAiTutorError,
+  extractErrorMessage,
+  isRetryableGeminiModelError,
+  validateAiTutorInput,
+} from './src/utils/aiTutor.ts';
 import {
   DEFAULT_ICMAI_NOTICES,
   mergeIcmaiNotices,
@@ -147,6 +156,158 @@ async function startServer() {
     });
 
     res.status(201).json({ review: created });
+  });
+
+  let cachedGeminiKey = '';
+  let cachedGeminiClient: GoogleGenAI | null = null;
+  const getGeminiClient = (apiKey: string): GoogleGenAI => {
+    if (cachedGeminiClient && cachedGeminiKey === apiKey) {
+      return cachedGeminiClient;
+    }
+    cachedGeminiKey = apiKey;
+    cachedGeminiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    return cachedGeminiClient;
+  };
+
+  const AI_MODEL_ATTEMPTS: Array<{
+    model: 'gemini-4-hydrogen' | 'gemini-3.1-flash-lite';
+    thinkingLevel?: ThinkingLevel;
+  }> = [
+    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
+    { model: 'gemini-3.1-flash-lite' },
+  ];
+
+  app.post('/api/ai-tutor', async (req, res) => {
+    const body = parseRequestBody(req.body);
+    const check = validateAiTutorInput(body);
+    if (!check.ok) {
+      res.status(400).json({ error: check.error });
+      return;
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY?.trim() || '';
+    if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+      res.status(503).json({
+        error:
+          'GEMINI_API_KEY is not configured on the server. Add your Gemini API key in Settings > Secrets to enable AI Tutor answers.',
+      });
+      return;
+    }
+
+    const ai = getGeminiClient(apiKey);
+    const contents = buildCmaConversationContents(check.data);
+    const systemInstruction = buildCmaTutorSystemInstruction(check.data);
+    const wantsStream =
+      body.stream === true ||
+      req.query.stream === '1' ||
+      (req.headers.accept ?? '').includes('text/event-stream');
+
+    const buildConfig = (thinkingLevel?: ThinkingLevel) =>
+      thinkingLevel
+        ? { systemInstruction, thinkingConfig: { thinkingLevel } }
+        : { systemInstruction };
+
+    if (wantsStream) {
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.setHeader('Connection', 'keep-alive');
+      res.flushHeaders?.();
+
+      const sendEvent = (event: string, data: Record<string, unknown>) => {
+        if (res.writableEnded) return;
+        res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+      };
+
+      let clientDisconnected = false;
+      req.on('close', () => {
+        clientDisconnected = true;
+      });
+
+      let lastErr: unknown = null;
+      for (let idx = 0; idx < AI_MODEL_ATTEMPTS.length; idx += 1) {
+        const attempt = AI_MODEL_ATTEMPTS[idx]!;
+        let streamedText = '';
+        try {
+          const stream = await ai.models.generateContentStream({
+            model: attempt.model,
+            contents,
+            config: buildConfig(attempt.thinkingLevel),
+          });
+
+          for await (const chunk of stream) {
+            if (clientDisconnected) break;
+            const delta = chunk.text ?? '';
+            if (delta) {
+              streamedText += delta;
+              sendEvent('delta', { text: delta, model: attempt.model });
+            }
+          }
+
+          if (clientDisconnected) {
+            res.end();
+            return;
+          }
+
+          const finalAnswer = streamedText.trim();
+          if (!finalAnswer) {
+            lastErr = new Error('Empty AI stream output.');
+            continue;
+          }
+
+          sendEvent('done', { answer: finalAnswer, model: attempt.model });
+          res.end();
+          return;
+        } catch (err: unknown) {
+          lastErr = err;
+          const canRetryNext =
+            idx < AI_MODEL_ATTEMPTS.length - 1 &&
+            streamedText.length === 0 &&
+            isRetryableGeminiModelError(err);
+          if (!canRetryNext) {
+            break;
+          }
+        }
+      }
+
+      const classified = classifyAiTutorError(lastErr);
+      console.error('AI Tutor stream error:', extractErrorMessage(lastErr) || lastErr);
+      sendEvent('error', { error: classified.message, status: classified.status });
+      res.end();
+      return;
+    }
+
+    let lastErr: unknown = null;
+    for (let idx = 0; idx < AI_MODEL_ATTEMPTS.length; idx += 1) {
+      const attempt = AI_MODEL_ATTEMPTS[idx]!;
+      try {
+        const response = await ai.models.generateContent({
+          model: attempt.model,
+          contents,
+          config: buildConfig(attempt.thinkingLevel),
+        });
+        const answer = response.text?.trim() || '';
+        if (!answer) {
+          lastErr = new Error('Empty AI model output.');
+          continue;
+        }
+        res.json({ answer, model: attempt.model });
+        return;
+      } catch (err: unknown) {
+        lastErr = err;
+        const canRetryNext =
+          idx < AI_MODEL_ATTEMPTS.length - 1 && isRetryableGeminiModelError(err);
+        if (!canRetryNext) {
+          break;
+        }
+      }
+    }
+
+    const classified = classifyAiTutorError(lastErr);
+    console.error('AI Tutor error:', extractErrorMessage(lastErr) || lastErr);
+    res.status(classified.status).json({ error: classified.message });
   });
 
   app.use('/api', (_req, res) => {

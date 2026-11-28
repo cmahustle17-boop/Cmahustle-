@@ -20,12 +20,14 @@ interface SubjectWorkspaceProps {
   loading: boolean;
   error: boolean;
   theme: ThemeMode;
+  sectionView?: MaterialSectionView;
+  onSectionViewChange?: (view: MaterialSectionView) => void;
   onToggleTheme: () => void;
   onRetry: () => void;
   onOpenItem: (item: MaterialItem) => void;
 }
 
-type MaterialSectionView = 'all' | 'quizzes' | 'pdfs';
+export type MaterialSectionView = 'all' | 'quizzes' | 'pdfs';
 
 const QUIZ_CATEGORIES: QuizCategoryFilter[] = [
   'All',
@@ -118,21 +120,26 @@ export function SubjectWorkspace({
   loading,
   error,
   theme,
+  sectionView: controlledSectionView,
+  onSectionViewChange,
   onToggleTheme,
   onRetry,
   onOpenItem,
 }: SubjectWorkspaceProps) {
   const [subSubjectFilter, setSubSubjectFilter] = useState<string>('All');
-  const [sectionView, setSectionView] = useState<MaterialSectionView>('all');
+  const [internalSectionView, setInternalSectionView] = useState<MaterialSectionView>('all');
   const [quizCategory, setQuizCategory] = useState<QuizCategoryFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchAllSubjects, setSearchAllSubjects] = useState(false);
+
+  const sectionView = controlledSectionView ?? internalSectionView;
+  const setSectionView = onSectionViewChange ?? setInternalSectionView;
 
   React.useEffect(() => {
     setSubSubjectFilter('All');
     setQuizCategory('All');
     setSectionView('all');
-  }, [subject.id]);
+  }, [subject.id, setSectionView]);
 
   const baseList = searchAllSubjects ? allMaterials : subjectMaterials;
 
@@ -365,7 +372,7 @@ export function SubjectWorkspace({
         <div className="space-y-12 pt-8">
           {/* SECTION 1: PRACTICE QUIZZES */}
           {(sectionView === 'all' || sectionView === 'quizzes') && (
-            <div id="quizzes-section">
+            <div id="quizzes-section" className="scroll-mt-24">
               <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-4">
                 <div>
                   <div className="flex items-center gap-2">

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BookMarked, ExternalLink } from 'lucide-react';
+import notesBannerImg from '../assets/images/banner_notes_archive_1795889082199.jpg';
 import { STUDY_NOTES_COLLECTIONS } from '../data/notes';
 import type { StudyLevel } from '../data/syllabus';
 
@@ -7,10 +8,11 @@ interface NotesSectionProps {
   activeLevel: StudyLevel;
 }
 
-const NOTES_BANNER_IMAGE = '/src/assets/images/banner_notes_archive_1795889082199.jpg';
+const NOTES_BANNER_IMAGE = notesBannerImg;
+const NOTES_BANNER_FALLBACK = './images/notes-banner.jpg';
 
 export function NotesSection({ activeLevel }: NotesSectionProps) {
-  const [bannerImgFailed, setBannerImgFailed] = useState(false);
+  const [bannerSrc, setBannerSrc] = useState(NOTES_BANNER_IMAGE);
 
   return (
     <section
@@ -43,21 +45,20 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
       </div>
 
       {/* Editorial Study Archive Visual Banner */}
-      <div className="group relative rounded-2xl overflow-hidden border border-[var(--studio-rule)] mb-6 min-h-[168px] sm:min-h-[196px] flex items-end">
-        {!bannerImgFailed ? (
-          <img
-            src={NOTES_BANNER_IMAGE}
-            alt="Reference library study table with bound volumes and desk lamp"
-            referrerPolicy="no-referrer"
-            onError={() => setBannerImgFailed(true)}
-            className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950"
-          />
-        )}
+      <div className="group relative rounded-2xl overflow-hidden border border-[var(--studio-rule)] bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 mb-6 min-h-[168px] sm:min-h-[196px] flex items-end">
+        <img
+          src={bannerSrc}
+          alt="Reference library study table with bound volumes and desk lamp"
+          loading="eager"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => {
+            if (bannerSrc !== NOTES_BANNER_FALLBACK) {
+              setBannerSrc(NOTES_BANNER_FALLBACK);
+            }
+          }}
+          className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
+        />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/20"

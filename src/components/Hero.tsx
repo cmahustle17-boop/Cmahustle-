@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
+import heroStudyImg from '../assets/images/hero_cma_study_desk_1795889080525.jpg';
 import type { StudyLevel } from '../data/syllabus';
 import { PWAInstallButton } from './PWAInstallButton';
 import { SocialLinks } from './SocialLinks';
@@ -10,13 +11,14 @@ interface HeroProps {
   onSelectLevel: (level: StudyLevel) => void;
 }
 
-const HERO_IMAGE_PATH = '/src/assets/images/hero_cma_study_desk_1795889080525.jpg';
+const HERO_IMAGE_PATH = heroStudyImg;
+const HERO_FALLBACK_PATH = './images/hero-study.jpg';
 
 export function Hero({
   totalQuizzes,
   onSelectLevel,
 }: HeroProps) {
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [heroSrc, setHeroSrc] = useState(HERO_IMAGE_PATH);
 
   return (
     <section
@@ -77,24 +79,21 @@ export function Hero({
         {/* Visual Editorial Study Desk Showcase */}
         <aside
           aria-label="Syllabus visual showcase"
-          className="studio-enter-delay-1 group relative rounded-2xl overflow-hidden border border-[var(--studio-rule)] bg-[var(--studio-surface)] shadow-md min-h-[340px] lg:min-h-[430px] flex flex-col justify-end"
+          className="studio-enter-delay-1 group relative rounded-2xl overflow-hidden border border-[var(--studio-rule)] bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 shadow-md min-h-[340px] lg:min-h-[430px] flex flex-col justify-end"
         >
-          {!heroImgFailed ? (
-            <img
-              src={HERO_IMAGE_PATH}
-              alt="CMA study desk with accounting, corporate finance, and law reference books beside an open notebook"
-              referrerPolicy="no-referrer"
-              onError={() => setHeroImgFailed(true)}
-              className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex items-center justify-center"
-            >
-              <BookOpen className="w-16 h-16 text-white/25" />
-            </div>
-          )}
+          <img
+            src={heroSrc}
+            alt="CMA study desk with accounting, corporate finance, and law reference books beside an open notebook"
+            loading="eager"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => {
+              if (heroSrc !== HERO_FALLBACK_PATH) {
+                setHeroSrc(HERO_FALLBACK_PATH);
+              }
+            }}
+            className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
+          />
 
           <div
             aria-hidden="true"

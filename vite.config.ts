@@ -10,21 +10,14 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: [
-          'logo.png',
-          'icon.svg',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-        ],
         manifest: {
-          id: '/',
+          id: './',
           name: 'CMA Hustle — ICMAI Practice Studio',
           short_name: 'CMA Hustle',
           description:
@@ -32,23 +25,23 @@ export default defineConfig(() => {
           theme_color: '#080D1A',
           background_color: '#080D1A',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: './',
+          scope: './',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -56,14 +49,14 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['subjects/**', 'files/**', 'assets/**'],
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
+          globIgnores: ['subjects/**', 'files/**', 'assets/aistudio/**', 'src/**'],
           runtimeCaching: [
             {
-              urlPattern: ({url}) => url.pathname.startsWith('/subjects/'),
+              urlPattern: ({url}) => url.pathname.includes('/subjects/'),
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'cma-subjects-cache',
+                cacheName: 'cma-subjects-v2',
                 expiration: {
                   maxEntries: 250,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
@@ -74,13 +67,14 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: ({url}) => url.pathname.startsWith('/src/assets/'),
-              handler: 'CacheFirst',
+              urlPattern: ({url}) =>
+                url.pathname.includes('/src/assets/') || url.pathname.includes('/images/'),
+              handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'cma-media-cache',
+                cacheName: 'cma-media-v2',
                 expiration: {
-                  maxEntries: 20,
-                  maxAgeSeconds: 60 * 60 * 24 * 90,
+                  maxEntries: 30,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {
                   statuses: [0, 200],

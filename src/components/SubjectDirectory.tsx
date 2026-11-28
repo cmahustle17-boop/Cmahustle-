@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, BookOpen, Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import foundationCoverImg from '../assets/images/track_foundation_cover_1795889081133.jpg';
+import interCoverImg from '../assets/images/track_intermediate_cover_1795889082320.jpg';
 import {
   getSubjectsByLevel,
   type StudyLevel,
@@ -22,8 +24,10 @@ interface SubjectCardProps {
   onSelect: () => void;
 }
 
-const FOUNDATION_COVER = '/src/assets/images/track_foundation_cover_1795889081133.jpg';
-const INTERMEDIATE_COVER = '/src/assets/images/track_intermediate_cover_1795889082320.jpg';
+const FOUNDATION_COVER = foundationCoverImg;
+const FOUNDATION_FALLBACK = './images/foundation-cover.jpg';
+const INTERMEDIATE_COVER = interCoverImg;
+const INTERMEDIATE_FALLBACK = './images/inter-cover.jpg';
 
 function formatSubjectCountSummary(quizCount: number, pdfCount: number): string {
   if (quizCount === 0 && pdfCount === 0) {
@@ -112,8 +116,8 @@ export function SubjectDirectory({
   onSelectLevel,
   onSelectSubject,
 }: SubjectDirectoryProps) {
-  const [foundationImgFailed, setFoundationImgFailed] = useState(false);
-  const [interImgFailed, setInterImgFailed] = useState(false);
+  const [foundationSrc, setFoundationSrc] = useState(FOUNDATION_COVER);
+  const [interSrc, setInterSrc] = useState(INTERMEDIATE_COVER);
 
   const subjects = getSubjectsByLevel(activeLevel);
   const groupOneSubjects = subjects.filter((s) => s.group === 'Group I');
@@ -187,19 +191,19 @@ export function SubjectDirectory({
           }`}
         >
           <div className="relative bg-[var(--studio-surface-subtle)] overflow-hidden min-h-[112px]">
-            {!foundationImgFailed ? (
-              <img
-                src={FOUNDATION_COVER}
-                alt="CMA Foundation accounting and law study volumes"
-                referrerPolicy="no-referrer"
-                onError={() => setFoundationImgFailed(true)}
-                className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-[var(--studio-muted)]">
-                <BookOpen className="w-7 h-7" aria-hidden="true" />
-              </div>
-            )}
+            <img
+              src={foundationSrc}
+              alt="CMA Foundation accounting and law study volumes"
+              loading="eager"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => {
+                if (foundationSrc !== FOUNDATION_FALLBACK) {
+                  setFoundationSrc(FOUNDATION_FALLBACK);
+                }
+              }}
+              className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
+            />
           </div>
           <div className="p-4 sm:p-5 flex flex-col justify-between gap-2">
             <div>
@@ -230,19 +234,19 @@ export function SubjectDirectory({
           }`}
         >
           <div className="relative bg-[var(--studio-surface-subtle)] overflow-hidden min-h-[112px]">
-            {!interImgFailed ? (
-              <img
-                src={INTERMEDIATE_COVER}
-                alt="CMA Intermediate taxation and corporate finance archival binders"
-                referrerPolicy="no-referrer"
-                onError={() => setInterImgFailed(true)}
-                className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-[var(--studio-muted)]">
-                <BookOpen className="w-7 h-7" aria-hidden="true" />
-              </div>
-            )}
+            <img
+              src={interSrc}
+              alt="CMA Intermediate taxation and corporate finance archival binders"
+              loading="eager"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => {
+                if (interSrc !== INTERMEDIATE_FALLBACK) {
+                  setInterSrc(INTERMEDIATE_FALLBACK);
+                }
+              }}
+              className="studio-image-zoom absolute inset-0 w-full h-full object-cover"
+            />
           </div>
           <div className="p-4 sm:p-5 flex flex-col justify-between gap-2">
             <div>

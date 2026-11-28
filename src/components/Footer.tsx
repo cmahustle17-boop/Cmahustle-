@@ -50,6 +50,18 @@ export function Footer({ onSelectLevel }: FooterProps) {
             Formula Cards
           </a>
           <a
+            href="#ai-tutor"
+            className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
+          >
+            AI Tutor
+          </a>
+          <a
+            href="#reviews"
+            className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
+          >
+            Reviews
+          </a>
+          <a
             href="#top"
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >

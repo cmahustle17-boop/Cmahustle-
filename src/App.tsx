@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { AiTutorSection } from './components/AiTutorSection';
 import { ExamPlannerSection } from './components/ExamPlannerSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -12,7 +13,7 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { RevisionCardsSection } from './components/RevisionCardsSection';
 import { SiteOpeningIntro } from './components/SiteOpeningIntro';
 import { SubjectDirectory } from './components/SubjectDirectory';
-import { SubjectWorkspace } from './components/SubjectWorkspace';
+import { SubjectWorkspace, type MaterialSectionView } from './components/SubjectWorkspace';
 import {
   getSubjectById,
   getSubjectsByLevel,
@@ -30,6 +31,7 @@ import { parseMaterialsPayload, type MaterialItem } from './utils/materials';
 export default function App() {
   const [activeLevel, setActiveLevel] = useState<StudyLevel>('Foundation');
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>('paper-1');
+  const [workspaceSection, setWorkspaceSection] = useState<MaterialSectionView>('all');
   const [materialsBySubject, setMaterialsBySubject] = useState<Record<string, MaterialItem[]>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -101,8 +103,13 @@ export default function App() {
   const handlePracticeSubject = useCallback((level: StudyLevel, subjectId: string) => {
     setActiveLevel(level);
     setSelectedSubjectId(subjectId);
+    setWorkspaceSection('all');
     const target = document.getElementById('workspace');
     target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const handleOpenQuizzes = useCallback(() => {
+    setWorkspaceSection('all');
   }, []);
 
   const handleCloseModal = useCallback(() => {
@@ -137,7 +144,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--studio-bg)] text-[var(--studio-ink)] studio-ambient-bg">
       <SiteOpeningIntro />
-      <Header onSelectLevel={handleSelectLevel} />
+      <Header onSelectLevel={handleSelectLevel} onOpenQuizzes={handleOpenQuizzes} />
       <IcmaiNoticeTicker notices={icmaiNotices} />
 
       <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -189,9 +196,16 @@ export default function App() {
             loading={loading}
             error={error}
             theme={theme}
+            sectionView={workspaceSection}
+            onSectionViewChange={setWorkspaceSection}
             onToggleTheme={toggleTheme}
             onRetry={loadAllSubjects}
             onOpenItem={handleOpenItem}
+          />
+
+          <AiTutorSection
+            activeLevel={activeLevel}
+            selectedSubject={selectedSubject}
           />
 
           <ReviewsSection
