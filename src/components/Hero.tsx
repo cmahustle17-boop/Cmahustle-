@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import type { StudyLevel } from '../data/syllabus';
+import { PWAInstallButton } from './PWAInstallButton';
 import { SocialLinks } from './SocialLinks';
 
 interface HeroProps {
@@ -45,6 +46,8 @@ export function Hero({
               <span>Browse All Papers</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
+
+            <PWAInstallButton variant="hero" />
 
             <SocialLinks variant="hero" />
           </div>

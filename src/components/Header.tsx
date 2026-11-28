@@ -55,16 +55,16 @@ export function Header({ onSelectLevel }: HeaderProps) {
             Subjects
           </a>
           <a
+            href="#planner"
+            className="studio-focus text-[var(--studio-muted)] hover:text-[var(--studio-ink)] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-1"
+          >
+            Planner
+          </a>
+          <a
             href="#notes"
             className="studio-focus text-[var(--studio-muted)] hover:text-[var(--studio-ink)] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-1"
           >
             Notes
-          </a>
-          <a
-            href="#workspace"
-            className="studio-focus hidden sm:inline-block text-[var(--studio-muted)] hover:text-[var(--studio-ink)] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-1"
-          >
-            Workspace
           </a>
           <a
             href="#reviews"

@@ -33,6 +33,13 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
             Complete subject-wise chapter notes and revision packs organized by course level.
           </p>
         </div>
+
+        <a
+          href="#revision-cards"
+          className="studio-focus inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--studio-accent)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 self-start md:self-auto"
+        >
+          <span>Formula &amp; Revision Cards</span>
+        </a>
       </div>
 
       {/* Editorial Study Archive Visual Banner */}

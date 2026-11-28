@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ExamPlannerSection } from './components/ExamPlannerSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -6,7 +7,9 @@ import { IcmaiNoticeTicker } from './components/IcmaiNoticeTicker';
 import { LiveUsageStrip } from './components/LiveUsageStrip';
 import { MaterialViewerModal } from './components/MaterialViewerModal';
 import { NotesSection } from './components/NotesSection';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { ReviewsSection } from './components/ReviewsSection';
+import { RevisionCardsSection } from './components/RevisionCardsSection';
 import { SiteOpeningIntro } from './components/SiteOpeningIntro';
 import { SubjectDirectory } from './components/SubjectDirectory';
 import { SubjectWorkspace } from './components/SubjectWorkspace';
@@ -18,7 +21,9 @@ import {
 } from './data/syllabus';
 import { useIcmaiNotices } from './hooks/useIcmaiNotices';
 import { useReviews } from './hooks/useReviews';
+import { useRevisionCards } from './hooks/useRevisionCards';
 import { useSiteStats } from './hooks/useSiteStats';
+import { useStudyPlanner } from './hooks/useStudyPlanner';
 import { useThemePreference } from './hooks/useThemePreference';
 import { parseMaterialsPayload, type MaterialItem } from './utils/materials';
 
@@ -39,6 +44,8 @@ export default function App() {
     trackQuizClose,
   } = useSiteStats(selectedItem?.type === 'html');
   const { theme, toggleTheme } = useThemePreference();
+  const studyPlanner = useStudyPlanner();
+  const revisionCards = useRevisionCards();
 
   const loadAllSubjects = useCallback(async () => {
     setLoading(true);
@@ -84,11 +91,19 @@ export default function App() {
     (item: MaterialItem) => {
       if (item.type === 'html') {
         trackQuizOpen();
+        studyPlanner.adjustTodayCount(1);
       }
       setSelectedItem(item);
     },
-    [trackQuizOpen],
+    [trackQuizOpen, studyPlanner],
   );
+
+  const handlePracticeSubject = useCallback((level: StudyLevel, subjectId: string) => {
+    setActiveLevel(level);
+    setSelectedSubjectId(subjectId);
+    const target = document.getElementById('workspace');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
 
   const handleCloseModal = useCallback(() => {
     if (selectedItem?.type === 'html') {
@@ -135,6 +150,20 @@ export default function App() {
 
           <LiveUsageStrip stats={siteStats} loading={siteStatsLoading} />
 
+          <ExamPlannerSection
+            activeLevel={activeLevel}
+            state={studyPlanner.state}
+            onSelectTerm={studyPlanner.setTermId}
+            onChangeCustomDate={studyPlanner.setCustomDate}
+            onAdjustDailyGoal={studyPlanner.adjustDailyGoal}
+            onAdjustTodayCount={studyPlanner.adjustTodayCount}
+            onToggleSubSubject={studyPlanner.toggleSubSubject}
+            onAddTask={studyPlanner.addTask}
+            onToggleTask={studyPlanner.toggleTask}
+            onDeleteTask={studyPlanner.deleteTask}
+            onPracticeSubject={handlePracticeSubject}
+          />
+
           <SubjectDirectory
             activeLevel={activeLevel}
             selectedSubjectId={selectedSubject.id}
@@ -144,6 +173,14 @@ export default function App() {
           />
 
           <NotesSection activeLevel={activeLevel} />
+
+          <RevisionCardsSection
+            activeLevel={activeLevel}
+            savedIds={revisionCards.savedIds}
+            revisedIds={revisionCards.revisedIds}
+            onToggleSaved={revisionCards.toggleSaved}
+            onToggleRevised={revisionCards.toggleRevised}
+          />
 
           <SubjectWorkspace
             subject={selectedSubject}
@@ -173,6 +210,7 @@ export default function App() {
         item={selectedItem}
         onClose={handleCloseModal}
       />
+      <OfflineIndicator />
     </div>
   );
 }

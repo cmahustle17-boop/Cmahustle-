@@ -1,5 +1,6 @@
 import React from 'react';
 import type { StudyLevel } from '../data/syllabus';
+import { PWAInstallButton } from './PWAInstallButton';
 import { SocialLinks } from './SocialLinks';
 
 interface FooterProps {
@@ -19,12 +20,15 @@ export function Footer({ onSelectLevel }: FooterProps) {
           </p>
         </div>
 
-        <SocialLinks variant="compact" />
+        <div className="flex flex-wrap items-center gap-3">
+          <PWAInstallButton variant="footer" />
+          <SocialLinks variant="compact" />
+        </div>
       </div>
 
       <div className="mt-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--studio-muted)]">
         <p>CMA Hustle · ICMAI Foundation (4 Papers) &amp; Intermediate (8 Papers)</p>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <a
             href="#subjects"
             onClick={() => onSelectLevel('Foundation')}
@@ -38,6 +42,12 @@ export function Footer({ onSelectLevel }: FooterProps) {
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
             Intermediate Syllabus
+          </a>
+          <a
+            href="#revision-cards"
+            className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
+          >
+            Formula Cards
           </a>
           <a
             href="#top"

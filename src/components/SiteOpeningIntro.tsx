@@ -5,6 +5,9 @@ export function SiteOpeningIntro() {
     if (typeof window === 'undefined') {
       return 'done';
     }
+    if (new URLSearchParams(window.location.search).get('autostart') === '1') {
+      return 'done';
+    }
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return 'done';
     }
