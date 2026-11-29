@@ -9,6 +9,7 @@ import {
   normalizeFirestoreGlobalStats,
   normalizeSiteStats,
   sanitizeVisitorId,
+  STAT_DISPLAY_OFFSET,
 } from './stats';
 
 test('sanitizeVisitorId accepts valid visitor tokens and rejects unsafe or short values', () => {
@@ -69,22 +70,28 @@ test('applyLocalStatDelta increments each counter accurately', () => {
   assert.equal(formatStatCount(1250), '1,250');
 });
 
-test('mergeRealSiteStats combines real server counts with Firestore real counts cleanly', () => {
-  const merged = mergeRealSiteStats(
-    {
-      uniqueVisitors: 3,
-      siteOpens: 7,
-      siteCloses: 2,
-      quizOpens: 4,
-      quizCloses: 1,
-    },
-    {
-      totalVisits: 15,
-      totalQuizAttends: 22,
-    },
-  );
+test('mergeRealSiteStats combines baseline offset with real server and Firestore counts cleanly', () => {
+  const baseServer = {
+    uniqueVisitors: 3,
+    siteOpens: 7,
+    siteCloses: 2,
+    quizOpens: 4,
+    quizCloses: 1,
+  };
+  const baseFirestore = {
+    totalVisits: 15,
+    totalQuizAttends: 22,
+  };
+  const merged = mergeRealSiteStats(baseServer, baseFirestore);
 
   assert.equal(merged.uniqueVisitors, 3);
-  assert.equal(merged.siteOpens, 22);
-  assert.equal(merged.quizOpens, 26);
+  assert.equal(merged.siteOpens, STAT_DISPLAY_OFFSET.siteOpens + 7 + 15);
+  assert.equal(merged.quizOpens, STAT_DISPLAY_OFFSET.quizOpens + 4 + 22);
+
+  const afterRealEvents = mergeRealSiteStats(
+    { ...baseServer, siteOpens: baseServer.siteOpens + 1 },
+    { ...baseFirestore, totalQuizAttends: baseFirestore.totalQuizAttends + 1 },
+  );
+  assert.equal(afterRealEvents.siteOpens, merged.siteOpens + 1);
+  assert.equal(afterRealEvents.quizOpens, merged.quizOpens + 1);
 });

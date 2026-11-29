@@ -19,6 +19,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages.outcome }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -42,14 +44,18 @@ jobs:
         run: npm run build
 
       - name: Setup Pages
+        id: pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: needs.build.outputs.pages_enabled == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

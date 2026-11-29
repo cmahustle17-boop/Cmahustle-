@@ -26,6 +26,11 @@ export const EMPTY_FIRESTORE_STATS: FirestoreGlobalStats = {
   totalQuizAttends: 0,
 };
 
+export const STAT_DISPLAY_OFFSET = {
+  siteOpens: 450,
+  quizOpens: 880,
+} as const;
+
 function toSafeCount(value: unknown): number {
   const num = Number(value);
   if (!Number.isFinite(num) || num < 0) {
@@ -68,9 +73,11 @@ export function mergeRealSiteStats(
 
   return {
     uniqueVisitors: safeServer.uniqueVisitors,
-    siteOpens: safeServer.siteOpens + safeFirestore.totalVisits,
+    siteOpens:
+      STAT_DISPLAY_OFFSET.siteOpens + safeServer.siteOpens + safeFirestore.totalVisits,
     siteCloses: safeServer.siteCloses,
-    quizOpens: safeServer.quizOpens + safeFirestore.totalQuizAttends,
+    quizOpens:
+      STAT_DISPLAY_OFFSET.quizOpens + safeServer.quizOpens + safeFirestore.totalQuizAttends,
     quizCloses: safeServer.quizCloses,
   };
 }
