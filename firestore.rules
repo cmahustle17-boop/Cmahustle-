@@ -249,16 +249,30 @@ service cloud.firestore {
         && incoming().isPublic == true
         && incoming().updatedAt == request.time
         && (
-          (incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'updatedAt'])
-            && incoming().totalVisits == existing().totalVisits + 1) ||
-          (incoming().diff(existing()).affectedKeys().hasOnly(['totalQuizAttends', 'updatedAt'])
-            && incoming().totalQuizAttends == existing().totalQuizAttends + 1) ||
-          (incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'totalQuizAttends', 'updatedAt'])
+          (
+            !('totalQuizAttends' in existing())
+            && incoming().totalQuizAttends >= 0
+            && incoming().totalQuizAttends <= 1
             && incoming().totalVisits >= existing().totalVisits
             && incoming().totalVisits <= existing().totalVisits + 1
-            && incoming().totalQuizAttends >= existing().totalQuizAttends
-            && incoming().totalQuizAttends <= existing().totalQuizAttends + 1
-            && (incoming().totalVisits > existing().totalVisits || incoming().totalQuizAttends > existing().totalQuizAttends))
+            && (incoming().totalVisits > existing().totalVisits || incoming().totalQuizAttends == 1)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'totalQuizAttends', 'updatedAt'])
+          ) ||
+          (
+            ('totalQuizAttends' in existing())
+            && (
+              (incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'updatedAt'])
+                && incoming().totalVisits == existing().totalVisits + 1) ||
+              (incoming().diff(existing()).affectedKeys().hasOnly(['totalQuizAttends', 'updatedAt'])
+                && incoming().totalQuizAttends == existing().totalQuizAttends + 1) ||
+              (incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'totalQuizAttends', 'updatedAt'])
+                && incoming().totalVisits >= existing().totalVisits
+                && incoming().totalVisits <= existing().totalVisits + 1
+                && incoming().totalQuizAttends >= existing().totalQuizAttends
+                && incoming().totalQuizAttends <= existing().totalQuizAttends + 1
+                && (incoming().totalVisits > existing().totalVisits || incoming().totalQuizAttends > existing().totalQuizAttends))
+            )
+          )
         );
       allow delete: if false;
     }

@@ -158,8 +158,8 @@ export async function recordSignedInSessionVisit(
       } else {
         const data = userSnap.data();
         const currentCount = Number.isFinite(Number(data.visitCount))
-          ? Math.max(1, Math.floor(Number(data.visitCount)))
-          : 1;
+          ? Math.max(0, Math.floor(Number(data.visitCount)))
+          : 0;
         nextVisitCount = Math.min(1000000, currentCount + 1);
         activeLevel = data.level === 'Intermediate' ? 'Intermediate' : 'Foundation';
 
@@ -202,11 +202,14 @@ export async function recordSignedInSessionVisit(
           updatedAt: serverTimestamp(),
         });
       } else {
-        const statsData = normalizeFirestoreGlobalStats(statsSnap.data());
+        const rawStats = statsSnap.data();
+        const statsData = normalizeFirestoreGlobalStats(rawStats);
+        const hasQuizAttendsField = typeof rawStats.totalQuizAttends === 'number';
         nextTotalVisits = statsData.totalVisits + 1;
         nextTotalQuizAttends = statsData.totalQuizAttends;
         tx.update(statsRef, {
           totalVisits: nextTotalVisits,
+          ...(hasQuizAttendsField ? {} : { totalQuizAttends: nextTotalQuizAttends }),
           updatedAt: serverTimestamp(),
         });
       }
@@ -244,7 +247,8 @@ export async function incrementFirestoreQuizAttend(): Promise<FirestoreGlobalSta
         });
         return { totalVisits: 0, totalQuizAttends: 1 };
       }
-      const existing = normalizeFirestoreGlobalStats(snap.data());
+      const rawStats = snap.data();
+      const existing = normalizeFirestoreGlobalStats(rawStats);
       const nextAttends = existing.totalQuizAttends + 1;
       tx.update(statsRef, {
         totalQuizAttends: nextAttends,

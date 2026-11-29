@@ -34,6 +34,13 @@ export function useAuth() {
         setAuthError('Sign-in popup was closed before completing.');
       } else if (code === 'auth/popup-blocked') {
         setAuthError('Popup was blocked by your browser. Please allow popups and try again.');
+      } else if (code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' && window.location.hostname
+          ? window.location.hostname
+          : 'this domain';
+        setAuthError(
+          `Domain "${host}" is not authorized for Google Sign-In. Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`,
+        );
       } else {
         setAuthError(err instanceof Error ? err.message : 'Unable to sign in with Google.');
       }
