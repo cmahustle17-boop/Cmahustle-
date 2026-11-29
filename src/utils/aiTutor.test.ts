@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   AI_QUICK_PROMPTS,
+  buildAiProviderTargets,
   buildCmaConversationContents,
   buildCmaTutorSystemInstruction,
   classifyAiTutorError,
   cleanFormulaLine,
   isRetryableGeminiModelError,
+  parseOpenAiCompatibleDelta,
   validateAiTutorInput,
 } from './aiTutor.ts';
 
@@ -75,7 +77,7 @@ test('validateAiTutorInput falls back cleanly for unknown paperId or mode', () =
   assert.equal(res.data.mode, 'doubt');
 });
 
-test('buildCmaTutorSystemInstruction and buildCmaConversationContents generate structured Gemini inputs', () => {
+test('buildCmaTutorSystemInstruction enforces CMA Hustle Chatbot identity and paper context', () => {
   const checked = validateAiTutorInput({
     question: 'Explain Section 17(5) blocked credit',
     level: 'Intermediate',
@@ -88,6 +90,7 @@ test('buildCmaTutorSystemInstruction and buildCmaConversationContents generate s
   if (!checked.ok) return;
 
   const instruction = buildCmaTutorSystemInstruction(checked.data);
+  assert.ok(instruction.includes('CMA Hustle Chatbot'));
   assert.ok(instruction.includes('Paper 7'));
   assert.ok(instruction.includes('mcq_explain'));
 
@@ -124,5 +127,42 @@ test('classifyAiTutorError maps Gemini status codes accurately without false 429
   assert.equal(rateErr.status, 429);
 
   assert.equal(isRetryableGeminiModelError({ status: 429, message: 'RESOURCE_EXHAUSTED' }), true);
-  assert.equal(isRetryableGeminiModelError({ status: 403, message: 'PERMISSION_DENIED' }), false);
+  assert.equal(isRetryableGeminiModelError({ status: 403, message: 'PERMISSION_DENIED' }), true);
+});
+
+test('buildAiProviderTargets orders Gemini then backup Gemini, ChatGPT, Groq, and OpenRouter while ignoring placeholders', () => {
+  const targets = buildAiProviderTargets({
+    GEMINI_API_KEY: 'MY_GEMINI_API_KEY',
+    OPENAI_API_KEY: 'sk-test-openai',
+    GROQ_API_KEY: 'gsk-test-groq',
+  });
+  assert.equal(targets.length, 2);
+  assert.equal(targets[0]?.kind, 'openai_compatible');
+  assert.equal(targets[0]?.model, 'gpt-4o-mini');
+  assert.equal(targets[1]?.providerLabel, 'groq');
+
+  const fullTargets = buildAiProviderTargets({
+    GEMINI_API_KEY: 'AIzaTestPrimary',
+    GEMINI_API_KEY_BACKUP: 'AIzaTestBackup',
+    OPENAI_API_KEY: 'sk-test-openai',
+  });
+  assert.deepEqual(
+    fullTargets.map((t) => t.id),
+    [
+      'gemini-primary-flash-lite',
+      'gemini-primary-hydrogen',
+      'gemini-backup-flash-lite',
+      'gemini-backup-hydrogen',
+      'openai-chatgpt',
+    ],
+  );
+});
+
+test('parseOpenAiCompatibleDelta extracts streamed delta text and ignores [DONE]', () => {
+  assert.equal(
+    parseOpenAiCompatibleDelta('{"choices":[{"delta":{"content":"EOQ = "}}]}'),
+    'EOQ = ',
+  );
+  assert.equal(parseOpenAiCompatibleDelta('[DONE]'), '');
+  assert.equal(parseOpenAiCompatibleDelta('not-json'), '');
 });

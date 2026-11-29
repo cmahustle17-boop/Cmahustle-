@@ -3,33 +3,35 @@ import { BookMarked, ExternalLink } from 'lucide-react';
 import notesBannerImg from '../assets/images/banner_notes_archive_1795889082199.jpg';
 import { STUDY_NOTES_COLLECTIONS } from '../data/notes';
 import type { StudyLevel } from '../data/syllabus';
+import { buildHashRoute, type AppPageId } from '../utils/routes';
 
 interface NotesSectionProps {
   activeLevel: StudyLevel;
+  onNavigate: (page: AppPageId) => void;
 }
 
 const NOTES_BANNER_IMAGE = notesBannerImg;
 const NOTES_BANNER_FALLBACK = './images/notes-banner.jpg';
 
-export function NotesSection({ activeLevel }: NotesSectionProps) {
+export function NotesSection({ activeLevel, onNavigate }: NotesSectionProps) {
   const [bannerSrc, setBannerSrc] = useState(NOTES_BANNER_IMAGE);
 
   return (
     <section
       id="notes"
       aria-labelledby="notes-heading"
-      className="scroll-mt-20 py-10 sm:py-14 border-b border-[var(--studio-rule)]"
+      className="py-8 sm:py-12 border-b border-[var(--studio-rule)]"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
         <div>
           <div className="flex items-center gap-2">
             <BookMarked className="w-5 h-5 text-[var(--studio-accent)]" aria-hidden="true" />
-            <h2
+            <h1
               id="notes-heading"
               className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[var(--studio-ink)]"
             >
               Study Notes
-            </h2>
+            </h1>
           </div>
           <p className="mt-1 text-sm sm:text-base text-[var(--studio-muted)]">
             Complete subject-wise chapter notes and revision packs organized by course level.
@@ -37,7 +39,11 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
         </div>
 
         <a
-          href="#revision-cards"
+          href={buildHashRoute({ page: 'cards' })}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('cards');
+          }}
           className="studio-focus inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--studio-accent)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 self-start md:self-auto"
         >
           <span>Formula &amp; Revision Cards</span>
@@ -68,9 +74,9 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
             <p className="text-xs font-mono text-amber-300">
               Complete Revision Archive · Free Student Access
             </p>
-            <h3 className="mt-1 font-heading text-lg sm:text-xl font-bold">
+            <h2 className="mt-1 font-heading text-lg sm:text-xl font-bold">
               Foundation Notes &amp; Inter Notes Library
-            </h3>
+            </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-200 max-w-md">
             Handwritten summaries, statutory notes, and formula sheets ready for direct download.
@@ -112,7 +118,7 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <a
                   href={collection.url}
                   target="_blank"
@@ -123,6 +129,14 @@ export function NotesSection({ activeLevel }: NotesSectionProps) {
                   <span>Open {collection.title}</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('quizzes')}
+                  className="studio-focus inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] transition-colors whitespace-nowrap"
+                >
+                  Paper-Wise PDFs &amp; Quizzes
+                </button>
               </div>
             </article>
           );

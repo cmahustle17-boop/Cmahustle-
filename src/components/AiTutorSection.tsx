@@ -365,9 +365,9 @@ export function AiTutorSection({ activeLevel, selectedSubject }: AiTutorSectionP
                     {isUser ? 'You' : 'CMA AI Tutor'}
                     {msg.paperLabel ? ` · ${msg.paperLabel.split(':')[0]}` : ''}
                   </span>
-                  {!isUser && msg.model && (
+                  {!isUser && (
                     <span className="text-[11px] font-mono text-[var(--studio-muted)]">
-                      {msg.model}
+                      CMA Chatbot
                     </span>
                   )}
                 </div>

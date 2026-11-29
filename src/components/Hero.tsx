@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import heroStudyImg from '../assets/images/hero_cma_study_desk_1795889080525.jpg';
 import type { StudyLevel } from '../data/syllabus';
+import { buildHashRoute, type AppPageId } from '../utils/routes';
 import { PWAInstallButton } from './PWAInstallButton';
 import { SocialLinks } from './SocialLinks';
 
@@ -9,6 +10,7 @@ interface HeroProps {
   totalQuizzes: number;
   totalPdfs: number;
   onSelectLevel: (level: StudyLevel) => void;
+  onNavigate: (page: AppPageId, level?: StudyLevel) => void;
 }
 
 const HERO_IMAGE_PATH = heroStudyImg;
@@ -17,13 +19,14 @@ const HERO_FALLBACK_PATH = './images/hero-study.jpg';
 export function Hero({
   totalQuizzes,
   onSelectLevel,
+  onNavigate,
 }: HeroProps) {
   const [heroSrc, setHeroSrc] = useState(HERO_IMAGE_PATH);
 
   return (
     <section
       id="top"
-      className="py-10 sm:py-14 lg:py-16 border-b border-[var(--studio-rule)]"
+      className="py-8 sm:py-12 lg:py-14 border-b border-[var(--studio-rule)]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-stretch gap-8 lg:gap-12">
         <div className="studio-enter flex flex-col justify-center">
@@ -36,13 +39,17 @@ export function Hero({
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-[var(--studio-muted)] max-w-xl leading-relaxed">
-            All 4 Foundation papers and 8 Intermediate papers — organized by sub-subject with
-            complete notes, module MCQ banks, topic sets, MQPs, and PYQs.
+            All 4 Foundation papers and 8 Intermediate papers — organized into clean dedicated pages
+            for subjects, quizzes, study notes, revision cards, planner, and AI Tutor.
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
             <a
-              href="#subjects"
+              href={buildHashRoute({ page: 'subjects' })}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('subjects');
+              }}
               className="studio-focus inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl font-semibold text-sm sm:text-base transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 bg-[var(--studio-cta)] hover:bg-[var(--studio-cta-hover)] text-[var(--studio-cta-ink)] shadow-sm"
             >
               <span>Browse All Papers</span>
@@ -111,51 +118,59 @@ export function Hero({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <a
-                href="#subjects"
-                onClick={() => onSelectLevel('Foundation')}
-                className="studio-focus flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectLevel('Foundation');
+                  onNavigate('subjects', 'Foundation');
+                }}
+                className="studio-focus text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white truncate">CMA Foundation</p>
                   <p className="text-xs text-slate-200 tabular-nums">04 Papers · 77 Quizzes</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
-              </a>
+              </button>
 
-              <a
-                href="#subjects"
-                onClick={() => onSelectLevel('Intermediate')}
-                className="studio-focus flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectLevel('Intermediate');
+                  onNavigate('subjects', 'Intermediate');
+                }}
+                className="studio-focus text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white truncate">CMA Intermediate</p>
                   <p className="text-xs text-slate-200 tabular-nums">08 Papers · 100 Quizzes</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
-              </a>
+              </button>
 
-              <a
-                href="#notes"
-                className="studio-focus flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigate('notes')}
+                className="studio-focus text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white truncate">Study Notes</p>
                   <p className="text-xs text-slate-200">Foundation &amp; Inter</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
-              </a>
+              </button>
 
-              <a
-                href="#reviews"
-                className="studio-focus flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigate('reviews')}
+                className="studio-focus text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 transition-colors"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white truncate">Student Reviews</p>
-                  <p className="text-xs text-slate-200">Share Feedback</p>
+                  <p className="text-sm font-semibold text-white truncate">Leaderboard &amp; Reviews</p>
+                  <p className="text-xs text-slate-200">Real Scores &amp; Feedback</p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
-              </a>
+              </button>
             </div>
           </div>
         </aside>

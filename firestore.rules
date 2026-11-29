@@ -29,7 +29,7 @@ service cloud.firestore {
     }
 
     function isAuthenticatedAccount() {
-      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      return isVerifiedUser() && request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
 
     function isOwner(userId) {
@@ -135,9 +135,10 @@ service cloud.firestore {
     }
 
     function isValidSiteStats(data) {
-      return data.keys().hasAll(['totalVisits', 'isPublic', 'updatedAt'])
-        && data.keys().hasOnly(['totalVisits', 'isPublic', 'updatedAt'])
-        && data.totalVisits is int && data.totalVisits >= 1 && data.totalVisits <= 100000000
+      return data.keys().hasAll(['totalVisits', 'totalQuizAttends', 'isPublic', 'updatedAt'])
+        && data.keys().hasOnly(['totalVisits', 'totalQuizAttends', 'isPublic', 'updatedAt'])
+        && data.totalVisits is int && data.totalVisits >= 0 && data.totalVisits <= 100000000
+        && data.totalQuizAttends is int && data.totalQuizAttends >= 0 && data.totalQuizAttends <= 100000000
         && data.isPublic is bool
         && data.updatedAt is timestamp;
     }
@@ -230,23 +231,35 @@ service cloud.firestore {
       allow delete: if isValidId(feedbackId) && (isAdmin() || (resource != null && isOwner(existing().uid)));
     }
 
-    // 5. Aggregate Visit Counter (non-PII overview document)
+    // 5. Aggregate Visit & Quiz Attendance Counters (non-PII overview document)
     match /siteStats/{statId} {
       allow get: if statId == 'overview' && (resource == null || resource.data.isPublic == true);
       allow list: if false;
       allow create: if isAuthenticatedAccount()
         && statId == 'overview'
         && isValidSiteStats(incoming())
-        && incoming().totalVisits == 1
+        && incoming().totalVisits <= 1
+        && incoming().totalQuizAttends <= 1
+        && (incoming().totalVisits + incoming().totalQuizAttends) >= 1
         && incoming().isPublic == true
         && incoming().updatedAt == request.time;
       allow update: if isAuthenticatedAccount()
         && statId == 'overview'
         && isValidSiteStats(incoming())
-        && incoming().totalVisits == existing().totalVisits + 1
         && incoming().isPublic == true
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'updatedAt']);
+        && (
+          (incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'updatedAt'])
+            && incoming().totalVisits == existing().totalVisits + 1) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['totalQuizAttends', 'updatedAt'])
+            && incoming().totalQuizAttends == existing().totalQuizAttends + 1) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'totalQuizAttends', 'updatedAt'])
+            && incoming().totalVisits >= existing().totalVisits
+            && incoming().totalVisits <= existing().totalVisits + 1
+            && incoming().totalQuizAttends >= existing().totalQuizAttends
+            && incoming().totalQuizAttends <= existing().totalQuizAttends + 1
+            && (incoming().totalVisits > existing().totalVisits || incoming().totalQuizAttends > existing().totalQuizAttends))
+        );
       allow delete: if false;
     }
   }

@@ -9,11 +9,19 @@ interface LiveUsageStripProps {
 
 function AnimatedNumber({ value, loading }: { value: number; loading: boolean }) {
   const [displayValue, setDisplayValue] = useState(value);
+  const hasRevealedRef = React.useRef(false);
 
   useEffect(() => {
     if (loading) {
       return;
     }
+
+    if (!hasRevealedRef.current) {
+      hasRevealedRef.current = true;
+      setDisplayValue(value);
+      return;
+    }
+
     const start = displayValue;
     const diff = value - start;
     if (diff === 0) {
@@ -30,7 +38,7 @@ function AnimatedNumber({ value, loading }: { value: number; loading: boolean })
     }
 
     let rafId = 0;
-    const duration = 360;
+    const duration = 260;
     const startTime = performance.now();
 
     const step = (now: number) => {
@@ -58,14 +66,14 @@ export function LiveUsageStrip({ stats, loading }: LiveUsageStripProps) {
     {
       id: 'visitors',
       label: 'People Visited',
-      sublabel: 'Total website visits',
+      sublabel: 'Real-time site & app visits',
       value: stats.siteOpens,
       Icon: Users,
     },
     {
       id: 'quiz-taken',
-      label: 'Quiz Taken',
-      sublabel: 'Total quizzes opened',
+      label: 'Quiz Attends',
+      sublabel: 'Quizzes opened & attended',
       value: stats.quizOpens,
       Icon: BookOpenCheck,
     },
@@ -74,7 +82,7 @@ export function LiveUsageStrip({ stats, loading }: LiveUsageStripProps) {
   return (
     <section
       id="activity-counts"
-      aria-label="Website visitor and quiz count"
+      aria-label="Website visitor and quiz attendance count"
       className="studio-enter-delay-2 py-6 border-b border-[var(--studio-rule)]"
     >
       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">

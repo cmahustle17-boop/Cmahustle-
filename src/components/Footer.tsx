@@ -1,15 +1,17 @@
 import React from 'react';
 import type { StudyLevel } from '../data/syllabus';
+import { buildHashRoute, type AppPageId } from '../utils/routes';
 import { PWAInstallButton } from './PWAInstallButton';
 import { SocialLinks } from './SocialLinks';
 
 interface FooterProps {
   onSelectLevel: (level: StudyLevel) => void;
+  onNavigate: (page: AppPageId, level?: StudyLevel) => void;
 }
 
-export function Footer({ onSelectLevel }: FooterProps) {
+export function Footer({ onSelectLevel, onNavigate }: FooterProps) {
   return (
-    <footer id="connect" className="py-10 sm:py-12">
+    <footer id="connect" className="pt-10 pb-20 md:pb-12">
       <div className="rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <p className="font-heading text-lg sm:text-xl font-bold text-[var(--studio-ink)]">
@@ -30,42 +32,66 @@ export function Footer({ onSelectLevel }: FooterProps) {
         <p>CMA Hustle · ICMAI Foundation (4 Papers) &amp; Intermediate (8 Papers)</p>
         <div className="flex flex-wrap items-center gap-4">
           <a
-            href="#subjects"
-            onClick={() => onSelectLevel('Foundation')}
+            href={buildHashRoute({ page: 'subjects', level: 'Foundation' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectLevel('Foundation');
+              onNavigate('subjects', 'Foundation');
+            }}
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
             Foundation Syllabus
           </a>
           <a
-            href="#subjects"
-            onClick={() => onSelectLevel('Intermediate')}
+            href={buildHashRoute({ page: 'subjects', level: 'Intermediate' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectLevel('Intermediate');
+              onNavigate('subjects', 'Intermediate');
+            }}
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
             Intermediate Syllabus
           </a>
           <a
-            href="#revision-cards"
+            href={buildHashRoute({ page: 'cards' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('cards');
+            }}
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
             Formula Cards
           </a>
           <a
-            href="#ai-tutor"
+            href={buildHashRoute({ page: 'ai-tutor' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('ai-tutor');
+            }}
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
             AI Tutor
           </a>
           <a
-            href="#reviews"
+            href={buildHashRoute({ page: 'reviews' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('reviews');
+            }}
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
-            Reviews
+            Leaderboard &amp; Reviews
           </a>
           <a
-            href="#top"
+            href={buildHashRoute({ page: 'home' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
-            Back to Top
+            Home
           </a>
         </div>
       </div>

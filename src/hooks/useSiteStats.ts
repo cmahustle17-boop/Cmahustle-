@@ -1,19 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { User } from 'firebase/auth';
+import type { StudyLevel } from '../data/syllabus';
+import {
+  fetchPublicSiteStats,
+  incrementFirestoreQuizAttend,
+  recordSignedInSessionVisit,
+  subscribeAuthenticatedSiteStats,
+  type UserProfileRecord,
+} from '../services/firestoreService';
 import {
   applyLocalStatDelta,
+  EMPTY_FIRESTORE_STATS,
   EMPTY_SITE_STATS,
+  mergeRealSiteStats,
   normalizeSiteStats,
   sanitizeVisitorId,
-  withBaselineSiteStats,
+  type FirestoreGlobalStats,
   type SiteStats,
   type StatEventType,
 } from '../utils/stats';
 
 const VISITOR_ID_KEY = 'cma_hustle_visitor_id';
-const LOCAL_STATS_KEY = 'cma_hustle_site_stats_v1';
+const LOCAL_STATS_KEY = 'cma_hustle_real_stats_v2';
 
 interface WindowWithTracker extends Window {
-  __cmaSiteVisitSent?: boolean;
+  __cmaGuestVisitSent?: boolean;
+  __cmaFirestoreVisitUid?: string;
   __cmaSiteCloseSent?: boolean;
 }
 
@@ -82,54 +94,130 @@ function sendUnloadBeacon(type: StatEventType): void {
   }
 }
 
-export function useSiteStats(isQuizOpen: boolean) {
-  const [stats, setStats] = useState<SiteStats>(EMPTY_SITE_STATS);
+export function useSiteStats(options: {
+  isQuizOpen: boolean;
+  user: User | null;
+  authReady: boolean;
+  activeLevel: StudyLevel;
+  onProfileLoaded?: (profile: UserProfileRecord) => void;
+}) {
+  const { isQuizOpen, user, authReady, activeLevel, onProfileLoaded } = options;
+
+  const [serverStats, setServerStats] = useState<SiteStats>(EMPTY_SITE_STATS);
+  const [firestoreStats, setFirestoreStats] = useState<FirestoreGlobalStats>(EMPTY_FIRESTORE_STATS);
   const [loading, setLoading] = useState(true);
+
   const staticModeRef = useRef(false);
   const isQuizOpenRef = useRef(isQuizOpen);
+  const userRef = useRef(user);
+  const onProfileRef = useRef(onProfileLoaded);
 
   useEffect(() => {
     isQuizOpenRef.current = isQuizOpen;
   }, [isQuizOpen]);
 
   useEffect(() => {
+    userRef.current = user;
+  }, [user]);
+
+  useEffect(() => {
+    onProfileRef.current = onProfileLoaded;
+  }, [onProfileLoaded]);
+
+  // Subscribe to Firestore global stats when signed in; otherwise fetch public overview
+  useEffect(() => {
+    if (!authReady) {
+      return;
+    }
+
+    if (user) {
+      const unsub = subscribeAuthenticatedSiteStats((next) => {
+        setFirestoreStats(next);
+      });
+      return () => unsub();
+    }
+
+    void fetchPublicSiteStats().then((next) => {
+      setFirestoreStats(next);
+    });
+  }, [authReady, user]);
+
+  // Record visit cleanly once per session (Firestore when signed in, SQLite when guest)
+  useEffect(() => {
+    if (!authReady) {
+      return;
+    }
+
     const win = window as WindowWithTracker;
     const { visitorId, isNewVisitor } = getOrCreateVisitorId();
 
-    const syncVisit = async () => {
+    const syncStats = async () => {
       try {
-        const shouldRecordVisit = !win.__cmaSiteVisitSent;
-        win.__cmaSiteVisitSent = true;
+        if (user) {
+          // Read-only server stats fetch so signed-in visit isn't double counted in SQLite
+          const serverRes = await fetch('/api/stats', { cache: 'no-store' }).catch(() => null);
+          const serverJson = serverRes ? await parseJsonSafe(serverRes) : null;
+          if (serverRes?.ok && serverJson?.stats) {
+            staticModeRef.current = false;
+            const normalized = normalizeSiteStats(serverJson.stats);
+            setServerStats(normalized);
+            writeLocalStats(normalized);
+          } else {
+            staticModeRef.current = true;
+            setServerStats(readLocalStats());
+          }
 
-        const res = shouldRecordVisit
-          ? await fetch('/api/stats/visit', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ visitorId }),
-            })
-          : await fetch('/api/stats', { cache: 'no-store' });
+          if (win.__cmaFirestoreVisitUid !== user.uid) {
+            win.__cmaFirestoreVisitUid = user.uid;
+            const recorded = await recordSignedInSessionVisit(user, activeLevel);
+            setFirestoreStats(recorded.siteStats);
+            onProfileRef.current?.(recorded.profile);
+          }
+        } else {
+          const shouldRecordGuestVisit = !win.__cmaGuestVisitSent;
+          win.__cmaGuestVisitSent = true;
 
-        const data = await parseJsonSafe(res);
-        if (!data || !res.ok || !data.stats) {
-          throw new Error('Static fallback');
+          const [res, publicFsStats] = await Promise.all([
+            shouldRecordGuestVisit
+              ? fetch('/api/stats/visit', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ visitorId }),
+                })
+              : fetch('/api/stats', { cache: 'no-store' }),
+            fetchPublicSiteStats(),
+          ]);
+
+          setFirestoreStats(publicFsStats);
+
+          const data = await parseJsonSafe(res);
+          if (!data || !res.ok || !data.stats) {
+            throw new Error('Static fallback');
+          }
+          staticModeRef.current = false;
+          const normalized = normalizeSiteStats(data.stats);
+          setServerStats(normalized);
+          writeLocalStats(normalized);
         }
-        staticModeRef.current = false;
-        const normalized = normalizeSiteStats(data.stats);
-        setStats(normalized);
-        writeLocalStats(normalized);
       } catch {
-        staticModeRef.current = true;
-        const local = readLocalStats();
-        const updated = applyLocalStatDelta(local, 'site_open', isNewVisitor);
-        writeLocalStats(updated);
-        setStats(updated);
+        if (!user) {
+          staticModeRef.current = true;
+          const local = readLocalStats();
+          const updated = applyLocalStatDelta(local, 'site_open', isNewVisitor);
+          writeLocalStats(updated);
+          setServerStats(updated);
+        }
       } finally {
         setLoading(false);
       }
     };
 
-    void syncVisit();
+    void syncStats();
+  }, [authReady, user, activeLevel]);
 
+  // Page hide unload tracker
+  useEffect(() => {
+    const win = window as WindowWithTracker;
     const handlePageHide = () => {
       if (win.__cmaSiteCloseSent) {
         return;
@@ -157,13 +245,27 @@ export function useSiteStats(isQuizOpen: boolean) {
     };
   }, []);
 
-  const trackEvent = useCallback(async (eventType: StatEventType) => {
-    setStats((prev) => applyLocalStatDelta(prev, eventType));
+  const trackQuizOpen = useCallback(async () => {
+    if (userRef.current) {
+      setFirestoreStats((prev) => ({
+        ...prev,
+        totalQuizAttends: prev.totalQuizAttends + 1,
+      }));
+      try {
+        const updated = await incrementFirestoreQuizAttend();
+        setFirestoreStats(updated);
+      } catch {
+        // Optimistic increment already applied
+      }
+      return;
+    }
+
+    setServerStats((prev) => applyLocalStatDelta(prev, 'quiz_open'));
 
     if (staticModeRef.current) {
-      const updated = applyLocalStatDelta(readLocalStats(), eventType);
+      const updated = applyLocalStatDelta(readLocalStats(), 'quiz_open');
       writeLocalStats(updated);
-      setStats(updated);
+      setServerStats(updated);
       return;
     }
 
@@ -171,31 +273,54 @@ export function useSiteStats(isQuizOpen: boolean) {
       const res = await fetch('/api/stats/event', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: eventType }),
+        body: JSON.stringify({ type: 'quiz_open' }),
       });
       const data = await parseJsonSafe(res);
       if (data && res.ok && data.stats) {
         const normalized = normalizeSiteStats(data.stats);
-        setStats(normalized);
+        setServerStats(normalized);
         writeLocalStats(normalized);
       }
     } catch {
-      // Optimistic increment already displayed; keep local state resilient
+      // Keep optimistic counter on offline failure
     }
   }, []);
 
-  const trackQuizOpen = useCallback(() => {
-    void trackEvent('quiz_open');
-  }, [trackEvent]);
+  const trackQuizClose = useCallback(async () => {
+    setServerStats((prev) => applyLocalStatDelta(prev, 'quiz_close'));
 
-  const trackQuizClose = useCallback(() => {
-    void trackEvent('quiz_close');
-  }, [trackEvent]);
+    if (staticModeRef.current) {
+      const updated = applyLocalStatDelta(readLocalStats(), 'quiz_close');
+      writeLocalStats(updated);
+      setServerStats(updated);
+      return;
+    }
 
-  const displayStats = useMemo(() => withBaselineSiteStats(stats), [stats]);
+    try {
+      const res = await fetch('/api/stats/event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'quiz_close' }),
+      });
+      const data = await parseJsonSafe(res);
+      if (data && res.ok && data.stats) {
+        const normalized = normalizeSiteStats(data.stats);
+        setServerStats(normalized);
+        writeLocalStats(normalized);
+      }
+    } catch {
+      // Ignore close event errors
+    }
+  }, []);
+
+  const displayStats = useMemo(
+    () => mergeRealSiteStats(serverStats, firestoreStats),
+    [serverStats, firestoreStats],
+  );
 
   return {
     stats: displayStats,
+    firestoreStats,
     loading,
     trackQuizOpen,
     trackQuizClose,

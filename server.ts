@@ -4,12 +4,16 @@ import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import type { StudyLevel } from './src/data/syllabus.ts';
 import {
+  buildAiProviderTargets,
   buildCmaConversationContents,
   buildCmaTutorSystemInstruction,
   classifyAiTutorError,
   extractErrorMessage,
+  extractErrorStatus,
   isRetryableGeminiModelError,
+  parseOpenAiCompatibleDelta,
   validateAiTutorInput,
+  type AiProviderTarget,
 } from './src/utils/aiTutor.ts';
 import {
   DEFAULT_ICMAI_NOTICES,
@@ -158,27 +162,142 @@ async function startServer() {
     res.status(201).json({ review: created });
   });
 
-  let cachedGeminiKey = '';
-  let cachedGeminiClient: GoogleGenAI | null = null;
+  const geminiClients = new Map<string, GoogleGenAI>();
   const getGeminiClient = (apiKey: string): GoogleGenAI => {
-    if (cachedGeminiClient && cachedGeminiKey === apiKey) {
-      return cachedGeminiClient;
+    const existing = geminiClients.get(apiKey);
+    if (existing) {
+      return existing;
     }
-    cachedGeminiKey = apiKey;
-    cachedGeminiClient = new GoogleGenAI({
+    const created = new GoogleGenAI({
       apiKey,
       httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
     });
-    return cachedGeminiClient;
+    geminiClients.set(apiKey, created);
+    return created;
   };
 
-  const AI_MODEL_ATTEMPTS: Array<{
-    model: 'gemini-4-hydrogen' | 'gemini-3.1-flash-lite';
-    thinkingLevel?: ThinkingLevel;
-  }> = [
-    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
-    { model: 'gemini-3.1-flash-lite' },
-  ];
+  const targetCooldownUntil = new Map<string, number>();
+  const markTargetFailure = (targetId: string, err: unknown) => {
+    const status = extractErrorStatus(err);
+    const msg = extractErrorMessage(err);
+    if (status === 429 || /RESOURCE_EXHAUSTED|insufficient_quota|\bquota\b|\brate[-_ ]?limit/i.test(msg)) {
+      targetCooldownUntil.set(targetId, Date.now() + 3 * 60 * 1000);
+    } else if (status === 401 || status === 403 || status === 404) {
+      targetCooldownUntil.set(targetId, Date.now() + 10 * 60 * 1000);
+    }
+  };
+
+  const getOrderedTargets = (): AiProviderTarget[] => {
+    const all = buildAiProviderTargets(process.env);
+    const now = Date.now();
+    const ready = all.filter((t) => (targetCooldownUntil.get(t.id) ?? 0) <= now);
+    const cooledDown = all.filter((t) => (targetCooldownUntil.get(t.id) ?? 0) > now);
+    return ready.length > 0 ? [...ready, ...cooledDown] : all;
+  };
+
+  const callOpenAiCompatible = async (
+    target: AiProviderTarget,
+    systemInstruction: string,
+    history: Array<{ role: 'user' | 'model'; text: string }>,
+    question: string,
+    stream: boolean,
+    onDelta?: (delta: string) => void,
+    signal?: AbortSignal,
+  ): Promise<string> => {
+    const messages = [
+      { role: 'system', content: systemInstruction },
+      ...history.map((turn) => ({
+        role: turn.role === 'model' ? 'assistant' : 'user',
+        content: turn.text,
+      })),
+      { role: 'user', content: question },
+    ];
+
+    const response = await fetch(`${target.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${target.apiKey}`,
+      },
+      signal,
+      body: JSON.stringify({
+        model: target.model,
+        messages,
+        stream,
+        max_tokens: 650,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => '');
+      const err = new Error(errorText || `HTTP ${response.status}`) as Error & { status?: number };
+      err.status = response.status;
+      throw err;
+    }
+
+    if (!stream || !response.body) {
+      const json = (await response.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      return (json.choices?.[0]?.message?.content ?? '').trim();
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let accumulated = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() ?? '';
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line.startsWith('data:')) continue;
+        const delta = parseOpenAiCompatibleDelta(line.slice(5));
+        if (delta) {
+          accumulated += delta;
+          onDelta?.(delta);
+        }
+      }
+    }
+
+    if (buffer.trim().startsWith('data:')) {
+      const delta = parseOpenAiCompatibleDelta(buffer.trim().slice(5));
+      if (delta) {
+        accumulated += delta;
+        onDelta?.(delta);
+      }
+    }
+
+    return accumulated.trim();
+  };
+
+  const withAttemptTimeout = async <T>(
+    promise: Promise<T>,
+    timeoutMs: number,
+    label: string,
+  ): Promise<T> => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        promise,
+        new Promise<T>((_resolve, reject) => {
+          timer = setTimeout(() => {
+            const err = new Error(`ETIMEDOUT: ${label} timed out after ${timeoutMs}ms`) as Error & {
+              status?: number;
+            };
+            err.status = 504;
+            reject(err);
+          }, timeoutMs);
+        }),
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  };
 
   app.post('/api/ai-tutor', async (req, res) => {
     const body = parseRequestBody(req.body);
@@ -188,16 +307,15 @@ async function startServer() {
       return;
     }
 
-    const apiKey = process.env.GEMINI_API_KEY?.trim() || '';
-    if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    const targets = getOrderedTargets();
+    if (targets.length === 0) {
       res.status(503).json({
         error:
-          'GEMINI_API_KEY is not configured on the server. Add your Gemini API key in Settings > Secrets to enable AI Tutor answers.',
+          'AI Tutor is not configured on the server. Add GEMINI_API_KEY (or fallback OPENAI_API_KEY / GROQ_API_KEY) in Settings > Secrets to enable AI Tutor answers.',
       });
       return;
     }
 
-    const ai = getGeminiClient(apiKey);
     const contents = buildCmaConversationContents(check.data);
     const systemInstruction = buildCmaTutorSystemInstruction(check.data);
     const wantsStream =
@@ -205,9 +323,9 @@ async function startServer() {
       req.query.stream === '1' ||
       (req.headers.accept ?? '').includes('text/event-stream');
 
-    const buildConfig = (thinkingLevel?: ThinkingLevel) =>
-      thinkingLevel
-        ? { systemInstruction, thinkingConfig: { thinkingLevel } }
+    const buildGeminiConfig = (target: AiProviderTarget) =>
+      target.thinkingLevel === 'LOW'
+        ? { systemInstruction, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
         : { systemInstruction };
 
     if (wantsStream) {
@@ -215,35 +333,65 @@ async function startServer() {
       res.setHeader('Cache-Control', 'no-cache, no-transform');
       res.setHeader('Connection', 'keep-alive');
       res.flushHeaders?.();
+      res.write(': stream-open\n\n');
 
       const sendEvent = (event: string, data: Record<string, unknown>) => {
         if (res.writableEnded) return;
         res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
       };
 
+      const abortController = new AbortController();
       let clientDisconnected = false;
-      req.on('close', () => {
-        clientDisconnected = true;
+      res.on('close', () => {
+        if (!res.writableEnded) {
+          clientDisconnected = true;
+          abortController.abort();
+        }
       });
 
       let lastErr: unknown = null;
-      for (let idx = 0; idx < AI_MODEL_ATTEMPTS.length; idx += 1) {
-        const attempt = AI_MODEL_ATTEMPTS[idx]!;
+      for (let idx = 0; idx < targets.length; idx += 1) {
+        const target = targets[idx]!;
         let streamedText = '';
         try {
-          const stream = await ai.models.generateContentStream({
-            model: attempt.model,
-            contents,
-            config: buildConfig(attempt.thinkingLevel),
-          });
+          if (target.kind === 'gemini') {
+            const ai = getGeminiClient(target.apiKey);
+            const stream = await withAttemptTimeout(
+              ai.models.generateContentStream({
+                model: target.model,
+                contents,
+                config: buildGeminiConfig(target),
+              }),
+              8000,
+              target.id,
+            );
 
-          for await (const chunk of stream) {
-            if (clientDisconnected) break;
-            const delta = chunk.text ?? '';
-            if (delta) {
-              streamedText += delta;
-              sendEvent('delta', { text: delta, model: attempt.model });
+            for await (const chunk of stream) {
+              if (clientDisconnected) break;
+              const delta = chunk.text ?? '';
+              if (delta) {
+                streamedText += delta;
+                sendEvent('delta', { text: delta, model: 'CMA Chatbot' });
+              }
             }
+          } else {
+            streamedText = await withAttemptTimeout(
+              callOpenAiCompatible(
+                target,
+                systemInstruction,
+                check.data.history,
+                check.data.question,
+                true,
+                (delta) => {
+                  if (!clientDisconnected) {
+                    sendEvent('delta', { text: delta, model: 'CMA Chatbot' });
+                  }
+                },
+                abortController.signal,
+              ),
+              9000,
+              target.id,
+            );
           }
 
           if (clientDisconnected) {
@@ -257,13 +405,19 @@ async function startServer() {
             continue;
           }
 
-          sendEvent('done', { answer: finalAnswer, model: attempt.model });
+          targetCooldownUntil.delete(target.id);
+          sendEvent('done', { answer: finalAnswer, model: 'CMA Chatbot' });
           res.end();
           return;
         } catch (err: unknown) {
+          if (clientDisconnected) {
+            res.end();
+            return;
+          }
           lastErr = err;
+          markTargetFailure(target.id, err);
           const canRetryNext =
-            idx < AI_MODEL_ATTEMPTS.length - 1 &&
+            idx < targets.length - 1 &&
             streamedText.length === 0 &&
             isRetryableGeminiModelError(err);
           if (!canRetryNext) {
@@ -280,25 +434,47 @@ async function startServer() {
     }
 
     let lastErr: unknown = null;
-    for (let idx = 0; idx < AI_MODEL_ATTEMPTS.length; idx += 1) {
-      const attempt = AI_MODEL_ATTEMPTS[idx]!;
+    for (let idx = 0; idx < targets.length; idx += 1) {
+      const target = targets[idx]!;
       try {
-        const response = await ai.models.generateContent({
-          model: attempt.model,
-          contents,
-          config: buildConfig(attempt.thinkingLevel),
-        });
-        const answer = response.text?.trim() || '';
+        let answer = '';
+        if (target.kind === 'gemini') {
+          const ai = getGeminiClient(target.apiKey);
+          const response = await withAttemptTimeout(
+            ai.models.generateContent({
+              model: target.model,
+              contents,
+              config: buildGeminiConfig(target),
+            }),
+            9000,
+            target.id,
+          );
+          answer = response.text?.trim() || '';
+        } else {
+          answer = await withAttemptTimeout(
+            callOpenAiCompatible(
+              target,
+              systemInstruction,
+              check.data.history,
+              check.data.question,
+              false,
+            ),
+            9000,
+            target.id,
+          );
+        }
+
         if (!answer) {
           lastErr = new Error('Empty AI model output.');
           continue;
         }
-        res.json({ answer, model: attempt.model });
+        targetCooldownUntil.delete(target.id);
+        res.json({ answer, model: 'CMA Chatbot' });
         return;
       } catch (err: unknown) {
         lastErr = err;
-        const canRetryNext =
-          idx < AI_MODEL_ATTEMPTS.length - 1 && isRetryableGeminiModelError(err);
+        markTargetFailure(target.id, err);
+        const canRetryNext = idx < targets.length - 1 && isRetryableGeminiModelError(err);
         if (!canRetryNext) {
           break;
         }

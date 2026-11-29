@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   applyLocalStatDelta,
-  BASELINE_SITE_STATS,
   EMPTY_SITE_STATS,
   formatStatCount,
   isValidStatEventType,
+  mergeRealSiteStats,
+  normalizeFirestoreGlobalStats,
   normalizeSiteStats,
   sanitizeVisitorId,
-  withBaselineSiteStats,
 } from './stats';
 
 test('sanitizeVisitorId accepts valid visitor tokens and rejects unsafe or short values', () => {
@@ -27,7 +27,7 @@ test('isValidStatEventType accepts only valid activity event types', () => {
   assert.equal(isValidStatEventType(''), false);
 });
 
-test('normalizeSiteStats clamps negative or malformed numbers safely', () => {
+test('normalizeSiteStats and normalizeFirestoreGlobalStats clamp safely without fake baselines', () => {
   assert.deepEqual(
     normalizeSiteStats({
       uniqueVisitors: 12.8,
@@ -45,6 +45,10 @@ test('normalizeSiteStats clamps negative or malformed numbers safely', () => {
     },
   );
   assert.deepEqual(normalizeSiteStats(null), EMPTY_SITE_STATS);
+  assert.deepEqual(normalizeFirestoreGlobalStats({ totalVisits: 24, totalQuizAttends: 19 }), {
+    totalVisits: 24,
+    totalQuizAttends: 19,
+  });
 });
 
 test('applyLocalStatDelta increments each counter accurately', () => {
@@ -65,16 +69,22 @@ test('applyLocalStatDelta increments each counter accurately', () => {
   assert.equal(formatStatCount(1250), '1,250');
 });
 
-test('withBaselineSiteStats adds baseline counts to live deltas cleanly', () => {
-  const merged = withBaselineSiteStats({
-    uniqueVisitors: 3,
-    siteOpens: 5,
-    siteCloses: 2,
-    quizOpens: 7,
-    quizCloses: 4,
-  });
+test('mergeRealSiteStats combines real server counts with Firestore real counts cleanly', () => {
+  const merged = mergeRealSiteStats(
+    {
+      uniqueVisitors: 3,
+      siteOpens: 7,
+      siteCloses: 2,
+      quizOpens: 4,
+      quizCloses: 1,
+    },
+    {
+      totalVisits: 15,
+      totalQuizAttends: 22,
+    },
+  );
 
-  assert.equal(merged.uniqueVisitors, BASELINE_SITE_STATS.uniqueVisitors + 3);
-  assert.equal(merged.quizOpens, BASELINE_SITE_STATS.quizOpens + 7);
+  assert.equal(merged.uniqueVisitors, 3);
+  assert.equal(merged.siteOpens, 22);
+  assert.equal(merged.quizOpens, 26);
 });
-

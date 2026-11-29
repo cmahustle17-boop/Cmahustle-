@@ -7,7 +7,7 @@
 4. **No Self-Assigned Privileges**: No client write can set an admin role; admin privilege is derived exclusively from `request.auth.token.email == 'hadarishi23@gmail.com' && request.auth.token.email_verified == true` or server-managed `/admins/{uid}`.
 5. **Strict Key & Size Enforcement**: Every create enforces `keys().hasAll(...) && keys().hasOnly(...)`; every update enforces `isValidEntity(incoming())` plus `affectedKeys().hasOnly(...)` and immutable `uid`/`createdAt` plus `updatedAt == request.time`.
 6. **Quiz Attempt Integrity**: `/quizAttempts/{attemptId}` is append-only (`allow update: if false`), bounded (`correct + wrong + skipped == totalQuestions`, `0 <= percentage <= 100`, `totalQuestions >= 1`), and attributed strictly to `request.auth.uid`.
-7. **Monotonic Visit Counter**: `/siteStats/overview` allows verified users to increment `totalVisits` strictly by `+1` (`incoming().totalVisits == existing().totalVisits + 1`) and forbids setting arbitrary counts.
+7. **Monotonic Activity Counters**: `/siteStats/overview` allows verified users to increment `totalVisits` or `totalQuizAttends` strictly by `+1` per write (`incoming().totalVisits <= existing().totalVisits + 1` and `incoming().totalQuizAttends <= existing().totalQuizAttends + 1`) and forbids arbitrary count inflation.
 
 ## 2. Adversarial "Dirty Dozen" Payloads
 1. Unauthenticated write to `/feedback/fb1` -> `PERMISSION_DENIED`.
@@ -21,4 +21,4 @@
 9. Out-of-range rating (`rating: 6` or `rating: 0`) -> `PERMISSION_DENIED`.
 10. Score tampering (`correct: 150, totalQuestions: 100` or `percentage: 140`) -> `PERMISSION_DENIED`.
 11. Mutating `createdAt` or `uid` on `/leaderboard/{uid}` update -> `PERMISSION_DENIED`.
-12. Inflating `/siteStats/overview.totalVisits` by `+500` in one write -> `PERMISSION_DENIED`.
+12. Inflating `/siteStats/overview.totalVisits` or `totalQuizAttends` by `+500` in one write -> `PERMISSION_DENIED`.

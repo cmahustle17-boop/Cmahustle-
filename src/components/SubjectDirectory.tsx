@@ -125,10 +125,6 @@ export function SubjectDirectory({
 
   const handleChooseSubject = (subjectId: string) => {
     onSelectSubject(subjectId);
-    const workspaceEl = document.getElementById('workspace');
-    if (workspaceEl) {
-      workspaceEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   };
 
   return (

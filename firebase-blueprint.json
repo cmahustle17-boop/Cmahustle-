@@ -298,12 +298,16 @@
     },
     "SiteStats": {
       "title": "SiteStats",
-      "description": "Aggregate non-PII website visit counter.",
+      "description": "Aggregate non-PII website visit and quiz attendance counters.",
       "type": "object",
       "properties": {
         "totalVisits": {
           "type": "integer",
-          "description": "Total recorded signed-in student visits."
+          "description": "Total recorded website visits."
+        },
+        "totalQuizAttends": {
+          "type": "integer",
+          "description": "Total recorded quiz attends (started/completed quizzes)."
         },
         "isPublic": {
           "type": "boolean",
@@ -315,7 +319,7 @@
           "description": "Server timestamp of latest increment."
         }
       },
-      "required": ["totalVisits", "isPublic", "updatedAt"]
+      "required": ["totalVisits", "totalQuizAttends", "isPublic", "updatedAt"]
     }
   },
   "firestore": {

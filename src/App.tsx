@@ -1,14 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AiTutorSection } from './components/AiTutorSection';
+import { CommunityLeaderboardSection } from './components/CommunityLeaderboardSection';
 import { ExamPlannerSection } from './components/ExamPlannerSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { HomeHubSection } from './components/HomeHubSection';
 import { IcmaiNoticeTicker } from './components/IcmaiNoticeTicker';
 import { LiveUsageStrip } from './components/LiveUsageStrip';
 import { MaterialViewerModal } from './components/MaterialViewerModal';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { NotesSection } from './components/NotesSection';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { PageHeaderBar } from './components/PageHeaderBar';
+import { QuizzesPaperBar } from './components/QuizzesPaperBar';
 import { ReviewsSection } from './components/ReviewsSection';
 import { RevisionCardsSection } from './components/RevisionCardsSection';
 import { SiteOpeningIntro } from './components/SiteOpeningIntro';
@@ -20,6 +25,8 @@ import {
   SYLLABUS_SUBJECTS,
   type StudyLevel,
 } from './data/syllabus';
+import { useAuth } from './hooks/useAuth';
+import { useCommunityFeeds } from './hooks/useCommunityFeeds';
 import { useIcmaiNotices } from './hooks/useIcmaiNotices';
 import { useReviews } from './hooks/useReviews';
 import { useRevisionCards } from './hooks/useRevisionCards';
@@ -27,24 +34,76 @@ import { useSiteStats } from './hooks/useSiteStats';
 import { useStudyPlanner } from './hooks/useStudyPlanner';
 import { useThemePreference } from './hooks/useThemePreference';
 import { parseMaterialsPayload, type MaterialItem } from './utils/materials';
+import type { ParsedQuizResult } from './utils/quizResults';
+import { buildHashRoute, parseHashRoute, type AppPageId } from './utils/routes';
+
+function resolveInitialRoute() {
+  if (typeof window === 'undefined') {
+    return {
+      page: 'home' as AppPageId,
+      level: 'Foundation' as StudyLevel,
+      subjectId: 'paper-1',
+    };
+  }
+
+  const parsed = parseHashRoute(window.location.hash);
+  const subjectMatch = parsed.subjectId ? getSubjectById(parsed.subjectId) : undefined;
+  const level: StudyLevel = parsed.level ?? subjectMatch?.level ?? 'Foundation';
+  const levelSubjects = getSubjectsByLevel(level);
+  const subjectId =
+    subjectMatch && subjectMatch.level === level
+      ? subjectMatch.id
+      : levelSubjects[0]?.id ?? 'paper-1';
+
+  return {
+    page: parsed.page,
+    level,
+    subjectId,
+  };
+}
 
 export default function App() {
-  const [activeLevel, setActiveLevel] = useState<StudyLevel>('Foundation');
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string>('paper-1');
+  const initialRoute = useMemo(() => resolveInitialRoute(), []);
+
+  const [activePage, setActivePage] = useState<AppPageId>(initialRoute.page);
+  const [activeLevel, setActiveLevel] = useState<StudyLevel>(initialRoute.level);
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(initialRoute.subjectId);
   const [workspaceSection, setWorkspaceSection] = useState<MaterialSectionView>('all');
   const [materialsBySubject, setMaterialsBySubject] = useState<Record<string, MaterialItem[]>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(null);
 
+  const {
+    user,
+    authReady,
+    profile,
+    setProfile,
+    signingIn,
+    authError,
+    signInWithGoogle,
+    signOutUser,
+    clearAuthError,
+  } = useAuth();
+
   const icmaiNotices = useIcmaiNotices();
-  const { reviews, stats, loading: reviewsLoading, submitReview } = useReviews();
+  const communityFeeds = useCommunityFeeds(user, authReady);
+  const { reviews, stats, loading: reviewsLoading, submitReview } = useReviews(
+    user,
+    communityFeeds.firestoreReviews,
+  );
   const {
     stats: siteStats,
     loading: siteStatsLoading,
     trackQuizOpen,
     trackQuizClose,
-  } = useSiteStats(selectedItem?.type === 'html');
+  } = useSiteStats({
+    isQuizOpen: selectedItem?.type === 'html',
+    user,
+    authReady,
+    activeLevel,
+    onProfileLoaded: setProfile,
+  });
   const { theme, toggleTheme } = useThemePreference();
   const studyPlanner = useStudyPlanner();
   const revisionCards = useRevisionCards();
@@ -56,7 +115,7 @@ export default function App() {
     try {
       const results = await Promise.all(
         SYLLABUS_SUBJECTS.map(async (subject) => {
-          const response = await fetch(subject.manifestPath, { cache: 'no-store' });
+          const response = await fetch(subject.manifestPath);
           if (!response.ok) {
             throw new Error(`HTTP ${response.status} for ${subject.manifestPath}`);
           }
@@ -78,21 +137,151 @@ export default function App() {
     void loadAllSubjects();
   }, [loadAllSubjects]);
 
-  const handleSelectLevel = useCallback((level: StudyLevel) => {
-    setActiveLevel(level);
-    const levelSubjects = getSubjectsByLevel(level);
-    setSelectedSubjectId((current) => {
-      if (levelSubjects.some((s) => s.id === current)) {
-        return current;
+  useEffect(() => {
+    const handleHashChange = () => {
+      const parsed = parseHashRoute(window.location.hash);
+      const subjectMatch = parsed.subjectId ? getSubjectById(parsed.subjectId) : undefined;
+      const nextLevel = parsed.level ?? subjectMatch?.level;
+
+      setActivePage(parsed.page);
+
+      if (nextLevel) {
+        setActiveLevel(nextLevel);
+        const levelSubjects = getSubjectsByLevel(nextLevel);
+        if (subjectMatch && subjectMatch.level === nextLevel) {
+          setSelectedSubjectId(subjectMatch.id);
+        } else if (!levelSubjects.some((s) => s.id === selectedSubjectId)) {
+          setSelectedSubjectId(levelSubjects[0]?.id ?? 'paper-1');
+        }
+      } else if (subjectMatch) {
+        setActiveLevel(subjectMatch.level);
+        setSelectedSubjectId(subjectMatch.id);
       }
-      return levelSubjects[0]?.id ?? 'paper-1';
-    });
-  }, []);
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [selectedSubjectId]);
+
+  const navigateToPage = useCallback(
+    (
+      page: AppPageId,
+      opts?: {
+        level?: StudyLevel;
+        subjectId?: string;
+        sectionView?: MaterialSectionView;
+      },
+    ) => {
+      const subjectFromOpt = opts?.subjectId ? getSubjectById(opts.subjectId) : undefined;
+      const nextLevel = opts?.level ?? subjectFromOpt?.level ?? activeLevel;
+      const levelSubjects = getSubjectsByLevel(nextLevel);
+
+      let nextSubjectId = opts?.subjectId ?? selectedSubjectId;
+      if (!levelSubjects.some((s) => s.id === nextSubjectId)) {
+        nextSubjectId = levelSubjects[0]?.id ?? 'paper-1';
+      }
+
+      setActivePage(page);
+      setActiveLevel(nextLevel);
+      setSelectedSubjectId(nextSubjectId);
+      if (opts?.sectionView) {
+        setWorkspaceSection(opts.sectionView);
+      }
+
+      const nextHash = buildHashRoute({
+        page,
+        level: page === 'subjects' || page === 'quizzes' ? nextLevel : undefined,
+        subjectId: page === 'quizzes' ? nextSubjectId : undefined,
+      });
+
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [activeLevel, selectedSubjectId],
+  );
+
+  const handleSelectLevel = useCallback(
+    (level: StudyLevel) => {
+      setActiveLevel(level);
+      const levelSubjects = getSubjectsByLevel(level);
+      const nextSubjectId = levelSubjects.some((s) => s.id === selectedSubjectId)
+        ? selectedSubjectId
+        : levelSubjects[0]?.id ?? 'paper-1';
+      setSelectedSubjectId(nextSubjectId);
+
+      if (activePage === 'subjects' || activePage === 'quizzes') {
+        const nextHash = buildHashRoute({
+          page: activePage,
+          level,
+          subjectId: activePage === 'quizzes' ? nextSubjectId : undefined,
+        });
+        if (window.location.hash !== nextHash) {
+          window.location.hash = nextHash;
+        }
+      }
+    },
+    [activePage, selectedSubjectId],
+  );
+
+  const handleSelectQuizPaper = useCallback(
+    (subjectId: string) => {
+      const match = getSubjectById(subjectId);
+      const nextLevel = match?.level ?? activeLevel;
+      setActiveLevel(nextLevel);
+      setSelectedSubjectId(subjectId);
+      setWorkspaceSection('all');
+
+      if (activePage === 'quizzes') {
+        const nextHash = buildHashRoute({
+          page: 'quizzes',
+          level: nextLevel,
+          subjectId,
+        });
+        if (window.location.hash !== nextHash) {
+          window.location.hash = nextHash;
+        }
+      }
+    },
+    [activeLevel, activePage],
+  );
+
+  const handleSelectSubjectFromDirectory = useCallback(
+    (subjectId: string) => {
+      navigateToPage('quizzes', {
+        subjectId,
+        sectionView: 'all',
+      });
+    },
+    [navigateToPage],
+  );
+
+  const handleNavigateWithOptionalLevel = useCallback(
+    (page: AppPageId, level?: StudyLevel) => {
+      navigateToPage(page, level ? { level } : undefined);
+    },
+    [navigateToPage],
+  );
+
+  const handlePracticeSubject = useCallback(
+    (level: StudyLevel, subjectId: string) => {
+      navigateToPage('quizzes', {
+        level,
+        subjectId,
+        sectionView: 'all',
+      });
+    },
+    [navigateToPage],
+  );
 
   const handleOpenItem = useCallback(
     (item: MaterialItem) => {
       if (item.type === 'html') {
-        trackQuizOpen();
+        void trackQuizOpen();
         studyPlanner.adjustTodayCount(1);
       }
       setSelectedItem(item);
@@ -100,24 +289,19 @@ export default function App() {
     [trackQuizOpen, studyPlanner],
   );
 
-  const handlePracticeSubject = useCallback((level: StudyLevel, subjectId: string) => {
-    setActiveLevel(level);
-    setSelectedSubjectId(subjectId);
-    setWorkspaceSection('all');
-    const target = document.getElementById('workspace');
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
-
-  const handleOpenQuizzes = useCallback(() => {
-    setWorkspaceSection('all');
-  }, []);
-
   const handleCloseModal = useCallback(() => {
     if (selectedItem?.type === 'html') {
-      trackQuizClose();
+      void trackQuizClose();
     }
     setSelectedItem(null);
   }, [selectedItem, trackQuizClose]);
+
+  const handleQuizCompleted = useCallback(
+    (item: MaterialItem, result: ParsedQuizResult) => {
+      void communityFeeds.recordCompletedQuiz(item, result);
+    },
+    [communityFeeds],
+  );
 
   const selectedSubject = useMemo(
     () => getSubjectById(selectedSubjectId) ?? SYLLABUS_SUBJECTS[0],
@@ -144,86 +328,153 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--studio-bg)] text-[var(--studio-ink)] studio-ambient-bg">
       <SiteOpeningIntro />
-      <Header onSelectLevel={handleSelectLevel} onOpenQuizzes={handleOpenQuizzes} />
-      <IcmaiNoticeTicker notices={icmaiNotices} />
+      <Header activePage={activePage} onNavigate={(page) => navigateToPage(page)} />
+      {activePage === 'home' && <IcmaiNoticeTicker notices={icmaiNotices} />}
 
       <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <main>
-          <Hero
-            totalQuizzes={totalQuizzes}
-            totalPdfs={totalPdfs}
+          {activePage !== 'home' && (
+            <PageHeaderBar activePage={activePage} onNavigate={(page) => navigateToPage(page)} />
+          )}
+
+          {activePage === 'home' && (
+            <>
+              <Hero
+                totalQuizzes={totalQuizzes}
+                totalPdfs={totalPdfs}
+                onSelectLevel={handleSelectLevel}
+                onNavigate={handleNavigateWithOptionalLevel}
+              />
+
+              <LiveUsageStrip stats={siteStats} loading={siteStatsLoading} />
+
+              <HomeHubSection
+                totalQuizzes={totalQuizzes}
+                totalPdfs={totalPdfs}
+                user={user}
+                profile={profile}
+                signingIn={signingIn}
+                onNavigate={(page) => navigateToPage(page)}
+                onSignInWithGoogle={() => void signInWithGoogle(activeLevel)}
+              />
+            </>
+          )}
+
+          {activePage === 'subjects' && (
+            <SubjectDirectory
+              activeLevel={activeLevel}
+              selectedSubjectId={selectedSubject.id}
+              materialsBySubject={materialsBySubject}
+              onSelectLevel={handleSelectLevel}
+              onSelectSubject={handleSelectSubjectFromDirectory}
+            />
+          )}
+
+          {activePage === 'quizzes' && (
+            <>
+              <QuizzesPaperBar
+                activeLevel={activeLevel}
+                selectedSubjectId={selectedSubject.id}
+                onSelectLevel={handleSelectLevel}
+                onSelectSubject={handleSelectQuizPaper}
+              />
+
+              <SubjectWorkspace
+                subject={selectedSubject}
+                allMaterials={allMaterials}
+                subjectMaterials={activeSubjectMaterials}
+                loading={loading}
+                error={error}
+                theme={theme}
+                sectionView={workspaceSection}
+                onSectionViewChange={setWorkspaceSection}
+                onToggleTheme={toggleTheme}
+                onRetry={loadAllSubjects}
+                onOpenItem={handleOpenItem}
+              />
+            </>
+          )}
+
+          {activePage === 'notes' && (
+            <NotesSection
+              activeLevel={activeLevel}
+              onNavigate={(page) => navigateToPage(page)}
+            />
+          )}
+
+          {activePage === 'cards' && (
+            <RevisionCardsSection
+              activeLevel={activeLevel}
+              savedIds={revisionCards.savedIds}
+              revisedIds={revisionCards.revisedIds}
+              onToggleSaved={revisionCards.toggleSaved}
+              onToggleRevised={revisionCards.toggleRevised}
+            />
+          )}
+
+          {activePage === 'planner' && (
+            <ExamPlannerSection
+              activeLevel={activeLevel}
+              state={studyPlanner.state}
+              onSelectTerm={studyPlanner.setTermId}
+              onChangeCustomDate={studyPlanner.setCustomDate}
+              onAdjustDailyGoal={studyPlanner.adjustDailyGoal}
+              onAdjustTodayCount={studyPlanner.adjustTodayCount}
+              onToggleSubSubject={studyPlanner.toggleSubSubject}
+              onAddTask={studyPlanner.addTask}
+              onToggleTask={studyPlanner.toggleTask}
+              onDeleteTask={studyPlanner.deleteTask}
+              onPracticeSubject={handlePracticeSubject}
+            />
+          )}
+
+          {activePage === 'ai-tutor' && (
+            <AiTutorSection
+              activeLevel={activeLevel}
+              selectedSubject={selectedSubject}
+            />
+          )}
+
+          {activePage === 'reviews' && (
+            <>
+              <CommunityLeaderboardSection
+                user={user}
+                profile={profile}
+                signingIn={signingIn}
+                authError={authError}
+                leaderboard={communityFeeds.leaderboard}
+                cloudAttempts={communityFeeds.cloudAttempts}
+                localAttempts={communityFeeds.localAttempts}
+                loading={communityFeeds.loading}
+                onSignIn={() => void signInWithGoogle(activeLevel)}
+                onSignOut={() => void signOutUser()}
+                onClearAuthError={clearAuthError}
+              />
+
+              <ReviewsSection
+                activeLevel={activeLevel}
+                reviews={reviews}
+                stats={stats}
+                loading={reviewsLoading}
+                signedInUserName={profile?.displayName ?? user?.displayName ?? null}
+                onSubmitReview={submitReview}
+              />
+            </>
+          )}
+
+          <Footer
             onSelectLevel={handleSelectLevel}
+            onNavigate={handleNavigateWithOptionalLevel}
           />
-
-          <LiveUsageStrip stats={siteStats} loading={siteStatsLoading} />
-
-          <ExamPlannerSection
-            activeLevel={activeLevel}
-            state={studyPlanner.state}
-            onSelectTerm={studyPlanner.setTermId}
-            onChangeCustomDate={studyPlanner.setCustomDate}
-            onAdjustDailyGoal={studyPlanner.adjustDailyGoal}
-            onAdjustTodayCount={studyPlanner.adjustTodayCount}
-            onToggleSubSubject={studyPlanner.toggleSubSubject}
-            onAddTask={studyPlanner.addTask}
-            onToggleTask={studyPlanner.toggleTask}
-            onDeleteTask={studyPlanner.deleteTask}
-            onPracticeSubject={handlePracticeSubject}
-          />
-
-          <SubjectDirectory
-            activeLevel={activeLevel}
-            selectedSubjectId={selectedSubject.id}
-            materialsBySubject={materialsBySubject}
-            onSelectLevel={handleSelectLevel}
-            onSelectSubject={setSelectedSubjectId}
-          />
-
-          <NotesSection activeLevel={activeLevel} />
-
-          <RevisionCardsSection
-            activeLevel={activeLevel}
-            savedIds={revisionCards.savedIds}
-            revisedIds={revisionCards.revisedIds}
-            onToggleSaved={revisionCards.toggleSaved}
-            onToggleRevised={revisionCards.toggleRevised}
-          />
-
-          <SubjectWorkspace
-            subject={selectedSubject}
-            allMaterials={allMaterials}
-            subjectMaterials={activeSubjectMaterials}
-            loading={loading}
-            error={error}
-            theme={theme}
-            sectionView={workspaceSection}
-            onSectionViewChange={setWorkspaceSection}
-            onToggleTheme={toggleTheme}
-            onRetry={loadAllSubjects}
-            onOpenItem={handleOpenItem}
-          />
-
-          <AiTutorSection
-            activeLevel={activeLevel}
-            selectedSubject={selectedSubject}
-          />
-
-          <ReviewsSection
-            activeLevel={activeLevel}
-            reviews={reviews}
-            stats={stats}
-            loading={reviewsLoading}
-            onSubmitReview={submitReview}
-          />
-
-          <Footer onSelectLevel={handleSelectLevel} />
         </main>
       </div>
 
       <MaterialViewerModal
         item={selectedItem}
         onClose={handleCloseModal}
+        onQuizCompleted={handleQuizCompleted}
       />
+      <MobileBottomNav activePage={activePage} onNavigate={(page) => navigateToPage(page)} />
       <OfflineIndicator />
     </div>
   );

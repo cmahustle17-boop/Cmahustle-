@@ -138,8 +138,7 @@ export function SubjectWorkspace({
   React.useEffect(() => {
     setSubSubjectFilter('All');
     setQuizCategory('All');
-    setSectionView('all');
-  }, [subject.id, setSectionView]);
+  }, [subject.id]);
 
   const baseList = searchAllSubjects ? allMaterials : subjectMaterials;
 

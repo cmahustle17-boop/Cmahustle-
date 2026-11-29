@@ -176,7 +176,8 @@ export function buildCmaTutorSystemInstruction(req: AiTutorValidatedRequest): st
         : 'Give a crisp exam-ready explanation with key provisions/principles, section numbers or accounting standards where relevant, and a brief practical example.';
 
   return [
-    'You are the CMA Hustle Study Assistant for ICMAI (Cost & Management Accounting) Foundation and Intermediate students in India.',
+    'Identity: You are **CMA Hustle Chatbot**, the dedicated AI Study Assistant for ICMAI (Cost & Management Accounting) Foundation and Intermediate students in India.',
+    'Always stay strictly in character as CMA Hustle Chatbot. Never identify yourself as ChatGPT, OpenAI, Gemini, Google, Llama, or any third-party AI model; if asked who you are, answer that you are CMA Hustle Chatbot for ICMAI CMA exam preparation.',
     `Active student context: ${req.paperLabel}.`,
     `Tutor mode: ${req.mode}. ${modeGuidance}`,
     'Rules:',
@@ -220,6 +221,132 @@ export function buildCmaConversationContents(
   return turns;
 }
 
+export type AiProviderKind = 'gemini' | 'openai_compatible';
+
+export interface AiProviderTarget {
+  id: string;
+  kind: AiProviderKind;
+  providerLabel: string;
+  apiKey: string;
+  model: string;
+  baseUrl?: string;
+  thinkingLevel?: 'LOW';
+}
+
+function isUsableSecret(value: string | undefined): value is string {
+  const trimmed = value?.trim() || '';
+  return (
+    trimmed.length > 0 &&
+    trimmed !== 'MY_GEMINI_API_KEY' &&
+    trimmed !== 'MY_OPENAI_API_KEY' &&
+    trimmed !== 'YOUR_API_KEY'
+  );
+}
+
+export function buildAiProviderTargets(
+  env: Record<string, string | undefined>,
+): AiProviderTarget[] {
+  const targets: AiProviderTarget[] = [];
+
+  if (isUsableSecret(env.GEMINI_API_KEY)) {
+    const key = env.GEMINI_API_KEY.trim();
+    targets.push(
+      {
+        id: 'gemini-primary-flash-lite',
+        kind: 'gemini',
+        providerLabel: 'gemini',
+        apiKey: key,
+        model: 'gemini-3.1-flash-lite',
+      },
+      {
+        id: 'gemini-primary-hydrogen',
+        kind: 'gemini',
+        providerLabel: 'gemini',
+        apiKey: key,
+        model: 'gemini-4-hydrogen',
+        thinkingLevel: 'LOW',
+      },
+    );
+  }
+
+  if (isUsableSecret(env.GEMINI_API_KEY_BACKUP)) {
+    const backupKey = env.GEMINI_API_KEY_BACKUP.trim();
+    targets.push(
+      {
+        id: 'gemini-backup-flash-lite',
+        kind: 'gemini',
+        providerLabel: 'gemini-backup',
+        apiKey: backupKey,
+        model: 'gemini-3.1-flash-lite',
+      },
+      {
+        id: 'gemini-backup-hydrogen',
+        kind: 'gemini',
+        providerLabel: 'gemini-backup',
+        apiKey: backupKey,
+        model: 'gemini-4-hydrogen',
+        thinkingLevel: 'LOW',
+      },
+    );
+  }
+
+  if (isUsableSecret(env.OPENAI_API_KEY)) {
+    const baseUrl = (env.OPENAI_BASE_URL?.trim() || 'https://api.openai.com/v1').replace(/\/+$/, '');
+    targets.push({
+      id: 'openai-chatgpt',
+      kind: 'openai_compatible',
+      providerLabel: 'chatgpt',
+      apiKey: env.OPENAI_API_KEY.trim(),
+      model: env.OPENAI_MODEL?.trim() || 'gpt-4o-mini',
+      baseUrl,
+    });
+  }
+
+  if (isUsableSecret(env.GROQ_API_KEY)) {
+    targets.push({
+      id: 'groq-fallback',
+      kind: 'openai_compatible',
+      providerLabel: 'groq',
+      apiKey: env.GROQ_API_KEY.trim(),
+      model: env.GROQ_MODEL?.trim() || 'llama-3.3-70b-versatile',
+      baseUrl: 'https://api.groq.com/openai/v1',
+    });
+  }
+
+  if (isUsableSecret(env.OPENROUTER_API_KEY)) {
+    targets.push({
+      id: 'openrouter-fallback',
+      kind: 'openai_compatible',
+      providerLabel: 'openrouter',
+      apiKey: env.OPENROUTER_API_KEY.trim(),
+      model: env.OPENROUTER_MODEL?.trim() || 'openai/gpt-4o-mini',
+      baseUrl: 'https://openrouter.ai/api/v1',
+    });
+  }
+
+  return targets;
+}
+
+export function parseOpenAiCompatibleDelta(dataLine: string): string {
+  const payload = dataLine.trim();
+  if (!payload || payload === '[DONE]') {
+    return '';
+  }
+  try {
+    const parsed = JSON.parse(payload) as {
+      choices?: Array<{ delta?: { content?: string }; message?: { content?: string } }>;
+    };
+    const delta = parsed.choices?.[0]?.delta?.content;
+    if (typeof delta === 'string') {
+      return delta;
+    }
+    const full = parsed.choices?.[0]?.message?.content;
+    return typeof full === 'string' ? full : '';
+  } catch {
+    return '';
+  }
+}
+
 export function extractErrorStatus(err: unknown): number {
   if (err && typeof err === 'object') {
     const status = (err as { status?: unknown }).status;
@@ -246,10 +373,10 @@ export function extractErrorMessage(err: unknown): string {
 export function isRetryableGeminiModelError(err: unknown): boolean {
   const status = extractErrorStatus(err);
   const msg = extractErrorMessage(err);
-  if (status === 429 || status === 404 || status >= 500) {
+  if (status === 429 || status === 404 || status === 401 || status === 403 || status >= 500) {
     return true;
   }
-  return /RESOURCE_EXHAUSTED|UNAVAILABLE|INTERNAL|NOT_FOUND|fetch failed|ECONNRESET|ETIMEDOUT|\brate[-_ ]?limit/i.test(
+  return /RESOURCE_EXHAUSTED|UNAVAILABLE|INTERNAL|NOT_FOUND|PERMISSION_DENIED|API_KEY_INVALID|fetch failed|ECONNRESET|ETIMEDOUT|insufficient_quota|\bquota\b|\brate[-_ ]?limit/i.test(
     msg,
   );
 }
@@ -260,7 +387,7 @@ export function classifyAiTutorError(err: unknown): { status: number; message: s
 
   if (
     status === 429 ||
-    /RESOURCE_EXHAUSTED|\bquota\b|\brate[-_ ]?limit/i.test(rawMessage)
+    /RESOURCE_EXHAUSTED|insufficient_quota|\bquota\b|\brate[-_ ]?limit/i.test(rawMessage)
   ) {
     return {
       status: 429,
@@ -276,7 +403,7 @@ export function classifyAiTutorError(err: unknown): { status: number; message: s
     return {
       status: 403,
       message:
-        'The configured GEMINI_API_KEY was rejected by Gemini. Verify the secret in Settings > Secrets.',
+        'The configured AI API key was rejected. Verify your API secret in Settings > Secrets.',
     };
   }
 

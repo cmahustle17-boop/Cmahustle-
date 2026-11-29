@@ -17,6 +17,7 @@ interface ReviewsSectionProps {
   reviews: StudentReviewRecord[];
   stats: ReviewStats;
   loading: boolean;
+  signedInUserName?: string | null;
   onSubmitReview: (input: {
     authorName: string;
     level: StudyLevel;
@@ -32,9 +33,10 @@ export function ReviewsSection({
   reviews,
   stats,
   loading,
+  signedInUserName,
   onSubmitReview,
 }: ReviewsSectionProps) {
-  const [authorName, setAuthorName] = useState('');
+  const [authorName, setAuthorName] = useState(signedInUserName ?? '');
   const [rating, setRating] = useState<number>(5);
   const [reviewLevel, setReviewLevel] = useState<StudyLevel>(activeLevel);
   const [message, setMessage] = useState('');
@@ -45,6 +47,12 @@ export function ReviewsSection({
   React.useEffect(() => {
     setReviewLevel(activeLevel);
   }, [activeLevel]);
+
+  React.useEffect(() => {
+    if (signedInUserName && !authorName.trim()) {
+      setAuthorName(signedInUserName);
+    }
+  }, [signedInUserName]);
 
   const filteredReviews = useMemo(
     () => filterReviewsByLevel(reviews, levelFilter),
@@ -69,7 +77,7 @@ export function ReviewsSection({
         rating: check.rating,
         message: check.message,
       });
-      setAuthorName('');
+      setAuthorName(signedInUserName ?? '');
       setMessage('');
       setRating(5);
       setStatus({ type: 'ok', text: 'Thank you! Your review is now live.' });
@@ -87,7 +95,7 @@ export function ReviewsSection({
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="scroll-mt-20 py-10 sm:py-14 border-b border-[var(--studio-rule)]"
+      className="scroll-mt-20 py-10 sm:py-12 border-b border-[var(--studio-rule)]"
     >
       {/* Clean Header + Compact Rating Summary */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[var(--studio-rule)]">
@@ -135,7 +143,9 @@ export function ReviewsSection({
             Write a Review
           </h3>
           <p className="mt-1 text-xs text-[var(--studio-muted)]">
-            No sign-in needed. Your name will appear alongside your review.
+            {signedInUserName
+              ? `Signed in as ${signedInUserName} · Saved directly to Firestore.`
+              : 'No sign-in needed. Your name will appear alongside your review.'}
           </p>
 
           <form onSubmit={(e) => void handleSubmit(e)} noValidate className="mt-5 space-y-4">

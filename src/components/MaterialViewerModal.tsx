@@ -1,18 +1,41 @@
 import React, { useEffect, useRef } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { resolveMaterialPath, type MaterialItem } from '../utils/materials';
+import { parseQuizResultDomValues, type ParsedQuizResult } from '../utils/quizResults';
 
 interface MaterialViewerModalProps {
   item: MaterialItem | null;
   onClose: () => void;
+  onQuizCompleted?: (item: MaterialItem, result: ParsedQuizResult) => void;
 }
 
-export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps) {
+export function MaterialViewerModal({
+  item,
+  onClose,
+  onQuizCompleted,
+}: MaterialViewerModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const observerRef = useRef<MutationObserver | null>(null);
+  const submittedForCurrentAttemptRef = useRef(false);
+  const onQuizCompletedRef = useRef(onQuizCompleted);
+
+  useEffect(() => {
+    onQuizCompletedRef.current = onQuizCompleted;
+  }, [onQuizCompleted]);
+
+  const cleanupObserver = () => {
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+      observerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    submittedForCurrentAttemptRef.current = false;
+    cleanupObserver();
+
     if (!dialog) {
       return;
     }
@@ -33,11 +56,68 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
     }
 
     return () => {
+      cleanupObserver();
       document.body.style.overflow = '';
     };
   }, [item]);
 
+  const handleIframeLoad = () => {
+    cleanupObserver();
+    submittedForCurrentAttemptRef.current = false;
+
+    if (!item || item.type !== 'html') {
+      return;
+    }
+
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc) return;
+      const resultEl = doc.getElementById('screenResult');
+      if (!resultEl) return;
+
+      const checkAndEmitResult = () => {
+        const isVisible = !resultEl.classList.contains('hidden');
+        if (!isVisible) {
+          submittedForCurrentAttemptRef.current = false;
+          return;
+        }
+        if (submittedForCurrentAttemptRef.current) {
+          return;
+        }
+
+        const parsed = parseQuizResultDomValues({
+          correctText: doc.getElementById('statCorrect')?.textContent,
+          wrongText: doc.getElementById('statWrong')?.textContent,
+          skippedText: doc.getElementById('statSkipped')?.textContent,
+          scoreLineText: doc.getElementById('scoreLine')?.textContent,
+          scorePctText: doc.getElementById('scorePct')?.textContent,
+        });
+
+        if (parsed) {
+          submittedForCurrentAttemptRef.current = true;
+          onQuizCompletedRef.current?.(item, parsed);
+        }
+      };
+
+      const observer = new MutationObserver(() => {
+        checkAndEmitResult();
+      });
+      observer.observe(resultEl, {
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+      observerRef.current = observer;
+      checkAndEmitResult();
+    } catch {
+      // Ignore cross-origin frame access if opened externally
+    }
+  };
+
   const handleClose = () => {
+    cleanupObserver();
     if (iframeRef.current) {
       iframeRef.current.src = 'about:blank';
     }
@@ -105,6 +185,7 @@ export function MaterialViewerModal({ item, onClose }: MaterialViewerModalProps)
               key={resolvedUrl}
               title={item.title}
               src={resolvedUrl}
+              onLoad={handleIframeLoad}
               className="w-full h-full border-0 block"
             />
           </div>

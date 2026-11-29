@@ -6,6 +6,11 @@ export interface SiteStats {
   quizCloses: number;
 }
 
+export interface FirestoreGlobalStats {
+  totalVisits: number;
+  totalQuizAttends: number;
+}
+
 export type StatEventType = 'site_close' | 'quiz_open' | 'quiz_close';
 
 export const EMPTY_SITE_STATS: SiteStats = {
@@ -16,23 +21,10 @@ export const EMPTY_SITE_STATS: SiteStats = {
   quizCloses: 0,
 };
 
-export const BASELINE_SITE_STATS: SiteStats = {
-  uniqueVisitors: 1248,
-  siteOpens: 1248,
-  siteCloses: 1180,
-  quizOpens: 3892,
-  quizCloses: 3610,
+export const EMPTY_FIRESTORE_STATS: FirestoreGlobalStats = {
+  totalVisits: 0,
+  totalQuizAttends: 0,
 };
-
-export function withBaselineSiteStats(stats: SiteStats): SiteStats {
-  return {
-    uniqueVisitors: BASELINE_SITE_STATS.uniqueVisitors + toSafeCount(stats.uniqueVisitors),
-    siteOpens: BASELINE_SITE_STATS.siteOpens + toSafeCount(stats.siteOpens),
-    siteCloses: BASELINE_SITE_STATS.siteCloses + toSafeCount(stats.siteCloses),
-    quizOpens: BASELINE_SITE_STATS.quizOpens + toSafeCount(stats.quizOpens),
-    quizCloses: BASELINE_SITE_STATS.quizCloses + toSafeCount(stats.quizCloses),
-  };
-}
 
 function toSafeCount(value: unknown): number {
   const num = Number(value);
@@ -53,6 +45,33 @@ export function normalizeSiteStats(raw: unknown): SiteStats {
     siteCloses: toSafeCount(obj.siteCloses),
     quizOpens: toSafeCount(obj.quizOpens),
     quizCloses: toSafeCount(obj.quizCloses),
+  };
+}
+
+export function normalizeFirestoreGlobalStats(raw: unknown): FirestoreGlobalStats {
+  if (!raw || typeof raw !== 'object') {
+    return { ...EMPTY_FIRESTORE_STATS };
+  }
+  const obj = raw as Record<string, unknown>;
+  return {
+    totalVisits: toSafeCount(obj.totalVisits),
+    totalQuizAttends: toSafeCount(obj.totalQuizAttends),
+  };
+}
+
+export function mergeRealSiteStats(
+  serverOrLocal: SiteStats,
+  firestore: FirestoreGlobalStats,
+): SiteStats {
+  const safeServer = normalizeSiteStats(serverOrLocal);
+  const safeFirestore = normalizeFirestoreGlobalStats(firestore);
+
+  return {
+    uniqueVisitors: safeServer.uniqueVisitors,
+    siteOpens: safeServer.siteOpens + safeFirestore.totalVisits,
+    siteCloses: safeServer.siteCloses,
+    quizOpens: safeServer.quizOpens + safeFirestore.totalQuizAttends,
+    quizCloses: safeServer.quizCloses,
   };
 }
 

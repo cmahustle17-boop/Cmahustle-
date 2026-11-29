@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { User } from 'firebase/auth';
 import type { StudyLevel } from '../data/syllabus';
+import { submitFirestoreFeedback } from '../services/firestoreService';
 import {
   computeReviewStats,
   mergeReviewsWithSeed,
@@ -36,8 +38,11 @@ function writeLocalReviews(reviews: StudentReviewRecord[]): void {
   }
 }
 
-export function useReviews() {
-  const [reviews, setReviews] = useState<StudentReviewRecord[]>([]);
+export function useReviews(
+  user: User | null,
+  firestoreReviews: StudentReviewRecord[] = [],
+) {
+  const [serverReviews, setServerReviews] = useState<StudentReviewRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [staticFallback, setStaticFallback] = useState(false);
 
@@ -48,15 +53,15 @@ export function useReviews() {
       const contentType = response.headers.get('content-type') ?? '';
       if (!response.ok || !contentType.includes('application/json')) {
         setStaticFallback(true);
-        setReviews(readLocalReviews());
+        setServerReviews(readLocalReviews());
         return;
       }
       const data = (await response.json()) as { reviews?: StudentReviewRecord[] };
       setStaticFallback(false);
-      setReviews(Array.isArray(data.reviews) ? data.reviews : []);
+      setServerReviews(Array.isArray(data.reviews) ? data.reviews : []);
     } catch {
       setStaticFallback(true);
-      setReviews(readLocalReviews());
+      setServerReviews(readLocalReviews());
     } finally {
       setLoading(false);
     }
@@ -73,6 +78,10 @@ export function useReviews() {
       rating: number;
       message: string;
     }): Promise<StudentReviewRecord> => {
+      if (user) {
+        return await submitFirestoreFeedback(user, input);
+      }
+
       if (staticFallback) {
         const localRecord: StudentReviewRecord = {
           id: `rev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
@@ -82,7 +91,7 @@ export function useReviews() {
           message: input.message,
           createdAtMs: Date.now(),
         };
-        setReviews((prev) => {
+        setServerReviews((prev) => {
           const next = [localRecord, ...prev];
           writeLocalReviews(next);
           return next;
@@ -107,7 +116,7 @@ export function useReviews() {
           message: input.message,
           createdAtMs: Date.now(),
         };
-        setReviews((prev) => {
+        setServerReviews((prev) => {
           const next = [localRecord, ...prev];
           writeLocalReviews(next);
           return next;
@@ -120,13 +129,22 @@ export function useReviews() {
         throw new Error(data.error || 'Unable to submit review right now.');
       }
 
-      setReviews((prev) => [data.review!, ...prev]);
+      setServerReviews((prev) => [data.review!, ...prev]);
       return data.review;
     },
-    [staticFallback],
+    [user, staticFallback],
   );
 
-  const allReviews = useMemo(() => mergeReviewsWithSeed(reviews), [reviews]);
+  const allReviews = useMemo(() => {
+    const mergedById = new Map<string, StudentReviewRecord>();
+    for (const item of [...firestoreReviews, ...serverReviews]) {
+      if (!mergedById.has(item.id)) {
+        mergedById.set(item.id, item);
+      }
+    }
+    return mergeReviewsWithSeed(Array.from(mergedById.values()));
+  }, [firestoreReviews, serverReviews]);
+
   const stats = useMemo(() => computeReviewStats(allReviews), [allReviews]);
 
   return {

@@ -49,14 +49,25 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
-          globIgnores: ['subjects/**', 'files/**', 'assets/aistudio/**', 'src/**'],
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          globPatterns: [
+            '**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}',
+            'subjects/**/materials.json',
+          ],
+          globIgnores: [
+            'subjects/**/*.html',
+            'subjects/**/*.pdf',
+            'files/**',
+            'assets/aistudio/**',
+            'src/**',
+          ],
+          navigateFallbackDenylist: [/\/subjects\//, /\/files\//, /\/api\//],
           runtimeCaching: [
             {
               urlPattern: ({url}) => url.pathname.includes('/subjects/'),
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'cma-subjects-v2',
+                cacheName: 'cma-subjects-v3',
                 expiration: {
                   maxEntries: 250,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
@@ -71,7 +82,7 @@ export default defineConfig(() => {
                 url.pathname.includes('/src/assets/') || url.pathname.includes('/images/'),
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'cma-media-v2',
+                cacheName: 'cma-media-v3',
                 expiration: {
                   maxEntries: 30,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
