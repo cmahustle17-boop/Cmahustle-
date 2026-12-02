@@ -248,8 +248,14 @@ export function buildAiProviderTargets(
 ): AiProviderTarget[] {
   const targets: AiProviderTarget[] = [];
 
-  if (isUsableSecret(env.GEMINI_API_KEY)) {
-    const key = env.GEMINI_API_KEY.trim();
+  const primaryGeminiKey = [
+    env.GEMINI_API_KEY,
+    env.GOOGLE_API_KEY,
+    env.GOOGLE_AI_API_KEY,
+  ].find(isUsableSecret);
+
+  if (primaryGeminiKey) {
+    const key = primaryGeminiKey.trim();
     targets.push(
       {
         id: 'gemini-primary-flash-lite',
@@ -381,9 +387,13 @@ export function isRetryableGeminiModelError(err: unknown): boolean {
   );
 }
 
-export function classifyAiTutorError(err: unknown): { status: number; message: string } {
+export function classifyAiTutorError(
+  err: unknown,
+  service: 'tutor' | 'quiz' = 'tutor',
+): { status: number; message: string } {
   const status = extractErrorStatus(err);
   const rawMessage = extractErrorMessage(err);
+  const serviceLabel = service === 'quiz' ? 'CMA AI Quiz Generator' : 'CMA AI Tutor';
 
   if (
     status === 429 ||
@@ -391,7 +401,7 @@ export function classifyAiTutorError(err: unknown): { status: number; message: s
   ) {
     return {
       status: 429,
-      message: 'AI Tutor rate limit reached. Please wait a few seconds and try again.',
+      message: `${serviceLabel} rate limit reached. Please wait a few seconds and try again.`,
     };
   }
 
@@ -402,14 +412,14 @@ export function classifyAiTutorError(err: unknown): { status: number; message: s
   ) {
     return {
       status: 403,
-      message: 'CMA AI Tutor is temporarily unavailable. Please try again shortly.',
+      message: `${serviceLabel} is temporarily unavailable. Please try again shortly.`,
     };
   }
 
   if (status === 404 || /NOT_FOUND/i.test(rawMessage)) {
     return {
       status: 502,
-      message: 'The configured AI Tutor model is temporarily unavailable. Please try again.',
+      message: `The configured ${serviceLabel} is temporarily unavailable. Please try again.`,
     };
   }
 

@@ -593,7 +593,7 @@ async function startServer() {
       }
     }
 
-    const classified = classifyAiTutorError(lastErr);
+    const classified = classifyAiTutorError(lastErr, 'quiz');
     console.error('AI Quiz error:', extractErrorMessage(lastErr) || lastErr);
     res.status(classified.status).json({ error: classified.message });
   });

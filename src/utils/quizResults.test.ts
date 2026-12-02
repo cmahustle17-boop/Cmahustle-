@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { computeNextLeaderboardStats, parseQuizResultDomValues } from './quizResults';
+import {
+  computeNextLeaderboardStats,
+  filterLeaderboardByLevel,
+  parseQuizResultDomValues,
+  sanitizeStudentDisplayName,
+  sortLeaderboardEntries,
+} from './quizResults';
 
 test('parseQuizResultDomValues parses quiz result metrics and clamps safely', () => {
   const parsed = parseQuizResultDomValues({
@@ -74,3 +80,59 @@ test('computeNextLeaderboardStats accumulates quizzesAttended, totals, avg, and 
   assert.equal(second.bestScorePct, 80);
   assert.equal(second.lastQuizTitle, 'Module 2: Sale of Goods');
 });
+
+test('sortLeaderboardEntries filters 0-quiz entries and ranks by totalPoints, avgPct, then quizzesAttended', () => {
+  const sorted = sortLeaderboardEntries([
+    {
+      uid: 'u0',
+      displayName: 'Zero User',
+      level: 'Foundation',
+      quizzesAttended: 0,
+      totalPoints: 0,
+      averageScorePct: 0,
+      bestScorePct: 0,
+    },
+    {
+      uid: 'u1',
+      displayName: 'Aman',
+      level: 'Foundation',
+      quizzesAttended: 2,
+      totalPoints: 40,
+      averageScorePct: 80,
+      bestScorePct: 85,
+    },
+    {
+      uid: 'u2',
+      displayName: 'Rishi',
+      level: 'Intermediate',
+      quizzesAttended: 3,
+      totalPoints: 65,
+      averageScorePct: 78,
+      bestScorePct: 90,
+    },
+    {
+      uid: 'u3',
+      displayName: 'Neha',
+      level: 'Intermediate',
+      quizzesAttended: 2,
+      totalPoints: 40,
+      averageScorePct: 90,
+      bestScorePct: 95,
+    },
+  ]);
+
+  assert.deepEqual(
+    sorted.map((s) => s.uid),
+    ['u2', 'u3', 'u1'],
+  );
+  assert.equal(filterLeaderboardByLevel(sorted, 'Foundation').length, 1);
+  assert.equal(filterLeaderboardByLevel(sorted, 'Intermediate').length, 2);
+  assert.equal(filterLeaderboardByLevel(sorted, 'All').length, 3);
+});
+
+test('sanitizeStudentDisplayName normalizes whitespace and respects max length', () => {
+  assert.equal(sanitizeStudentDisplayName('  Rishi   Hada  '), 'Rishi Hada');
+  assert.equal(sanitizeStudentDisplayName('   ', 'Fallback Student'), 'Fallback Student');
+  assert.equal(sanitizeStudentDisplayName('A'.repeat(120)).length, 80);
+});
+

@@ -121,3 +121,54 @@ export function computeNextLeaderboardStats(
     lastScoreLabel: `${attempt.score} / ${attempt.totalQuestions}`.slice(0, 40),
   };
 }
+
+export interface RankableLeaderboardEntry {
+  uid: string;
+  displayName: string;
+  level: StudyLevel;
+  quizzesAttended: number;
+  totalPoints: number;
+  averageScorePct: number;
+  bestScorePct: number;
+  updatedAtMs?: number;
+}
+
+export function sortLeaderboardEntries<T extends RankableLeaderboardEntry>(entries: T[]): T[] {
+  return entries
+    .filter((entry) => entry.quizzesAttended > 0)
+    .slice()
+    .sort((a, b) => {
+      if (b.totalPoints !== a.totalPoints) {
+        return b.totalPoints - a.totalPoints;
+      }
+      if (b.averageScorePct !== a.averageScorePct) {
+        return b.averageScorePct - a.averageScorePct;
+      }
+      if (b.quizzesAttended !== a.quizzesAttended) {
+        return b.quizzesAttended - a.quizzesAttended;
+      }
+      if (b.bestScorePct !== a.bestScorePct) {
+        return b.bestScorePct - a.bestScorePct;
+      }
+      return (b.updatedAtMs ?? 0) - (a.updatedAtMs ?? 0);
+    });
+}
+
+export function filterLeaderboardByLevel<T extends { level: StudyLevel }>(
+  entries: T[],
+  filter: 'All' | StudyLevel,
+): T[] {
+  if (filter === 'All') {
+    return entries;
+  }
+  return entries.filter((entry) => entry.level === filter);
+}
+
+export function sanitizeStudentDisplayName(raw: unknown, fallback = 'CMA Student'): string {
+  const cleaned = typeof raw === 'string' ? raw.replace(/\s+/g, ' ').trim() : '';
+  if (!cleaned) {
+    return fallback.slice(0, 80);
+  }
+  return cleaned.slice(0, 80);
+}
+

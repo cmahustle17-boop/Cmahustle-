@@ -2,7 +2,7 @@ import type { User } from 'firebase/auth';
 import {
   collection,
   doc,
-  getDoc,
+  getDocs,
   limit,
   onSnapshot,
   query,
@@ -17,6 +17,8 @@ import { db, handleFirestoreError, OperationType } from '../firebase';
 import type { MaterialItem } from '../utils/materials';
 import {
   computeNextLeaderboardStats,
+  sanitizeStudentDisplayName,
+  sortLeaderboardEntries,
   type ParsedQuizResult,
 } from '../utils/quizResults';
 import type { StudentReviewRecord } from '../utils/reviews';
@@ -117,27 +119,26 @@ export async function recordSignedInSessionVisit(
   siteStats: FirestoreGlobalStats;
 }> {
   const uid = safeId(user.uid, 'student');
-  const displayName = resolveDisplayName(user);
+  const fallbackName = resolveDisplayName(user);
   const email = clampString(user.email, 160, `${uid}@student.cma`);
   const userRef = doc(db, 'users', uid);
-  const leaderboardRef = doc(db, 'leaderboard', uid);
   const statsRef = doc(db, 'siteStats', 'overview');
 
   try {
     return await runTransaction(db, async (tx) => {
-      const [userSnap, leaderboardSnap, statsSnap] = await Promise.all([
+      const [userSnap, statsSnap] = await Promise.all([
         tx.get(userRef),
-        tx.get(leaderboardRef),
         tx.get(statsRef),
       ]);
 
       let nextVisitCount = 1;
       let activeLevel: StudyLevel = preferredLevel;
+      let resolvedName = fallbackName;
 
       if (!userSnap.exists()) {
         tx.set(userRef, {
           uid,
-          displayName,
+          displayName: resolvedName,
           email,
           level: preferredLevel,
           visitCount: 1,
@@ -151,32 +152,14 @@ export async function recordSignedInSessionVisit(
           : 0;
         nextVisitCount = Math.min(1000000, currentCount + 1);
         activeLevel = data.level === 'Intermediate' ? 'Intermediate' : 'Foundation';
+        resolvedName = sanitizeStudentDisplayName(data.displayName, fallbackName);
 
         tx.update(userRef, {
-          displayName,
+          displayName: resolvedName,
           email,
           level: activeLevel,
           visitCount: nextVisitCount,
           lastSeenAt: serverTimestamp(),
-        });
-      }
-
-      if (!leaderboardSnap.exists()) {
-        tx.set(leaderboardRef, {
-          uid,
-          displayName,
-          level: activeLevel,
-          quizzesAttended: 0,
-          totalCorrect: 0,
-          totalQuestions: 0,
-          totalPoints: 0,
-          averageScorePct: 0,
-          bestScorePct: 0,
-          lastQuizTitle: '',
-          lastScoreLabel: '',
-          isPublic: true,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
         });
       }
 
@@ -206,7 +189,7 @@ export async function recordSignedInSessionVisit(
       return {
         profile: {
           uid,
-          displayName,
+          displayName: resolvedName,
           email,
           level: activeLevel,
           visitCount: nextVisitCount,
@@ -219,6 +202,58 @@ export async function recordSignedInSessionVisit(
     });
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, `users/${uid}`);
+  }
+}
+
+export async function updateStudentLeaderboardProfile(
+  user: User,
+  rawName: string,
+  level: StudyLevel,
+): Promise<string> {
+  const uid = safeId(user.uid, 'student');
+  const displayName = sanitizeStudentDisplayName(rawName, resolveDisplayName(user));
+  const email = clampString(user.email, 160, `${uid}@student.cma`);
+  const userRef = doc(db, 'users', uid);
+  const leaderboardRef = doc(db, 'leaderboard', uid);
+
+  try {
+    await runTransaction(db, async (tx) => {
+      const [userSnap, lbSnap] = await Promise.all([
+        tx.get(userRef),
+        tx.get(leaderboardRef),
+      ]);
+
+      if (!userSnap.exists()) {
+        tx.set(userRef, {
+          uid,
+          displayName,
+          email,
+          level,
+          visitCount: 1,
+          createdAt: serverTimestamp(),
+          lastSeenAt: serverTimestamp(),
+        });
+      } else {
+        tx.update(userRef, {
+          displayName,
+          level,
+          lastSeenAt: serverTimestamp(),
+        });
+      }
+
+      if (lbSnap.exists()) {
+        const existingAttended = Number(lbSnap.data().quizzesAttended ?? 0);
+        tx.update(leaderboardRef, {
+          displayName,
+          level,
+          isPublic: existingAttended > 0,
+          updatedAt: serverTimestamp(),
+        });
+      }
+    });
+    return displayName;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `leaderboard/${uid}`);
   }
 }
 
@@ -257,12 +292,17 @@ export async function saveCompletedQuizAttempt(
   user: User,
   item: MaterialItem,
   result: ParsedQuizResult,
+  preferredDisplayName?: string,
 ): Promise<void> {
   const uid = safeId(user.uid, 'student');
-  const studentName = resolveDisplayName(user);
+  const fallbackName = sanitizeStudentDisplayName(
+    preferredDisplayName,
+    resolveDisplayName(user),
+  );
   const attemptId = makeDocId('qa');
   const attemptRef = doc(db, 'quizAttempts', attemptId);
   const leaderboardRef = doc(db, 'leaderboard', uid);
+  const userRef = doc(db, 'users', uid);
 
   const safeTitle = clampString(item.title, 180, 'CMA Practice Quiz');
   const safeFile = clampString(item.file, 240, 'quiz.html');
@@ -273,7 +313,17 @@ export async function saveCompletedQuizAttempt(
 
   try {
     await runTransaction(db, async (tx) => {
-      const lbSnap = await tx.get(leaderboardRef);
+      const [lbSnap, userSnap] = await Promise.all([
+        tx.get(leaderboardRef),
+        tx.get(userRef),
+      ]);
+
+      const storedProfileName = userSnap.exists() ? userSnap.data().displayName : undefined;
+      const storedLbName = lbSnap.exists() ? lbSnap.data().displayName : undefined;
+      const studentName = sanitizeStudentDisplayName(
+        storedLbName || storedProfileName || fallbackName,
+        fallbackName,
+      );
 
       tx.set(attemptRef, {
         uid,
@@ -295,18 +345,30 @@ export async function saveCompletedQuizAttempt(
       });
 
       if (!lbSnap.exists()) {
+        const firstStats = computeNextLeaderboardStats(
+          {
+            quizzesAttended: 0,
+            totalCorrect: 0,
+            totalQuestions: 0,
+            totalPoints: 0,
+            bestScorePct: 0,
+          },
+          result,
+          safeTitle,
+        );
+
         tx.set(leaderboardRef, {
           uid,
           displayName: studentName,
           level,
-          quizzesAttended: 0,
-          totalCorrect: 0,
-          totalQuestions: 0,
-          totalPoints: 0,
-          averageScorePct: 0,
-          bestScorePct: 0,
-          lastQuizTitle: '',
-          lastScoreLabel: '',
+          quizzesAttended: firstStats.quizzesAttended,
+          totalCorrect: firstStats.totalCorrect,
+          totalQuestions: firstStats.totalQuestions,
+          totalPoints: firstStats.totalPoints,
+          averageScorePct: firstStats.averageScorePct,
+          bestScorePct: firstStats.bestScorePct,
+          lastQuizTitle: firstStats.lastQuizTitle,
+          lastScoreLabel: firstStats.lastScoreLabel,
           isPublic: true,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
@@ -328,6 +390,8 @@ export async function saveCompletedQuizAttempt(
       );
 
       tx.update(leaderboardRef, {
+        displayName: studentName,
+        level,
         quizzesAttended: next.quizzesAttended,
         totalCorrect: next.totalCorrect,
         totalQuestions: next.totalQuestions,
@@ -336,6 +400,7 @@ export async function saveCompletedQuizAttempt(
         bestScorePct: next.bestScorePct,
         lastQuizTitle: next.lastQuizTitle,
         lastScoreLabel: next.lastScoreLabel,
+        isPublic: true,
         updatedAt: serverTimestamp(),
       });
     });
@@ -388,31 +453,24 @@ export async function submitFirestoreFeedback(
 function mapLeaderboardSnapshot(
   docs: Array<{ id: string; data: () => Record<string, unknown> }>,
 ): LeaderboardRecord[] {
-  return docs
-    .map((d) => {
-      const data = d.data();
-      return {
-        uid: String(data.uid ?? d.id),
-        displayName: String(data.displayName ?? 'CMA Student'),
-        level: (data.level === 'Intermediate' ? 'Intermediate' : 'Foundation') as StudyLevel,
-        quizzesAttended: Number(data.quizzesAttended ?? 0),
-        totalCorrect: Number(data.totalCorrect ?? 0),
-        totalQuestions: Number(data.totalQuestions ?? 0),
-        totalPoints: Number(data.totalPoints ?? 0),
-        averageScorePct: Number(data.averageScorePct ?? 0),
-        bestScorePct: Number(data.bestScorePct ?? 0),
-        lastQuizTitle: String(data.lastQuizTitle ?? ''),
-        lastScoreLabel: String(data.lastScoreLabel ?? ''),
-        updatedAtMs: toTimestampMs(data.updatedAt),
-      };
-    })
-    .filter((entry) => entry.quizzesAttended > 0)
-    .sort((a, b) => {
-      if (b.quizzesAttended !== a.quizzesAttended) {
-        return b.quizzesAttended - a.quizzesAttended;
-      }
-      return b.averageScorePct - a.averageScorePct;
-    });
+  const mapped = docs.map((d) => {
+    const data = d.data();
+    return {
+      uid: String(data.uid ?? d.id),
+      displayName: String(data.displayName ?? 'CMA Student'),
+      level: (data.level === 'Intermediate' ? 'Intermediate' : 'Foundation') as StudyLevel,
+      quizzesAttended: Number(data.quizzesAttended ?? 0),
+      totalCorrect: Number(data.totalCorrect ?? 0),
+      totalQuestions: Number(data.totalQuestions ?? 0),
+      totalPoints: Number(data.totalPoints ?? 0),
+      averageScorePct: Number(data.averageScorePct ?? 0),
+      bestScorePct: Number(data.bestScorePct ?? 0),
+      lastQuizTitle: String(data.lastQuizTitle ?? ''),
+      lastScoreLabel: String(data.lastScoreLabel ?? ''),
+      updatedAtMs: toTimestampMs(data.updatedAt),
+    };
+  });
+  return sortLeaderboardEntries(mapped);
 }
 
 function mapQuizAttemptsSnapshot(
@@ -466,7 +524,21 @@ export async function fetchPublicCommunityFeeds(): Promise<{
   attempts: PublicQuizAttemptRecord[];
   feedback: StudentReviewRecord[];
 }> {
-  return { leaderboard: [], attempts: [], feedback: [] };
+  try {
+    const [lbSnap, attemptsSnap, feedbackSnap] = await Promise.all([
+      getDocs(query(collection(db, 'leaderboard'), where('isPublic', '==', true), limit(100))),
+      getDocs(query(collection(db, 'quizAttempts'), where('isPublic', '==', true), limit(40))),
+      getDocs(query(collection(db, 'feedback'), where('isPublic', '==', true), limit(60))),
+    ]);
+
+    return {
+      leaderboard: mapLeaderboardSnapshot(lbSnap.docs),
+      attempts: mapQuizAttemptsSnapshot(attemptsSnap.docs),
+      feedback: mapFeedbackSnapshot(feedbackSnap.docs),
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'leaderboard');
+  }
 }
 
 export function subscribeAuthenticatedSiteStats(
@@ -488,30 +560,25 @@ export function subscribeAuthenticatedSiteStats(
   );
 }
 
-export function subscribeAuthenticatedCommunityFeeds(
-  rawUid: string,
-  callbacks: {
-    onLeaderboard: (entries: LeaderboardRecord[]) => void;
-    onAttempts: (attempts: PublicQuizAttemptRecord[]) => void;
-    onFeedback: (reviews: StudentReviewRecord[]) => void;
-  },
-): Unsubscribe {
-  const uid = safeId(rawUid, 'student');
-
+export function subscribePublicCommunityFeeds(callbacks: {
+  onLeaderboard: (entries: LeaderboardRecord[]) => void;
+  onAttempts: (attempts: PublicQuizAttemptRecord[]) => void;
+  onFeedback: (reviews: StudentReviewRecord[]) => void;
+}): Unsubscribe {
   const unsubLb = onSnapshot(
-    query(collection(db, 'leaderboard'), where('uid', '==', uid), limit(10)),
+    query(collection(db, 'leaderboard'), where('isPublic', '==', true), limit(100)),
     (snap) => callbacks.onLeaderboard(mapLeaderboardSnapshot(snap.docs)),
     (error) => handleFirestoreError(error, OperationType.LIST, 'leaderboard'),
   );
 
   const unsubAttempts = onSnapshot(
-    query(collection(db, 'quizAttempts'), where('uid', '==', uid), limit(40)),
+    query(collection(db, 'quizAttempts'), where('isPublic', '==', true), limit(40)),
     (snap) => callbacks.onAttempts(mapQuizAttemptsSnapshot(snap.docs)),
     (error) => handleFirestoreError(error, OperationType.LIST, 'quizAttempts'),
   );
 
   const unsubFeedback = onSnapshot(
-    query(collection(db, 'feedback'), where('uid', '==', uid), limit(60)),
+    query(collection(db, 'feedback'), where('isPublic', '==', true), limit(60)),
     (snap) => callbacks.onFeedback(mapFeedbackSnapshot(snap.docs)),
     (error) => handleFirestoreError(error, OperationType.LIST, 'feedback'),
   );
@@ -521,4 +588,15 @@ export function subscribeAuthenticatedCommunityFeeds(
     unsubAttempts();
     unsubFeedback();
   };
+}
+
+export function subscribeAuthenticatedCommunityFeeds(
+  _rawUid: string,
+  callbacks: {
+    onLeaderboard: (entries: LeaderboardRecord[]) => void;
+    onAttempts: (attempts: PublicQuizAttemptRecord[]) => void;
+    onFeedback: (reviews: StudentReviewRecord[]) => void;
+  },
+): Unsubscribe {
+  return subscribePublicCommunityFeeds(callbacks);
 }

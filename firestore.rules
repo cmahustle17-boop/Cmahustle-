@@ -136,7 +136,7 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
-    // 1. Private Student Profiles (strictly owner-only)
+    // 1. Private Student Profiles (strictly owner-only PII)
     match /users/{userId} {
       allow get: if isAuthenticatedAccount() && isValidId(userId) && isOwner(userId);
       allow list: if false;
@@ -159,22 +159,30 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 2. Student Score Summary (strictly owner-only)
+    // 2. Public Community Leaderboard (non-PII, public entries readable by everyone, writes strictly owner-only)
     match /leaderboard/{userId} {
-      allow get: if isAuthenticatedAccount() && isValidId(userId) && isOwner(userId);
-      allow list: if isAuthenticatedAccount() && resource.data.uid == request.auth.uid;
+      allow get: if isValidId(userId)
+        && resource != null
+        && (resource.data.isPublic == true || (isAuthenticatedAccount() && isOwner(userId)));
+      allow list: if resource.data.isPublic == true
+        || (isAuthenticatedAccount() && resource.data.uid == request.auth.uid);
       allow create: if isAuthenticatedAccount()
         && isValidId(userId)
         && isOwner(userId)
         && isValidLeaderboardEntry(incoming(), userId)
-        && incoming().quizzesAttended == 0
-        && incoming().totalCorrect == 0
-        && incoming().totalQuestions == 0
-        && incoming().totalPoints == 0
-        && incoming().averageScorePct == 0
-        && incoming().bestScorePct == 0
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().quizzesAttended == 0
+            && incoming().totalCorrect == 0
+            && incoming().totalQuestions == 0
+            && incoming().totalPoints == 0
+            && incoming().averageScorePct == 0
+            && incoming().bestScorePct == 0) ||
+          (incoming().quizzesAttended == 1
+            && incoming().totalQuestions >= 1
+            && incoming().totalPoints <= incoming().totalQuestions)
+        );
       allow update: if isAuthenticatedAccount()
         && isValidId(userId)
         && isOwner(userId)
@@ -185,20 +193,37 @@ service cloud.firestore {
         && (
           (incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'level', 'isPublic', 'updatedAt'])) ||
           (incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'level', 'quizzesAttended', 'totalCorrect', 'totalQuestions', 'totalPoints',
+            'averageScorePct', 'bestScorePct', 'lastQuizTitle', 'lastScoreLabel', 'isPublic', 'updatedAt'
+          ])
+            && incoming().quizzesAttended == existing().quizzesAttended + 1
+            && incoming().totalQuestions >= existing().totalQuestions
+            && incoming().totalCorrect >= existing().totalCorrect) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly([
+            'quizzesAttended', 'totalCorrect', 'totalQuestions', 'totalPoints',
+            'averageScorePct', 'bestScorePct', 'lastQuizTitle', 'lastScoreLabel', 'isPublic', 'updatedAt'
+          ])
+            && incoming().quizzesAttended == existing().quizzesAttended + 1
+            && incoming().totalQuestions >= existing().totalQuestions
+            && incoming().totalCorrect >= existing().totalCorrect) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly([
             'quizzesAttended', 'totalCorrect', 'totalQuestions', 'totalPoints',
             'averageScorePct', 'bestScorePct', 'lastQuizTitle', 'lastScoreLabel', 'updatedAt'
-          ]) && incoming().quizzesAttended == existing().quizzesAttended + 1)
+          ])
+            && incoming().quizzesAttended == existing().quizzesAttended + 1
+            && incoming().totalQuestions >= existing().totalQuestions
+            && incoming().totalCorrect >= existing().totalCorrect)
         );
       allow delete: if false;
     }
 
-    // 3. Quiz Attempts (append-only score ledger, strictly owner-only)
+    // 3. Quiz Attempts (append-only non-PII score ledger, public attempts readable by everyone, writes strictly owner-only)
     match /quizAttempts/{attemptId} {
-      allow get: if isAuthenticatedAccount()
-        && isValidId(attemptId)
+      allow get: if isValidId(attemptId)
         && resource != null
-        && isOwner(existing().uid);
-      allow list: if isAuthenticatedAccount() && resource.data.uid == request.auth.uid;
+        && (resource.data.isPublic == true || (isAuthenticatedAccount() && isOwner(existing().uid)));
+      allow list: if resource.data.isPublic == true
+        || (isAuthenticatedAccount() && resource.data.uid == request.auth.uid);
       allow create: if isAuthenticatedAccount()
         && isValidId(attemptId)
         && isValidQuizAttempt(incoming())
@@ -207,13 +232,13 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 4. Student Feedback (strictly owner-only)
+    // 4. Student Feedback (non-PII public reviews readable by everyone, writes strictly owner-only)
     match /feedback/{feedbackId} {
-      allow get: if isAuthenticatedAccount()
-        && isValidId(feedbackId)
+      allow get: if isValidId(feedbackId)
         && resource != null
-        && isOwner(existing().uid);
-      allow list: if isAuthenticatedAccount() && resource.data.uid == request.auth.uid;
+        && (resource.data.isPublic == true || (isAuthenticatedAccount() && isOwner(existing().uid)));
+      allow list: if resource.data.isPublic == true
+        || (isAuthenticatedAccount() && resource.data.uid == request.auth.uid);
       allow create: if isAuthenticatedAccount()
         && isValidId(feedbackId)
         && isValidFeedback(incoming())
@@ -234,9 +259,11 @@ service cloud.firestore {
         && isOwner(existing().uid);
     }
 
-    // 5. Aggregate Visit & Quiz Attendance Counters (authenticated users only, non-PII)
+    // 5. Aggregate Visit & Quiz Attendance Counters (non-PII public read when isPublic == true, writes authenticated)
     match /siteStats/{statId} {
-      allow get: if isAuthenticatedAccount() && statId == 'overview';
+      allow get: if statId == 'overview'
+        && resource != null
+        && (resource.data.isPublic == true || isAuthenticatedAccount());
       allow list: if false;
       allow create: if isAuthenticatedAccount()
         && statId == 'overview'

@@ -1,16 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
+import type { StudyLevel } from '../data/syllabus';
 import {
+  fetchPublicCommunityFeeds,
   saveCompletedQuizAttempt,
-  subscribeAuthenticatedCommunityFeeds,
+  subscribePublicCommunityFeeds,
+  updateStudentLeaderboardProfile,
   type LeaderboardRecord,
   type PublicQuizAttemptRecord,
 } from '../services/firestoreService';
 import type { MaterialItem } from '../utils/materials';
-import type { LocalQuizAttemptRecord, ParsedQuizResult } from '../utils/quizResults';
+import {
+  sanitizeStudentDisplayName,
+  type LocalQuizAttemptRecord,
+  type ParsedQuizResult,
+} from '../utils/quizResults';
 import type { StudentReviewRecord } from '../utils/reviews';
 
 const LOCAL_ATTEMPTS_KEY = 'cma_hustle_local_attempts_v1';
+const LOCAL_STUDENT_NAME_KEY = 'cma_hustle_student_name_v1';
 
 function readLocalAttempts(): LocalQuizAttemptRecord[] {
   try {
@@ -38,20 +46,54 @@ function writeLocalAttempts(records: LocalQuizAttemptRecord[]): void {
   }
 }
 
-export function useCommunityFeeds(user: User | null, authReady: boolean) {
+function readLocalStudentName(): string {
+  try {
+    return sanitizeStudentDisplayName(window.localStorage.getItem(LOCAL_STUDENT_NAME_KEY), '');
+  } catch {
+    return '';
+  }
+}
+
+function writeLocalStudentName(name: string): void {
+  try {
+    if (name) {
+      window.localStorage.setItem(LOCAL_STUDENT_NAME_KEY, name);
+    } else {
+      window.localStorage.removeItem(LOCAL_STUDENT_NAME_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function useCommunityFeeds(
+  user: User | null,
+  authReady: boolean,
+  profileDisplayName?: string | null,
+) {
   const [leaderboard, setLeaderboard] = useState<LeaderboardRecord[]>([]);
   const [cloudAttempts, setCloudAttempts] = useState<PublicQuizAttemptRecord[]>([]);
   const [localAttempts, setLocalAttempts] = useState<LocalQuizAttemptRecord[]>(() =>
     typeof window !== 'undefined' ? readLocalAttempts() : [],
   );
+  const [guestName, setGuestNameState] = useState<string>(() =>
+    typeof window !== 'undefined' ? readLocalStudentName() : '',
+  );
   const [firestoreReviews, setFirestoreReviews] = useState<StudentReviewRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   const loadPublic = useCallback(async () => {
-    setLeaderboard([]);
-    setCloudAttempts([]);
-    setFirestoreReviews([]);
-    setLoading(false);
+    setLoading(true);
+    try {
+      const feeds = await fetchPublicCommunityFeeds();
+      setLeaderboard(feeds.leaderboard);
+      setCloudAttempts(feeds.attempts);
+      setFirestoreReviews(feeds.feedback);
+    } catch {
+      // Real-time subscription handles updates when connectivity returns
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -59,43 +101,60 @@ export function useCommunityFeeds(user: User | null, authReady: boolean) {
       return;
     }
 
-    if (user) {
-      setLoading(true);
-      let initialized = false;
-      const unsub = subscribeAuthenticatedCommunityFeeds(user.uid, {
-        onLeaderboard: (entries) => {
-          setLeaderboard(entries);
-          if (!initialized) {
-            initialized = true;
-            setLoading(false);
-          }
-        },
-        onAttempts: (attempts) => {
-          setCloudAttempts(attempts);
-          if (!initialized) {
-            initialized = true;
-            setLoading(false);
-          }
-        },
-        onFeedback: (feedback) => {
-          setFirestoreReviews(feedback);
-          if (!initialized) {
-            initialized = true;
-            setLoading(false);
-          }
-        },
-      });
-      return () => unsub();
-    }
+    setLoading(true);
+    let initialized = false;
+    const unsub = subscribePublicCommunityFeeds({
+      onLeaderboard: (entries) => {
+        setLeaderboard(entries);
+        if (!initialized) {
+          initialized = true;
+          setLoading(false);
+        }
+      },
+      onAttempts: (attempts) => {
+        setCloudAttempts(attempts);
+        if (!initialized) {
+          initialized = true;
+          setLoading(false);
+        }
+      },
+      onFeedback: (feedback) => {
+        setFirestoreReviews(feedback);
+        if (!initialized) {
+          initialized = true;
+          setLoading(false);
+        }
+      },
+    });
+    return () => unsub();
+  }, [authReady]);
 
-    void loadPublic();
-  }, [authReady, user, loadPublic]);
+  const updateDisplayName = useCallback(
+    async (rawName: string, level: StudyLevel): Promise<string> => {
+      const cleaned = sanitizeStudentDisplayName(rawName, '');
+      if (!cleaned) {
+        return '';
+      }
+      if (user) {
+        return await updateStudentLeaderboardProfile(user, cleaned, level);
+      }
+      setGuestNameState(cleaned);
+      writeLocalStudentName(cleaned);
+      return cleaned;
+    },
+    [user],
+  );
 
   const recordCompletedQuiz = useCallback(
     async (item: MaterialItem, result: ParsedQuizResult) => {
+      const resolvedName = sanitizeStudentDisplayName(
+        profileDisplayName || user?.displayName || guestName,
+        'Guest Student (This Device)',
+      );
+
       const localRecord: LocalQuizAttemptRecord = {
         id: `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
-        studentName: user?.displayName?.trim() || 'Guest Student (This Device)',
+        studentName: resolvedName,
         quizTitle: item.title,
         quizFile: item.file,
         paper: item.paper,
@@ -118,10 +177,10 @@ export function useCommunityFeeds(user: User | null, authReady: boolean) {
       });
 
       if (user) {
-        await saveCompletedQuizAttempt(user, item, result);
+        await saveCompletedQuizAttempt(user, item, result, resolvedName);
       }
     },
-    [user],
+    [user, profileDisplayName, guestName],
   );
 
   return {
@@ -129,7 +188,9 @@ export function useCommunityFeeds(user: User | null, authReady: boolean) {
     cloudAttempts,
     localAttempts,
     firestoreReviews,
+    guestName,
     loading,
+    updateDisplayName,
     recordCompletedQuiz,
     refreshFeeds: loadPublic,
   };

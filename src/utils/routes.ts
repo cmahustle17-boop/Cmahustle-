@@ -76,7 +76,7 @@ export const APP_PAGE_META: Record<AppPageId, PageMeta> = {
   reviews: {
     id: 'reviews',
     label: 'Leaderboard & Reviews',
-    shortLabel: 'Reviews',
+    shortLabel: 'Leaderboard',
     description: 'Real-time student leaderboard, quiz attempt scores, and student feedback.',
   },
 };

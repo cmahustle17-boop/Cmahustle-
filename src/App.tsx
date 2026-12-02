@@ -88,7 +88,7 @@ export default function App() {
   } = useAuth();
 
   const icmaiNotices = useIcmaiNotices();
-  const communityFeeds = useCommunityFeeds(user, authReady);
+  const communityFeeds = useCommunityFeeds(user, authReady, profile?.displayName);
   const { reviews, stats, loading: reviewsLoading, submitReview } = useReviews(
     user,
     communityFeeds.firestoreReviews,
@@ -484,15 +484,27 @@ export default function App() {
               <CommunityLeaderboardSection
                 user={user}
                 profile={profile}
+                activeLevel={activeLevel}
                 signingIn={signingIn}
                 authError={authError}
                 leaderboard={communityFeeds.leaderboard}
                 cloudAttempts={communityFeeds.cloudAttempts}
                 localAttempts={communityFeeds.localAttempts}
+                guestName={communityFeeds.guestName}
                 loading={communityFeeds.loading}
                 onSignIn={() => void signInWithGoogle(activeLevel)}
                 onSignOut={() => void signOutUser()}
                 onClearAuthError={clearAuthError}
+                onUpdateDisplayName={async (name, level) => {
+                  const saved = await communityFeeds.updateDisplayName(name, level);
+                  if (user && saved) {
+                    setProfile((prev) =>
+                      prev ? { ...prev, displayName: saved, level } : prev,
+                    );
+                  }
+                  return saved;
+                }}
+                onRefreshFeeds={communityFeeds.refreshFeeds}
               />
 
               <ReviewsSection

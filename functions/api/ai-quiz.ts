@@ -208,7 +208,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
     }
   }
 
-  const classified = classifyAiTutorError(lastErr);
+  const classified = classifyAiTutorError(lastErr, 'quiz');
   return new Response(JSON.stringify({ error: classified.message }), {
     status: classified.status,
     headers: JSON_HEADERS,
