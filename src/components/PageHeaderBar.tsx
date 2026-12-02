@@ -10,6 +10,7 @@ interface PageHeaderBarProps {
 const PAGE_TABS: AppPageId[] = [
   'subjects',
   'quizzes',
+  'mock-test',
   'notes',
   'cards',
   'planner',

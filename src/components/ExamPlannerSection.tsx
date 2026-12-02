@@ -11,6 +11,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { getSubjectsByLevel, SYLLABUS_SUBJECTS, type StudyLevel } from '../data/syllabus';
+import type { MaterialItem } from '../utils/materials';
+import type { MasteryAttemptSummary } from '../utils/pomodoroAndMastery';
 import {
   computeCountdown,
   computeLevelCompletion,
@@ -20,10 +22,13 @@ import {
   type ExamTermId,
   type StudyPlannerState,
 } from '../utils/studyPlanner';
+import { PomodoroMasterySection } from './PomodoroMasterySection';
 
 interface ExamPlannerSectionProps {
   activeLevel: StudyLevel;
   state: StudyPlannerState;
+  materialsBySubject: Record<string, MaterialItem[]>;
+  attempts: MasteryAttemptSummary[];
   onSelectTerm: (termId: ExamTermId) => void;
   onChangeCustomDate: (isoDate: string) => void;
   onAdjustDailyGoal: (delta: number) => void;
@@ -33,11 +38,14 @@ interface ExamPlannerSectionProps {
   onToggleTask: (taskId: string) => void;
   onDeleteTask: (taskId: string) => void;
   onPracticeSubject: (level: StudyLevel, subjectId: string) => void;
+  onStartMockTest: (level: StudyLevel, subjectId: string) => void;
 }
 
 export function ExamPlannerSection({
   activeLevel,
   state,
+  materialsBySubject,
+  attempts,
   onSelectTerm,
   onChangeCustomDate,
   onAdjustDailyGoal,
@@ -47,6 +55,7 @@ export function ExamPlannerSection({
   onToggleTask,
   onDeleteTask,
   onPracticeSubject,
+  onStartMockTest,
 }: ExamPlannerSectionProps) {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [plannerLevel, setPlannerLevel] = useState<StudyLevel>(activeLevel);
@@ -561,6 +570,15 @@ export function ExamPlannerSection({
           </div>
         </div>
       </div>
+
+      <PomodoroMasterySection
+        plannerLevel={plannerLevel}
+        materialsBySubject={materialsBySubject}
+        plannerState={state}
+        attempts={attempts}
+        onPracticeSubject={onPracticeSubject}
+        onStartMockTest={onStartMockTest}
+      />
     </section>
   );
 }

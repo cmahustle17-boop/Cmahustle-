@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, ExternalLink, FileText, Moon, Search, Sun, X } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, Moon, Search, Sun, Timer, X } from 'lucide-react';
 import {
   filterNoteCollections,
   getNotesCollectionByLevel,
@@ -25,6 +25,7 @@ interface SubjectWorkspaceProps {
   onToggleTheme: () => void;
   onRetry: () => void;
   onOpenItem: (item: MaterialItem) => void;
+  onStartMockTest?: (level: SubjectDefinition['level'], subjectId: string) => void;
 }
 
 export type MaterialSectionView = 'all' | 'quizzes' | 'pdfs';
@@ -125,6 +126,7 @@ export function SubjectWorkspace({
   onToggleTheme,
   onRetry,
   onOpenItem,
+  onStartMockTest,
 }: SubjectWorkspaceProps) {
   const [subSubjectFilter, setSubSubjectFilter] = useState<string>('All');
   const [internalSectionView, setInternalSectionView] = useState<MaterialSectionView>('all');
@@ -202,6 +204,17 @@ export function SubjectWorkspace({
         </div>
 
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 self-start lg:self-auto shrink-0">
+          {onStartMockTest && (
+            <button
+              type="button"
+              onClick={() => onStartMockTest(subject.level, subject.id)}
+              className="studio-focus inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[var(--studio-cta)] hover:bg-[var(--studio-cta-hover)] text-[var(--studio-cta-ink)] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            >
+              <Timer className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Mock Test</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onToggleTheme}

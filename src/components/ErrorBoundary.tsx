@@ -16,14 +16,14 @@ export class ErrorBoundary extends React.Component<
 
   static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
     const raw = error instanceof Error ? error.message : String(error);
-    let friendly = 'Something went wrong while syncing student records.';
+    let friendly = 'Something went wrong while loading this section. Please reload the page.';
     try {
-      const parsed = JSON.parse(raw) as { error?: string; operationType?: string };
+      const parsed = JSON.parse(raw) as { error?: string };
       if (parsed?.error) {
-        friendly = `Unable to complete database ${parsed.operationType ?? 'operation'}: ${parsed.error}`;
+        friendly = 'Unable to complete this request right now. Please try again shortly.';
       }
     } catch {
-      if (raw) {
+      if (raw && !/firestore|firebase|database|authInfo|operationType/i.test(raw)) {
         friendly = raw;
       }
     }

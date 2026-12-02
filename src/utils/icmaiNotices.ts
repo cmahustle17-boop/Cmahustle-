@@ -84,7 +84,7 @@ export const DEFAULT_ICMAI_NOTICES: IcmaiNoticeItem[] = [
   {
     id: 'icmai-updates-announcements',
     tag: 'Portal',
-    title: 'View All Official ICMAI Updates & Announcements on icmai.in',
+    title: 'View All Official ICMAI Updates & Announcements',
     url: 'https://icmai.in/ClntStudents/UpdateandAnnouncements',
   },
   {

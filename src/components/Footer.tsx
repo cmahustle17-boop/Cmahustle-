@@ -54,6 +54,16 @@ export function Footer({ onSelectLevel, onNavigate }: FooterProps) {
             Intermediate Syllabus
           </a>
           <a
+            href={buildHashRoute({ page: 'mock-test' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('mock-test');
+            }}
+            className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
+          >
+            Mock Test
+          </a>
+          <a
             href={buildHashRoute({ page: 'cards' })}
             onClick={(e) => {
               e.preventDefault();

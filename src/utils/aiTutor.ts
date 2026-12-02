@@ -402,8 +402,7 @@ export function classifyAiTutorError(err: unknown): { status: number; message: s
   ) {
     return {
       status: 403,
-      message:
-        'The configured AI API key was rejected. Verify your API secret in Settings > Secrets.',
+      message: 'CMA AI Tutor is temporarily unavailable. Please try again shortly.',
     };
   }
 

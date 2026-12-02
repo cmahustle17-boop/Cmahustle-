@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import type { StudyLevel } from '../data/syllabus';
 import {
-  fetchPublicSiteStats,
   incrementFirestoreQuizAttend,
   recordSignedInSessionVisit,
   subscribeAuthenticatedSiteStats,
@@ -124,7 +123,7 @@ export function useSiteStats(options: {
     onProfileRef.current = onProfileLoaded;
   }, [onProfileLoaded]);
 
-  // Subscribe to Firestore global stats when signed in; otherwise fetch public overview
+  // Subscribe to aggregate stats only when signed in
   useEffect(() => {
     if (!authReady) {
       return;
@@ -137,12 +136,10 @@ export function useSiteStats(options: {
       return () => unsub();
     }
 
-    void fetchPublicSiteStats().then((next) => {
-      setFirestoreStats(next);
-    });
+    setFirestoreStats({ ...EMPTY_FIRESTORE_STATS });
   }, [authReady, user]);
 
-  // Record visit cleanly once per session (Firestore when signed in, SQLite when guest)
+  // Record visit cleanly once per session
   useEffect(() => {
     if (!authReady) {
       return;
@@ -154,7 +151,6 @@ export function useSiteStats(options: {
     const syncStats = async () => {
       try {
         if (user) {
-          // Read-only server stats fetch so signed-in visit isn't double counted in SQLite
           const serverRes = await fetch('/api/stats', { cache: 'no-store' }).catch(() => null);
           const serverJson = serverRes ? await parseJsonSafe(serverRes) : null;
           if (serverRes?.ok && serverJson?.stats) {
@@ -177,18 +173,15 @@ export function useSiteStats(options: {
           const shouldRecordGuestVisit = !win.__cmaGuestVisitSent;
           win.__cmaGuestVisitSent = true;
 
-          const [res, publicFsStats] = await Promise.all([
-            shouldRecordGuestVisit
-              ? fetch('/api/stats/visit', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ visitorId }),
-                })
-              : fetch('/api/stats', { cache: 'no-store' }),
-            fetchPublicSiteStats(),
-          ]);
+          const res = shouldRecordGuestVisit
+            ? await fetch('/api/stats/visit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId }),
+              })
+            : await fetch('/api/stats', { cache: 'no-store' });
 
-          setFirestoreStats(publicFsStats);
+          setFirestoreStats({ ...EMPTY_FIRESTORE_STATS });
 
           const data = await parseJsonSafe(res);
           if (!data || !res.ok || !data.stats) {

@@ -4,6 +4,7 @@ export type AppPageId =
   | 'home'
   | 'subjects'
   | 'quizzes'
+  | 'mock-test'
   | 'notes'
   | 'cards'
   | 'planner'
@@ -42,6 +43,12 @@ export const APP_PAGE_META: Record<AppPageId, PageMeta> = {
     shortLabel: 'Quizzes',
     description: '177 interactive MCQ sets across Module Questions, Topic-Wise banks, MQPs, and PYQs.',
   },
+  'mock-test': {
+    id: 'mock-test',
+    label: 'Full ICMAI Mock Test',
+    shortLabel: 'Mock Test',
+    description: 'Timed 25, 50, or 100-MCQ subject-wise ICMAI exam simulator with negative marking and analytics.',
+  },
   notes: {
     id: 'notes',
     label: 'Study Notes & PDFs',
@@ -58,13 +65,13 @@ export const APP_PAGE_META: Record<AppPageId, PageMeta> = {
     id: 'planner',
     label: 'Exam Countdown & Planner',
     shortLabel: 'Planner',
-    description: 'Track ICMAI attempt countdown, daily MCQ target, and syllabus readiness.',
+    description: 'Track ICMAI attempt countdown, Pomodoro focus sessions, mastery heatmap, and syllabus readiness.',
   },
   'ai-tutor': {
     id: 'ai-tutor',
-    label: 'CMA AI Chatbot',
+    label: 'CMA AI Chatbot & Quiz Builder',
     shortLabel: 'AI Tutor',
-    description: 'Ask ICMAI syllabus doubts, formula derivations, and MCQ explanations.',
+    description: 'Ask ICMAI syllabus doubts or generate custom topic MCQs and case studies.',
   },
   reviews: {
     id: 'reviews',
@@ -78,6 +85,7 @@ const VALID_PAGES = new Set<AppPageId>([
   'home',
   'subjects',
   'quizzes',
+  'mock-test',
   'notes',
   'cards',
   'planner',
@@ -90,6 +98,8 @@ const LEGACY_HASH_MAP: Record<string, AppPageId> = {
   subjects: 'subjects',
   workspace: 'quizzes',
   'quizzes-section': 'quizzes',
+  'mock-test': 'mock-test',
+  mock: 'mock-test',
   notes: 'notes',
   'pdfs-section': 'notes',
   'revision-cards': 'cards',

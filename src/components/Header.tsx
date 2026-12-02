@@ -19,6 +19,7 @@ const MOBILE_MENU_PAGES: AppPageId[] = [
   'home',
   'subjects',
   'quizzes',
+  'mock-test',
   'notes',
   'cards',
   'planner',

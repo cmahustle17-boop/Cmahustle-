@@ -45,6 +45,9 @@ export function useAiTutor() {
         role: m.role,
         text: m.text,
       }));
+      while (historyPayload.length > 0 && historyPayload[0]?.role === 'model') {
+        historyPayload.shift();
+      }
 
       const modelMsgId = `m-${Date.now()}`;
       setMessages((prev) => [...prev, userTurn]);
@@ -190,9 +193,9 @@ export function useAiTutor() {
         if (!res.ok) {
           const message =
             payload?.error ||
-            (res.status === 404
-              ? 'AI Tutor API is unavailable in static preview mode. Start the Express server with GEMINI_API_KEY to enable live AI responses.'
-              : `Unable to reach AI Tutor right now (HTTP ${res.status}).`);
+            (res.status === 404 || res.status === 405
+              ? 'CMA AI Tutor is temporarily unavailable. Please try again in a moment.'
+              : 'Unable to reach CMA AI Tutor right now. Please try again in a moment.');
           setMessages((prev) => prev.filter((item) => item.id !== userTurn.id));
           setError(message);
           return false;

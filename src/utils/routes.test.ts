@@ -30,10 +30,16 @@ test('buildHashRoute builds clean canonical hash routes and validates pages', ()
     buildHashRoute({ page: 'subjects', level: 'Foundation' }),
     '#/subjects?level=Foundation',
   );
+  assert.deepEqual(parseHashRoute('#/mock-test?level=Intermediate&paper=paper-7'), {
+    page: 'mock-test',
+    level: 'Intermediate',
+    subjectId: 'paper-7',
+  });
   assert.equal(
     buildHashRoute({ page: 'quizzes', level: 'Intermediate', subjectId: 'paper-9' }),
     '#/quizzes?level=Intermediate&paper=paper-9',
   );
   assert.equal(isValidAppPage('quizzes'), true);
+  assert.equal(isValidAppPage('mock-test'), true);
   assert.equal(isValidAppPage('unknown'), false);
 });

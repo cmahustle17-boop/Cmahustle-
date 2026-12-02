@@ -1,13 +1,29 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, BookOpen, Calculator, CheckSquare, Send, Sparkles, Trash2 } from 'lucide-react';
+import {
+  AlertCircle,
+  BookOpen,
+  Calculator,
+  CheckSquare,
+  ListChecks,
+  MessageSquareText,
+  Send,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
 import { getSubjectsByLevel, type StudyLevel, type SubjectDefinition } from '../data/syllabus';
 import { useAiTutor } from '../hooks/useAiTutor';
 import { AI_QUICK_PROMPTS, cleanFormulaLine, type AiTutorMode } from '../utils/aiTutor';
+import type { MaterialItem } from '../utils/materials';
+import type { ParsedQuizResult } from '../utils/quizResults';
+import { AiQuizGeneratorPanel } from './AiQuizGeneratorPanel';
 
 interface AiTutorSectionProps {
   activeLevel: StudyLevel;
   selectedSubject: SubjectDefinition;
+  onQuizCompleted?: (item: MaterialItem, result: ParsedQuizResult) => void;
 }
+
+type AiWorkspaceTab = 'tutor' | 'quiz-generator';
 
 const MODE_OPTIONS: Array<{
   id: AiTutorMode;
@@ -121,7 +137,12 @@ function FormattedAiAnswer({ text }: { text: string }) {
   );
 }
 
-export function AiTutorSection({ activeLevel, selectedSubject }: AiTutorSectionProps) {
+export function AiTutorSection({
+  activeLevel,
+  selectedSubject,
+  onQuizCompleted,
+}: AiTutorSectionProps) {
+  const [activeTab, setActiveTab] = useState<AiWorkspaceTab>('tutor');
   const [tutorLevel, setTutorLevel] = useState<StudyLevel>(activeLevel);
   const [paperId, setPaperId] = useState<string>(selectedSubject.id);
   const [mode, setMode] = useState<AiTutorMode>('doubt');
@@ -276,8 +297,59 @@ export function AiTutorSection({ activeLevel, selectedSubject }: AiTutorSectionP
         </div>
       </div>
 
-      {/* Mode Switcher */}
-      <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      {/* Workspace Tab Switcher: Doubt Tutor vs Quiz & Case Generator */}
+      <div
+        role="tablist"
+        aria-label="AI study workspace mode"
+        className="mt-5 inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface)]"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'tutor'}
+          onClick={() => setActiveTab('tutor')}
+          className={`studio-focus inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            activeTab === 'tutor'
+              ? 'bg-[var(--studio-ink)] text-[var(--studio-bg)]'
+              : 'text-[var(--studio-ink)] hover:bg-[var(--studio-surface-hover)]'
+          }`}
+        >
+          <MessageSquareText className="w-4 h-4" aria-hidden="true" />
+          <span>Doubt &amp; Formula Tutor</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'quiz-generator'}
+          onClick={() => setActiveTab('quiz-generator')}
+          className={`studio-focus inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            activeTab === 'quiz-generator'
+              ? 'bg-[var(--studio-ink)] text-[var(--studio-bg)]'
+              : 'text-[var(--studio-ink)] hover:bg-[var(--studio-surface-hover)]'
+          }`}
+        >
+          <ListChecks className="w-4 h-4" aria-hidden="true" />
+          <span>Custom Quiz &amp; Case Generator</span>
+        </button>
+      </div>
+
+      {activeTab === 'quiz-generator' ? (
+        <AiQuizGeneratorPanel
+          tutorLevel={tutorLevel}
+          paperId={paperId}
+          onChangeLevel={(lvl) => {
+            setTutorLevel(lvl);
+            const first = getSubjectsByLevel(lvl)[0];
+            setPaperId(first ? first.id : '');
+          }}
+          onChangePaperId={setPaperId}
+          onQuizCompleted={onQuizCompleted}
+        />
+      ) : (
+        <>
+          {/* Mode Switcher */}
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {MODE_OPTIONS.map((option) => {
           const Icon = option.icon;
           const active = mode === option.id;
@@ -464,6 +536,8 @@ export function AiTutorSection({ activeLevel, selectedSubject }: AiTutorSectionP
           </p>
         </form>
       </div>
+        </>
+      )}
     </section>
   );
 }

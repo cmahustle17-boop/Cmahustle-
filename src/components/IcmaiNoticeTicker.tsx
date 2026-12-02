@@ -57,9 +57,10 @@ export function IcmaiNoticeTicker({ notices }: IcmaiNoticeTickerProps) {
           href={ICMAI_UPDATES_PORTAL_URL}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="View all official ICMAI notices"
           className="studio-focus hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-[var(--studio-muted)] hover:text-[var(--studio-ink)] pl-2 border-l border-[var(--studio-rule)] whitespace-nowrap shrink-0 transition-colors"
         >
-          <span>icmai.in</span>
+          <span>All Notices</span>
           <ExternalLink className="w-3 h-3" aria-hidden="true" />
         </a>
       </div>

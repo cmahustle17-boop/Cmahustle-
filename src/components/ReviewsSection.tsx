@@ -144,7 +144,7 @@ export function ReviewsSection({
           </h3>
           <p className="mt-1 text-xs text-[var(--studio-muted)]">
             {signedInUserName
-              ? `Signed in as ${signedInUserName} · Saved directly to Firestore.`
+              ? `Signed in as ${signedInUserName}.`
               : 'No sign-in needed. Your name will appear alongside your review.'}
           </p>
 

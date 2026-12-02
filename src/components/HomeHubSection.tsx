@@ -9,6 +9,7 @@ import {
   Layers,
   LogIn,
   Sparkles,
+  Timer,
   Trophy,
 } from 'lucide-react';
 import type { UserProfileRecord } from '../services/firestoreService';
@@ -75,18 +76,18 @@ export function HomeHubSection({
     },
     {
       page: 'planner',
-      meta: 'Countdown & Targets',
-      title: 'Exam Planner',
-      description: 'Live ICMAI exam countdown timer, daily quiz target tracker, and syllabus checklist.',
+      meta: 'Pomodoro & Heatmap',
+      title: 'Exam Planner & Mastery',
+      description: 'ICMAI countdown, Pomodoro focus timer, daily quiz target, and paper mastery heatmap.',
       action: 'Open Planner',
       Icon: CalendarClock,
     },
     {
       page: 'ai-tutor',
-      meta: 'CMA Chatbot',
-      title: 'AI Doubt & Formula Tutor',
-      description: 'Fast answers for Law sections, Costing derivations, and MCQ concepts in English or Hinglish.',
-      action: 'Ask AI Tutor',
+      meta: 'Chatbot & Quiz Builder',
+      title: 'AI Tutor & Case Generator',
+      description: 'Ask syllabus doubts or generate custom 5/10-MCQ & Case-Study tests on any CMA chapter.',
+      action: 'Open AI Studio',
       Icon: Sparkles,
     },
   ];
@@ -109,14 +110,25 @@ export function HomeHubSection({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('reviews')}
-          className="studio-focus inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] hover:bg-[var(--studio-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
-        >
-          <Trophy className="w-4 h-4 text-[var(--studio-accent)]" aria-hidden="true" />
-          <span>Leaderboard &amp; Reviews</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
+          <button
+            type="button"
+            onClick={() => onNavigate('mock-test')}
+            className="studio-focus inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl bg-[var(--studio-cta)] hover:bg-[var(--studio-cta-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-cta-ink)] transition-colors whitespace-nowrap shrink-0"
+          >
+            <Timer className="w-4 h-4" aria-hidden="true" />
+            <span>Mock Test Simulator</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('reviews')}
+            className="studio-focus inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] hover:bg-[var(--studio-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] transition-colors whitespace-nowrap shrink-0"
+          >
+            <Trophy className="w-4 h-4 text-[var(--studio-accent)]" aria-hidden="true" />
+            <span>Leaderboard &amp; Reviews</span>
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -153,21 +165,21 @@ export function HomeHubSection({
         ))}
       </div>
 
-      {/* Real-Time Cloud Sync & Leaderboard Bar */}
+      {/* Student Progress & Leaderboard Bar */}
       <div className="mt-6 rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-mono font-semibold text-[var(--studio-accent)]">
-            Live Cloud Progress &amp; Leaderboard
+            Student Progress &amp; Leaderboard
           </p>
           <h3 className="mt-1 font-heading text-lg font-bold text-[var(--studio-ink)]">
             {user
               ? `Signed in as ${profile?.displayName || user.displayName || 'CMA Student'}`
-              : 'Track your real quiz scores on the student leaderboard'}
+              : 'Track your quiz scores and study progress'}
           </h3>
           <p className="mt-1 text-sm text-[var(--studio-muted)]">
             {user
-              ? `Your visits (${profile?.visitCount ?? 1}) and submitted quiz scores are syncing in real time to Firestore.`
-              : 'Sign in with Google to save your quiz attempts, rank on the leaderboard, and sync across devices.'}
+              ? `Your visits (${profile?.visitCount ?? 1}) and submitted quiz scores are saved to your account.`
+              : 'Sign in with Google to save your quiz attempts and keep track of your scores.'}
           </p>
         </div>
 

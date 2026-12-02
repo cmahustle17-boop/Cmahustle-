@@ -3,7 +3,6 @@ import {
   collection,
   doc,
   getDoc,
-  getDocs,
   limit,
   onSnapshot,
   query,
@@ -107,17 +106,7 @@ function resolveDisplayName(user: User): string {
 }
 
 export async function fetchPublicSiteStats(): Promise<FirestoreGlobalStats> {
-  const path = 'siteStats/overview';
-  try {
-    const snap = await getDoc(doc(db, 'siteStats', 'overview'));
-    if (!snap.exists()) {
-      return { ...EMPTY_FIRESTORE_STATS };
-    }
-    return normalizeFirestoreGlobalStats(snap.data());
-  } catch {
-    // Public guest offline or rules fallback: return zero without breaking UI
-    return { ...EMPTY_FIRESTORE_STATS };
-  }
+  return { ...EMPTY_FIRESTORE_STATS };
 }
 
 export async function recordSignedInSessionVisit(
@@ -477,21 +466,7 @@ export async function fetchPublicCommunityFeeds(): Promise<{
   attempts: PublicQuizAttemptRecord[];
   feedback: StudentReviewRecord[];
 }> {
-  try {
-    const [lbSnap, attemptsSnap, fbSnap] = await Promise.all([
-      getDocs(query(collection(db, 'leaderboard'), where('isPublic', '==', true), limit(40))),
-      getDocs(query(collection(db, 'quizAttempts'), where('isPublic', '==', true), limit(40))),
-      getDocs(query(collection(db, 'feedback'), where('isPublic', '==', true), limit(60))),
-    ]);
-
-    return {
-      leaderboard: mapLeaderboardSnapshot(lbSnap.docs),
-      attempts: mapQuizAttemptsSnapshot(attemptsSnap.docs),
-      feedback: mapFeedbackSnapshot(fbSnap.docs),
-    };
-  } catch {
-    return { leaderboard: [], attempts: [], feedback: [] };
-  }
+  return { leaderboard: [], attempts: [], feedback: [] };
 }
 
 export function subscribeAuthenticatedSiteStats(
@@ -513,25 +488,30 @@ export function subscribeAuthenticatedSiteStats(
   );
 }
 
-export function subscribeAuthenticatedCommunityFeeds(callbacks: {
-  onLeaderboard: (entries: LeaderboardRecord[]) => void;
-  onAttempts: (attempts: PublicQuizAttemptRecord[]) => void;
-  onFeedback: (reviews: StudentReviewRecord[]) => void;
-}): Unsubscribe {
+export function subscribeAuthenticatedCommunityFeeds(
+  rawUid: string,
+  callbacks: {
+    onLeaderboard: (entries: LeaderboardRecord[]) => void;
+    onAttempts: (attempts: PublicQuizAttemptRecord[]) => void;
+    onFeedback: (reviews: StudentReviewRecord[]) => void;
+  },
+): Unsubscribe {
+  const uid = safeId(rawUid, 'student');
+
   const unsubLb = onSnapshot(
-    query(collection(db, 'leaderboard'), where('isPublic', '==', true), limit(40)),
+    query(collection(db, 'leaderboard'), where('uid', '==', uid), limit(10)),
     (snap) => callbacks.onLeaderboard(mapLeaderboardSnapshot(snap.docs)),
     (error) => handleFirestoreError(error, OperationType.LIST, 'leaderboard'),
   );
 
   const unsubAttempts = onSnapshot(
-    query(collection(db, 'quizAttempts'), where('isPublic', '==', true), limit(40)),
+    query(collection(db, 'quizAttempts'), where('uid', '==', uid), limit(40)),
     (snap) => callbacks.onAttempts(mapQuizAttemptsSnapshot(snap.docs)),
     (error) => handleFirestoreError(error, OperationType.LIST, 'quizAttempts'),
   );
 
   const unsubFeedback = onSnapshot(
-    query(collection(db, 'feedback'), where('isPublic', '==', true), limit(60)),
+    query(collection(db, 'feedback'), where('uid', '==', uid), limit(60)),
     (snap) => callbacks.onFeedback(mapFeedbackSnapshot(snap.docs)),
     (error) => handleFirestoreError(error, OperationType.LIST, 'feedback'),
   );

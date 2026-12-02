@@ -10,6 +10,7 @@ import { IcmaiNoticeTicker } from './components/IcmaiNoticeTicker';
 import { LiveUsageStrip } from './components/LiveUsageStrip';
 import { MaterialViewerModal } from './components/MaterialViewerModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { MockTestSimulatorSection } from './components/MockTestSimulatorSection';
 import { NotesSection } from './components/NotesSection';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PageHeaderBar } from './components/PageHeaderBar';
@@ -192,8 +193,8 @@ export default function App() {
 
       const nextHash = buildHashRoute({
         page,
-        level: page === 'subjects' || page === 'quizzes' ? nextLevel : undefined,
-        subjectId: page === 'quizzes' ? nextSubjectId : undefined,
+        level: page === 'subjects' || page === 'quizzes' || page === 'mock-test' ? nextLevel : undefined,
+        subjectId: page === 'quizzes' || page === 'mock-test' ? nextSubjectId : undefined,
       });
 
       if (window.location.hash !== nextHash) {
@@ -214,11 +215,12 @@ export default function App() {
         : levelSubjects[0]?.id ?? 'paper-1';
       setSelectedSubjectId(nextSubjectId);
 
-      if (activePage === 'subjects' || activePage === 'quizzes') {
+      if (activePage === 'subjects' || activePage === 'quizzes' || activePage === 'mock-test') {
         const nextHash = buildHashRoute({
           page: activePage,
           level,
-          subjectId: activePage === 'quizzes' ? nextSubjectId : undefined,
+          subjectId:
+            activePage === 'quizzes' || activePage === 'mock-test' ? nextSubjectId : undefined,
         });
         if (window.location.hash !== nextHash) {
           window.location.hash = nextHash;
@@ -236,9 +238,9 @@ export default function App() {
       setSelectedSubjectId(subjectId);
       setWorkspaceSection('all');
 
-      if (activePage === 'quizzes') {
+      if (activePage === 'quizzes' || activePage === 'mock-test') {
         const nextHash = buildHashRoute({
-          page: 'quizzes',
+          page: activePage,
           level: nextLevel,
           subjectId,
         });
@@ -296,12 +298,38 @@ export default function App() {
     setSelectedItem(null);
   }, [selectedItem, trackQuizClose]);
 
+  const handleStartMockTest = useCallback(
+    (level: StudyLevel, subjectId: string) => {
+      navigateToPage('mock-test', { level, subjectId });
+    },
+    [navigateToPage],
+  );
+
   const handleQuizCompleted = useCallback(
     (item: MaterialItem, result: ParsedQuizResult) => {
       void communityFeeds.recordCompletedQuiz(item, result);
+      studyPlanner.adjustTodayCount(1);
     },
-    [communityFeeds],
+    [communityFeeds, studyPlanner],
   );
+
+  const masteryAttempts = useMemo(() => {
+    const merged = new Map<
+      string,
+      { subjectId: string; percentage: number; createdAtMs: number }
+    >();
+    [...communityFeeds.localAttempts, ...communityFeeds.cloudAttempts].forEach((attempt) => {
+      const key = `${attempt.subjectId}:${attempt.createdAtMs}`;
+      if (!merged.has(key)) {
+        merged.set(key, {
+          subjectId: attempt.subjectId,
+          percentage: attempt.percentage,
+          createdAtMs: attempt.createdAtMs,
+        });
+      }
+    });
+    return Array.from(merged.values());
+  }, [communityFeeds.localAttempts, communityFeeds.cloudAttempts]);
 
   const selectedSubject = useMemo(
     () => getSubjectById(selectedSubjectId) ?? SYLLABUS_SUBJECTS[0],
@@ -391,8 +419,20 @@ export default function App() {
                 onToggleTheme={toggleTheme}
                 onRetry={loadAllSubjects}
                 onOpenItem={handleOpenItem}
+                onStartMockTest={handleStartMockTest}
               />
             </>
+          )}
+
+          {activePage === 'mock-test' && (
+            <MockTestSimulatorSection
+              activeLevel={activeLevel}
+              selectedSubject={selectedSubject}
+              materialsBySubject={materialsBySubject}
+              onSelectLevel={handleSelectLevel}
+              onSelectSubject={handleSelectQuizPaper}
+              onQuizCompleted={handleQuizCompleted}
+            />
           )}
 
           {activePage === 'notes' && (
@@ -416,6 +456,8 @@ export default function App() {
             <ExamPlannerSection
               activeLevel={activeLevel}
               state={studyPlanner.state}
+              materialsBySubject={materialsBySubject}
+              attempts={masteryAttempts}
               onSelectTerm={studyPlanner.setTermId}
               onChangeCustomDate={studyPlanner.setCustomDate}
               onAdjustDailyGoal={studyPlanner.adjustDailyGoal}
@@ -425,6 +467,7 @@ export default function App() {
               onToggleTask={studyPlanner.toggleTask}
               onDeleteTask={studyPlanner.deleteTask}
               onPracticeSubject={handlePracticeSubject}
+              onStartMockTest={handleStartMockTest}
             />
           )}
 
@@ -432,6 +475,7 @@ export default function App() {
             <AiTutorSection
               activeLevel={activeLevel}
               selectedSubject={selectedSubject}
+              onQuizCompleted={handleQuizCompleted}
             />
           )}
 

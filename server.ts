@@ -1,9 +1,15 @@
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import type { StudyLevel } from './src/data/syllabus.ts';
+import {
+  buildAiQuizSystemInstruction,
+  buildAiQuizUserPrompt,
+  parseGeneratedAiQuizPayload,
+  validateAiQuizRequest,
+} from './src/utils/aiQuiz.ts';
 import {
   buildAiProviderTargets,
   buildCmaConversationContents,
@@ -225,7 +231,7 @@ async function startServer() {
         model: target.model,
         messages,
         stream,
-        max_tokens: 650,
+        max_tokens: question.includes('Return valid JSON') ? 2200 : 650,
       }),
     });
 
@@ -311,8 +317,7 @@ async function startServer() {
     const targets = getOrderedTargets();
     if (targets.length === 0) {
       res.status(503).json({
-        error:
-          'AI Tutor is not configured on the server. Add GEMINI_API_KEY (or fallback OPENAI_API_KEY / GROQ_API_KEY) in Settings > Secrets to enable AI Tutor answers.',
+        error: 'CMA AI Tutor is temporarily unavailable. Please try again shortly.',
       });
       return;
     }
@@ -484,6 +489,112 @@ async function startServer() {
 
     const classified = classifyAiTutorError(lastErr);
     console.error('AI Tutor error:', extractErrorMessage(lastErr) || lastErr);
+    res.status(classified.status).json({ error: classified.message });
+  });
+
+  const AI_QUIZ_RESPONSE_SCHEMA = {
+    type: Type.OBJECT,
+    properties: {
+      title: { type: Type.STRING, description: 'Short quiz title' },
+      caseScenario: {
+        type: Type.STRING,
+        description: 'Case study background scenario when mode is case_study, else empty string',
+      },
+      questions: {
+        type: Type.ARRAY,
+        items: {
+          type: Type.OBJECT,
+          properties: {
+            question: { type: Type.STRING },
+            options: { type: Type.ARRAY, items: { type: Type.STRING } },
+            correctIndex: { type: Type.INTEGER, description: '0-based option index (0 to 3)' },
+            explanation: { type: Type.STRING },
+          },
+          required: ['question', 'options', 'correctIndex', 'explanation'],
+        },
+      },
+    },
+    required: ['title', 'caseScenario', 'questions'],
+  };
+
+  app.post('/api/ai-quiz', async (req, res) => {
+    const body = parseRequestBody(req.body);
+    const check = validateAiQuizRequest(body);
+    if (!check.ok) {
+      res.status(400).json({ error: check.error });
+      return;
+    }
+
+    const targets = getOrderedTargets();
+    if (targets.length === 0) {
+      res.status(503).json({
+        error: 'CMA AI Quiz Generator is temporarily unavailable. Please try again shortly.',
+      });
+      return;
+    }
+
+    const systemInstruction = buildAiQuizSystemInstruction(check.data);
+    const userPrompt = buildAiQuizUserPrompt(check.data);
+    let lastErr: unknown = null;
+
+    for (let idx = 0; idx < targets.length; idx += 1) {
+      const target = targets[idx]!;
+      try {
+        let rawJson = '';
+        if (target.kind === 'gemini') {
+          const ai = getGeminiClient(target.apiKey);
+          const response = await withAttemptTimeout(
+            ai.models.generateContent({
+              model: target.model,
+              contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+              config: {
+                systemInstruction,
+                responseMimeType: 'application/json',
+                responseSchema: AI_QUIZ_RESPONSE_SCHEMA,
+                ...(target.thinkingLevel === 'LOW'
+                  ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }
+                  : {}),
+              },
+            }),
+            20000,
+            `${target.id}-quiz`,
+          );
+          rawJson = response.text?.trim() || '';
+        } else {
+          rawJson = await withAttemptTimeout(
+            callOpenAiCompatible(
+              target,
+              systemInstruction,
+              [],
+              `${userPrompt} Return valid JSON only.`,
+              false,
+            ),
+            20000,
+            `${target.id}-quiz`,
+          );
+        }
+
+        const parsed = parseGeneratedAiQuizPayload(rawJson, check.data.count);
+        if (!parsed.ok) {
+          lastErr = new Error(parsed.error);
+          continue;
+        }
+
+        targetCooldownUntil.delete(target.id);
+        res.json({ quiz: parsed.quiz, generator: 'CMA AI Quiz Builder' });
+        return;
+      } catch (err: unknown) {
+        lastErr = err;
+        markTargetFailure(target.id, err);
+        const canRetryNext = idx < targets.length - 1 && isRetryableGeminiModelError(err);
+        if (!canRetryNext) {
+          break;
+        }
+      }
+    }
+
+    const classified = classifyAiTutorError(lastErr);
+    console.error('AI Quiz error:', extractErrorMessage(lastErr) || lastErr);
     res.status(classified.status).json({ error: classified.message });
   });
 

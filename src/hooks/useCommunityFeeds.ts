@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
-  fetchPublicCommunityFeeds,
   saveCompletedQuizAttempt,
   subscribeAuthenticatedCommunityFeeds,
   type LeaderboardRecord,
@@ -49,15 +48,10 @@ export function useCommunityFeeds(user: User | null, authReady: boolean) {
   const [loading, setLoading] = useState(true);
 
   const loadPublic = useCallback(async () => {
-    setLoading(true);
-    try {
-      const feeds = await fetchPublicCommunityFeeds();
-      setLeaderboard(feeds.leaderboard);
-      setCloudAttempts(feeds.attempts);
-      setFirestoreReviews(feeds.feedback);
-    } finally {
-      setLoading(false);
-    }
+    setLeaderboard([]);
+    setCloudAttempts([]);
+    setFirestoreReviews([]);
+    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -68,7 +62,7 @@ export function useCommunityFeeds(user: User | null, authReady: boolean) {
     if (user) {
       setLoading(true);
       let initialized = false;
-      const unsub = subscribeAuthenticatedCommunityFeeds({
+      const unsub = subscribeAuthenticatedCommunityFeeds(user.uid, {
         onLeaderboard: (entries) => {
           setLeaderboard(entries);
           if (!initialized) {

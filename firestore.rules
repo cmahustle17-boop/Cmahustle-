@@ -36,13 +36,6 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'hadarishi23@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
-    }
-
     function isValidLevel(level) {
       return level is string && (level == 'Foundation' || level == 'Intermediate');
     }
@@ -143,36 +136,36 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
-    // 1. Private Student Profiles (PII isolated to owner & admin)
+    // 1. Private Student Profiles (strictly owner-only)
     match /users/{userId} {
-      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
-      allow list: if isAdmin();
+      allow get: if isAuthenticatedAccount() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
       allow create: if isAuthenticatedAccount()
         && isValidId(userId)
-        && request.auth.uid == userId
+        && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
         && incoming().visitCount == 1
         && incoming().createdAt == request.time
         && incoming().lastSeenAt == request.time;
       allow update: if isAuthenticatedAccount()
         && isValidId(userId)
-        && (isOwner(userId) || isAdmin())
+        && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
         && incoming().lastSeenAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'level', 'visitCount', 'lastSeenAt'])
         && (incoming().visitCount == existing().visitCount || incoming().visitCount == existing().visitCount + 1);
-      allow delete: if isAdmin() && isValidId(userId);
+      allow delete: if false;
     }
 
-    // 2. Public Student Leaderboard & Attendance Summary (zero PII)
+    // 2. Student Score Summary (strictly owner-only)
     match /leaderboard/{userId} {
-      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin() || (resource != null && existing().isPublic == true));
-      allow list: if resource.data.isPublic == true || isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow get: if isAuthenticatedAccount() && isValidId(userId) && isOwner(userId);
+      allow list: if isAuthenticatedAccount() && resource.data.uid == request.auth.uid;
       allow create: if isAuthenticatedAccount()
         && isValidId(userId)
-        && request.auth.uid == userId
+        && isOwner(userId)
         && isValidLeaderboardEntry(incoming(), userId)
         && incoming().quizzesAttended == 0
         && incoming().totalCorrect == 0
@@ -184,7 +177,7 @@ service cloud.firestore {
         && incoming().updatedAt == request.time;
       allow update: if isAuthenticatedAccount()
         && isValidId(userId)
-        && (isOwner(userId) || isAdmin())
+        && isOwner(userId)
         && isValidLeaderboardEntry(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
@@ -196,25 +189,31 @@ service cloud.firestore {
             'averageScorePct', 'bestScorePct', 'lastQuizTitle', 'lastScoreLabel', 'updatedAt'
           ]) && incoming().quizzesAttended == existing().quizzesAttended + 1)
         );
-      allow delete: if isAdmin() && isValidId(userId);
+      allow delete: if false;
     }
 
-    // 3. Quiz Attempts (append-only score ledger, zero PII)
+    // 3. Quiz Attempts (append-only score ledger, strictly owner-only)
     match /quizAttempts/{attemptId} {
-      allow get: if isValidId(attemptId) && (isAdmin() || (resource != null && (existing().isPublic == true || isOwner(existing().uid))));
-      allow list: if resource.data.isPublic == true || isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow get: if isAuthenticatedAccount()
+        && isValidId(attemptId)
+        && resource != null
+        && isOwner(existing().uid);
+      allow list: if isAuthenticatedAccount() && resource.data.uid == request.auth.uid;
       allow create: if isAuthenticatedAccount()
         && isValidId(attemptId)
         && isValidQuizAttempt(incoming())
         && incoming().createdAt == request.time;
       allow update: if false;
-      allow delete: if isValidId(attemptId) && isAdmin();
+      allow delete: if false;
     }
 
-    // 4. Student Feedback (zero PII)
+    // 4. Student Feedback (strictly owner-only)
     match /feedback/{feedbackId} {
-      allow get: if isValidId(feedbackId) && (isAdmin() || (resource != null && (existing().isPublic == true || isOwner(existing().uid))));
-      allow list: if resource.data.isPublic == true || isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow get: if isAuthenticatedAccount()
+        && isValidId(feedbackId)
+        && resource != null
+        && isOwner(existing().uid);
+      allow list: if isAuthenticatedAccount() && resource.data.uid == request.auth.uid;
       allow create: if isAuthenticatedAccount()
         && isValidId(feedbackId)
         && isValidFeedback(incoming())
@@ -222,18 +221,22 @@ service cloud.firestore {
         && incoming().updatedAt == request.time;
       allow update: if isAuthenticatedAccount()
         && isValidId(feedbackId)
-        && (isOwner(existing().uid) || isAdmin())
+        && resource != null
+        && isOwner(existing().uid)
         && isValidFeedback(incoming())
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['authorName', 'level', 'rating', 'message', 'isPublic', 'updatedAt']);
-      allow delete: if isValidId(feedbackId) && (isAdmin() || (resource != null && isOwner(existing().uid)));
+      allow delete: if isAuthenticatedAccount()
+        && isValidId(feedbackId)
+        && resource != null
+        && isOwner(existing().uid);
     }
 
-    // 5. Aggregate Visit & Quiz Attendance Counters (non-PII overview document)
+    // 5. Aggregate Visit & Quiz Attendance Counters (authenticated users only, non-PII)
     match /siteStats/{statId} {
-      allow get: if statId == 'overview' && (resource == null || resource.data.isPublic == true);
+      allow get: if isAuthenticatedAccount() && statId == 'overview';
       allow list: if false;
       allow create: if isAuthenticatedAccount()
         && statId == 'overview'

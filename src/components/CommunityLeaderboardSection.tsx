@@ -97,12 +97,12 @@ export function CommunityLeaderboardSection({
       aria-labelledby="leaderboard-heading"
       className="py-8 sm:py-10 border-b border-[var(--studio-rule)] space-y-6"
     >
-      {/* Account & Firestore Sync Card */}
+      {/* Student Account & Progress Card */}
       <div className="rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-mono font-semibold text-[var(--studio-accent)]">
-              Student Account · Real-Time Firestore Sync
+              Student Account · Progress Tracker
             </p>
             <h1
               id="leaderboard-heading"
@@ -114,8 +114,8 @@ export function CommunityLeaderboardSection({
             </h1>
             <p className="mt-1 text-sm text-[var(--studio-muted)] max-w-2xl">
               {user
-                ? 'Every quiz attempt and visit is synced with your Google account to the live Firestore leaderboard.'
-                : 'Sign in with Google to save your quiz scores to the cloud leaderboard and sync visits across devices.'}
+                ? 'Your quiz attempts and study progress are saved automatically to your student account.'
+                : 'Sign in with Google to save your quiz scores and track your progress across sessions.'}
             </p>
           </div>
 
@@ -211,10 +211,10 @@ export function CommunityLeaderboardSection({
           ) : leaderboard.length === 0 ? (
             <div className="py-8 text-center">
               <p className="text-sm font-semibold text-[var(--studio-ink)]">
-                No completed cloud scores yet.
+                No completed scores yet.
               </p>
               <p className="mt-1 text-xs text-[var(--studio-muted)]">
-                Sign in with Google and submit any practice quiz to claim Rank #1.
+                Sign in with Google and submit any practice quiz to record your score here.
               </p>
             </div>
           ) : (
@@ -292,7 +292,6 @@ export function CommunityLeaderboardSection({
                     </p>
                     <p className="text-xs text-[var(--studio-muted)] truncate mt-0.5">
                       {attempt.studentName} · {formatRelativeTimestamp(attempt.createdAtMs)}
-                      {attempt.isCloud ? ' · Cloud Synced' : ' · Saved Locally'}
                     </p>
                   </div>
 
