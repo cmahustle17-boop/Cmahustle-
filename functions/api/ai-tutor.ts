@@ -20,31 +20,7 @@ const JSON_HEADERS = {
 };
 
 function getEdgeTargets(env: Record<string, string | undefined>): AiProviderTarget[] {
-  const baseTargets = buildAiProviderTargets(env);
-  const expanded: AiProviderTarget[] = [];
-
-  for (const target of baseTargets) {
-    expanded.push(target);
-    if (target.id === 'gemini-primary-hydrogen') {
-      expanded.push({
-        id: 'gemini-primary-25-flash',
-        kind: 'gemini',
-        providerLabel: 'gemini',
-        apiKey: target.apiKey,
-        model: 'gemini-2.5-flash',
-      });
-    } else if (target.id === 'gemini-backup-hydrogen') {
-      expanded.push({
-        id: 'gemini-backup-25-flash',
-        kind: 'gemini',
-        providerLabel: 'gemini-backup',
-        apiKey: target.apiKey,
-        model: 'gemini-2.5-flash',
-      });
-    }
-  }
-
-  return expanded;
+  return buildAiProviderTargets(env);
 }
 
 function buildGeminiRestPayload(
@@ -74,13 +50,13 @@ function extractGeminiRestText(raw: unknown): string {
   if (!raw || typeof raw !== 'object') return '';
   const data = raw as {
     candidates?: Array<{
-      content?: { parts?: Array<{ text?: string }> };
+      content?: { parts?: Array<{ text?: string; thought?: boolean }> };
     }>;
   };
   const parts = data.candidates?.[0]?.content?.parts;
   if (!Array.isArray(parts)) return '';
   return parts
-    .map((part) => (typeof part.text === 'string' ? part.text : ''))
+    .map((part) => (!part.thought && typeof part.text === 'string' ? part.text : ''))
     .join('');
 }
 
@@ -289,7 +265,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
           const target = targets[idx]!;
           let streamedText = '';
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 12000);
+          const timer = setTimeout(() => controller.abort(), 15000);
 
           try {
             if (target.kind === 'gemini') {
@@ -363,7 +339,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
   for (let idx = 0; idx < targets.length; idx += 1) {
     const target = targets[idx]!;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+    const timer = setTimeout(() => controller.abort(), 15000);
 
     try {
       const answer =

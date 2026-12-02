@@ -16,9 +16,11 @@
   --studio-cta: #F59E0B;
   --studio-cta-hover: #D97706;
   --studio-cta-ink: #0F172A;
-  --studio-header-bg: rgba(245, 247, 251, 0.86);
+  --studio-header-bg: rgba(245, 247, 251, 0.88);
   --studio-tag-html-ink: #166534;
   --studio-tag-pdf-ink: #B91C1C;
+  --studio-ambient-1: rgba(29, 78, 216, 0.08);
+  --studio-ambient-2: rgba(245, 158, 11, 0.09);
   --studio-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
 }
 
@@ -36,10 +38,160 @@
   --studio-cta: #FBBF24;
   --studio-cta-hover: #F59E0B;
   --studio-cta-ink: #0F172A;
-  --studio-header-bg: rgba(8, 13, 26, 0.86);
+  --studio-header-bg: rgba(8, 13, 26, 0.88);
   --studio-tag-html-ink: #6EE7B7;
   --studio-tag-pdf-ink: #FCA5A5;
+  --studio-ambient-1: rgba(59, 130, 246, 0.14);
+  --studio-ambient-2: rgba(251, 191, 36, 0.08);
   --studio-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-palette='emerald'],
+:root[data-palette='emerald'].light {
+  --studio-bg: #F3F8F5;
+  --studio-surface: #FFFFFF;
+  --studio-surface-subtle: #E7F1EC;
+  --studio-surface-hover: #DDECE4;
+  --studio-ink: #0B1F17;
+  --studio-muted: #3F594E;
+  --studio-rule: rgba(11, 31, 23, 0.11);
+  --studio-accent: #047857;
+  --studio-accent-soft: rgba(4, 120, 87, 0.11);
+  --studio-cta: #F59E0B;
+  --studio-cta-hover: #D97706;
+  --studio-cta-ink: #0B1F17;
+  --studio-header-bg: rgba(243, 248, 245, 0.88);
+  --studio-ambient-1: rgba(4, 120, 87, 0.09);
+  --studio-ambient-2: rgba(245, 158, 11, 0.08);
+}
+
+:root[data-palette='emerald'].dark {
+  --studio-bg: #06130E;
+  --studio-surface: #0D1F18;
+  --studio-surface-subtle: #142B22;
+  --studio-surface-hover: #1A372B;
+  --studio-ink: #ECFDF5;
+  --studio-muted: #93B5A7;
+  --studio-rule: rgba(236, 253, 245, 0.12);
+  --studio-accent: #34D399;
+  --studio-accent-soft: rgba(52, 211, 153, 0.15);
+  --studio-cta: #FBBF24;
+  --studio-cta-hover: #F59E0B;
+  --studio-cta-ink: #06130E;
+  --studio-header-bg: rgba(6, 19, 14, 0.88);
+  --studio-ambient-1: rgba(16, 185, 129, 0.14);
+  --studio-ambient-2: rgba(251, 191, 36, 0.07);
+}
+
+:root[data-palette='indigo'],
+:root[data-palette='indigo'].light {
+  --studio-bg: #F6F6FC;
+  --studio-surface: #FFFFFF;
+  --studio-surface-subtle: #ECECF8;
+  --studio-surface-hover: #E3E4F5;
+  --studio-ink: #141229;
+  --studio-muted: #4C4A6E;
+  --studio-rule: rgba(20, 18, 41, 0.10);
+  --studio-accent: #4F46E5;
+  --studio-accent-soft: rgba(79, 70, 229, 0.11);
+  --studio-cta: #0284C7;
+  --studio-cta-hover: #0369A1;
+  --studio-cta-ink: #FFFFFF;
+  --studio-header-bg: rgba(246, 246, 252, 0.88);
+  --studio-ambient-1: rgba(79, 70, 229, 0.08);
+  --studio-ambient-2: rgba(2, 132, 199, 0.08);
+}
+
+:root[data-palette='indigo'].dark {
+  --studio-bg: #0B0B1B;
+  --studio-surface: #13142B;
+  --studio-surface-subtle: #1B1D3B;
+  --studio-surface-hover: #22254A;
+  --studio-ink: #EEF2FF;
+  --studio-muted: #A2A6CE;
+  --studio-rule: rgba(238, 242, 255, 0.12);
+  --studio-accent: #818CF8;
+  --studio-accent-soft: rgba(129, 140, 248, 0.16);
+  --studio-cta: #38BDF8;
+  --studio-cta-hover: #0EA5E9;
+  --studio-cta-ink: #081221;
+  --studio-header-bg: rgba(11, 11, 27, 0.88);
+  --studio-ambient-1: rgba(99, 102, 241, 0.15);
+  --studio-ambient-2: rgba(56, 189, 248, 0.09);
+}
+
+:root[data-palette='crimson'],
+:root[data-palette='crimson'].light {
+  --studio-bg: #FAF5F6;
+  --studio-surface: #FFFFFF;
+  --studio-surface-subtle: #F3E9EC;
+  --studio-surface-hover: #ECDDE2;
+  --studio-ink: #1C1214;
+  --studio-muted: #5C494E;
+  --studio-rule: rgba(28, 18, 20, 0.11);
+  --studio-accent: #BE123C;
+  --studio-accent-soft: rgba(190, 18, 60, 0.10);
+  --studio-cta: #BE123C;
+  --studio-cta-hover: #9F1239;
+  --studio-cta-ink: #FFFFFF;
+  --studio-header-bg: rgba(250, 245, 246, 0.88);
+  --studio-ambient-1: rgba(190, 18, 60, 0.08);
+  --studio-ambient-2: rgba(245, 158, 11, 0.07);
+}
+
+:root[data-palette='crimson'].dark {
+  --studio-bg: #140B0E;
+  --studio-surface: #1F1116;
+  --studio-surface-subtle: #2B171E;
+  --studio-surface-hover: #361D26;
+  --studio-ink: #FFF1F2;
+  --studio-muted: #CCA8B1;
+  --studio-rule: rgba(255, 241, 242, 0.12);
+  --studio-accent: #FB7185;
+  --studio-accent-soft: rgba(251, 113, 133, 0.16);
+  --studio-cta: #FBBF24;
+  --studio-cta-hover: #F59E0B;
+  --studio-cta-ink: #140B0E;
+  --studio-header-bg: rgba(20, 11, 14, 0.88);
+  --studio-ambient-1: rgba(244, 63, 94, 0.14);
+  --studio-ambient-2: rgba(251, 191, 36, 0.08);
+}
+
+:root[data-palette='amber'],
+:root[data-palette='amber'].light {
+  --studio-bg: #FAF7F0;
+  --studio-surface: #FFFFFF;
+  --studio-surface-subtle: #F2ECE0;
+  --studio-surface-hover: #E9E0CE;
+  --studio-ink: #1C1917;
+  --studio-muted: #57534E;
+  --studio-rule: rgba(28, 25, 23, 0.11);
+  --studio-accent: #B45309;
+  --studio-accent-soft: rgba(180, 83, 9, 0.11);
+  --studio-cta: #1C1917;
+  --studio-cta-hover: #292524;
+  --studio-cta-ink: #FAF7F0;
+  --studio-header-bg: rgba(250, 247, 240, 0.88);
+  --studio-ambient-1: rgba(180, 83, 9, 0.08);
+  --studio-ambient-2: rgba(217, 119, 6, 0.08);
+}
+
+:root[data-palette='amber'].dark {
+  --studio-bg: #13100D;
+  --studio-surface: #1D1814;
+  --studio-surface-subtle: #28211B;
+  --studio-surface-hover: #332A22;
+  --studio-ink: #FAF7F0;
+  --studio-muted: #C2B8AC;
+  --studio-rule: rgba(250, 247, 240, 0.12);
+  --studio-accent: #FBBF24;
+  --studio-accent-soft: rgba(251, 191, 36, 0.15);
+  --studio-cta: #F59E0B;
+  --studio-cta-hover: #D97706;
+  --studio-cta-ink: #13100D;
+  --studio-header-bg: rgba(19, 16, 13, 0.88);
+  --studio-ambient-1: rgba(245, 158, 11, 0.13);
+  --studio-ambient-2: rgba(251, 191, 36, 0.07);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -57,9 +209,11 @@
     --studio-cta: #FBBF24;
     --studio-cta-hover: #F59E0B;
     --studio-cta-ink: #0F172A;
-    --studio-header-bg: rgba(8, 13, 26, 0.86);
+    --studio-header-bg: rgba(8, 13, 26, 0.88);
     --studio-tag-html-ink: #6EE7B7;
     --studio-tag-pdf-ink: #FCA5A5;
+    --studio-ambient-1: rgba(59, 130, 246, 0.14);
+    --studio-ambient-2: rgba(251, 191, 36, 0.08);
     --studio-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
   }
 }
@@ -86,14 +240,8 @@ h1, h2, h3, h4, .font-heading {
 
 .studio-ambient-bg {
   background-image:
-    radial-gradient(60% 45% at 15% 0%, rgba(29, 78, 216, 0.08) 0%, transparent 70%),
-    radial-gradient(45% 40% at 88% 8%, rgba(245, 158, 11, 0.09) 0%, transparent 70%);
-}
-
-:root.dark .studio-ambient-bg {
-  background-image:
-    radial-gradient(60% 45% at 15% 0%, rgba(59, 130, 246, 0.14) 0%, transparent 70%),
-    radial-gradient(45% 40% at 88% 8%, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+    radial-gradient(60% 45% at 15% 0%, var(--studio-ambient-1) 0%, transparent 70%),
+    radial-gradient(45% 40% at 88% 8%, var(--studio-ambient-2) 0%, transparent 70%);
 }
 
 @keyframes studio-fade-up {

@@ -128,6 +128,11 @@ test('classifyAiTutorError maps Gemini status codes accurately without false 429
 
   assert.equal(isRetryableGeminiModelError({ status: 429, message: 'RESOURCE_EXHAUSTED' }), true);
   assert.equal(isRetryableGeminiModelError({ status: 403, message: 'PERMISSION_DENIED' }), true);
+  assert.equal(isRetryableGeminiModelError({ status: 400, message: 'thinkingLevel unsupported' }), true);
+  assert.equal(
+    isRetryableGeminiModelError({ name: 'AbortError', message: 'The operation was aborted' }),
+    true,
+  );
 });
 
 test('buildAiProviderTargets orders Gemini then backup Gemini, ChatGPT, Groq, and OpenRouter while ignoring placeholders', () => {
@@ -156,6 +161,26 @@ test('buildAiProviderTargets orders Gemini then backup Gemini, ChatGPT, Groq, an
       'openai-chatgpt',
     ],
   );
+});
+
+test('buildAiProviderTargets strips accidental quotes and supports GOOGLE_GEMINI_API_KEY & API_KEY fallbacks', () => {
+  const targets = buildAiProviderTargets({
+    GOOGLE_GEMINI_API_KEY: '"AIzaQuotedPrimary"',
+    API_KEY: 'AIzaAltKey',
+  });
+  assert.equal(targets[0]?.apiKey, 'AIzaQuotedPrimary');
+  assert.deepEqual(
+    targets.map((t) => t.id),
+    [
+      'gemini-primary-flash-lite',
+      'gemini-primary-hydrogen',
+      'gemini-alt-0-flash-lite',
+      'gemini-alt-0-hydrogen',
+    ],
+  );
+
+  const busyErr = classifyAiTutorError({ status: 503, message: 'UNAVAILABLE high demand' });
+  assert.equal(busyErr.status, 503);
 });
 
 test('parseOpenAiCompatibleDelta extracts streamed delta text and ignores [DONE]', () => {

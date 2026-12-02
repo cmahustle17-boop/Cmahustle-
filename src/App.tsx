@@ -20,6 +20,7 @@ import { RevisionCardsSection } from './components/RevisionCardsSection';
 import { SiteOpeningIntro } from './components/SiteOpeningIntro';
 import { SubjectDirectory } from './components/SubjectDirectory';
 import { SubjectWorkspace, type MaterialSectionView } from './components/SubjectWorkspace';
+import { ThemeSwitcher } from './components/ThemeSwitcher';
 import {
   getSubjectById,
   getSubjectsByLevel,
@@ -105,7 +106,7 @@ export default function App() {
     activeLevel,
     onProfileLoaded: setProfile,
   });
-  const { theme, toggleTheme } = useThemePreference();
+  const { theme, palette, toggleTheme, setPalette } = useThemePreference();
   const studyPlanner = useStudyPlanner();
   const revisionCards = useRevisionCards();
 
@@ -362,14 +363,31 @@ export default function App() {
       <div className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <main>
           {activePage !== 'home' && (
-            <PageHeaderBar activePage={activePage} onNavigate={(page) => navigateToPage(page)} />
+            <PageHeaderBar
+              activePage={activePage}
+              theme={theme}
+              palette={palette}
+              onSelectPalette={setPalette}
+              onToggleTheme={toggleTheme}
+              onNavigate={(page) => navigateToPage(page)}
+            />
           )}
 
           {activePage === 'home' && (
             <>
+              <ThemeSwitcher
+                variant="bar"
+                theme={theme}
+                palette={palette}
+                onSelectPalette={setPalette}
+                onToggleTheme={toggleTheme}
+              />
+
               <Hero
                 totalQuizzes={totalQuizzes}
                 totalPdfs={totalPdfs}
+                theme={theme}
+                palette={palette}
                 onSelectLevel={handleSelectLevel}
                 onNavigate={handleNavigateWithOptionalLevel}
               />

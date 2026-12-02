@@ -1,9 +1,15 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { APP_PAGE_META, type AppPageId } from '../utils/routes';
+import type { ThemeMode, ThemePaletteId } from '../utils/themes';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface PageHeaderBarProps {
   activePage: AppPageId;
+  theme: ThemeMode;
+  palette: ThemePaletteId;
+  onSelectPalette: (palette: ThemePaletteId) => void;
+  onToggleTheme: () => void;
   onNavigate: (page: AppPageId) => void;
 }
 
@@ -18,7 +24,14 @@ const PAGE_TABS: AppPageId[] = [
   'reviews',
 ];
 
-export function PageHeaderBar({ activePage, onNavigate }: PageHeaderBarProps) {
+export function PageHeaderBar({
+  activePage,
+  theme,
+  palette,
+  onSelectPalette,
+  onToggleTheme,
+  onNavigate,
+}: PageHeaderBarProps) {
   const meta = APP_PAGE_META[activePage];
 
   return (
@@ -41,31 +54,39 @@ export function PageHeaderBar({ activePage, onNavigate }: PageHeaderBarProps) {
           </div>
         </div>
 
-        <div
-          role="navigation"
-          aria-label="Study pages"
-          className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 max-w-full"
-        >
-          {PAGE_TABS.map((pageId) => {
-            const tabMeta = APP_PAGE_META[pageId];
-            const isActive = activePage === pageId;
-            return (
-              <button
-                key={pageId}
-                type="button"
-                aria-current={isActive ? 'page' : undefined}
-                onClick={() => onNavigate(pageId)}
-                className={`studio-focus min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-[var(--studio-ink)] text-[var(--studio-bg)] border-[var(--studio-ink)]'
-                    : 'bg-[var(--studio-surface)] text-[var(--studio-muted)] border-[var(--studio-rule)] hover:text-[var(--studio-ink)] hover:bg-[var(--studio-surface-hover)]'
-                }`}
-              >
-                {tabMeta.shortLabel}
-              </button>
-            );
-          })}
-        </div>
+        <ThemeSwitcher
+          variant="compact"
+          theme={theme}
+          palette={palette}
+          onSelectPalette={onSelectPalette}
+          onToggleTheme={onToggleTheme}
+        />
+      </div>
+
+      <div
+        role="navigation"
+        aria-label="Study pages"
+        className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 max-w-full"
+      >
+        {PAGE_TABS.map((pageId) => {
+          const tabMeta = APP_PAGE_META[pageId];
+          const isActive = activePage === pageId;
+          return (
+            <button
+              key={pageId}
+              type="button"
+              aria-current={isActive ? 'page' : undefined}
+              onClick={() => onNavigate(pageId)}
+              className={`studio-focus min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 ${
+                isActive
+                  ? 'bg-[var(--studio-ink)] text-[var(--studio-bg)] border-[var(--studio-ink)]'
+                  : 'bg-[var(--studio-surface)] text-[var(--studio-muted)] border-[var(--studio-rule)] hover:text-[var(--studio-ink)] hover:bg-[var(--studio-surface-hover)]'
+              }`}
+            >
+              {tabMeta.shortLabel}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

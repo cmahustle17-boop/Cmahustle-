@@ -233,13 +233,26 @@ export interface AiProviderTarget {
   thinkingLevel?: 'LOW';
 }
 
+function normalizeSecret(value: string | undefined): string {
+  const trimmed = (value ?? '').trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 function isUsableSecret(value: string | undefined): value is string {
-  const trimmed = value?.trim() || '';
+  const normalized = normalizeSecret(value);
   return (
-    trimmed.length > 0 &&
-    trimmed !== 'MY_GEMINI_API_KEY' &&
-    trimmed !== 'MY_OPENAI_API_KEY' &&
-    trimmed !== 'YOUR_API_KEY'
+    normalized.length > 0 &&
+    normalized !== 'MY_GEMINI_API_KEY' &&
+    normalized !== 'MY_OPENAI_API_KEY' &&
+    normalized !== 'YOUR_API_KEY' &&
+    normalized !== 'undefined' &&
+    normalized !== 'null'
   );
 }
 
@@ -247,53 +260,48 @@ export function buildAiProviderTargets(
   env: Record<string, string | undefined>,
 ): AiProviderTarget[] {
   const targets: AiProviderTarget[] = [];
+  const seenGeminiKeys = new Set<string>();
 
-  const primaryGeminiKey = [
-    env.GEMINI_API_KEY,
-    env.GOOGLE_API_KEY,
-    env.GOOGLE_AI_API_KEY,
-  ].find(isUsableSecret);
-
-  if (primaryGeminiKey) {
-    const key = primaryGeminiKey.trim();
+  const pushGeminiPair = (idPrefix: string, providerLabel: string, rawKey: string) => {
+    const key = normalizeSecret(rawKey);
+    if (!key || seenGeminiKeys.has(key)) return;
+    seenGeminiKeys.add(key);
     targets.push(
       {
-        id: 'gemini-primary-flash-lite',
+        id: `${idPrefix}-flash-lite`,
         kind: 'gemini',
-        providerLabel: 'gemini',
+        providerLabel,
         apiKey: key,
         model: 'gemini-3.1-flash-lite',
       },
       {
-        id: 'gemini-primary-hydrogen',
+        id: `${idPrefix}-hydrogen`,
         kind: 'gemini',
-        providerLabel: 'gemini',
+        providerLabel,
         apiKey: key,
         model: 'gemini-4-hydrogen',
         thinkingLevel: 'LOW',
       },
     );
+  };
+
+  const primaryCandidates = [
+    env.GEMINI_API_KEY,
+    env.GOOGLE_GEMINI_API_KEY,
+    env.GOOGLE_API_KEY,
+    env.GOOGLE_AI_API_KEY,
+    env.API_KEY,
+  ].filter(isUsableSecret);
+
+  if (primaryCandidates.length > 0) {
+    pushGeminiPair('gemini-primary', 'gemini', primaryCandidates[0]!);
+    primaryCandidates.slice(1).forEach((candidate, index) => {
+      pushGeminiPair(`gemini-alt-${index}`, 'gemini-alt', candidate);
+    });
   }
 
   if (isUsableSecret(env.GEMINI_API_KEY_BACKUP)) {
-    const backupKey = env.GEMINI_API_KEY_BACKUP.trim();
-    targets.push(
-      {
-        id: 'gemini-backup-flash-lite',
-        kind: 'gemini',
-        providerLabel: 'gemini-backup',
-        apiKey: backupKey,
-        model: 'gemini-3.1-flash-lite',
-      },
-      {
-        id: 'gemini-backup-hydrogen',
-        kind: 'gemini',
-        providerLabel: 'gemini-backup',
-        apiKey: backupKey,
-        model: 'gemini-4-hydrogen',
-        thinkingLevel: 'LOW',
-      },
-    );
+    pushGeminiPair('gemini-backup', 'gemini-backup', env.GEMINI_API_KEY_BACKUP);
   }
 
   if (isUsableSecret(env.OPENAI_API_KEY)) {
@@ -302,7 +310,7 @@ export function buildAiProviderTargets(
       id: 'openai-chatgpt',
       kind: 'openai_compatible',
       providerLabel: 'chatgpt',
-      apiKey: env.OPENAI_API_KEY.trim(),
+      apiKey: normalizeSecret(env.OPENAI_API_KEY),
       model: env.OPENAI_MODEL?.trim() || 'gpt-4o-mini',
       baseUrl,
     });
@@ -313,7 +321,7 @@ export function buildAiProviderTargets(
       id: 'groq-fallback',
       kind: 'openai_compatible',
       providerLabel: 'groq',
-      apiKey: env.GROQ_API_KEY.trim(),
+      apiKey: normalizeSecret(env.GROQ_API_KEY),
       model: env.GROQ_MODEL?.trim() || 'llama-3.3-70b-versatile',
       baseUrl: 'https://api.groq.com/openai/v1',
     });
@@ -324,7 +332,7 @@ export function buildAiProviderTargets(
       id: 'openrouter-fallback',
       kind: 'openai_compatible',
       providerLabel: 'openrouter',
-      apiKey: env.OPENROUTER_API_KEY.trim(),
+      apiKey: normalizeSecret(env.OPENROUTER_API_KEY),
       model: env.OPENROUTER_MODEL?.trim() || 'openai/gpt-4o-mini',
       baseUrl: 'https://openrouter.ai/api/v1',
     });
@@ -379,10 +387,24 @@ export function extractErrorMessage(err: unknown): string {
 export function isRetryableGeminiModelError(err: unknown): boolean {
   const status = extractErrorStatus(err);
   const msg = extractErrorMessage(err);
-  if (status === 429 || status === 404 || status === 401 || status === 403 || status >= 500) {
+  const name =
+    err && typeof err === 'object' && typeof (err as { name?: unknown }).name === 'string'
+      ? (err as { name: string }).name
+      : '';
+  if (name === 'AbortError') {
     return true;
   }
-  return /RESOURCE_EXHAUSTED|UNAVAILABLE|INTERNAL|NOT_FOUND|PERMISSION_DENIED|API_KEY_INVALID|fetch failed|ECONNRESET|ETIMEDOUT|insufficient_quota|\bquota\b|\brate[-_ ]?limit/i.test(
+  if (
+    status === 400 ||
+    status === 429 ||
+    status === 404 ||
+    status === 401 ||
+    status === 403 ||
+    status >= 500
+  ) {
+    return true;
+  }
+  return /RESOURCE_EXHAUSTED|UNAVAILABLE|INTERNAL|NOT_FOUND|PERMISSION_DENIED|API_KEY_INVALID|AbortError|aborted|timed?\s?out|fetch failed|ECONNRESET|ECONNABORTED|ETIMEDOUT|EPIPE|UND_ERR|insufficient_quota|\bquota\b|\brate[-_ ]?limit/i.test(
     msg,
   );
 }
@@ -420,6 +442,13 @@ export function classifyAiTutorError(
     return {
       status: 502,
       message: `The configured ${serviceLabel} is temporarily unavailable. Please try again.`,
+    };
+  }
+
+  if (status === 503 || /UNAVAILABLE|high demand/i.test(rawMessage)) {
+    return {
+      status: 503,
+      message: `${serviceLabel} is temporarily busy. Please try again in a few seconds.`,
     };
   }
 

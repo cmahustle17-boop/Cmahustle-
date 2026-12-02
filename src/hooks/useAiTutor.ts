@@ -53,7 +53,7 @@ export function useAiTutor() {
       setMessages((prev) => [...prev, userTurn]);
 
       const controller = new AbortController();
-      const timeoutId = window.setTimeout(() => controller.abort(), 30000);
+      const timeoutId = window.setTimeout(() => controller.abort(), 35000);
 
       try {
         const res = await fetch('/api/ai-tutor', {

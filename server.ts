@@ -199,7 +199,12 @@ async function startServer() {
     const now = Date.now();
     const ready = all.filter((t) => (targetCooldownUntil.get(t.id) ?? 0) <= now);
     const cooledDown = all.filter((t) => (targetCooldownUntil.get(t.id) ?? 0) > now);
-    return ready.length > 0 ? [...ready, ...cooledDown] : all;
+    const ordered = ready.length > 0 ? [...ready, ...cooledDown] : all;
+    // Append a delayed retry of the first Gemini target so brief 503 demand spikes recover automatically
+    const firstGemini = ordered.find((t) => t.kind === 'gemini');
+    return firstGemini && ordered.length >= 2
+      ? [...ordered, { ...firstGemini, id: `${firstGemini.id}-retry` }]
+      : ordered;
   };
 
   const callOpenAiCompatible = async (
@@ -359,6 +364,13 @@ async function startServer() {
       for (let idx = 0; idx < targets.length; idx += 1) {
         const target = targets[idx]!;
         let streamedText = '';
+        if (target.id.endsWith('-retry')) {
+          await new Promise((resolve) => setTimeout(resolve, 450));
+          if (clientDisconnected) {
+            res.end();
+            return;
+          }
+        }
         try {
           if (target.kind === 'gemini') {
             const ai = getGeminiClient(target.apiKey);
@@ -368,7 +380,7 @@ async function startServer() {
                 contents,
                 config: buildGeminiConfig(target),
               }),
-              8000,
+              14000,
               target.id,
             );
 
@@ -442,6 +454,9 @@ async function startServer() {
     let lastErr: unknown = null;
     for (let idx = 0; idx < targets.length; idx += 1) {
       const target = targets[idx]!;
+      if (target.id.endsWith('-retry')) {
+        await new Promise((resolve) => setTimeout(resolve, 450));
+      }
       try {
         let answer = '';
         if (target.kind === 'gemini') {
@@ -452,7 +467,7 @@ async function startServer() {
               contents,
               config: buildGeminiConfig(target),
             }),
-            9000,
+            14000,
             target.id,
           );
           answer = response.text?.trim() || '';
@@ -465,7 +480,7 @@ async function startServer() {
               check.data.question,
               false,
             ),
-            9000,
+            12000,
             target.id,
           );
         }
@@ -674,7 +689,11 @@ export class ErrorOverlay {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        next();
+        return;
+      }
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
