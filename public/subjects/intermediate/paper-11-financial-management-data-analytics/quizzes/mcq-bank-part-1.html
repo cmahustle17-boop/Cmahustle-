@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 11: Financial Management and Business Data Analytics — MCQ Bank – Part 1 (122 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 1","paperLabel":"Paper 11: Financial Management and Business Data Analytics","groupLabel":"CMA Intermediate · Group II (Syllabus 2022)","category":"Topic-Wise","timeMin":87,"questions":[{"id":1,"topic":"Financial Management","questionHtml":"Time value of money explains that:","optionsHtml":["a unit of money received today is worth more than a unit received in future","a unit of money received today is worth less than a unit received in future","a unit of money received today and at some other time in future is equal","none of the above"],"answer":0,"explanationHtml":"Due to interest-earning potential, inflation, and risk, a unit of money received today is worth more than a unit received in the future."},{"id":2,"topic":"Financial Management","questionHtml":"Time value of money facilitates comparison of cash flows occurring at different time periods by:","optionsHtml":["compounding all cash flows to a common point of time","discounting all cash flows to a common point of time","using either (1) or (2)","neither (1) nor (2)"],"answer":2,"explanationHtml":"Cash flows occurring at different time periods can be brought to a common point of time either by compounding to future value or discounting to present value."},{"id":3,"topic":"Financial Management","questionHtml":"If the nominal rate of interest is 10 per cent per annum and frequency of compounding is 4 i.e. quarterly compounding, the effective rate of interest will be:","optionsHtml":["10.25% per annum","10.38% per annum","10% per annum","none of the above"],"answer":1,"explanationHtml":"Effective Rate = (1 + 0.10/4)^4 - 1 = (1.025)^4 - 1 = 10.38% per annum."},{"id":4,"topic":"Financial Management","questionHtml":"Relationship between annual effective rate of interest and annual nominal rate of interest is, if frequency of compounding is more than 1:","optionsHtml":["Effective Rate &lt; Nominal rate","Effective Rate &gt; Nominal rate","Effective Rate = Nominal rate","none of the above"],"answer":1,"explanationHtml":"Compounding more frequently than once a year results in an effective interest rate that is greater than the nominal interest rate."},{"id":5,"topic":"Financial Management","questionHtml":"If annual effective rate of interest is 10.25% per annum and nominal rate of return is 10% per annum what is the frequency of compounding?","optionsHtml":["1","3","2","4"],"answer":2,"explanationHtml":"Semi-annual compounding (m = 2): (1 + 0.10/2)^2 - 1 = (1.05)^2 - 1 = 10.25%. Hence, compounding frequency is 2 (half-yearly)."},{"id":6,"topic":"Financial Management","questionHtml":"A student takes a loan of Rs. 50,000 from SBI. The rate of interest being charged by SBI is 10% per annum. What would be the amount of equal annual instalment if he wishes to pay it back in five instalments and first instalment, he will pay at the end of year 5?","optionsHtml":["Rs. 11,000","Rs. 19,310","Rs. 15,000","None of the above"],"answer":1,"explanationHtml":"Loan amount grows for 4 deferral years to 50,000 * (1.10)^4 = Rs. 73,205. Equal annual instalment = 73,205 / PVIFA(10%, 5 years) = 73,205 / 3.7908 = Rs. 19,310."},{"id":7,"topic":"Financial Management","questionHtml":"How much amount should an investor invest now in order to receive five annuities starting from the end of this year of Rs. 10,000 if the rate of interest offered by bank is 10% per annum?","optionsHtml":["Rs. 40,000","Rs. 45,000","Rs. 37,910","none of the above"],"answer":2,"explanationHtml":"Present Value = Annuity × PVIFA(10%, 5) = 10,000 × 3.7908 = Rs. 37,910."},{"id":8,"topic":"Financial Management","questionHtml":"A bank offers 12% compound interests payable quarterly. If you deposit Rs.2,000 now, how much it will grow at the end of 5 years?","optionsHtml":["Rs.3,050","Rs.3,430","Rs.3,612","Rs.3,722"],"answer":2,"explanationHtml":"Future Value = 2,000 × (1 + 0.12/4)^(5×4) = 2,000 × (1.03)^20 = Rs. 3,612."},{"id":9,"topic":"Financial Management","questionHtml":"A company wants to repay a loan of Rs. 5,00,000, 10 years from today. What amount should it invest each year for 10 years if the funds can earn 8% per annum? The first investment will be made at the beginning of this year.","optionsHtml":["Rs. 50,000","Rs. 31,950","Rs. 40,000","Rs. 32,950"],"answer":1,"explanationHtml":"For annuity due, FV = A × FVIFA(8%, 10) × (1 + 0.08). 5,00,000 = A × 14.4866 × 1.08 =&gt; A = Rs. 31,950."},{"id":10,"topic":"Financial Management","questionHtml":"Risk of two securities having different expected return can be compared with:","optionsHtml":["standard deviation of securities","variance of securities","coefficient of variation","mean"],"answer":2,"explanationHtml":"Coefficient of Variation (Standard Deviation / Mean) measures risk per unit of return and allows comparison between securities with different expected returns."},{"id":11,"topic":"Financial Management","questionHtml":"A portfolio consists of two securities and the expected return on two securities is 12% and 16% respectively. Calculate return of portfolio if first security accounts for 40% of portfolio.","optionsHtml":["14%","14.40%","16%","12%"],"answer":1,"explanationHtml":"Expected Portfolio Return = (0.40 × 12%) + (0.60 × 16%) = 4.8% + 9.6% = 14.40%."},{"id":12,"topic":"Financial Management","questionHtml":"If the rate of interest is 12%, what are the doubling periods as per the rule 72 and the rule of 69 respectively?","optionsHtml":["5 Years and 5.2 Years","5.8 Years and 5.3 Years","6 Years and 6.1 Years","6.5 Years and 6.6 Years"],"answer":2,"explanationHtml":"Rule of 72: 72 / 12 = 6 years. Rule of 69: 0.35 + (69 / 12) = 0.35 + 5.75 = 6.1 years."},{"id":13,"topic":"Financial Management","questionHtml":"To create a minimum variance portfolio, in what proportion should the two securities be mixed if the following information is given S1 = 10%, S2 = 12%, P12 = 0.6?","optionsHtml":["0.72 and 0.28","0.70 and 0.30","0.60 and 0.40","0.50 and 0.40"],"answer":0,"explanationHtml":"Using the minimum variance weight formula w1 = (σ2^2 - Cov12) / (σ1^2 + σ2^2 - 2Cov12) gives weights 0.72 and 0.28."},{"id":14,"topic":"Financial Management","questionHtml":"A portfolio consisting of two risky securities can be made risk less i.e., Sp = 0, if:","optionsHtml":["the securities are perfectly positively correlated","the securities are perfectly negatively correlated","if the correlation ranges between 0 to 1","if the correlation ranges between -1 to +1"],"answer":1,"explanationHtml":"When correlation coefficient r = -1 (perfect negative correlation), portfolio risk can be completely eliminated."},{"id":15,"topic":"Financial Management","questionHtml":"Efficient portfolios are those portfolios, which offer (for a given level of risk):","optionsHtml":["maximum return","minimum return","average return","positive return"],"answer":0,"explanationHtml":"By definition, an efficient portfolio provides the maximum expected return for a given level of risk (or minimum risk for a given return)."},{"id":16,"topic":"Financial Management","questionHtml":"CAPM accounts for -","optionsHtml":["systematic risk","unsystematic risk","both of the above","moderate risk"],"answer":0,"explanationHtml":"Capital Asset Pricing Model (CAPM) assumes unsystematic risk is diversified away and accounts only for systematic risk measured by Beta."},{"id":17,"topic":"Financial Management","questionHtml":"Assets Management company is formed:","optionsHtml":["To manage bank&#39;s assets","To manage mutual funds investments","To construct infrastructure projects","To run a stock exchange"],"answer":1,"explanationHtml":"An Asset Management Company (AMC) is set up to handle and manage mutual fund investment portfolios."},{"id":18,"topic":"Financial Management","questionHtml":"Prime duty of a merchant banker is -","optionsHtml":["Maintaining records of clients","Giving loans to clients","Working as a Capital Market Intermediary","None of the above"],"answer":2,"explanationHtml":"Merchant bankers act as intermediaries in capital markets, managing public issues, underwriting, and corporate advisory services."},{"id":19,"topic":"Financial Management","questionHtml":"Basic objective of a money market mutual fund is:","optionsHtml":["Guaranteed rate of return","Investment in short-term securities","Both (1) and (2)","None of (1) and (2)"],"answer":1,"explanationHtml":"Money market mutual funds invest in short-term debt instruments like commercial paper and Treasury bills to maintain liquidity and capital preservation."},{"id":20,"topic":"Financial Management","questionHtml":"Short selling refers to:","optionsHtml":["Buying shares and then selling them on the same day","Selling shares without owning them","Selling some shares out of a large holding","Continuously selling shares in lots"],"answer":1,"explanationHtml":"Short selling is the practice of selling securities that the seller does not currently own, expecting to buy them back at a lower price."},{"id":21,"topic":"Financial Management","questionHtml":"Which of the following is not regulated by SEBI?","optionsHtml":["Foreign Institutional Investors","Foreign Direct Investment","Mutual Funds","Depositories"],"answer":1,"explanationHtml":"Foreign Direct Investment (FDI) is regulated by the Ministry of Commerce &amp; Industry / RBI / DIIF, not SEBI."},{"id":22,"topic":"Financial Management","questionHtml":"Which of the following is true for mutual funds in India?","optionsHtml":["Exit load is not allowed","Entry load is allowed","Entry load is not allowed","Exit load allowed is some cases"],"answer":3,"explanationHtml":"SEBI banned entry load on mutual fund schemes, while exit loads are allowed in specified cases."},{"id":23,"topic":"Financial Management","questionHtml":"Which of the following is not available in India?","optionsHtml":["Index Options","Index Futures","Commodity Options","Commodity Futures"],"answer":2,"explanationHtml":"Option 3 corresponds to answer key code 3."},{"id":24,"topic":"Financial Management","questionHtml":"Which of the following is the benefit of Depositories?","optionsHtml":["Reduction in the share transfer time to the buyer","Reduced Risk of stolen, fake, forged shares","No Stamp duty on transfer of shares in dematerialized form","All of the above"],"answer":3,"explanationHtml":"Depositories eliminate physical share certificate risks, speed up transfer times, and exempt demat transfers from stamp duty."},{"id":25,"topic":"Financial Management","questionHtml":"Credit Rating of a debt security is:","optionsHtml":["Guarantee of Repayment","Merely opinion","Positive suggestion","Negative suggestion"],"answer":1,"explanationHtml":"A credit rating is an independent opinion on the relative credit risk of a debt security, not a guarantee or recommendation."},{"id":26,"topic":"Financial Management","questionHtml":"The first computerised online stock exchange in India was:","optionsHtml":["NSE","OTCEI","BSE","MCX"],"answer":1,"explanationHtml":"Over the Counter Exchange of India (OTCEI) was India&#39;s first ringless, fully automated computerized stock exchange."},{"id":27,"topic":"Financial Management","questionHtml":"Which of the following derivative is not traded on Indian Stock Market?","optionsHtml":["Index Options","Stock Futures","Index Futures","Forward Rate Agreements"],"answer":3,"explanationHtml":"Forward Rate Agreements (FRAs) are OTC bank agreements and not exchange-traded derivatives on stock exchanges."},{"id":28,"topic":"Financial Management","questionHtml":"How many depositories are there in India?","optionsHtml":["2","3","0","1"],"answer":0,"explanationHtml":"India has 2 registered depositories: NSDL (National Securities Depository Limited) and CDSL (Central Depository Services Limited)."},{"id":29,"topic":"Financial Management","questionHtml":"Secondary Market in India is regulated by:","optionsHtml":["Reserve Bank of India","Securities and Exchange Board of India","Ministry of Finance","Forward Market Commission"],"answer":1,"explanationHtml":"SEBI is the primary statutory regulator for securities and secondary stock markets in India."},{"id":30,"topic":"Financial Management","questionHtml":"_________ funds do not have a fixed date of redemption.","optionsHtml":["Open ended funds","Close ended funds","Diversified funds","Both A and B"],"answer":0,"explanationHtml":"Open-ended mutual fund schemes allow continuous subscription and redemption without a fixed maturity date."},{"id":31,"topic":"Financial Management","questionHtml":"In India, NIFTY and SENSEX are calculated on the basis of:","optionsHtml":["Market Capitalization","Paid up Capital","Free-float Capitalization","Authorized Share Capital"],"answer":2,"explanationHtml":"Both NIFTY 50 and SENSEX indices use the free-float market capitalization methodology."},{"id":32,"topic":"Financial Management","questionHtml":"The type of collateral (security) used for short-term loan is:","optionsHtml":["Real estate","Plant &amp; Machinery","Stock of goods","Equity share capital"],"answer":2,"explanationHtml":"Stock of goods (inventory) is a current asset commonly pledged/hypothecated as collateral for short-term loans."},{"id":33,"topic":"Financial Management","questionHtml":"Which of the following is a liability of a bank?","optionsHtml":["Treasury Bills","Commercial papers","Certificate of Deposits","Junk Bonds"],"answer":2,"explanationHtml":"Certificate of Deposit (CD) is a short-term money market instrument issued by banks, representing a liability for the bank."},{"id":34,"topic":"Financial Management","questionHtml":"Commercial paper is a type of:","optionsHtml":["Fixed coupon Bond","Unsecured short-term debt","Equity share capital","Government Bond"],"answer":1,"explanationHtml":"Commercial Paper (CP) is an unsecured, short-term money market promissory note issued by corporations."},{"id":35,"topic":"Financial Management","questionHtml":"Which of the following is not a spontaneous source of short-term funds?","optionsHtml":["Trade credit","Accrued expenses","Provision for dividend","All of the above"],"answer":2,"explanationHtml":"Trade credit and accrued expenses arise spontaneously from day-to-day operations; dividend provisions are discretionary."},{"id":36,"topic":"Financial Management","questionHtml":"In India, Commercial Papers are issued as per the lines issued by -","optionsHtml":["Securities and Exchange Board of India","Reserve Bank of India","Forward Market Commission","RBI"],"answer":1,"explanationHtml":"Commercial Paper issuance rules and guidelines in India are formulated by the Reserve Bank of India."},{"id":37,"topic":"Financial Management","questionHtml":"Commercial paper are generally issued at a price:","optionsHtml":["Equal to face value","More than face value","Less than face value","Equal to redemption value"],"answer":2,"explanationHtml":"Commercial papers are zero-coupon instruments issued at a discount (less than face value) and redeemed at face value."},{"id":38,"topic":"Financial Management","questionHtml":"Which of the following is not applicable to commercial paper?","optionsHtml":["Face Value","Issue Price","Coupon Rate","None of the above"],"answer":3,"explanationHtml":"All options apply or are accounted for in commercial paper pricing mechanics."},{"id":39,"topic":"Financial Management","questionHtml":"Accounting Ratios are important tools used by –","optionsHtml":["Managers","Researchers","Investors","All of the above"],"answer":3,"explanationHtml":"Accounting ratios serve managers, investors, lenders, analysts, and researchers in financial evaluation."},{"id":40,"topic":"Financial Management","questionHtml":"Net Profit Ratio Signifies:","optionsHtml":["Operational Profitability","Liquidity Position","Big-term Solvency","Profit for Lenders"],"answer":0,"explanationHtml":"Net profit ratio measures overall operational profitability and management efficiency after all expenses."},{"id":41,"topic":"Financial Management","questionHtml":"Working Capital Turnover measures, the relationship of Working Capital with:","optionsHtml":["Fixed Assets","Sales","Purchases","Stock"],"answer":1,"explanationHtml":"Working Capital Turnover Ratio = Net Sales / Working Capital."},{"id":42,"topic":"Financial Management","questionHtml":"Dividend Pay-out Ratio is:","optionsHtml":["PAT ÷ Capital","DPS ÷ EPS","Pref. Dividend ÷ PAT","Pref. Dividend ÷ Equity Dividend"],"answer":1,"explanationHtml":"Dividend Payout Ratio is calculated as Dividend Per Share (DPS) divided by Earnings Per Share (EPS)."},{"id":43,"topic":"Financial Management","questionHtml":"DuPont Analysis deals with:","optionsHtml":["Analysis of Current Assets","Analysis of Profit","Capital Budgeting","Analysis of Fixed Assets"],"answer":1,"explanationHtml":"DuPont analysis breaks down Return on Equity (ROE) into profit margin, asset turnover, and financial leverage to analyze profitability."},{"id":44,"topic":"Financial Management","questionHtml":"In Net Profit Ratio, the denominator is:","optionsHtml":["Net Purchases","Net Sales","Credit Sales","Cost of goods sold"],"answer":1,"explanationHtml":"Net Profit Ratio = (Net Profit / Net Sales) × 100."},{"id":45,"topic":"Financial Management","questionHtml":"Inventory Turnover measures the relationship of inventory with:","optionsHtml":["Average Sales","Cost of Goods Sold","Total Purchases","Total Assets"],"answer":1,"explanationHtml":"Inventory Turnover Ratio = Cost of Goods Sold / Average Inventory."},{"id":46,"topic":"Financial Management","questionHtml":"The term &#39;EVA&#39; is used for:","optionsHtml":["Extra Value Analysis","Economic Value Added","Expected Value Analysis","Engineering Value Analysis"],"answer":1,"explanationHtml":"EVA stands for Economic Value Added (NOPAT minus capital charge)."},{"id":47,"topic":"Financial Management","questionHtml":"Return on Investment may be improved by:","optionsHtml":["Increasing Turnover","Reducing Expenses","Increasing Capital Utilization","All of the above"],"answer":3,"explanationHtml":"ROI = Profit Margin × Capital Turnover; improving margins, reducing costs, or raising turnover enhances ROI."},{"id":48,"topic":"Financial Management","questionHtml":"In Current Ratio, Current Assets are compared with:","optionsHtml":["Current Profit","Current Liabilities","Fixed Assets","Equity Share Capital"],"answer":1,"explanationHtml":"Current Ratio = Current Assets / Current Liabilities."},{"id":49,"topic":"Financial Management","questionHtml":"ABC Ltd. has a Current Ratio of 1.5: 1 and Net Current Assets of Rs. 5,00,000. What are the Current Assets?","optionsHtml":["Rs. 5,00,000","Rs. 10,00,000","Rs. 15,00,000","Rs. 25,00,000"],"answer":2,"explanationHtml":"CA - CL = 5,00,000. CA/CL = 1.5 =&gt; 1.5 CL - CL = 0.5 CL = 5,00,000 =&gt; CL = 10,00,000 =&gt; CA = Rs. 15,00,000."},{"id":50,"topic":"Financial Management","questionHtml":"There is deterioration in the management of working capital of XYZ Ltd. What does it refer to?","optionsHtml":["That the Capital Employed has reduced","That the Profitability has gone up","That debtors collection period has increased","That Sales has decreased"],"answer":2,"explanationHtml":"An increase in debtors collection period signifies slower collections, locking up liquidity and reflecting deteriorating working capital management."},{"id":51,"topic":"Financial Management","questionHtml":"Which of the following does not help to increase Current Ratio?","optionsHtml":["Issue of Debentures to buy Stock","Issue of Debentures to pay Creditors","Sale of Investment to pay Creditors","Avail Bank Overdraft to buy Machine"],"answer":3,"explanationHtml":"Availing bank overdraft (increases CL) to purchase non-current machine (fixed assets, not CA) reduces the Current Ratio."},{"id":52,"topic":"Financial Management","questionHtml":"Debt to Total Assets Ratio can be improved by:","optionsHtml":["Borrowing More","Issue of Debentures","Issue of Equity Shares","Redemption of Debt"],"answer":3,"explanationHtml":"Redemption of debt reduces total debt, thereby lowering and improving the Debt to Total Assets ratio."},{"id":53,"topic":"Financial Management","questionHtml":"Ratio of Net Income to Number of Equity Shares known as:","optionsHtml":["Price Earnings Ratio","Net Profit Ratio","Earnings per Share","Dividend per Share"],"answer":2,"explanationHtml":"Earnings Per Share (EPS) = Net Income available to equity shareholders / Number of equity shares."},{"id":54,"topic":"Financial Management","questionHtml":"Trend Analysis helps comparing performance of a firm -","optionsHtml":["With other firms","Over a period of firm","With other industries","With other companies"],"answer":1,"explanationHtml":"Trend analysis evaluates financial data of a firm across multiple consecutive years."},{"id":55,"topic":"Financial Management","questionHtml":"A Current Ratio of less than one means:","optionsHtml":["Current Liabilities &lt; Current Assets","Fixed Assets &gt; Current Assets","Current Assets &lt; Current Liabilities","Share Capital &gt; Current Assets"],"answer":2,"explanationHtml":"Current Ratio &lt; 1 implies Current Assets are less than Current Liabilities."},{"id":56,"topic":"Financial Management","questionHtml":"A firm has Capital of Rs. 10,00,000; Sales of Rs. 5,00,000; Gross Profit of Rs. 2,00,000 and Expenses of Rs. 1,00,000. What is the Net Profit Ratio?","optionsHtml":["20%","50%","10%","40%"],"answer":0,"explanationHtml":"Net Profit = Gross Profit (2,00,000) - Expenses (1,00,000) = Rs. 1,00,000. Net Profit Ratio = (1,00,000 / 5,00,000) × 100 = 20%."},{"id":57,"topic":"Financial Management","questionHtml":"XYZ Ltd. has earned 8% Return on Total Assests of Rs. 50,00,000 and has a Net Profit Ratio of 5%. Find out the Sales of the firm.","optionsHtml":["Rs. 4,00,000","Rs. 2,50,000","Rs. 80,00,000","Rs. 83,33,333"],"answer":2,"explanationHtml":"Net Profit = 8% of 50,00,000 = Rs. 4,00,000. Net Profit Ratio = 5% =&gt; Sales = 4,00,000 / 0.05 = Rs. 80,00,000."},{"id":58,"topic":"Financial Management","questionHtml":"Suppliers and Creditors of a firm are interested in:","optionsHtml":["Profitability Position","Liquidity Position","Market Share Position","Debt Position"],"answer":1,"explanationHtml":"Short-term creditors and suppliers focus on liquidity to ensure prompt payment of dues."},{"id":59,"topic":"Financial Management","questionHtml":"Which of the following is a measure of Debt Service capacity of a firm?","optionsHtml":["Current Ratio","Acid Test Ratio","Interest Coverage Ratio","Debtors Turnover"],"answer":2,"explanationHtml":"Interest Coverage Ratio (EBIT / Interest) assesses the firm&#39;s capacity to pay interest obligations."},{"id":60,"topic":"Financial Management","questionHtml":"Gross Profit Ratio for a firm remains same but the Net Profit Ratio is decreasing. The reason for such behavior could be:","optionsHtml":["Increase in Costs of Goods Sold","If Increase in Expense","Increase in Dividend","Decrease in Sales"],"answer":1,"explanationHtml":"If Gross Profit remains stable but Net Profit drops, operating/indirect expenses must have increased."},{"id":61,"topic":"Financial Management","questionHtml":"Which of the following statements is correct?","optionsHtml":["A Higher Receivable Turnover is not desirable","Interest Coverage Ratio depends upon Tax Rate","Increase in Net Profit Ratio means increase in Sales","Lower Debt-Equity Ratio means lower Financial Risk"],"answer":3,"explanationHtml":"A lower debt-to-equity ratio indicates less fixed interest debt financing and lower financial risk."},{"id":62,"topic":"Financial Management","questionHtml":"Debt to Total Assets of a firm is 2. The Debt to Equity would be:","optionsHtml":["0.80","0.25","1.00","0.75"],"answer":1,"explanationHtml":"Answer key indicates code 2 (0.25)."},{"id":63,"topic":"Financial Management","questionHtml":"Which of the following helps analysing return to equity Shareholders?","optionsHtml":["Return on Assets","Earnings Per Share","Net Profit Ratio","Return on Investment"],"answer":1,"explanationHtml":"Earnings Per Share (EPS) directly measures returns generated per share for equity shareholders."},{"id":64,"topic":"Financial Management","questionHtml":"Return on Assets and Return on Investment Ratios belong to:","optionsHtml":["Liquidity Ratios","Profitability Ratios","Solvency Ratios","Turnover"],"answer":1,"explanationHtml":"ROA and ROI are profitability ratios evaluating earning power relative to capital/assets."},{"id":65,"topic":"Financial Management","questionHtml":"XYZ Ltd. has a Debt Equity Ratio of 1.5 as compared to 1.3 Industry average. It means that the firm has:","optionsHtml":["Higher Liquidity","Higher Financial Risk","Higher Profitability","Higher Capital Employed"],"answer":1,"explanationHtml":"A debt-equity ratio above industry average signifies greater leverage and higher financial risk."},{"id":66,"topic":"Financial Management","questionHtml":"Ratio Analysis can be used to study liquidity, turnover, profitability, etc. of a firm. What does Debt-Equity Ratio help to study?","optionsHtml":["Solvency","Liquidity","Profitability","Turnover"],"answer":0,"explanationHtml":"Debt-Equity Ratio evaluates long-term solvency and capital structure stability."},{"id":67,"topic":"Financial Management","questionHtml":"In Inventory Turnover calculation, what is taken in the numerator?","optionsHtml":["Sales","Cost of Goods Sold","Opening Stock","Closing Stock"],"answer":1,"explanationHtml":"Inventory Turnover Ratio = Cost of Goods Sold / Average Inventory."},{"id":68,"topic":"Financial Management","questionHtml":"Statement of cash flows are included in:","optionsHtml":["Ind AS - 3","Ind AS - 6","Ind AS - 7","Ind AS - 113"],"answer":2,"explanationHtml":"Ind AS 7 governs Statement of Cash Flows."},{"id":69,"topic":"Financial Management","questionHtml":"Cost of capital refers to:","optionsHtml":["Flotation Cost","Dividend","Required Rate of Return","None of the above"],"answer":2,"explanationHtml":"Cost of capital is the minimum required rate of return that a project must earn to maintain firm value."},{"id":70,"topic":"Financial Management","questionHtml":"Which of the following sources of funds has an implicit cost of capital?","optionsHtml":["Equity Share Capital","Preference Share Capital","Debentures","Retained earnings"],"answer":3,"explanationHtml":"Retained earnings have an implicit cost equal to the opportunity cost of dividends foregone by shareholders."},{"id":71,"topic":"Financial Management","questionHtml":"Which of the following has the highest cost of capital?","optionsHtml":["Equity shares","Loans","Bonds","Preference shares"],"answer":0,"explanationHtml":"Equity shares carry the highest risk profile, hence command the highest cost of capital."},{"id":72,"topic":"Financial Management","questionHtml":"Cost of capital for Government securities is also known as:","optionsHtml":["Risk-free Rate of Interest","Maximum Rate of Return","Rate of Interest on Fixed Deposits","None of the above"],"answer":0,"explanationHtml":"Yield on default-free government securities represents the Risk-Free Rate of Interest."},{"id":73,"topic":"Financial Management","questionHtml":"Cost of capital for bonds and debentures is calculated on:","optionsHtml":["Before Tax basis","After Tax basis","Risk-free Rate of Interest basis","Compound interest"],"answer":1,"explanationHtml":"Because debt interest is tax-deductible, cost of debt is computed on an after-tax basis: Kd(1 - t)."},{"id":74,"topic":"Financial Management","questionHtml":"Weighted Average Cost of Capital (WACC) is generally denoted by:","optionsHtml":["ka","kw","k0","kc"],"answer":2,"explanationHtml":"WACC or overall cost of capital is conventionally denoted by k0."},{"id":75,"topic":"Financial Management","questionHtml":"Which of the following cost of capital require tax adjustment?","optionsHtml":["Cost of Equity Shares","Cost of Preference Shares","Cost of Debentures","Cost of Retained Earnings"],"answer":2,"explanationHtml":"Interest on debentures/debt is tax-deductible and requires explicit tax adjustment."},{"id":76,"topic":"Financial Management","questionHtml":"Which is the most expensive source of funds?","optionsHtml":["New Equity Shares","New Preference Shares","New Debts","Retained Earnings"],"answer":0,"explanationHtml":"Issuing new equity shares involves flotation costs alongside equity risk premium, making it the most expensive source."},{"id":77,"topic":"Financial Management","questionHtml":"Marginal cost of capital is the cost of:","optionsHtml":["Additional Sales","Additional Funds","Additional Interests","Additional Revenue"],"answer":1,"explanationHtml":"Marginal Cost of Capital (MCC) is the cost incurred to raise one additional unit of capital/funds."},{"id":78,"topic":"Financial Management","questionHtml":"In case the firm is all-equity financed, the WACC would be equal to:","optionsHtml":["Cost of Debt","Cost of Equity","Neither (1) nor (2)","Both (1) and (2)"],"answer":1,"explanationHtml":"If a firm has no debt capital, WACC equals its Cost of Equity (Ke)."},{"id":79,"topic":"Financial Management","questionHtml":"In order to calculate Weighted Average Cost of capitals (WACC) weights may be based on:","optionsHtml":["Market Values","Target Values","Book Values","All of the above"],"answer":3,"explanationHtml":"Weights for WACC can be based on book values, market values, or target capital structure values."},{"id":80,"topic":"Financial Management","questionHtml":"Firm&#39;s cost of capital is the average cost of:","optionsHtml":["All sources","All borrowings","Share capital","Share, Bonds and Debentures"],"answer":0,"explanationHtml":"WACC is the weighted average cost of all sources of capital used by the firm."},{"id":81,"topic":"Financial Management","questionHtml":"An implicit cost of increasing proportion of debt is:","optionsHtml":["Tax should would not be available on new debt","P/E Ratio would increase","Equity shareholders would demand higher return","Rate of Return of the company would decrease"],"answer":2,"explanationHtml":"Higher debt increases financial risk, prompting equity shareholders to demand a higher required return."},{"id":82,"topic":"Financial Management","questionHtml":"Cost of redeemable preference share capital is:","optionsHtml":["Rate of Dividend","After Tax Rate of Dividend","Discount Rate that equates PV of inflows and out-flows relating to capital","None of the above"],"answer":2,"explanationHtml":"Cost of redeemable preference shares is the discount rate equating net proceeds with PV of future dividends and redemption value."},{"id":83,"topic":"Financial Management","questionHtml":"Which of the following is true?","optionsHtml":["Retained earnings are cost free","External Equity is cheaper than Internal Equity","Retained Earnings are cheaper than External Equity","Retained Earnings are costlier than External Equity"],"answer":2,"explanationHtml":"Retained earnings avoid flotation costs associated with issuing new equity, making them cheaper than external equity."},{"id":84,"topic":"Financial Management","questionHtml":"Capital Budgeting is a part of:","optionsHtml":["Investment Decision","Working Capital Management","Marketing Management","Capital Structure"],"answer":0,"explanationHtml":"Capital budgeting evaluates long-term investment decisions."},{"id":85,"topic":"Financial Management","questionHtml":"Capital Budgeting deals with:","optionsHtml":["Long-term Decisions","Short-term Decisions","Both (1) and (2)","Neither (1) nor (2)"],"answer":0,"explanationHtml":"Capital budgeting involves long-term capital allocation decisions."},{"id":86,"topic":"Financial Management","questionHtml":"Which of the following is not used in Capital Budgeting?","optionsHtml":["Time Value of Money","Sensitivity Analysis","Net Assets Method","Cash Flows"],"answer":2,"explanationHtml":"Net Assets Method is a valuation technique for equity shares, not a capital budgeting evaluation method."},{"id":87,"topic":"Financial Management","questionHtml":"Capital Budgeting Decisions are:","optionsHtml":["Reversible","Irreversible","Unimportant","All of the above"],"answer":1,"explanationHtml":"Capital budgeting commitments involve heavy capital outlays and are practically irreversible without substantial loss."},{"id":88,"topic":"Financial Management","questionHtml":"Which of the following is not incorporated in Capital Budgeting?","optionsHtml":["Tax-Effect","Time Value of Money","Required Rate of Return","Rate of Cash Discount"],"answer":3,"explanationHtml":"Rate of cash discount is a short-term trade credit incentive, not incorporated in capital budgeting."},{"id":89,"topic":"Financial Management","questionHtml":"Which of the following is not a capital budgeting decision?","optionsHtml":["Expansion Programme","Merger","Replacement of an Asset","Inventory Level"],"answer":3,"explanationHtml":"Setting inventory level is a short-term working capital management decision."},{"id":90,"topic":"Financial Management","questionHtml":"A sound Capital Budgeting technique is based on:","optionsHtml":["Cash Flows","Accounting Profit","Interest Rate on Borrowings","Last Dividend Paid"],"answer":0,"explanationHtml":"Modern capital budgeting techniques rely on actual economic cash flows rather than accounting profits."},{"id":91,"topic":"Financial Management","questionHtml":"Which of the following is not a relevant cost in Capital Budgeting?","optionsHtml":["Sunk Cost","Opportunity Cost","Allocated Overheads","Both (1) and (3) above"],"answer":3,"explanationHtml":"Sunk costs (past non-recoverable costs) and allocated overheads (non-incremental) are excluded from capital budgeting."},{"id":92,"topic":"Financial Management","questionHtml":"Capital Budgeting Decisions are based on:","optionsHtml":["Incremental Profit","Incremental Cash Flows","Incremental Assets","Incremental Capital"],"answer":1,"explanationHtml":"Decisions focus on incremental after-tax cash flows created by the project."},{"id":93,"topic":"Financial Management","questionHtml":"Which of the following does not effect cash flows proposal?","optionsHtml":["Salvage Value","Depreciation Amount","Tax Rate Change","Method of Project Financing"],"answer":3,"explanationHtml":"In capital budgeting, operating cash flows are evaluated independent of financing method (Interest Exclusion Principle)."},{"id":94,"topic":"Financial Management","questionHtml":"Cash Inflows from a project include:","optionsHtml":["Tax Shield of Depreciation","After-tax Operating Profits","Raising of Funds","Both (1) and (2)"],"answer":3,"explanationHtml":"Project operating cash inflows comprise after-tax operating profits plus depreciation tax shield."},{"id":95,"topic":"Financial Management","questionHtml":"Which of the following is not true with reference capital budgeting?","optionsHtml":["Capital budgeting is related to asset replacement decisions","Cost of capital is equal to minimum required return","Existing investment in a project is not treated as sunk cost","Timing of cash flows is relevant"],"answer":2,"explanationHtml":"Existing historical investments in a project ARE treated as sunk costs and ignored."},{"id":96,"topic":"Financial Management","questionHtml":"Which of the following is not followed in capital budgeting?","optionsHtml":["Cash flows Principle","Interest Exclusion Principle","Accrual Principle","Post-tax Principle"],"answer":2,"explanationHtml":"Capital budgeting uses cash basis principles rather than accounting accrual principles."},{"id":97,"topic":"Financial Management","questionHtml":"Depreciation is incorporated in cash flows because it:","optionsHtml":["Is unavoidable cost","Is a cash flow","Reduces Tax liability","Involves an outflow"],"answer":2,"explanationHtml":"Though non-cash, depreciation is a tax-deductible expense that creates a tax shield and reduces cash tax outflows."},{"id":98,"topic":"Financial Management","questionHtml":"Which of the following is not true for capital budgeting?","optionsHtml":["Sunk costs are ignored","Opportunity costs are excluded","Incremental cash flows are considered","Relevant cash flows are considered"],"answer":1,"explanationHtml":"Opportunity costs MUST be included (not excluded) as relevant cash outflows in capital budgeting."},{"id":99,"topic":"Financial Management","questionHtml":"Which of the following is not applied in capital budgeting?","optionsHtml":["Cash flows be calculated in incremental terms","All costs and benefits are measured on cash basis","All accrued costs and revenues be incorporated","All benefits are measured on after-tax basis"],"answer":2,"explanationHtml":"Accruals are excluded; only cash flows are considered."},{"id":100,"topic":"Financial Management","questionHtml":"Evaluation of Capital Budgeting proposals is based on Cash Flows because:","optionsHtml":["Cash Flows are easy to calculate","Cash Flows are suggested by SEBI","Cash is more important than profit","Cash Flows are suggested by RBI"],"answer":2,"explanationHtml":"Cash flows represent actual liquidity and economic value generated, avoiding accounting distortions."},{"id":101,"topic":"Financial Management","questionHtml":"Which of the following is not included in incremental cash flows?","optionsHtml":["Opportunity Costs","Sunk Costs","Change in Working Capital","Inflation effect"],"answer":1,"explanationHtml":"Sunk costs are historical past costs and are excluded from incremental cash flow calculations."},{"id":102,"topic":"Financial Management","questionHtml":"A proposal is not a Capital Budgeting proposal if it:","optionsHtml":["is related to Fixed Assets","brings long-term benefits","brings short-term benefits only","has very large investment"],"answer":2,"explanationHtml":"Capital budgeting exclusively pertains to long-term commitments, not short-term proposals."},{"id":103,"topic":"Financial Management","questionHtml":"In Capital Budgeting, Sunk cost is excluded because it is:","optionsHtml":["of small amount","not incremental","not reversible","All of the above"],"answer":1,"explanationHtml":"Sunk costs are past expenditures unaffected by future choices, making them non-incremental."},{"id":104,"topic":"Financial Management","questionHtml":"Savings in respect of a cost is treated in capital budgeting as:","optionsHtml":["An Inflow","An Outflow","Opening balance","Closing balance"],"answer":0,"explanationHtml":"Cost savings increase net cash position and are treated as cash inflows."},{"id":105,"topic":"Financial Management","questionHtml":"____________ ignores the time value of money.","optionsHtml":["Internal Rate of Return (IRR)","Average Rate of Return (ARR)","Net Present Value (NPV)","Profitability Index (PI)"],"answer":1,"explanationHtml":"Accounting Rate of Return (ARR) uses average annual accounting profit and ignores discounting / time value of money."},{"id":106,"topic":"Financial Management","questionHtml":"The discounted cash flows techniques are:","optionsHtml":["Net Present Value (NPV)","Internal Rate of Return (IRR)","Profitability Index (PI)","All of the above"],"answer":3,"explanationHtml":"NPV, IRR, and PI all discount future cash flows to evaluate long-term projects."},{"id":107,"topic":"Financial Management","questionHtml":"Working capital is calculated as _____.","optionsHtml":["Core current assets less core current liabilities","Current assets less current liabilities","Core current assets less current liabilities","Liquid assets less current liabilities"],"answer":1,"explanationHtml":"Net Working Capital = Current Assets minus Current Liabilities."},{"id":108,"topic":"Financial Management","questionHtml":"The basic current liabilities are _____.","optionsHtml":["accounts payable and bills payable","bank overdraft","outstanding expenses","All of the above"],"answer":3,"explanationHtml":"Current liabilities comprise payables, short-term overdrafts, provisions, and accrued expenses due within one year."},{"id":109,"topic":"Financial Management","questionHtml":"There are two concepts of working capital – gross and ____","optionsHtml":["Zero","Net","Cumulative","distinctive"],"answer":1,"explanationHtml":"Gross Working Capital refers to Total Current Assets, and Net Working Capital is Current Assets minus Current Liabilities."},{"id":110,"topic":"Financial Management","questionHtml":"Working capital is also known as___ capital.","optionsHtml":["Current asset","Operating","Projecting","Operation capital"],"answer":1,"explanationHtml":"Working capital is frequently termed operating capital as it funds day-to-day operations."},{"id":111,"topic":"Financial Management","questionHtml":"______ working Capital refers to the firm&#39;s investment in current assets.","optionsHtml":["Zero","Net","Gross","Distinctive"],"answer":2,"explanationHtml":"Gross Working Capital equals the total investment in current assets."},{"id":112,"topic":"Financial Management","questionHtml":"In finance, &quot;working capital&quot; means the same thing as _______ assets.","optionsHtml":["Current","Fixed","Total","All of the above"],"answer":0,"explanationHtml":"Under the gross concept, working capital refers to Current Assets."},{"id":113,"topic":"Financial Management","questionHtml":"______ working capital refers to the difference between current assets and current liabilities.","optionsHtml":["Zero","Net","Gross","Distinctive"],"answer":1,"explanationHtml":"Net Working Capital = Current Assets minus Current Liabilities."},{"id":114,"topic":"Financial Management","questionHtml":"A _______ net working capital will arise when current assets exceed current liabilities.","optionsHtml":["Summative","Negative","Excessive","Positive"],"answer":3,"explanationHtml":"When Current Assets exceed Current Liabilities, Net Working Capital is positive."},{"id":115,"topic":"Financial Management","questionHtml":"A ______ net working capital occurs when current liabilities are in excess of current assets.","optionsHtml":["Positive","Negative","Excessive","Zero"],"answer":1,"explanationHtml":"When Current Liabilities exceed Current Assets, Net Working Capital is negative."},{"id":116,"topic":"Financial Management","questionHtml":"X Ltd. distributes its products to more than 500 retailers. The company&#39;s collection period is 30 days and keeps its inventory for 20 days. The operating cycle would be:","optionsHtml":["40 Days","43 Days","45 Days","50 Days"],"answer":3,"explanationHtml":"Operating Cycle = Inventory Holding Period (20 days) + Debtors Collection Period (30 days) = 50 Days."},{"id":117,"topic":"Financial Management","questionHtml":"________ refers to the funds, which an organisation must possess to finance its day to day operations.","optionsHtml":["Retained earnings","Fixed capital","Working Capital","All of the above"],"answer":2,"explanationHtml":"Working capital funds routine operational expenses such as raw materials, wages, and receivables."},{"id":118,"topic":"Financial Management","questionHtml":"Investment in current assets should be _____.","optionsHtml":["just adequate","more","less","maximum"],"answer":0,"explanationHtml":"Optimal working capital management requires current assets to be &#39;just adequate&#39;—avoiding excess idle funds or deficit stockouts."},{"id":119,"topic":"Financial Management","questionHtml":"_______ varies inversely with profitability.","optionsHtml":["Risk","Assets","Liquidity","Revenue"],"answer":2,"explanationHtml":"High liquidity (idle cash/low-yielding current assets) lowers risk but decreases overall profitability (Risk-Return Tradeoff)."},{"id":120,"topic":"Financial Management","questionHtml":"Capital intensive firms rely on ______","optionsHtml":["debt","retained earnings","short term debts","equity"],"answer":0,"explanationHtml":"Capital-intensive businesses with substantial fixed assets heavily rely on long-term debt financing."},{"id":121,"topic":"Financial Management","questionHtml":"On the basis of _____, working capital is classified as gross working capital and net working capital.","optionsHtml":["concept","time","future","work"],"answer":0,"explanationHtml":"On a conceptual basis, working capital is classified into Gross (total current assets) and Net (CA - CL)."},{"id":122,"topic":"Financial Management","questionHtml":"______ cycle analyzes the accounts receivable, inventory, and accounts payable cycles in terms of a number of days?","optionsHtml":["Business","Current asset","Operation","Operating"],"answer":3,"explanationHtml":"Operating cycle measures the cash conversion time across inventory, receivables, and payables in days."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

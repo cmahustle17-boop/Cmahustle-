@@ -1,5 +1,19 @@
 [
   {
+    "title": "MCQ Bank – Part 1 (122 MCQs)",
+    "subSubject": "Financial Management",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "subjects/intermediate/paper-11-financial-management-data-analytics/quizzes/mcq-bank-part-1.html"
+  },
+  {
+    "title": "MCQ Bank – Part 2 (123 MCQs)",
+    "subSubject": "Full Paper (Both Sections)",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "subjects/intermediate/paper-11-financial-management-data-analytics/quizzes/mcq-bank-part-2.html"
+  },
+  {
     "title": "MQP Series – Dec 2023 & Dec 2026 (15 MCQs)",
     "subSubject": "Full Paper (Both Sections)",
     "category": "MQPs",

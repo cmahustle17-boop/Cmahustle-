@@ -247,13 +247,13 @@ export function SubjectDirectory({
           <div className="p-4 sm:p-5 flex flex-col justify-between gap-2">
             <div>
               <p className="text-xs font-mono font-semibold text-[var(--studio-accent)]">
-                Papers 5 to 12 · 100 Quizzes
+                Papers 5 to 12 · 114 Quizzes
               </p>
               <h3 className="mt-1 font-heading text-base sm:text-lg font-bold text-[var(--studio-ink)]">
                 CMA Intermediate Track
               </h3>
               <p className="mt-1 text-xs text-[var(--studio-muted)] leading-relaxed">
-                2,277 MQP &amp; PYQ MCQs across Group I and Group II examination papers.
+                4,123 MCQ Bank, MQP &amp; PYQ MCQs across Group I and Group II examination papers.
               </p>
             </div>
             <p className="text-xs font-semibold text-[var(--studio-ink)]">

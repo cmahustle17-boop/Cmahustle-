@@ -52,7 +52,7 @@ export function HomeHubSection({
     },
     {
       page: 'quizzes',
-      meta: `${totalQuizzes > 0 ? totalQuizzes : 177} MCQ Quizzes`,
+      meta: `${totalQuizzes > 0 ? totalQuizzes : 191} MCQ Quizzes`,
       title: 'Practice Quizzes',
       description: 'Module questions, topic-wise tests, MQPs, and PYQs with instant answer review.',
       action: 'Open Quizzes',

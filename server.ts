@@ -694,6 +694,14 @@ export class ErrorOverlay {
         next();
         return;
       }
+      if (
+        req.path.startsWith('/subjects/') ||
+        req.path.startsWith('/files/') ||
+        req.path.startsWith('/assets/')
+      ) {
+        res.status(404).send('Not found');
+        return;
+      }
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

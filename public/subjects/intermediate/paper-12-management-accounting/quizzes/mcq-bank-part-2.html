@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 12: Management Accounting — MCQ Bank – Part 2 (152 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 2","paperLabel":"Paper 12: Management Accounting","groupLabel":"CMA Intermediate · Group II (Syllabus 2022)","category":"Topic-Wise","timeMin":122,"questions":[{"id":1,"topic":"Budgetary Control","questionHtml":"Plant utilization budget and Manufacturing overhead budgets are types of:","optionsHtml":["Production budget","Master budget","Sales budget","Cost budget"],"answer":3,"explanationHtml":"Plant utilization and manufacturing overhead budgets categorize planned operational overheads under cost budgets."},{"id":2,"topic":"Budgetary Control","questionHtml":"R&amp;D budget and Capital expenditure budget are examples of:","optionsHtml":["Current budget","Long-term budget","Short-term budget","Flexible budget"],"answer":1,"explanationHtml":"Capital expenditures and research projects span multi-year strategic horizons, classified as long-term budgets."},{"id":3,"topic":"Budgetary Control","questionHtml":"The scare factors is also known as:","optionsHtml":["Fixed factor","Variable factor","Key factor","Cost factor"],"answer":2,"explanationHtml":"A scarce resource that constrains total organizational output is termed a Key Factor or Principal Budget Factor."},{"id":4,"topic":"Decentralization & Responsibility Accounting","questionHtml":"A company usually determines the appropriate degree of decentralization based on a combination of the ______________________________.","optionsHtml":["Size and age of the organization","Environment and corporate strategy","Nature of business and management style","All of these"],"answer":3,"explanationHtml":"Decentralization levels depend on firm size, strategic alignment, operating environment, and leadership style."},{"id":5,"topic":"Decentralization & Responsibility Accounting","questionHtml":"Major disadvantages of Decentralization are _________________.","optionsHtml":["Sub-optimization and dysfunctional decision-making","Duplication of activities and increased overheads","Difficulty in coordination","Both 1 and 2"],"answer":3,"explanationHtml":"Decentralization can cause suboptimal divisional decisions and costly duplication of administrative activities."},{"id":6,"topic":"Decentralization & Responsibility Accounting","questionHtml":"Which of the following is/are not benefit/s of Decentralization ?","optionsHtml":["Creates personnel difficulties upon introduction, especially if managers are unwilling to delegate effectively","Develops skill level of junior managers","Greater awareness of local problems","Allows managerial performance to be comparatively evaluated"],"answer":0,"explanationHtml":"Resistance to effective delegation during transition creates personnel friction, which is a drawback rather than a benefit."},{"id":7,"topic":"DuPont Analysis & Financial Performance","questionHtml":"Return on Equity =","optionsHtml":["Net Profit Margin × Asset Turnover Ratio × Financial Leverage","Gross Profit Margin × Asset Turnover Ratio × Financial Leverage","Net Profit Margin × Asset Turnover Ratio × Operating Leverage","Net Profit Margin × Inventory Turnover Ratio × Financial Leverage"],"answer":0,"explanationHtml":"DuPont ROE = (Net Profit / Sales) × (Sales / Assets) × (Assets / Equity)."},{"id":8,"topic":"DuPont Analysis & Financial Performance","questionHtml":"According to DuPont methodology, three main financial parameters that drive Return on Equity (ROE) are ______________________________.","optionsHtml":["(1) Operating performance, (2) Asset usage performance, and (3) Operating leverage.","(1) Employee performance, (2) Asset usage performance, and (3) Financial leverage.","(1) Operating performance, (2) Inventory usage performance, and (3) Financial leverage.","(1) Operating performance, (2) Asset usage performance, and (3) Financial leverage."],"answer":3,"explanationHtml":"DuPont ROE is driven by Net Profit Margin (Operating), Asset Turnover (Asset Usage), and Equity Multiplier (Leverage)."},{"id":9,"topic":"DuPont Analysis & Financial Performance","questionHtml":"Asset usage performance means ___________________","optionsHtml":["a very basic profitability ratio","Total Asset Turnover (Turnover ÷ Total Assets)","the use of debt to acquire additional assets or fund projects","None of these"],"answer":1,"explanationHtml":"Asset usage efficiency measures revenue generated per rupee of capital assets (Total Asset Turnover)."},{"id":10,"topic":"DuPont Analysis & Financial Performance","questionHtml":"Financial leverage means ________________________________.","optionsHtml":["a very basic profitability ratio","Total Asset Turnover (Turnover ÷ Total Assets)","the use of debt to acquire additional assets or fund projects","None of these"],"answer":2,"explanationHtml":"Financial leverage measures the proportion of total asset funding financed through debt instruments."},{"id":11,"topic":"DuPont Analysis & Financial Performance","questionHtml":"According to Du Pont Analysis a company can increase its Return on Equity if it __________________________.","optionsHtml":["Generates a high Net Profit Margin","Effectively uses its assets so as to generate more sales","Has a high Financial Leverage","All of these"],"answer":3,"explanationHtml":"ROE improves via higher net profit margins, higher asset turnover, or optimal leverage amplification."},{"id":12,"topic":"DuPont Analysis & Financial Performance","questionHtml":"Du Pont ROE =","optionsHtml":["Margin of Safety × Asset Turnover × Equity Multiplier","Margin on Sales × Asset Turnover × Debt Multiplier","Margin on Sales × Asset Turnover × Equity Multiplier","Margin on Sales × Inventory Turnover × Equity Multiplier"],"answer":2,"explanationHtml":"DuPont equation breaks down ROE into Profit Margin × Asset Turnover × Equity Multiplier."},{"id":13,"topic":"Divisional Performance Measurement","questionHtml":"____________ expresses divisional profit as a percentage of the assets employed in the division.","optionsHtml":["ROCE","ROI","EBITDA","EPS"],"answer":1,"explanationHtml":"Return on Investment (ROI) evaluates divisional operating profit relative to capital assets employed."},{"id":14,"topic":"Divisional Performance Measurement","questionHtml":"Return on investment (ROI) is","optionsHtml":["(Profit before tax ÷ Operations management capital employed) × 100","(Profit before interest and tax ÷ Total capital employed) × 100","(ROE ÷ Operations management capital employed) × 100","(Profit before interest and tax ÷ Operations management capital employed) × 100"],"answer":3,"explanationHtml":"ROI = (PBIT / Operations Management Capital Employed) × 100."},{"id":15,"topic":"Divisional Performance Measurement","questionHtml":"RI (Residual Income) =","optionsHtml":["Total profit — (Percent capital charge × Divisional investment)","Divisional profit — (Percentage of change in Sales × Divisional investment)","Divisional profit — (Percent capital charge × Divisional investment)","Divisional profit — (Percent capital charge × Total investment)"],"answer":2,"explanationHtml":"Residual Income = Divisional Profit - (Required Rate of Return × Divisional Capital Invested)."},{"id":16,"topic":"Divisional Performance Measurement","questionHtml":"The main advantages of RI is/are _____________________.","optionsHtml":["It avoids suboptimal decisions as investments are not rejected merely because they lower the divisional manger’s ROI.","It maximizes growth of the company and increases shareholders’ wealth by accepting opportunities which earn a rate of return in excess of the cost of capital.","The cost of capital charge on divisional investments ensures that divisional managers are aware of the opportunity cost of funds.","All of these"],"answer":3,"explanationHtml":"Residual Income eliminates ROI sub-optimization, aligns project acceptance with cost of capital, and enhances shareholder value."},{"id":17,"topic":"Divisional Performance Measurement","questionHtml":"Acme, a division of Ace Manufacturing, has assets of ₹2,25,000 and an operating income of ₹55,000. What is the division’s ROI?","optionsHtml":["23%","24.44%","50%","25%"],"answer":1,"explanationHtml":"ROI = Operating Income / Assets = 55,000 / 2,25,000 = 24.44%."},{"id":18,"topic":"Divisional Performance Measurement","questionHtml":"An investment centre has net assets of ₹8,00,000, and made profits before interest and tax of ₹1,60,000. The notional cost of capital is 12%.Calculate and comment on the RI (Residual Income) for the period.","optionsHtml":["₹ 64,000","₹ 1,60,000","₹ 2,56,000","₹ 96,000"],"answer":0,"explanationHtml":"Capital charge = 12% of 8,00,000 = ₹96,000. RI = 1,60,000 - 96,000 = ₹64,000."},{"id":19,"topic":"Economic Value Added (EVA)","questionHtml":"A person made a Capital Investment of ₹2,00,000 in a company. Operating profit, after taxes, is ₹28,000. The opportunity cost of that investment is 10%. Calculate EVA.","optionsHtml":["₹ 17,200","₹ 8,000","₹ 2,800","20,000"],"answer":1,"explanationHtml":"EVA = NOPAT - Capital Charge = 28,000 - (10% of 2,00,000) = 28,000 - 20,000 = ₹8,000."},{"id":20,"topic":"Responsibility Accounting","questionHtml":"For EVA there 3 responsibility centres, which are _____________________.","optionsHtml":["Cost centre","Profit centre","Investment centre","All of these"],"answer":3,"explanationHtml":"Responsibility centers evaluated under managerial control include Cost, Profit, and Investment centers."},{"id":21,"topic":"Learning Curve Theory","questionHtml":"The theory of learning curves will only hold if which of the following conditions apply?","optionsHtml":["The task must be repetitive","Production must be at an early stage so that there is room for improvement","There is inconsistency in the workforce","Both 1 and 2"],"answer":3,"explanationHtml":"Learning curve effect requires repetitive labor-intensive tasks and early-stage production where speed gains occur."},{"id":22,"topic":"Learning Curve Theory","questionHtml":"__________________________ can be used: a. To calculate the incremental cost of making extra units of a particular products, b. To set standards for labour, c. To prepare realistic production budgets and to report labour cost variances, and d. To quote contact price.","optionsHtml":["Du Pont ROE","Return on investment","Learning curve theory","Economic Value Added"],"answer":2,"explanationHtml":"Learning curve model projects progressive labor time reductions for cost estimation, labor budgeting, and contract pricing."},{"id":23,"topic":"Balanced Scorecard","questionHtml":"The four Perspectives of the Balanced Scorecard are _____________________.","optionsHtml":["1. Operational Perspective, 2. Customers Perspective, 3. Internal business process Perspective and 4. Learning &amp; Growth Perspectives.","1. Financial Perspective, 2. Customers Perspective, 3. External process Perspective and 4. Learning &amp; Growth Perspectives.","1. Financial Perspective, 2. Sellers Perspective, 3. Internal business process Perspective and 4. Learning &amp; Growth Perspectives.","1. Financial Perspective, 2. Customers Perspective, 3. Internal business process Perspective and 4. Learning &amp; Growth Perspectives."],"answer":3,"explanationHtml":"Kaplan &amp; Norton&#39;s Balanced Scorecard framework spans Financial, Customer, Internal Business Process, and Learning &amp; Growth perspectives."},{"id":24,"topic":"Divisional Performance & Financial Ratios","questionHtml":"MI Ltd. has earned a net profit of ₹15 lakhs after Tax at 30%. Interest cost charged by the financial institutions was ₹10 Lakhs. The Invested capital is ₹ 95 Lakhs of which 55% is debt. The company maintains a weighted average cost of capital of 13%.Compute the Operating Income.","optionsHtml":["₹ 31.43 lakhs","₹ 21.43 lakhs","₹ 10 lakhs","₹ 15 lakhs"],"answer":0,"explanationHtml":"EBT = 15 / (1 - 0.30) = ₹21.43 lakhs. Operating Income (EBIT) = EBT + Interest = 21.43 + 10 = ₹31.43 lakhs."},{"id":25,"topic":"Balanced Scorecard","questionHtml":"According to Kaplan &amp; Norton, which of the balanced scorecard perspectives serves as the focus of the other perspectives?","optionsHtml":["Internal business processes.","Customer.","Learning &amp; growth.","Financial."],"answer":3,"explanationHtml":"Financial performance serves as the ultimate target toward which Customer, Process, and Learning goals converge."},{"id":26,"topic":"Divisional Performance Measurement","questionHtml":"Which of the following would be considered an operating asset in return on investment computations?","optionsHtml":["Accounts receivable.","Common stock.","Land being held for plant expansion.","Treasury stock."],"answer":0,"explanationHtml":"Accounts receivable directly support day-to-day commercial operations and are included in operating assets."},{"id":27,"topic":"Divisional Performance Measurement","questionHtml":"A company that is seeking to increase ROI should attempt to decrease:","optionsHtml":["Turnover.","Sales.","Average operating assets.","Margin."],"answer":2,"explanationHtml":"ROI = Operating Income / Average Operating Assets. Reducing average operating assets increases the ROI ratio."},{"id":28,"topic":"Responsibility Accounting","questionHtml":"The performance of investment centre is based on ______________________.","optionsHtml":["Revenue of the centre","Profit and investment of the centre","Cost of the centre","Profit of the centre"],"answer":1,"explanationHtml":"An investment center manager controls both operating revenues/costs (profit) and capital asset allocations."},{"id":29,"topic":"Responsibility Accounting","questionHtml":"Both costs and revenues are measured in _______________. centers","optionsHtml":["Cost","Profit","Revenue","All of these"],"answer":1,"explanationHtml":"A profit center tracks both revenue inflows and expense outflows to determine net margin."},{"id":30,"topic":"Responsibility Accounting","questionHtml":"A cost centre is a segment of the organization where the manager is responsible for _____________________.","optionsHtml":["Costs","Inputs","A or B","None of these"],"answer":2,"explanationHtml":"A cost center manager is held accountable for incurred operating costs and resource inputs."},{"id":31,"topic":"Responsibility Accounting","questionHtml":"The performance of investment centre is based on ________________________.","optionsHtml":["Profit of the centre","Revenue of the centre","Cost of the centre","Profit and investment of the centre"],"answer":3,"explanationHtml":"Investment centers evaluate both net operational profit and asset base investment efficiency."},{"id":32,"topic":"Responsibility Accounting","questionHtml":"Responsibility accounting is used for _______________.","optionsHtml":["planning","pricing","cost control","decision making"],"answer":2,"explanationHtml":"Responsibility accounting traces costs to individual managers to enforce operational cost control."},{"id":33,"topic":"Responsibility Accounting","questionHtml":"Responsibility Accounting is also known as ______________.","optionsHtml":["Profitability accounting","Activity accounting","Both A and B","None of the above"],"answer":2,"explanationHtml":"Responsibility accounting is synonymously referred to as profitability accounting or activity accounting."},{"id":34,"topic":"Responsibility Accounting","questionHtml":"Which of the following characteristics is not associated with traditional responsibility accounting?","optionsHtml":["Attempts to control processes.","Places emphasis on the performance of individuals.","Assumes optimization of the parts will optimize the whole.","Assumes independence of the parts."],"answer":0,"explanationHtml":"Traditional responsibility accounting focuses on departmental functional costs rather than end-to-end process management."},{"id":35,"topic":"Responsibility Accounting","questionHtml":"In responsibility accounting, responsibilities of various groups or individuals are identified in terms of ________________.","optionsHtml":["Work","Revenue","Cost","All of the above"],"answer":3,"explanationHtml":"Responsibilities are defined across assigned work activities, revenue generation targets, and cost budgets."},{"id":36,"topic":"Responsibility Accounting","questionHtml":"The area of focus on responsibility center is___________________.","optionsHtml":["Quantum of sales","Quantum of production","Optimum utilization of resources","All of the above"],"answer":2,"explanationHtml":"The overarching mandate of any responsibility center is optimal resource allocation and utilization."},{"id":37,"topic":"Responsibility Accounting","questionHtml":"In profit center revenue represents a monetary measure of output emanating from a profit center in a given period irrespective whether ________________.","optionsHtml":["The revenue is realized or not","The output is sold or not","Both A and B","None of the above"],"answer":2,"explanationHtml":"Profit center output valuation includes internal transfers and earned revenues regardless of immediate cash realization or external sale."},{"id":38,"topic":"Responsibility Accounting","questionHtml":"In a control report of Department X, it is mentioned as indirect materials are ₹1,000, indirect labour ₹900, Overtime Charges ₹100, Depreciation on equipment ₹500, Allocated factory overhead (38% of factory space) ₹4,300, Allocated overhead of repair shop is ₹1,200. Determine total costs treating department X as a responsibility center.","optionsHtml":["₹ 3,200","₹ 2,200","₹ 1,200","None of the above"],"answer":0,"explanationHtml":"Controllable responsibility cost = Indirect Materials (1,000) + Indirect Labour (900) + Overtime (100) + Equipment Depreciation (500) = ₹3,200."},{"id":39,"topic":"Decision Theory & Risk Analysis","questionHtml":"Which of the following criterion is not used for decision-making under uncertainty?","optionsHtml":["Maximax","Minimize expected loss","Maximin","Minimax"],"answer":1,"explanationHtml":"Minimizing expected loss requires known probabilities (Decision Making Under Risk), which are absent under uncertainty."},{"id":40,"topic":"Decision Theory & Risk Analysis","questionHtml":"Decision theory is concerned with ___________________________.","optionsHtml":["Methods of arriving at an optimal decision","Selecting optimal decision in a sequential manner","Analysis of information that is available","All of these"],"answer":3,"explanationHtml":"Decision theory provides structured logical frameworks for processing data and choosing optimal action sequences."},{"id":41,"topic":"Decision Theory & Risk Analysis","questionHtml":"Which of the following criterion is not applicable to decision-making under risk?","optionsHtml":["Maximize return","Maximize expected return","Minimize expect regret","Knowledge of likelihood occurrence of each state of nature"],"answer":0,"explanationHtml":"Pure &#39;Maximize Return&#39; ignores probability distributions, whereas decisions under risk incorporate expected payoff criteria."},{"id":42,"topic":"Decision Theory & Risk Analysis","questionHtml":"The minimum expected opportunity loss (EOL) is _______________.","optionsHtml":["Equal to EVPI","Minimum regret","Equal to EMV","Both (A) and (B)"],"answer":3,"explanationHtml":"Minimum Expected Opportunity Loss equals Expected Value of Perfect Information (EVPI) and represents minimum expected regret."},{"id":43,"topic":"Decision Theory & Risk Analysis","questionHtml":"The expected value of perfect information (EVPI) is","optionsHtml":["Equal to expected regret of the optimal decision under risk","The utility of additional information","Maximum expected opportunity loss","None of the above"],"answer":0,"explanationHtml":"EVPI equals the expected opportunity loss (regret) incurred when making decisions without complete foresight."},{"id":44,"topic":"Decision Theory & Risk Analysis","questionHtml":"The value of the coefficient of optimism (a) is needed while using the criterion of ___________.","optionsHtml":["Minimax","Maximin","Equally likely","Realism"],"answer":3,"explanationHtml":"Hurwicz&#39;s Criterion of Realism uses a coefficient of optimism (α) to balance maximum and minimum payoffs."},{"id":45,"topic":"Decision Theory & Risk Analysis","questionHtml":"The decision-maker’s knowledge and experience may influence the decision-making process wi.en using the criterion of ____________","optionsHtml":["Maximin","Realism","Maximax regret","Maximax"],"answer":1,"explanationHtml":"The Hurwicz Criterion of Realism incorporates managerial judgment to assign the optimism coefficient (α)."},{"id":46,"topic":"Decision Theory & Risk Analysis","questionHtml":"The difference between the expected profit under conditions of risk and the expected profit with perfect information is called ____________","optionsHtml":["The expected value of perfect information","Expected marginal loss","None of the above","Any one of the above"],"answer":0,"explanationHtml":"EVPI = Expected Profit with Perfect Information - Expected Monetary Value (EMV) under risk."},{"id":47,"topic":"Decision Theory & Risk Analysis","questionHtml":"A situation in which a decision maker knows all of the possible outcomes of a decision and also knows the probability associated with each outcome is referred to as ____________","optionsHtml":["Certainty.","Uncertainty.","Risk.","Strategy."],"answer":2,"explanationHtml":"Decision making under Risk occurs when potential outcomes and their objective probabilities are known."},{"id":48,"topic":"Decision Theory & Risk Analysis","questionHtml":"Which of the following methods of selecting a strategy is consistent with risk averting behaviour?","optionsHtml":["If two strategies have the same expected profit, select the one with the smaller standard deviation.","If two strategies have the same standard deviation, select the one with the smaller expected profit.","Select the strategy with the larger coefficient of variation.","All of the above are correct."],"answer":0,"explanationHtml":"Risk-averse decision makers choose lower variance/standard deviation when expected returns are equal."},{"id":49,"topic":"Decision Theory & Risk Analysis","questionHtml":"Which one of the following does not measure risk?","optionsHtml":["Coefficient of variation","Standard deviation","LPP","All of the above are measures of risk."],"answer":2,"explanationHtml":"Linear Programming Problem (LPP) is an optimization technique, not a statistical measure of risk."},{"id":50,"topic":"Decision Theory & Risk Analysis","questionHtml":"The sequence of possible managerial decisions and their expected outcome under each set of circumstances can be represented and analysed by using ___________________.","optionsHtml":["The minimax regret criterion.","A payoff matrix.","A decision tree.","Simulation."],"answer":2,"explanationHtml":"A decision tree graphically maps sequential decision nodes, chance events, and expected financial payoffs."},{"id":51,"topic":"Decision Theory & Risk Analysis","questionHtml":"We are comparing two investment projects. Both have expected returns of 20%, but the standard deviation of Project A’s returns is 15%, while the standard deviation of Project B’s returns is 9%. Which one is relatively riskier?","optionsHtml":["A","B","Both A and B","None of these"],"answer":0,"explanationHtml":"Project A has a higher standard deviation (15% vs 9%) at equal expected returns, making it riskier."},{"id":52,"topic":"Decision Theory & Risk Analysis","questionHtml":"Two investments have different expected returns. Project A’s expected return is 20% and the standard deviation of its returns is 15%. Project B’s expected return is only 10%, while the standard deviation of its returns remains at 9%. Compute Coefficient of Varience of Project A.","optionsHtml":["0.10","0.90","0.20","0.75"],"answer":3,"explanationHtml":"Coefficient of Variation (CV) = Standard Deviation / Expected Return = 15% / 20% = 0.75."},{"id":53,"topic":"Introduction to Management Accounting","questionHtml":"Which of the following is NOT a characteristic of management accounting?","optionsHtml":["Future-oriented","Mandatory as per law","Useful for internal decision-making","Subjective in nature"],"answer":1,"explanationHtml":"Management accounting is voluntary and designed for internal utility; it is not legally mandated."},{"id":54,"topic":"Introduction to Management Accounting","questionHtml":"Management accounting reports are primarily intended for:","optionsHtml":["Internal management","External shareholders","Credit rating agencies","Government authorities"],"answer":0,"explanationHtml":"Management accounting reports are tailored specifically for internal executive and operational managers."},{"id":55,"topic":"Introduction to Management Accounting","questionHtml":"A key feature of management accounting is that it:","optionsHtml":["Is used only by external parties","Provides real-time data for decisions","Is audited annually","Follows GAAP strictly"],"answer":1,"explanationHtml":"Management accounting emphasizes rapid, forward-looking real-time operational data for decision-making."},{"id":56,"topic":"Standard Costing & Variance Analysis","questionHtml":"The technique used in management accounting to compare actual results with planned performance is:","optionsHtml":["Cash accounting","Trial balance preparation","Ledger balancing","Variance analysis"],"answer":3,"explanationHtml":"Variance analysis quantifies deviations between actual operating results and standard/budgeted benchmarks."},{"id":57,"topic":"Activity-Based Costing","questionHtml":"In Activity Based Costing, the first step is to:","optionsHtml":["Select cost drivers","Allocate overheads to cost objects","Identify activities","Determine cost pools"],"answer":2,"explanationHtml":"ABC implementation begins with identifying and defining primary organizational activities."},{"id":58,"topic":"Activity-Based Costing","questionHtml":"Which of the following is least suitable as a cost driver under ABC?","optionsHtml":["Total factory square footage","Number of machine setups","Direct labour hours","Number of customer orders"],"answer":0,"explanationHtml":"Total factory square footage is a broad facility-level allocation base, unsuitable for specific transaction-level activities."},{"id":59,"topic":"Activity-Based Costing","questionHtml":"A company has identified the following overhead cost pools and cost drivers for a product: Setup cost pool: ₹ 200,000; driver = number of setups (2,500 setups) Inspection cost pool: ₹ 100,000; driver = number of inspections (50,000 inspections) Product X has 200 setups and 4,000 inspections. What is the overhead allocated to Product X (using ABC)?","optionsHtml":["₹ 12,000","₹ 24,000","₹ 14,000","₹ 16,000"],"answer":1,"explanationHtml":"Setup rate = 200,000 / 2,500 = ₹80. Setup cost = 200 × 80 = ₹16,000. Inspection rate = 100,000 / 50,000 = ₹2. Inspection cost = 4,000 × 2 = ₹8,000. Total = ₹24,000."},{"id":60,"topic":"Activity-Based Costing","questionHtml":"A product requires 5 machine hours. The machine hour activity pool has ₹ 300,000 budgeted cost and 15,000 machine hours. What is the machine‑hour overhead allocated to that product under ABC?","optionsHtml":["₹ 100","₹ 500","₹ 2,000","₹ 1,000"],"answer":0,"explanationHtml":"Machine hour rate = 300,000 / 15,000 = ₹20/hr. Overhead for 5 hours = 5 × 20 = ₹100."},{"id":61,"topic":"Activity-Based Costing","questionHtml":"A firm has two products A and B. The “order processing” cost pool is ₹ 120,000. The cost driver is number of orders. There are 2,000 orders in total: A uses 600 orders; B uses 1,400 orders. The overhead assigned to B is:","optionsHtml":["₹ 48,000","₹ 70,000","₹ 84,000","₹ 89,000"],"answer":2,"explanationHtml":"Cost driver rate = 120,000 / 2,000 = ₹60/order. Overhead for B = 1,400 × 60 = ₹84,000."},{"id":62,"topic":"Activity-Based Costing","questionHtml":"A company currently uses traditional costing and absorbs overheads at ₹ 20 per direct labour hour. Under ABC, two cost pools are identified: Setups (₹ 50,000) with driver number of setups (500), and material handling (₹ 100,000) with driver number of parts (200,000). Product Y uses 50 setups and 4,000 parts. Under ABC, overhead allocated to Y is:","optionsHtml":["₹ 12,000","₹ 10,000","₹ 14,000","₹ 7,000"],"answer":3,"explanationHtml":"Setup cost = 50 × (50,000 / 500) = ₹5,000. Handling cost = 4,000 × (100,000 / 200,000) = ₹2,000. Total = ₹7,000."},{"id":63,"topic":"Activity-Based Costing","questionHtml":"A company incurs ₹ 60,000 as facility‑sustaining cost (which supports all products), and allocates it equally across 3 product lines X, Y, Z under ABC. Product X produces 5,000 units, Y 10,000 units, Z 15,000 units. What is the per‑unit share of facility cost for Z?","optionsHtml":["₹ 4","₹ 1.33","₹ 2","₹ 1.50"],"answer":1,"explanationHtml":"Allocation per product line = 60,000 / 3 = ₹20,000. Per unit share for Z = 20,000 / 15,000 = ₹1.33."},{"id":64,"topic":"Activity-Based Costing","questionHtml":"Which statement is true about ABC compared to traditional absorption costing?","optionsHtml":["ABC ignores overhead costs that are fixed","ABC always leads to lower cost per unit estimates","ABC tends to under‑cost high volume products and over‑cost low volume products","ABC is simpler to implement than traditional costing"],"answer":2,"explanationHtml":"Traditional costing over-costs high-volume products, whereas ABC exposes true overhead consumption of low-volume batch products."},{"id":65,"topic":"Activity-Based Costing","questionHtml":"In ABC, “facility‑sustaining costs” are:","optionsHtml":["Costs that vary with every unit produced","Never included in costing","Always variable costs","Costs that support the entire facility but cannot be traced to individual products"],"answer":3,"explanationHtml":"Facility-sustaining costs maintain overall plant operations and cannot be causally traced to individual units."},{"id":66,"topic":"Activity-Based Costing","questionHtml":"Under ABC, if an activity’s cost is zero (i.e., no cost incurred), then:","optionsHtml":["Its cost driver rate is zero","It is automatically merged with another pool","It must still be assigned across products","Its cost driver rate is infinite"],"answer":0,"explanationHtml":"Zero total activity pool cost yields a zero cost driver rate."},{"id":67,"topic":"Activity-Based Costing","questionHtml":"A “cost pool” in ABC refers to:","optionsHtml":["A set of overhead costs associated with a specific activity","The total cost of all drivers","The sum of direct costs in a department","A grouping of fixed costs only"],"answer":0,"explanationHtml":"A cost pool accumulates all indirect costs caused by a single homogeneous activity."},{"id":68,"topic":"Marginal Costing","questionHtml":"Which of the following is not an assumption of marginal costing?","optionsHtml":["Variable cost per unit remains constant over the relevant range","No change in inventory level","Selling price per unit changes with volume","Costs can be separated into fixed and variable components"],"answer":2,"explanationHtml":"Marginal costing assumes selling price per unit remains constant regardless of sales volume."},{"id":69,"topic":"Marginal vs Absorption Costing","questionHtml":"When there are no inventories, profit under marginal costing and absorption costing will be:","optionsHtml":["Absorption costing profit greater","The same","Different","Marginal costing profit greater"],"answer":1,"explanationHtml":"Without stock changes, no fixed overhead is carried forward or released, making marginal profit equal absorption profit."},{"id":70,"topic":"Decision Making & Relevant Costing","questionHtml":"Under marginal costing, get‑or‑drop decisions predominantly rely on:","optionsHtml":["Fixed cost recovery","Absorbed fixed overhead","Full cost per unit","Contribution margin"],"answer":3,"explanationHtml":"Products generating positive contribution margins help offset fixed overhead and are retained."},{"id":71,"topic":"Marginal Costing","questionHtml":"Which statement is true?","optionsHtml":["Marginal costing is a complete costing system","Marginal costing is only a technique of cost analysis","Marginal costing always gives higher profit than absorption costing","Marginal costing never considers fixed cost"],"answer":1,"explanationHtml":"Marginal costing is a decision-making presentation technique rather than an independent system."},{"id":72,"topic":"Marginal Costing","questionHtml":"What happens to fixed cost per unit when production increases?","optionsHtml":["It remains constant","It increases","It decreases","It becomes zero"],"answer":2,"explanationHtml":"Total fixed cost remains constant; increasing output volume spreads fixed costs over more units."},{"id":73,"topic":"CVP Analysis & Break-Even","questionHtml":"If the P/V ratio increases, what happens to the break-even point (in rupees)?","optionsHtml":["Cannot determine","It increases","It remains unchanged","It decreases"],"answer":3,"explanationHtml":"BEP = Fixed Cost / (P/V Ratio). A higher P/V ratio reduces the break-even revenue requirement."},{"id":74,"topic":"Marginal Costing & Decision Making","questionHtml":"Which decision is least appropriate based on marginal costing?","optionsHtml":["Long-term pricing for strategic positioning","Product mix under limited capacity","Make vs buy decision","Accepting a special order at a lower price"],"answer":0,"explanationHtml":"Long-term pricing must cover full absorption costs including fixed overheads to sustain solvency."},{"id":75,"topic":"Marginal vs Absorption Costing","questionHtml":"The difference in profit between absorption and marginal costing arises due to:","optionsHtml":["Different sales levels","Inventory valuation differences","Treatment of direct labor","Different treatments of variable cost"],"answer":1,"explanationHtml":"Absorption costing includes fixed manufacturing overhead in inventory valuation, whereas marginal costing excludes it."},{"id":76,"topic":"Marginal Costing","questionHtml":"Under marginal costing, closing stock is valued at:","optionsHtml":["Variable cost per unit","Replacement cost","Market price","Full cost (direct + variable + fixed overhead)"],"answer":0,"explanationHtml":"Inventory under marginal costing includes prime cost plus variable factory overhead per unit."},{"id":77,"topic":"Decision Making & Relevant Costing","questionHtml":"A company is operating at 80% capacity. A special order is received for 1,000 units at ₹120 each. Variable cost is ₹90 per unit. Should the order be accepted?","optionsHtml":["No, fixed cost will increase","Yes, fixed cost is saved","No, price is too low","Yes, contribution is ₹30 per unit"],"answer":3,"explanationHtml":"Order yields a positive contribution of 120 - 90 = ₹30 per unit without increasing fixed overhead."},{"id":78,"topic":"Decision Making & Relevant Costing","questionHtml":"A product yields a contribution of ₹60 per unit. A customer offers ₹500 per unit for 50 extra units. Variable cost per unit is ₹440. Should the offer be accepted?","optionsHtml":["Only if fixed cost decreases","Yes, contribution is positive","Yes, profit is ₹60 per unit","No, price is too low"],"answer":1,"explanationHtml":"Special price (500) &gt; Variable cost (440), yielding ₹60 unit contribution to overall profits."},{"id":79,"topic":"Transfer Pricing","questionHtml":"The variable cost of a product is ₹50, and fixed cost per unit is ₹30. There is idle capacity. What is the transfer price under marginal costing?","optionsHtml":["₹ 80","₹ 30","₹ 50","₹ 0"],"answer":2,"explanationHtml":"With idle capacity, minimum transfer price equals variable cost (₹50) as opportunity cost is zero."},{"id":80,"topic":"Transfer Pricing","questionHtml":"A division can sell its product in the open market at ₹100. The variable cost is ₹60. What should be the minimum transfer price if the division is at full capacity?","optionsHtml":["₹ 70","₹ 100","₹ 80","₹ 60"],"answer":1,"explanationHtml":"At full capacity, minimum transfer price = Variable Cost (60) + Foregone Contribution (40) = Market Price (₹100)."},{"id":81,"topic":"Transfer Pricing","questionHtml":"A division has 1,000 units of idle capacity. Variable cost per unit = ₹45. It can transfer units to another division or sell externally for ₹60. What is the opportunity cost of internal transfer?","optionsHtml":["₹ 0","₹ 45","₹ 15","₹ 60"],"answer":0,"explanationHtml":"Because idle capacity exists, no external market sales are sacrificed, making opportunity cost ₹0."},{"id":82,"topic":"Transfer Pricing","questionHtml":"If the selling division is working at full capacity and transfers internally at marginal cost, the likely impact is:","optionsHtml":["Division incurs loss","Division earns profit","No impact on profit","Division loses external contribution"],"answer":3,"explanationHtml":"Transferring at marginal cost under full capacity deprives the supplying division of external market contribution."},{"id":83,"topic":"Transfer Pricing","questionHtml":"A buying division is offered a component internally at ₹70. External market price is ₹65. Should it buy internally if internal cost is ₹50?","optionsHtml":["Yes, ₹70 is better","Yes, internal cost is lower than market","No, market price is lower","No, fixed cost is not recovered"],"answer":2,"explanationHtml":"The buying division manager will reject internal transfer at ₹70 when external suppliers offer ₹65."},{"id":84,"topic":"Transfer Pricing","questionHtml":"Selling Division: VC = ₹35, External Price = ₹50. Internal Transfer Price = ₹35. If 1,000 units are transferred, what is total opportunity cost?","optionsHtml":["₹ 50,000","₹ 35,000","₹ 0","₹ 15,000"],"answer":3,"explanationHtml":"Lost contribution per unit = 50 - 35 = ₹15. Total opportunity cost = 1,000 × 15 = ₹15,000."},{"id":85,"topic":"CVP Analysis & Break-Even","questionHtml":"A company has fixed costs of ₹50,000 and variable costs of ₹20 per unit. Selling price is ₹50 per unit. What is the break-even sales in units?","optionsHtml":["2,500","1,667","1,250","3,333"],"answer":1,"explanationHtml":"Contribution per unit = 50 - 20 = ₹30. BEP = 50,000 / 30 = 1,666.67 ≈ 1,667 units."},{"id":86,"topic":"Marginal Costing","questionHtml":"In marginal costing, profit is maximum when:","optionsHtml":["Marginal cost equals marginal revenue","Total cost equals total revenue","Contribution equals fixed cost","Fixed cost equals variable cost"],"answer":0,"explanationHtml":"Optimal economic output occurs where marginal revenue equals marginal cost."},{"id":87,"topic":"Decision Making & Relevant Costing","questionHtml":"Which of the following is a correct reason to accept a special order in marginal costing?","optionsHtml":["It increases fixed costs","It affects stock value","It results in positive contribution","It reduces P/V ratio"],"answer":2,"explanationHtml":"Any incremental order yielding positive contribution margin improves total organizational net profit."},{"id":88,"topic":"Decision Making & Relevant Costing","questionHtml":"In make-or-buy decisions using marginal costing, which cost is always relevant?","optionsHtml":["Apportioned rent","Allocated head office expenses","Sunk cost","Variable production cost"],"answer":3,"explanationHtml":"Variable manufacturing cost represents the avoidable cost saved by outsourcing."},{"id":89,"topic":"Transfer Pricing","questionHtml":"A division transfers goods internally at marginal cost. What is a key disadvantage?","optionsHtml":["Increased total cost","Under-recovery of fixed costs","Overstatement of division’s profit","Double counting of variable cost"],"answer":1,"explanationHtml":"Marginal cost transfers do not provide the selling division with a margin to cover its fixed costs."},{"id":90,"topic":"Decision Making & Relevant Costing","questionHtml":"Which decision is most appropriate to use marginal costing?","optionsHtml":["Selecting supplier for raw material","Evaluating internal audit risk","Adding a new product line under capacity","Choosing depreciation method"],"answer":2,"explanationHtml":"Evaluating product additions when spare capacity exists is a classic marginal costing contribution analysis."},{"id":91,"topic":"Transfer Pricing","questionHtml":"When marginal cost equals transfer price, the transferring division will likely:","optionsHtml":["Lose incentive to transfer","Make excess profit","Show zero contribution","Break even"],"answer":0,"explanationHtml":"Selling at marginal cost leaves zero profit margin, eliminating managerial incentive to supply internal divisions."},{"id":92,"topic":"Transfer Pricing","questionHtml":"If internal transfers are made at marginal cost, which division may feel disadvantaged?","optionsHtml":["Marketing department","Buying division","Corporate center","Selling division"],"answer":3,"explanationHtml":"The selling division manager bears operating costs without recording divisional profit."},{"id":93,"topic":"CVP Analysis & Break-Even","questionHtml":"Sales = ₹5,00,000, variable costs = ₹3,00,000, fixed costs = ₹1,00,000. What is margin of safety?","optionsHtml":["₹ 50,000","₹ 2,50,000","₹ 1,00,000","₹ 1,25,000"],"answer":1,"explanationHtml":"Contribution = 2,00,000 (P/V = 40%). BEP = 1,00,000 / 0.40 = ₹2,50,000. MOS = 5,00,000 - 2,50,000 = ₹2,50,000."},{"id":94,"topic":"CVP Analysis & Break-Even","questionHtml":"Fixed cost = ₹80,000, break-even sales = ₹2,00,000. If sales rise to ₹3,00,000, what is profit?","optionsHtml":["₹ 60,000","₹ 20,000","₹ 40,000","₹ 80,000"],"answer":2,"explanationHtml":"P/V Ratio = 80,000 / 2,00,000 = 40%. MOS = 3,00,000 - 2,00,000 = ₹1,00,000. Profit = 1,00,000 × 40% = ₹40,000."},{"id":95,"topic":"Marginal Costing","questionHtml":"A firm produces 5,000 units at total cost ₹1,50,000; at 6,000 units, total cost ₹1,70,000. Marginal cost per unit?","optionsHtml":["₹ 40","₹ 25","₹ 30","₹ 20"],"answer":0,"explanationHtml":"Marginal Cost = Change in Total Cost / Change in Units = (1,70,000 - 1,50,000) / 1,000 = ₹20 per unit."},{"id":96,"topic":"Decision Making & Relevant Costing","questionHtml":"A company gets a special order of 2,000 units at ₹45 each. Variable cost is ₹40. Fixed costs remain the same. Should the order be accepted?","optionsHtml":["Yes, gives ₹10,000","Yes, covers FC","No, loss","No, below cost"],"answer":0,"explanationHtml":"Accepting order yields 2,000 × (45 - 40) = ₹10,000 additional contribution."},{"id":97,"topic":"Decision Making & Limiting Factors","questionHtml":"Product A: SP ₹100, VC ₹70 (2 hrs); B: SP ₹80, VC ₹50 (1 hr); 5,000 hrs available. What to produce?","optionsHtml":["None","All B","Mix","All A"],"answer":1,"explanationHtml":"Contribution per limiting hour: A = (100-70)/2 = ₹15/hr; B = (80-50)/1 = ₹30/hr. Prioritize Product B."},{"id":98,"topic":"Standard Costing & Variance Analysis","questionHtml":"A company has the following standards: 5 kg of material at ₹10/kg. Actual usage was 6 kg at ₹9/kg. What is the Material Price Variance?","optionsHtml":["₹10 Adverse","₹10 Favorable","₹6 Adverse","₹6 Favorable"],"answer":3,"explanationHtml":"MPV = (Standard Price - Actual Price) × Actual Quantity = (10 - 9) × 6 = ₹6 Favorable."},{"id":99,"topic":"Standard Costing & Variance Analysis","questionHtml":"If the standard labor time for 100 units is 200 hours and the actual hours taken are 220 hours at a standard wage rate of ₹50 per hour, what is the labor efficiency variance?","optionsHtml":["₹500 Adverse","₹500 Favorable","₹1000 Adverse","₹1000 Favorable"],"answer":2,"explanationHtml":"LEV = (Standard Hours - Actual Hours) × Standard Rate = (200 - 220) × 50 = ₹1,000 Adverse."},{"id":100,"topic":"Standard Costing & Variance Analysis","questionHtml":"A product’s standard cost includes 3 hours of labor at ₹40 per hour. Actual labor was 4 hours at ₹38 per hour. What is the labor rate variance?","optionsHtml":["₹120 Adverse","₹8 Favorable","₹120 Favorable","₹8 Adverse"],"answer":1,"explanationHtml":"LRV = (Standard Rate - Actual Rate) × Actual Hours = (40 - 38) × 4 = ₹8 Favorable."},{"id":101,"topic":"Standard Costing & Variance Analysis","questionHtml":"Standard cost of variable overhead is ₹5 per hour. Standard hours allowed for actual production are 1000 hours, actual hours worked are 1100 hours, and actual overhead is ₹5600. Calculate variable overhead spending variance.","optionsHtml":["₹100 Favorable","₹600 Adverse","₹100 Adverse","₹600 Favorable"],"answer":2,"explanationHtml":"Standard VOH for actual hours = 1,100 × 5 = ₹5,500. Spending Variance = 5,500 - 5,600 = ₹100 Adverse."},{"id":102,"topic":"Standard Costing & Variance Analysis","questionHtml":"A company produces 500 units. The standard material per unit is 2 kg at ₹4 per kg. Actual material used is 1100 kg at ₹3.8 per kg. Calculate material usage variance.","optionsHtml":["₹200 Favorable","₹200 Adverse","₹400 Favorable","₹400 Adverse"],"answer":3,"explanationHtml":"Standard Quantity = 500 × 2 = 1,000 kg. MUV = (1,000 - 1,100) × 4 = ₹400 Adverse."},{"id":103,"topic":"Standard Costing & Variance Analysis","questionHtml":"A company’s fixed overhead absorption rate is ₹10 per hour. Standard hours allowed for actual production are 500 hours. Actual fixed overhead incurred was ₹5200. Calculate fixed overhead spending variance.","optionsHtml":["₹200 Adverse","₹700 Adverse","₹200 Favorable","₹700 Favorable"],"answer":0,"explanationHtml":"Budgeted Fixed Overhead = 500 × 10 = ₹5,000. Spending Variance = 5,000 - 5,200 = ₹200 Adverse."},{"id":104,"topic":"Standard Costing & Variance Analysis","questionHtml":"Standard variable overhead rate is ₹4 per hour. Standard hours allowed are 500 hours. Actual hours worked are 550 hours and actual variable overhead is ₹2300. Calculate variable overhead efficiency variance.","optionsHtml":["₹100 Favorable","₹200 Adverse","₹100 Adverse","₹200 Favorable"],"answer":1,"explanationHtml":"VOH Efficiency Variance = (Standard Hours - Actual Hours) × Standard Rate = (500 - 550) × 4 = ₹200 Adverse."},{"id":105,"topic":"Standard Costing & Variance Analysis","questionHtml":"Which variance arises due to the difference between actual price and standard price of materials?","optionsHtml":["Material Usage Variance","Overhead Variance","Labor Efficiency Variance","Material Price Variance"],"answer":3,"explanationHtml":"Material Price Variance measures purchase price deviations per unit of raw material."},{"id":106,"topic":"Standard Costing & Variance Analysis","questionHtml":"Labour efficiency variance indicates:","optionsHtml":["The difference between actual hours and standard hours for actual production","The difference between actual and standard wages","The difference between actual and standard price of labor","The difference between actual and budgeted production"],"answer":0,"explanationHtml":"Labour Efficiency Variance measures labor hours consumed relative to standard hours allowed."},{"id":107,"topic":"Standard Costing & Variance Analysis","questionHtml":"Which of the following is a favorable variance?","optionsHtml":["Actual cost less than standard cost","Actual output less than standard output","Standard cost more than actual cost","Actual cost more than standard cost"],"answer":2,"explanationHtml":"A variance is favorable when predetermined standard costs exceed actual incurred costs."},{"id":108,"topic":"Standard Costing & Variance Analysis","questionHtml":"Overhead variances are classified into:","optionsHtml":["Selling and Administrative variances","Fixed and Variable overhead variances","Material and Labour overhead variances","Efficiency and Price variances only"],"answer":1,"explanationHtml":"Manufacturing overhead variances are broadly divided into variable and fixed overhead categories."},{"id":109,"topic":"Standard Costing & Variance Analysis","questionHtml":"What type of standard assumes no inefficiencies and perfect conditions?","optionsHtml":["Current standard","Normal standard","Basic standard","Ideal standard"],"answer":3,"explanationHtml":"Ideal standards reflect peak performance under flawless operating conditions."},{"id":110,"topic":"Standard Costing & Variance Analysis","questionHtml":"How often are standards usually revised?","optionsHtml":["Every month","Only when actual costs change","At regular intervals based on changing conditions","Annually"],"answer":2,"explanationHtml":"Standards are updated periodically to incorporate structural changes in technology, prices, and processes."},{"id":111,"topic":"Standard Costing & Variance Analysis","questionHtml":"What is the effect of an adverse material usage variance?","optionsHtml":["Increased material cost","Higher fixed overhead","Lower labor cost","Reduced material usage"],"answer":0,"explanationHtml":"Excess raw material consumption directly inflates total manufacturing cost."},{"id":112,"topic":"Budgetary Control","questionHtml":"A company budgets sales at 10,000 units at ₹20 per unit. Variable cost is ₹12/unit and fixed costs are ₹40,000. What is the budgeted profit?","optionsHtml":["₹ 80,000","₹ 20,000","₹ 40,000","₹ 30,000"],"answer":2,"explanationHtml":"Contribution = 10,000 × (20 - 12) = ₹80,000. Profit = 80,000 - 40,000 = ₹40,000."},{"id":113,"topic":"Budgetary Control","questionHtml":"In a flexible budget, fixed costs are ₹30,000. At 5,000 units, total variable cost is ₹50,000. What is total cost at 6,000 units?","optionsHtml":["₹ 98,000","₹ 90,000","₹ 82,000","₹ 75,000"],"answer":1,"explanationHtml":"VC per unit = 50,000 / 5,000 = ₹10. Total cost for 6,000 units = 30,000 + (6,000 × 10) = ₹90,000."},{"id":114,"topic":"Budgetary Control","questionHtml":"Budgeted production is 1,200 units. Opening stock = 100, Closing stock = 300. What is the sales budget?","optionsHtml":["1000 units","1300 units","1200 units","1600 units"],"answer":0,"explanationHtml":"Sales = Budgeted Production + Opening Stock - Closing Stock = 1,200 + 100 - 300 = 1,000 units."},{"id":115,"topic":"Budgetary Control","questionHtml":"Sales forecast for Jan to March: ₹60,000, ₹80,000, ₹1,00,000. 30% sales are cash; 70% are credit, collected in next month. What are total receipts in March?","optionsHtml":["₹ 92,000","₹ 1,00,000","₹ 30,000","₹ 86,000"],"answer":3,"explanationHtml":"March Cash Sales = 30% of 1,00,000 = ₹30,000. Feb Credit Receipts = 70% of 80,000 = ₹56,000. Total = ₹86,000."},{"id":116,"topic":"Budgetary Control","questionHtml":"Sales forecast is ₹5,00,000. Desired closing stock is 20% of next month’s sales, and opening stock is ₹40,000. If next month&#39;s sales are ₹6,00,000, what is the required production (in ₹)?","optionsHtml":["₹ 5,60,000","₹ 6,20,000","₹ 4,20,000","₹ 5,80,000"],"answer":3,"explanationHtml":"Closing Stock = 20% of 6,00,000 = ₹1,20,000. Production = 5,00,000 + 1,20,000 - 40,000 = ₹5,80,000."},{"id":117,"topic":"Budgetary Control","questionHtml":"Which of the following budgets is a “summary budget” of all departmental budgets?","optionsHtml":["Master budget","Functional budget","Cash budget","Flexible budget"],"answer":0,"explanationHtml":"The Master Budget synthesizes all functional and operational departmental plans."},{"id":118,"topic":"Budgetary Control","questionHtml":"A flexible budget is preferable to a fixed budget because it","optionsHtml":["ignores fixed costs","allows budget comparisons at various levels of activity","assumes a constant cost structure","cannot be adjusted once prepared"],"answer":1,"explanationHtml":"Flexible budgets adjust cost targets according to actual operational activity achieved."},{"id":119,"topic":"Budgetary Control","questionHtml":"Which type of budgeting starts from zero each period rather than adjusting prior budgets?","optionsHtml":["Incremental budgeting","Flexible budgeting","Zero-based budgeting","Rolling budgeting"],"answer":2,"explanationHtml":"Zero-Based Budgeting (ZBB) requires all functional expenditures to be justified from scratch."},{"id":120,"topic":"Budgetary Control","questionHtml":"Rolling budgets are characterized by","optionsHtml":["being prepared only once a year","having no fixed time horizon","being rigid and not adaptable","always shifting the budget horizon forward"],"answer":3,"explanationHtml":"Rolling budgets continuously extend the planning horizon by adding a future period as a current one expires."},{"id":121,"topic":"Budgetary Control","questionHtml":"A performance budget emphasises","optionsHtml":["linkage between inputs and programme goals","classification by functions only","cost centres only","fixed cost control only"],"answer":0,"explanationHtml":"Performance budgeting links financial resource inputs directly to physical outputs and strategic outcomes."},{"id":122,"topic":"Budgetary Control","questionHtml":"Which of the following is not a functional budget?","optionsHtml":["Sales budget","Master budget","Purchase budget","Production budget"],"answer":1,"explanationHtml":"Sales, production, and purchase budgets are individual functional budgets; the Master Budget is the overarching summary."},{"id":123,"topic":"Budgetary Control","questionHtml":"Benchmarking in budgetary control refers to","optionsHtml":["setting budgets using past years only","ignoring variances below a threshold","comparing performance with best-in-class","inter-departmental negotiation"],"answer":2,"explanationHtml":"Benchmarking sets performance targets by referencing industry best practices."},{"id":124,"topic":"Budgetary Control","questionHtml":"Which cost remains constant per unit in flexible budgets?","optionsHtml":["Variable cost","Semi-variable cost","Total fixed cost","Fixed cost per unit"],"answer":0,"explanationHtml":"Variable cost per unit remains constant regardless of volume shifts within the relevant range."},{"id":125,"topic":"Budgetary Control","questionHtml":"Which is not properly matched?","optionsHtml":["Capital budget – fixed asset plans","Flexible budget – fixed for all activity","Cash budget – inflows/outflows","Master budget – overall plan"],"answer":1,"explanationHtml":"Flexible budgets adjust across activity levels; static budgets remain fixed."},{"id":126,"topic":"Budgetary Control","questionHtml":"In zero-based budgeting, units must","optionsHtml":["accept previous budgets","ignore activity levels","prepare only supplements","justify all expenditure"],"answer":3,"explanationHtml":"ZBB mandates fresh justification for every item of proposed expenditure."},{"id":127,"topic":"Budgetary Control","questionHtml":"Forecasting is different from budgeting in that","optionsHtml":["forecasting is short term and budgeting is always long term","budgeting is essentially prediction, while forecasting is commitment","forecasting is estimation of future trends, budgeting is a plan/commitment based on that estimate","forecasting is binding, while budgeting is not"],"answer":2,"explanationHtml":"Forecasting estimates probable future conditions, while budgeting converts forecasts into formal management commitments."},{"id":128,"topic":"Divisional Performance Measurement","questionHtml":"Return on Investment (ROI) as a divisional performance measure is calculated as:","optionsHtml":["Operating profit / Average operating assets","Operating profit / Sales","Sales / Operating expenses","Net profit / Total assets"],"answer":0,"explanationHtml":"ROI = Divisional Operating Profit / Average Operating Assets."},{"id":129,"topic":"Divisional Performance Measurement","questionHtml":"Which of the following is the primary objective of divisional performance measurement?","optionsHtml":["Centralized decision-making","Increase company-wide bureaucracy","Evaluate profitability and efficiency of divisions","Eliminate responsibility centers"],"answer":2,"explanationHtml":"Divisional evaluation measures how effectively autonomous managers utilize assigned capital assets."},{"id":130,"topic":"Divisional Performance Measurement","questionHtml":"Residual Income (RI) differs from ROI in that RI:","optionsHtml":["Always results in negative values","Is a ratio like ROI","Ignores capital cost","Measures absolute profit after deducting a charge for capital cost"],"answer":3,"explanationHtml":"Residual Income measures absolute rupee return above the required minimum cost of capital."},{"id":131,"topic":"Economic Value Added (EVA)","questionHtml":"Economic Value Added (EVA) is best described as:","optionsHtml":["Total revenue minus total expenses","Net operating profit after tax minus cost of capital employed","Net profit before tax minus fixed cost","Operating profit divided by sales"],"answer":1,"explanationHtml":"EVA = NOPAT - (WACC × Capital Employed)."},{"id":132,"topic":"DuPont Analysis & Financial Performance","questionHtml":"The DuPont analysis breaks down ROI into:","optionsHtml":["Profit margin and sales growth","Asset turnover and working capital","Profit margin and asset turnover","Net income and equity"],"answer":2,"explanationHtml":"DuPont ROI = Profit Margin × Asset Turnover."},{"id":133,"topic":"Divisional Performance Measurement","questionHtml":"Division A has operating profit ₹20 lakhs and average operating assets ₹1 crore. Division B has operating profit ₹15 lakhs and average operating assets ₹75 lakhs. Which division has a higher ROI?","optionsHtml":["Division A: 25%, Division B: 20%","Division A: 15%, Division B: 18%","Division A: 20%, Division B: 25%","Division A: 20%, Division B: 20%"],"answer":3,"explanationHtml":"ROI A = 20 / 100 = 20%. ROI B = 15 / 75 = 20%. Both divisions yield identical 20% ROI."},{"id":134,"topic":"Divisional Performance Measurement","questionHtml":"Division X has operating profit of ₹30 lakhs and operating assets of ₹1.5 crore. Cost of capital is 15%. Calculate Residual Income (RI).","optionsHtml":["₹9.5 lakhs","₹7.5 lakhs","₹4.5 lakhs","₹10 lakhs"],"answer":1,"explanationHtml":"Capital charge = 15% of 1.5 crore = ₹22.5 lakhs. RI = 30 - 22.5 = ₹7.5 lakhs."},{"id":135,"topic":"Divisional Performance Measurement","questionHtml":"Division C’s sales are ₹50 lakhs; net operating profit ₹8 lakhs; average operating assets ₹40 lakhs. Calculate ROI.","optionsHtml":["20%","18%","10%","14%"],"answer":0,"explanationHtml":"ROI = Operating Profit / Operating Assets = 8 / 40 = 20%."},{"id":136,"topic":"Economic Value Added (EVA)","questionHtml":"Division D’s net operating profit after tax (NOPAT) is ₹12 lakhs. Capital charge @ 18% on ₹50 lakhs capital employed. Calculate Economic Value Added (EVA).","optionsHtml":["₹3 lakhs","₹4.5 lakhs","₹3.6 lakhs","₹6 lakhs"],"answer":0,"explanationHtml":"Capital Charge = 18% of 50 lakhs = ₹9 lakhs. EVA = 12 - 9 = ₹3 lakhs."},{"id":137,"topic":"Divisional Performance Measurement","questionHtml":"Division Q’s ROI is 18%. Cost of capital is 12%. Should Division Q accept a project with an ROI of 14%?","optionsHtml":["No, because project ROI &lt; divisional ROI","No, because project ROI &lt; 20%","Yes, because project ROI &gt; cost of capital","Yes, if project is short term"],"answer":2,"explanationHtml":"From a corporate standpoint, any project earning higher than the cost of capital (14% &gt; 12%) adds economic value."},{"id":138,"topic":"Responsibility Accounting","questionHtml":"Which of the following is NOT a responsibility center?","optionsHtml":["Cost center","Tax center","Investment center","Profit center"],"answer":1,"explanationHtml":"Standard responsibility center classifications include Cost, Revenue, Profit, and Investment centers."},{"id":139,"topic":"Responsibility Accounting","questionHtml":"Which of the following is NOT true about responsibility accounting?","optionsHtml":["Helps in performance evaluation","Encourages accountability","Facilitates decentralization","Eliminates all cost variances"],"answer":3,"explanationHtml":"Responsibility accounting isolates and reports cost variances for managerial action; it cannot eliminate variances."},{"id":140,"topic":"Responsibility Accounting","questionHtml":"In responsibility accounting, controllable costs are:","optionsHtml":["Costs that cannot be controlled","Costs over which a manager has direct influence","Sunk costs","Fixed costs only"],"answer":1,"explanationHtml":"Controllable costs are expenses that a responsibility center manager has authority to incur or alter."},{"id":141,"topic":"Responsibility Accounting","questionHtml":"Profit center managers are responsible for:","optionsHtml":["Investment decisions","Costs only","Revenues only","Both revenues and costs"],"answer":3,"explanationHtml":"Profit center managers control both operational revenue generation and expense decisions."},{"id":142,"topic":"Responsibility Accounting","questionHtml":"Which responsibility center allows managers to make decisions on assets employed as well as profits?","optionsHtml":["Expense center","Cost center","Investment center","Profit center"],"answer":2,"explanationHtml":"Investment center managers control operational income along with capital asset investment decisions."},{"id":143,"topic":"Decision Theory & Risk Analysis","questionHtml":"Which decision-making criterion assumes the decision maker is extremely risk-averse?","optionsHtml":["Maximin","Maximax","Expected value","Minimax regret"],"answer":0,"explanationHtml":"Maximin is a pessimistic rule selecting the maximum among worst-case payoffs."},{"id":144,"topic":"Decision Theory & Risk Analysis","questionHtml":"The maximax criterion is also known as:","optionsHtml":["Pessimistic criterion","Optimistic criterion","Minimax regret","Laplace criterion"],"answer":1,"explanationHtml":"Maximax identifies the strategy yielding the best among all maximum potential outcomes."},{"id":145,"topic":"Decision Theory & Risk Analysis","questionHtml":"The minimax regret criterion minimizes:","optionsHtml":["The maximum payoff","The minimum loss","The expected value","The maximum loss relative to the best payoff in each state"],"answer":3,"explanationHtml":"Minimax Regret minimizes the maximum opportunity loss incurred relative to the optimal payoff."},{"id":146,"topic":"Decision Theory & Risk Analysis","questionHtml":"Expected monetary value (EMV) is calculated by:","optionsHtml":["Dividing total payoff by the number of alternatives","Subtracting costs from revenues","Multiplying the payoff by the probability and summing for all states","Taking the maximum payoff"],"answer":2,"explanationHtml":"EMV = Σ (Payoff_i × Probability_i) across all possible states of nature."},{"id":147,"topic":"Decision Theory & Risk Analysis","questionHtml":"Which of the following decision rules is suitable when probabilities of states of nature are unknown and the decision maker is neutral?","optionsHtml":["Laplace (Equal probability)","Minimax regret","Maximin","Maximax"],"answer":0,"explanationHtml":"Laplace criterion assumes equal likelihood across all states of nature when probability data is missing."},{"id":148,"topic":"Decision Theory & Risk Analysis","questionHtml":"In decision theory, a ‘payoff table’ shows:","optionsHtml":["Only the best outcome","Probabilities of states of nature","Outcomes for each alternative under each state of nature","Budgeted costs and revenues"],"answer":2,"explanationHtml":"A payoff matrix maps financial outcomes resulting from taking specific decision strategies under distinct states of nature."},{"id":149,"topic":"Decision Theory & Risk Analysis","questionHtml":"The Laplace criterion assumes:","optionsHtml":["Decision maker assigns equal probabilities to all states of nature","Focus only on worst outcomes","Probabilities are known precisely","Decision maker is pessimistic"],"answer":0,"explanationHtml":"The Principle of Insufficient Reason (Laplace) treats all potential states of nature as equally probable."},{"id":150,"topic":"Decision Theory & Risk Analysis","questionHtml":"A decision tree is useful because it:","optionsHtml":["Always leads to optimistic decisions","Simplifies complex decisions by structuring alternatives and outcomes sequentially","Is used only for investment decisions","Ignores probabilities"],"answer":1,"explanationHtml":"Decision trees visually map multi-stage decisions, chance events, probabilities, and terminal monetary payoffs."},{"id":151,"topic":"Decision Theory & Risk Analysis","questionHtml":"Sensitivity analysis in decision theory helps to:","optionsHtml":["Decide the cost of alternatives","Predict exact future outcomes","Eliminate bad alternatives","Evaluate how changes in probabilities or payoffs affect the decision"],"answer":3,"explanationHtml":"Sensitivity analysis tests how variations in key inputs (probabilities/payoffs) shift optimal decision choices."},{"id":152,"topic":"Decision Theory & Risk Analysis","questionHtml":"The ‘Expected Value of Perfect Information (EVPI)’ represents:","optionsHtml":["The maximum amount a decision maker would pay to eliminate uncertainty","The average payoff","The cost of obtaining perfect information","The minimum payoff"],"answer":0,"explanationHtml":"EVPI represents the maximum economic value gained by eliminating all uncertainty prior to decision selection."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

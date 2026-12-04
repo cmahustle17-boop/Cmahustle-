@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 7: Direct and Indirect Taxation — MCQ Bank – Part 1 (135 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 1","paperLabel":"Paper 7: Direct and Indirect Taxation","groupLabel":"CMA Intermediate · Group I (Syllabus 2022)","category":"Topic-Wise","timeMin":94,"questions":[{"id":1,"topic":"Direct Taxation","questionHtml":"Charging of income of the previous year in the same year is not mandatory for:","optionsHtml":["Shipping business of non-resident","Persons leaving India","Association formed for a particular event","Discontinuation of business"],"answer":3,"explanationHtml":"Assessment of income of a discontinued business in the year of discontinuation itself is at the discretion of the Assessing Officer (Section 176), whereas for non-residents&#39; shipping business, persons leaving India, etc., it is mandatory."},{"id":2,"topic":"Direct Taxation","questionHtml":"AB was born in England, his parents were born in India in 1952. His grand parents were born in South Africa. AB shall be a:","optionsHtml":["Person of Indian origin","Foreign National","Artificial Person","Citizen of India"],"answer":1,"explanationHtml":"A person is deemed to be of Indian origin if he, or either of his parents, or any of his grandparents, was born in undivided India. Since his parents were born in 1952 (after partition/undivided India) and grandparents in South Africa, AB is classified as a Foreign National."},{"id":3,"topic":"Direct Taxation","questionHtml":"Income accruing in Japan and received there is taxable in India in the case of:","optionsHtml":["Resident and Ordinarily Resident only","Both Resident and Ordinarily Resident and Resident but not Ordinarily Resident","Both Resident and Non-resident","Non-resident"],"answer":0,"explanationHtml":"Income accruing outside India and received outside India is taxable in India ONLY in the case of a Resident and Ordinarily Resident (ROR)."},{"id":4,"topic":"Direct Taxation","questionHtml":"Out of the following which one is not a capital receipt?","optionsHtml":["Dividend on investment","Bonus Shares","Sale of know-how","Compensation received for vacating business place"],"answer":0,"explanationHtml":"Dividend received on investment is a regular return on capital and is classified as a revenue receipt."},{"id":5,"topic":"Direct Taxation","questionHtml":"Which of the following is Casual Income?","optionsHtml":["Dividend income","Winning from lotteries","Interest received","Pension received"],"answer":1,"explanationHtml":"Winning from lotteries is an unexpected, non-recurring, and accidental income, hence classified as casual income."},{"id":6,"topic":"Direct Taxation","questionHtml":"Which of the following receipt is not included in the term ‘Income’ under the Income-tax Act, 1961?","optionsHtml":["Profits and gains of Business or Profession","Profit in lieu of salary","Dividend","Reimbursement of travelling expenses"],"answer":3,"explanationHtml":"Reimbursement of actual travelling expenses incurred for official duties does not contain an element of gain and is not taxable income."},{"id":7,"topic":"Direct Taxation","questionHtml":"A person is said to be a person of Indian origin if –","optionsHtml":["He or either of his parents were born in undivided India","He or either of his siblings were born in undivided India","He or either of his parents or either of his grandparents were born in undivided India","He was born in India"],"answer":2,"explanationHtml":"Under Section 115C / Explanation to Section 6(1), a person is of Indian origin if he or either of his parents or grandparents was born in undivided India."},{"id":8,"topic":"Direct Taxation","questionHtml":"Income received in India in the previous year is taxable in the hands of –","optionsHtml":["Resident","Non-Resident","All assessee irrespective of residential status","Not Ordinarily resident"],"answer":2,"explanationHtml":"Under Section 5, income received or deemed to be received in India during the previous year is taxable for ALL assessees regardless of residential status."},{"id":9,"topic":"Direct Taxation","questionHtml":"An individual is said to be resident in India if –","optionsHtml":["He has a house in India","He is in India in the previous year for a period of 182 days or more","He is in India for a period of 30 days or more during the previous year and for 365 or more days during 4 previous years","His parents are Indian citizen"],"answer":1,"explanationHtml":"Under Section 6(1)(a), an individual is resident in India if present in India for at least 182 days during the relevant previous year."},{"id":10,"topic":"Direct Taxation","questionHtml":"The incidence of taxation depends on the –","optionsHtml":["Residential status of the assessee","Accommodation of the assessee","Citizenship of the as assessee","Marital status of the assessee"],"answer":0,"explanationHtml":"Scope of total income under Section 5 depends entirely on the residential status of the assessee, not citizenship."},{"id":11,"topic":"Direct Taxation","questionHtml":"Which of the following is an agriculture income?","optionsHtml":["Dividend paid by a company to its shareholders out of agricultural income","Share of Profit of a Partner from a firm engaged in an agriculture operation","Income from supply of water by an assessee from a tank in agriculture land","Interest received by a money lender in the form of agricultural produce"],"answer":1,"explanationHtml":"Share of profit received by a partner from a firm carrying on agricultural operations retains its agricultural character and is exempt under Section 10(2A)."},{"id":12,"topic":"Direct Taxation","questionHtml":"In case of an assessee engaged in the business of manufacturing of tea, his agricultural income is –","optionsHtml":["60% of total receipt of the business","60% of income of the business","Nil","40% of income of the business"],"answer":1,"explanationHtml":"Under Rule 8, 60% of composite income from growing and manufacturing tea in India is treated as agricultural income."},{"id":13,"topic":"Direct Taxation","questionHtml":"Income from saplings shall be considered as __________ .","optionsHtml":["Agricultural Income","Business Income","Partly agricultural income and partly business income","Income from other sources"],"answer":0,"explanationHtml":"Explanation 3 to Section 2(1A) clarifies that income derived from saplings or seedlings grown in a nursery shall be deemed to be agricultural income."},{"id":14,"topic":"Direct Taxation","questionHtml":"An individual (aged 28 Years) born in India left for first time for employment in France on 30.10.2023. His visit outside India is for the first time. His residential status for the assessment year 2024-25 will be –","optionsHtml":["Resident and ordinarily resident","Resident but not ordinarily resident","Non-resident","Residential Status is not applicable"],"answer":0,"explanationHtml":"Present in India from 01.04.2023 to 30.10.2023 = 213 days (&gt;= 182 days). Since he was always in India priorly, he satisfies both additional conditions under Section 6(6), making him Resident and Ordinarily Resident."},{"id":15,"topic":"Direct Taxation","questionHtml":"Income of ₹ 3,00,000 is received in Sri Lanka by an ordinarily resident of India. But later on ₹ 50,000 is remitted to India –","optionsHtml":["₹ 3,00,000 will be taxable","₹ 3,50,000 will be taxable","It is not taxable at all","₹ 50,000 will be taxable"],"answer":0,"explanationHtml":"For an ROR, global income accrued/received abroad (₹ 3,00,000) is fully taxable. Subsequent remittance does not alter taxability."},{"id":16,"topic":"Direct Taxation","questionHtml":"An individual is said to be a resident in India in the previous year (in which the Feb month has 29 days) if he is in India in that year for a period of _____________.","optionsHtml":["182 days or more","183 days or more","70 days or more","150 days or more"],"answer":0,"explanationHtml":"The statutory basic condition under Section 6(1)(a) requires physical presence of 182 days or more, regardless of leap year."},{"id":17,"topic":"Direct Taxation","questionHtml":"Mr. X is engaged in growing and manufacturing tea in India. His income from this activity is ₹ 1,40,000. His agriculture income will be –","optionsHtml":["₹ 70,000","₹ 84,000","₹ 1,40,000","₹ 56,000"],"answer":1,"explanationHtml":"Under Rule 8, agricultural income = 60% of ₹ 1,40,000 = ₹ 84,000."},{"id":18,"topic":"Direct Taxation","questionHtml":"Which of the following is not taxable under head ‘Salaries’?","optionsHtml":["Remuneration paid to lecturer of a college for setting question paper","Salary received by a Member of Parliament","Commission received by an employee director of a company","Both (1) and (2) above"],"answer":3,"explanationHtml":"Paper setting remuneration and MP salary lack employer-employee relationship and are taxable under &#39;Income from Other Sources&#39;."},{"id":19,"topic":"Direct Taxation","questionHtml":"If a domestic servant is engaged by the employer and salary is paid by him, the perquisite is:","optionsHtml":["Taxable in the hands of all employees","Not taxable in the hands of both specified and non-specified employers","Taxable in the hands of specified employees only","Taxable to the extent of ₹ 120 per person"],"answer":2,"explanationHtml":"When domestic servant is engaged by employer, facility/perquisite is taxable only in the hands of specified employees under Section 17(2)(iii)."},{"id":20,"topic":"Direct Taxation","questionHtml":"Which of the following is taxable under the head ‘salaries’?","optionsHtml":["Salary received by a Member of State Legislature","Commission received by an employee director of a company","Family pension received","Both (1) and (2) above"],"answer":1,"explanationHtml":"Commission received by an employee director arises from employer-employee relationship and is taxable under Salaries."},{"id":21,"topic":"Direct Taxation","questionHtml":"Who among the following is a specified employee?","optionsHtml":["A director of a company","An employee drawing a salary of ₹ 15,000 p.m.","A person who is an owner of equity shares carrying 10% voting power","Both (1) and (2) above"],"answer":3,"explanationHtml":"A director employee and an employee whose monetary salary exceeds ₹ 50,000 p.a. (₹ 15,000 p.m.) are specified employees under Section 17(2)."},{"id":22,"topic":"Direct Taxation","questionHtml":"Net Annual Value of a self-occupied property treated as such is:","optionsHtml":["Fair Rent","Nil","Reasonable Expected Rent as reduced by municipal tax paid","None of the Above"],"answer":1,"explanationHtml":"Under Section 23(2), the Net Annual Value of a self-occupied house property is taken as Nil."},{"id":23,"topic":"Direct Taxation","questionHtml":"A house property located outside India is:","optionsHtml":["Taxable in hands of all assessee","Taxable in hands of non resident assessee","Taxable in hands of resident and ordinarily resident assessee","Exempted from tax in India"],"answer":2,"explanationHtml":"Income from house property located abroad is taxable in India for ROR as global income is taxable."},{"id":24,"topic":"Direct Taxation","questionHtml":"Following assessee(s) can considered a house property as self occupied:","optionsHtml":["Individual &amp; HUF","All assessee","All assessee other than company","All assessee other than firm"],"answer":0,"explanationHtml":"Benefit of self-occupied house property under Section 23(2) is available only to Individuals and HUFs."},{"id":25,"topic":"Direct Taxation","questionHtml":"Which of the following deductions is /are not allowed in case of a deemed to be let-out house?","optionsHtml":["New construction allowance","Repairs","Vacancy allowance","All of the above"],"answer":3,"explanationHtml":"Statutory deduction u/s 24(a) @ 30% covers repairs/maintenance; separate deductions for new construction, repairs, or vacancy are not allowed."},{"id":26,"topic":"Direct Taxation","questionHtml":"Which of the following is not allowed as a deduction for computation of business Income?","optionsHtml":["Loss incurred due to theft in factory after working hours","Anticipated future losses","Loss caused by white ants","Loss due to accidental fire in stock-in-trade"],"answer":1,"explanationHtml":"Income tax allows deduction only for actual incurred losses; provisions for anticipated future losses are not deductible."},{"id":27,"topic":"Direct Taxation","questionHtml":"The preliminary expenses that can be amortized under the Income Tax Act, 1961 has to be restricted to _________ of the cost of project.","optionsHtml":["3%","5%","8%","20%"],"answer":1,"explanationHtml":"Under Section 35D, eligible preliminary expenses are capped at 5% of cost of project (or capital employed for companies)."},{"id":28,"topic":"Direct Taxation","questionHtml":"Expenditure on promotion of family planning is an allowance as deduction u/s. 36(1)(ix) of the Income Tax Act, 1961 in case of:","optionsHtml":["Individual","Firm","HUF","Company"],"answer":3,"explanationHtml":"Deduction for family planning expenditure under Section 36(1)(ix) is allowed exclusively to corporate assessees (Companies)."},{"id":29,"topic":"Direct Taxation","questionHtml":"In case of loss, a partnership firm may claim deduction in respect of remuneration to partner to the extent of:","optionsHtml":["₹ 1,50,000/-","₹ 1,50,000/- or actual remuneration, whichever is lower","₹ 1,50,000/- or 90% of book profit, whichever is lower","Nil"],"answer":1,"explanationHtml":"Under Section 40(b), in case of loss or book profit up to ₹ 3,00,000, max deduction is ₹ 1,50,000 or actual remuneration, whichever is lower."},{"id":30,"topic":"Direct Taxation","questionHtml":"U/s 54, capital gain will be allowed as exemption if the house property under transfer is held for:","optionsHtml":["Less than 12 months preceding transfer","More than 12 months preceding transfer","Less than 36 months preceding transfer","More than 24 months preceding the date of transfer"],"answer":3,"explanationHtml":"Section 54 applies to transfer of long-term residential house property (holding period exceeding 24 months)."},{"id":31,"topic":"Direct Taxation","questionHtml":"Personal effect do not cover the followings:","optionsHtml":["Immovable property","Drawings","Jewellery","All of the above"],"answer":3,"explanationHtml":"Under Section 2(14), immovable property, drawings, paintings, and jewellery are specifically excluded from personal effects and classified as capital assets."},{"id":32,"topic":"Direct Taxation","questionHtml":"Profit on sale of rural agricultural land is:","optionsHtml":["Not taxable as it is agricultural income","Not taxable under head ‘Capital gains’ but under ‘Other Sources’","Not taxable as rural agricultural land is not considered as a capital asset","Taxable if compulsorily acquired"],"answer":2,"explanationHtml":"Rural agricultural land in India is excluded from definition of capital asset under Section 2(14); hence gain is not taxable."},{"id":33,"topic":"Direct Taxation","questionHtml":"Cost of acquisition of self-generated asset is nil, the exception is:","optionsHtml":["Goodwill","Route permit","Bonus shares acquired before 01-04-2001","Loom hours"],"answer":2,"explanationHtml":"For bonus shares acquired before 01-04-2001, fair market value as on 01-04-2001 can be taken as cost of acquisition."},{"id":34,"topic":"Direct Taxation","questionHtml":"While computing taxable interest on delayed compensation, a standard deduction is allowed @:","optionsHtml":["50%","30%","15%","Nil"],"answer":0,"explanationHtml":"Under Section 57(iv), a flat standard deduction of 50% is allowed against interest received on enhanced compensation."},{"id":35,"topic":"Direct Taxation","questionHtml":"The provision of sec.56(2)(x) is applicable on:","optionsHtml":["All assessee","Only on corporate assessee","On an individual only","On an individual and HUF only"],"answer":0,"explanationHtml":"Section 56(2)(x) applies to ALL assessees receiving specified gifts or assets without/inadequate consideration."},{"id":36,"topic":"Direct Taxation","questionHtml":"While computing income from other sources, deduction is not allowed to the assessee for:","optionsHtml":["Personal expenditure","Direct tax","Interest payable outside India without TDS","All of the above"],"answer":3,"explanationHtml":"Under Section 58, personal expenses, direct taxes (income tax), and un-deducted TDS interest outside India are non-deductible."},{"id":37,"topic":"Direct Taxation","questionHtml":"Gift received by an individual in certain circumstances is not taxable, one of them is:","optionsHtml":["Any gift received from family friend","Any gift received on the occasion of any marriage in the family","Any gift received on the occasion of the marriage of the individual-assessee","All of the above"],"answer":2,"explanationHtml":"Section 56(2)(x) exempts gifts received on the occasion of the marriage of the individual assessee."},{"id":38,"topic":"Direct Taxation","questionHtml":"An individual purchased a painting on 01-11-2023 for ₹ 5,00,000 though fair market value of the asset is ₹ 5,25,000. Income taxable u/s 56(2)(x) is:","optionsHtml":["₹ 25,000 i.e., difference between market value and actual consideration","Nil as this is not gift","Nil as difference between market value and actual consideration does not exceed ₹ 50,000","The provision of sec. 56(2)(x) is not applicable"],"answer":2,"explanationHtml":"Under Section 56(2)(x), inadequate consideration is taxable only if the difference between FMV and consideration exceeds ₹ 50,000."},{"id":39,"topic":"Direct Taxation","questionHtml":"Uncommuted Pension received by a Government Employee is-","optionsHtml":["Exempt","Taxable","Partially Taxable","None of the above"],"answer":1,"explanationHtml":"Uncommuted (periodic) pension is fully taxable in the hands of all employees, including Government employees."},{"id":40,"topic":"Direct Taxation","questionHtml":"Salary received by the Partner of a Firm is charged under the head","optionsHtml":["Salaries","Business Income","Other Sources","Its exempt from tax"],"answer":1,"explanationHtml":"Partners are owners, not employees of firm; salary/remuneration received is taxed under Profits and Gains of Business or Profession (Section 28)."},{"id":41,"topic":"Direct Taxation","questionHtml":"Interest credited to Statutory Provident Fund shall be-","optionsHtml":["Fully Exempt","Exempt upto 12% p.a.","Fully Taxable","Exempt upto 9.5% p.a"],"answer":0,"explanationHtml":"Interest credited to Statutory Provident Fund (SPF) is fully exempt from tax under Section 10(11)."},{"id":42,"topic":"Direct Taxation","questionHtml":"Interest credited to Recognized Provident Fund is –","optionsHtml":["Fully Taxable","Fully Exempt","Exempt upto 12% of Salary","Exempt upto 9.5% p.a."],"answer":3,"explanationHtml":"Interest credited to RPF is exempt up to 9.5% per annum; any excess interest is taxable."},{"id":43,"topic":"Direct Taxation","questionHtml":"The basis of chargeability of income under the head income from house property is:","optionsHtml":["Rental value","Annual value","Value fixed by the government","None of the above"],"answer":1,"explanationHtml":"Under Section 22, the basis of charging income from house property is its Annual Value."},{"id":44,"topic":"Direct Taxation","questionHtml":"“A” borrowed ` 5,00,000 at 12% p.a on 01-04-2015 for construction of house property which was completed on 15-03-2024 and let out. The amount is still unpaid. Deduction on account of interest for P.Y. 2023-24 shall be-","optionsHtml":["` 60,000","` 96,000","` 1,80,000","` 2,40,000"],"answer":1,"explanationHtml":"Current year interest = 60,000. Pre-construction interest (01.04.15 to 31.03.23 = 8 yrs) = 4,80,000 / 5 = 96,000 total deduction."},{"id":45,"topic":"Direct Taxation","questionHtml":"Sums received by an employer from Keyman Insurance Policy taken on the life of the employee shall be-","optionsHtml":["Exempt","Taxable under the head Business and Profession","Taxable under the head Other Sources","Taxable in the hand of the employee"],"answer":1,"explanationHtml":"Keyman insurance policy maturity/claim received by employer is taxable under Profits and Gains of Business or Profession (Section 28(vi))."},{"id":46,"topic":"Direct Taxation","questionHtml":"The cost of acquisition of shares under Employees Stock Option Scheme shall be-","optionsHtml":["Fair Market Value of Shares on date of offer","Fair Market Value of shares on date of exercise of option","Fair Market Value of share on date of vesting","Price offered to employee"],"answer":1,"explanationHtml":"Under Section 49(2AA), cost of acquisition of ESOP shares is the Fair Market Value on the date of exercising the option."},{"id":47,"topic":"Direct Taxation","questionHtml":"Capital Gain, arising from compulsory acquisition of urban agricultural land, is:","optionsHtml":["Taxable","Exempt","Exempt if acquired by RBI or Central Government","None of the above"],"answer":1,"explanationHtml":"Section 10(37) exempts capital gains arising to an individual/HUF from compulsory acquisition of urban agricultural land."},{"id":48,"topic":"Direct Taxation","questionHtml":"Where the entire block of the depreciable assets is transferred after 36 months, there will be-","optionsHtml":["Short-Term Capital Gain","Long-Term Capital Gain","Short- Term Capital Gain or Loss","Long- Term Capital Gain or Loss"],"answer":2,"explanationHtml":"Under Section 50, capital gains/losses arising on transfer of depreciable assets are always treated as Short-Term Capital Gains or Losses."},{"id":49,"topic":"Direct Taxation","questionHtml":"Exemption under Section 54F shall not be allowed if the assessee, on the date of transfer, owns-","optionsHtml":["any Residential House","a Residential House which is let out","a Hose which is self occupied","more than one Residential House"],"answer":3,"explanationHtml":"Section 54F proviso mandates that the assessee should not own more than one residential house on the date of transfer."},{"id":50,"topic":"Direct Taxation","questionHtml":"Income under the head “Income from Other Sources” is taxable on –","optionsHtml":["Due Basis","Receipt Basis","On the basis of method of accounting regularly employed by the Assessee","None of the above"],"answer":2,"explanationHtml":"Under Section 145, income under Other Sources is computed in accordance with cash or mercantile accounting method regularly employed."},{"id":51,"topic":"Direct Taxation","questionHtml":"Winning from Lotteries, Crossword Puzzles, Horse Races &amp; Other Races, Card Game, etc. are casual income &amp; hence-","optionsHtml":["fully exempt","exempt upto ` 5,000","fully taxable","None of above"],"answer":2,"explanationHtml":"Winnings from lotteries, races, games, etc. are fully taxable at a flat rate of 30% u/s 115BB."},{"id":52,"topic":"Direct Taxation","questionHtml":"Adi received ` 70,000 from his friend on the occasion of his birthday:","optionsHtml":["Entire amount of ` 70, 000 is taxable","` 25,000 is taxable","The entire amount is exempt","None of the above"],"answer":0,"explanationHtml":"Gifts from non-relatives exceeding ₹ 50,000 in aggregate during a year are fully taxable under Section 56(2)(x)."},{"id":53,"topic":"Direct Taxation","questionHtml":"Commission received by a Director of the Company is charged under the head:","optionsHtml":["Salaries","Business Income","Other Sources","Its exempt from tax"],"answer":0,"explanationHtml":"Commission received by an employee director is taxable under &#39;Salaries&#39;."},{"id":54,"topic":"Direct Taxation","questionHtml":"Casual Income received by the Assessee is –","optionsHtml":["Fully Exempt","Exempt upto ` 5,000","Fully Taxable","None of the above"],"answer":2,"explanationHtml":"Casual income is fully taxable under Section 56(2)(ib) at special flat rates."},{"id":55,"topic":"Direct Taxation","questionHtml":"Mr. X’s minor daughter earned ₹ 50,000 from his special talent. This income will be clubbed with –","optionsHtml":["The income of Mr. X","The income of Mrs. X","Mr. X or Mrs. X, whoever’s income is higher","It will not be clubbed"],"answer":3,"explanationHtml":"Proviso to Section 64(1A) specifies that minor&#39;s income earned through personal manual work or specialized talent/skill is NOT clubbed."},{"id":56,"topic":"Direct Taxation","questionHtml":"Income arising to a minor married daughter shall be –","optionsHtml":["assessed in hands of minor daughter","clubbed with income of that parent whose total income is higher","Exempt from tax","clubbed with income of spouse"],"answer":1,"explanationHtml":"Income of all minor children (including minor married daughter) is clubbed with the parent whose income is higher."},{"id":57,"topic":"Direct Taxation","questionHtml":"Unabsorbed business losses cannot be carried for more than -","optionsHtml":["7 assessment years","8 assessment years","10 assessment years","12 assessment years"],"answer":1,"explanationHtml":"Under Section 72, unabsorbed business losses can be carried forward for a maximum of 8 assessment years."},{"id":58,"topic":"Direct Taxation","questionHtml":"Deduction u/s. 80JJA is available if the assessee:","optionsHtml":["Is engaged in scientific research","Sets up an industrial unit in backward area","Is engaged in agriculture business","Is engaged in business of collecting and processing biodegradable waste"],"answer":3,"explanationHtml":"Section 80JJA provides deduction in respect of profits from business of collecting and processing biodegradable waste."},{"id":59,"topic":"Direct Taxation","questionHtml":"Maximum limit for deduction u/s 80TTA is:","optionsHtml":["₹ 50,000","₹ 10,000","₹ 40,000","₹ 25,000"],"answer":1,"explanationHtml":"Section 80TTA allows deduction up to ₹ 10,000 in respect of interest on savings bank accounts for non-senior citizens."},{"id":60,"topic":"Direct Taxation","questionHtml":"Advance tax is required to be paid by all assessee only if estimated advance tax liability is:","optionsHtml":["₹ 5,000 or more","₹ 10,000 or more","More than zero","₹ 50,000 or more"],"answer":1,"explanationHtml":"Under Section 208, advance tax is mandatory if tax liability after TDS/TCS is ₹ 10,000 or more."},{"id":61,"topic":"Direct Taxation","questionHtml":"TDS is not required to be deducted u/s 194A if the amount of interest on loan does not exceed:","optionsHtml":["₹ 5,000","₹ 2,500","₹ 7,500","₹ 20,000"],"answer":0,"explanationHtml":"Section 194A threshold limit for TDS on interest other than interest on securities (e.g. loan interest) is ₹ 5,000 per annum."},{"id":62,"topic":"Direct Taxation","questionHtml":"On salary, tax is required to be deducted at the time of:","optionsHtml":["Payment or crediting the employee, whichever is earlier","Crediting the employee","Payment","Retirement of employee"],"answer":2,"explanationHtml":"Under Section 192, tax on salary is deductible strictly at the time of actual PAYMENT, not on credit basis."},{"id":63,"topic":"Direct Taxation","questionHtml":"Where assessment has not been completed, belated income tax return for assessment year 2024-25 can be filed upto:","optionsHtml":["31.12.2024","31.01.2025","31.03.2025","31.12.2025"],"answer":0,"explanationHtml":"Under Section 139(4), a belated return can be filed 3 months prior to end of relevant Assessment Year (i.e. by 31st December 2024)."},{"id":64,"topic":"Direct Taxation","questionHtml":"When assessment has not been completed, revised return can be filed within ______ from the end of the relevant previous year.","optionsHtml":["9 months","6 months","12 months","2 years"],"answer":0,"explanationHtml":"Under Section 139(5), revised return can be filed up to 31st December of the Assessment Year (9 months from end of previous year)."},{"id":65,"topic":"Direct Taxation","questionHtml":"Clubbing provisions under Sec. 64(1)(vi) are applicable where the asset is transferred by an individual for inadequate consideration to –","optionsHtml":["Daughter’s Husband","Son’s Wife","Major Son","Major Daughter"],"answer":1,"explanationHtml":"Section 64(1)(vi) clubs income from assets transferred without adequate consideration to the son&#39;s wife."},{"id":66,"topic":"Direct Taxation","questionHtml":"As per Sec. 64(1A), income accruing to a minor shall be clubbed in the income of –","optionsHtml":["Father","Mother","Father or Mother at their option","Parent whose income before this clubbing is greater"],"answer":3,"explanationHtml":"Minor&#39;s income is clubbed in the hands of the parent whose total income (excluding minor&#39;s income) is higher."},{"id":67,"topic":"Direct Taxation","questionHtml":"Loss on account of owning &amp; maintaining the race horses can be carried forward:","optionsHtml":["for 8 years","for 4 years","indefinitely","None of the above"],"answer":1,"explanationHtml":"Under Section 74A(3), loss from maintaining racehorses can be carried forward for a maximum of 4 assessment years."},{"id":68,"topic":"Direct Taxation","questionHtml":"The maximum period for which Speculation Loss can be carried forward is:","optionsHtml":["4 Years","8 Years","Nil","Any number of years"],"answer":0,"explanationHtml":"Under Section 73(4), unabsorbed speculation loss can be carried forward for a maximum of 4 assessment years."},{"id":69,"topic":"Direct Taxation","questionHtml":"Deduction u/s 80C in respect of LIP, contribution to provident fund etc., is allowed to –","optionsHtml":["any assessee","an individual","an individual or HUF","an individual of HUF who is resident in India"],"answer":2,"explanationHtml":"Section 80C deduction is available exclusively to an Individual or a Hindu Undivided Family (HUF)."},{"id":70,"topic":"Direct Taxation","questionHtml":"Deduction u/s 80D is allowed if the premium is paid to –","optionsHtml":["Life Insurance Corporation","General Insurance Corporation or any other Insurer approved by IRDA","Life Insurance or General Insurance Corporation","None of above"],"answer":1,"explanationHtml":"Section 80D deduction is allowed for medical insurance premiums paid to GIC or IRDA approved insurers."},{"id":71,"topic":"Direct Taxation","questionHtml":"Rebate in Tax u/s 87A, is applicable to:","optionsHtml":["Companies","Individuals","HUF","Resident Individual"],"answer":3,"explanationHtml":"Rebate under Section 87A is granted exclusively to a Resident Individual whose total income does not exceed threshold limit."},{"id":72,"topic":"Direct Taxation","questionHtml":"Deduction u/s 80JJAA in respect of employment of new workers shall be allowed to-","optionsHtml":["any assessee to who Sec.44AB applies","an Indian company","an Indian Company or a person other than Company resident","None of above"],"answer":0,"explanationHtml":"Section 80JJAA deduction is available to any assessee whose gross receipts require tax audit under Section 44AB."},{"id":73,"topic":"Direct Taxation","questionHtml":"The maximum amount which can be donated in cash for claiming deduction under section 80G for the P.Y. 2023-24 is –","optionsHtml":["` 5,000","` 10,000","` 15,000","` 2,000"],"answer":3,"explanationHtml":"Under Section 80G(5D), cash donations exceeding ₹ 2,000 are not eligible for tax deduction."},{"id":74,"topic":"Direct Taxation","questionHtml":"Where a member of a HUF has converted or transferred his self-acquired property for inadequate consideration into joint family property, income arising there from is taxable.","optionsHtml":["As the income of the Transferor Member","In the hand of the HUF","In the hands of Karta of HUF","Completely exempt from tax"],"answer":0,"explanationHtml":"Under Section 64(2), income from self-acquired property converted into HUF property without adequate consideration continues to be taxed in the hands of the transferor member."},{"id":75,"topic":"Direct Taxation","questionHtml":"Advance Tax shall be payable by any person in respect of current income is","optionsHtml":["` 50,000 or more","` 10,000 or more","` 1,00,000 or more","None of the above"],"answer":1,"explanationHtml":"Advance tax liability arises when total net tax payable for the year is ₹ 10,000 or more."},{"id":76,"topic":"Direct Taxation","questionHtml":"Liability to deduct tax at source in case on income from interest on securities arises at the time of –","optionsHtml":["Payment of interest","Accrual of interest","Credit of interest to payee account or payment thereof whichever is earlier","None of the above"],"answer":2,"explanationHtml":"Under Section 193, TDS on interest on securities must be deducted at credit or payment, whichever is earlier."},{"id":77,"topic":"Indirect Taxation","questionHtml":"Who is empowered to make law for matters containing in List II of Schedule VII of the Constitution of India?","optionsHtml":["State Government","Central Government","Both Central and State Government","None of the above"],"answer":0,"explanationHtml":"List II (State List) gives exclusive power to State Legislatures to enact laws for items listed therein."},{"id":78,"topic":"Indirect Taxation","questionHtml":"Power to make laws with respect to goods and services tax has been given by the Constitution vide Article:","optionsHtml":["279A","246A","246","365"],"answer":1,"explanationHtml":"Article 246A inserted by 101st Constitutional Amendment grants concurrent power to Parliament and State Legislatures to make GST laws."},{"id":79,"topic":"Indirect Taxation","questionHtml":"Indirect tax is :","optionsHtml":["Regressive in nature","Progressive in nature","Both (1) &amp; (2)","None of these"],"answer":0,"explanationHtml":"Indirect taxes are regressive because rich and poor pay the same tax amount on consumption of same goods/services."},{"id":80,"topic":"Indirect Taxation","questionHtml":"Which one of the following is not an example of indirect tax types?","optionsHtml":["GST","Customs Duty","Income tax","None of these"],"answer":2,"explanationHtml":"Income tax is a direct tax levied directly on individual/entity earnings."},{"id":81,"topic":"Indirect Taxation","questionHtml":"In case of indirect tax, impact and incidence of tax fall on:","optionsHtml":["One person","Different persons","State Government","None of these"],"answer":1,"explanationHtml":"In indirect taxes, impact (initial burden) is on supplier while incidence (final burden) is shifted to the consumer."},{"id":82,"topic":"Indirect Taxation","questionHtml":"Levy of indirect tax on goods and services may leads to:","optionsHtml":["Inflation","Deflation","Reflection","None of the above"],"answer":0,"explanationHtml":"Adding indirect tax rates to product prices increases final market prices, driving inflation."},{"id":83,"topic":"Indirect Taxation","questionHtml":"Levy and collection of Central indirect tax are dealt by:","optionsHtml":["CBIC","CBDT","NIC","UGS"],"answer":0,"explanationHtml":"CBIC (Central Board of Indirect Taxes and Customs) administers central indirect taxes in India."},{"id":84,"topic":"Indirect Taxation","questionHtml":"In pre-GST regime, excise duty has been levied by ……….. Government whereas VAT has been levied by …….. State Government on goods.","optionsHtml":["Central, State","State, Central","Central, Central","State, State"],"answer":0,"explanationHtml":"Central Excise Duty was levied by Central Government on manufacture, and VAT was levied by State Governments on intra-state sale."},{"id":85,"topic":"Indirect Taxation","questionHtml":"Cascading effect of tax means:","optionsHtml":["Tax on goods","Tax on services","Tax on Tax","None of these"],"answer":2,"explanationHtml":"Cascading effect occurs when tax is levied on a price that already includes previous stage taxes (tax on tax)."},{"id":86,"topic":"Indirect Taxation","questionHtml":"Who is empowered to make law for matters containing in List I of Schedule VII of the Constitution of India?","optionsHtml":["State Government","Central Government","Both Central and State Government","None of the above"],"answer":1,"explanationHtml":"List I (Union List) gives exclusive power to Parliament (Central Government) to make laws."},{"id":87,"topic":"Indirect Taxation","questionHtml":"The items which will be taxable both under current central excise law and new GST even after the implementation of the GST Act:","optionsHtml":["Motor Spirit","Alchoholic Liquor for Human Consumption","Tobacco and Tobacco products","Natural Gas"],"answer":2,"explanationHtml":"Tobacco and tobacco products are subject to both GST and Central Excise Duty."},{"id":88,"topic":"Indirect Taxation","questionHtml":"Who is the chairman &amp; Head of the GST Council Meeting?","optionsHtml":["Prime minister","President","Union Finance Minister","State Finance Minister nominated"],"answer":2,"explanationHtml":"Article 279A designates the Union Finance Minister as the Chairperson of the GST Council."},{"id":89,"topic":"Indirect Taxation","questionHtml":"The IGST Act,2017 extends to the:","optionsHtml":["Whole of India except the state of J&amp;K","Whole of India","Whole of India except J&amp;K &amp; Pondicherry","None of the above"],"answer":1,"explanationHtml":"The Integrated Goods and Services Tax Act, 2017 extends to the whole of India."},{"id":90,"topic":"Indirect Taxation","questionHtml":"Which of the following is the benefits of GST?","optionsHtml":["Creation of unified national market","Boost to ‘Make in India&#39; initiative","Reduction of compliance burden on taxpayers","Buoyancy to the Government Revenue"],"answer":2,"explanationHtml":"Key benefits include seamless ITC credit, elimination of cascading tax, and reduced overall compliance burden."},{"id":91,"topic":"Indirect Taxation","questionHtml":"Which of the following taxes have been subsumed in GST?","optionsHtml":["Central sales tax","Central excise duty","VAT","All of the above"],"answer":3,"explanationHtml":"GST subsumed major central and state indirect taxes including Excise, CST, VAT, Service Tax, and Entertainment Tax."},{"id":92,"topic":"Indirect Taxation","questionHtml":"India has chosen__________ model of dual GST.","optionsHtml":["USA","UK","Canadian","Japan"],"answer":2,"explanationHtml":"India adopted the Canadian model of dual GST where Central and State governments simultaneously levy tax."},{"id":93,"topic":"Indirect Taxation","questionHtml":"Constitution Amendment Act, 2016 for GST was","optionsHtml":["80th","101st","122nd","None of these"],"answer":1,"explanationHtml":"The Constitution (101st Amendment) Act, 2016 paved the way for introduction of GST in India."},{"id":94,"topic":"Indirect Taxation","questionHtml":"The incidence of tax on tax is called","optionsHtml":["Tax Cascading","Tax Pyramidding","Tax evasion","Indirect tax"],"answer":0,"explanationHtml":"Tax on tax is termed Tax Cascading."},{"id":95,"topic":"Indirect Taxation","questionHtml":"UTGST is applicable when:","optionsHtml":["Sold from Union territory","Goods are purchased by Central Government","Sold from one UT to another UT","There is interstate supply"],"answer":3,"explanationHtml":"For inter-state supply involving Union Territories, IGST applies, whereas UTGST applies for intra-UT supplies."},{"id":96,"topic":"Indirect Taxation","questionHtml":"Under which article of the Constitution of India, GST council has been constituted?","optionsHtml":["246","246A","279A","265"],"answer":2,"explanationHtml":"GST Council was constituted under Article 279A of the Constitution of India."},{"id":97,"topic":"Indirect Taxation","questionHtml":"GSTN is:","optionsHtml":["51% government owned company with paid up capital of ₹ 10 crore","50% government owned company","100% government owned company","None of the above"],"answer":0,"explanationHtml":"GSTN was originally established as a 51% government-owned Section 8 non-government company with ₹ 10 crore paid-up capital."},{"id":98,"topic":"Indirect Taxation","questionHtml":"The term supply includes:","optionsHtml":["Sale","Transfer","Barter","All of the above"],"answer":3,"explanationHtml":"Under Section 7(1)(a) of CGST Act, supply includes all forms of supply such as sale, transfer, barter, exchange, license, rental, lease, or disposal."},{"id":99,"topic":"Indirect Taxation","questionHtml":"Which of the following activities or transactions shall be treated neither as supply of goods nor a supply of services?","optionsHtml":["Sale of land and building","Lease of land","Rent of building","All of the above"],"answer":0,"explanationHtml":"Schedule III specifies activities treated neither as supply of goods nor services, including sale of land and completed building."},{"id":100,"topic":"Indirect Taxation","questionHtml":"Gifts not exceeding ………… in value in a financial year by an employer to an employee shall not be treated as supply of goods or services or both.","optionsHtml":["₹ 50,000","₹ 25,000","₹ 30,000","None of the above"],"answer":0,"explanationHtml":"Gifts up to ₹ 50,000 in value in a financial year by employer to employee are excluded from supply under Schedule I."},{"id":101,"topic":"Indirect Taxation","questionHtml":"A hotel provides a 4-D/3-N package with the facility of breakfast. This is a ……..","optionsHtml":["Mixed supply","Composite supply","Both mixed and composite supply","None of the above"],"answer":1,"explanationHtml":"Hotel lodging bundled with morning breakfast is naturally bundled in ordinary course of business, constituting a Composite Supply."},{"id":102,"topic":"Indirect Taxation","questionHtml":"Which of the following is / are the essential elements of a mixed supply?","optionsHtml":["Supply is made by taxable person to a recipient","Supply consists of two or more individual supplies not naturally bundled","Supply is made for a single price","All of the above"],"answer":3,"explanationHtml":"Mixed supply comprises two or more independent, non-naturally bundled supplies sold together for a single price."},{"id":103,"topic":"Indirect Taxation","questionHtml":"In case of import of goods, which type(s) of GST is applicable?","optionsHtml":["CGST","SGST","Both CGST and SGST","IGST"],"answer":3,"explanationHtml":"Under Section 5(1) of IGST Act, import of goods into India is deemed inter-state supply and subject to IGST."},{"id":104,"topic":"Indirect Taxation","questionHtml":"Reverse charge means the liability to pay tax by the …… of supply of goods or services or both.","optionsHtml":["recipient","supplier","partly by recipient and partly by supplier","None of the above"],"answer":0,"explanationHtml":"Under Section 2(98), reverse charge shifts tax liability from supplier to the recipient of supply."},{"id":105,"topic":"Indirect Taxation","questionHtml":"Which of the following can be issued by Government to exempt goods and/or services on which tax is leviable in exceptional cases?","optionsHtml":["Exemption Notification","Special order","Other notifications","None of the above"],"answer":1,"explanationHtml":"Under Section 11(2), Central Government may exempt specific supplies from tax in exceptional circumstances by Special Order."},{"id":106,"topic":"Indirect Taxation","questionHtml":"Renting of precincts of a religious place meant for general public owned or managed by a charitable or religious trust u/s 12AA of the Income Tax Act 1961 shall be exempt if:","optionsHtml":["Renting of rooms where per day charges are less then ₹ 1,000","Renting of shops where charges per month are less than ₹10,000","Renting of halls/open area where charges per day are less than ₹ 10,000","All of the above"],"answer":3,"explanationHtml":"Exemption Notification 12/2017 specifies all three monetary limits for exempting renting of religious precincts."},{"id":107,"topic":"Indirect Taxation","questionHtml":"For which of the following goods, the manufacturer is not allowed to opt for composition scheme:","optionsHtml":["Pan masala","Ice cream","Topical and manufactured tobacco substitutes","All of the above"],"answer":3,"explanationHtml":"Manufacturers of ice cream, pan masala, tobacco products, and aerated water are excluded from opting for Composition Scheme u/s 10(2)(e)."},{"id":108,"topic":"Indirect Taxation","questionHtml":"The time of supply of goods, where supplier is liable to pay tax under forward charge shall be:","optionsHtml":["Date of actual issue of invoice","Last date on which required u/s 31(1) to issue invoice","Date of receipt of payment","(a) or (b), whichever is earlier"],"answer":3,"explanationHtml":"Under Section 12(2) read with Notification 66/2017, time of supply for goods under forward charge is earlier of date of invoice or last date required to issue invoice."},{"id":109,"topic":"Indirect Taxation","questionHtml":"The transaction value for computation of value of supply can be rejected if -","optionsHtml":["The buyer and seller are related and price is not sole consideration","Products are sold at very low margins","MRP is greater than transaction value","All of the above"],"answer":0,"explanationHtml":"Under Section 15(1), transaction value is accepted only if buyer and seller are unrelated AND price is the sole consideration."},{"id":110,"topic":"Indirect Taxation","questionHtml":"In case goods disposed off by way of free sample","optionsHtml":["recipient can claim ITC","supplier can claim ITC","supplier can not claim ITC","ITC can be claimed if value &gt; ₹ 1,000"],"answer":2,"explanationHtml":"Section 17(5)(h) blocks input tax credit on goods disposed of by way of gift or free samples."},{"id":111,"topic":"Indirect Taxation","questionHtml":"If the goods are received in installment then ITC can be availed","optionsHtml":["Proportionately on receipt of each installment","100% ITC on first installment","ITC can be taken on receipt of last installment","50% first, 50% last"],"answer":2,"explanationHtml":"Proviso to Section 16(2) specifies that where goods are received in lots or installments, ITC can be claimed upon receipt of the LAST lot/installment."},{"id":112,"topic":"Indirect Taxation","questionHtml":"Person who is liable to be registered u/s 22 or 24 shall apply for registration in every such State or Union Territory in which he is so liable within:","optionsHtml":["30 days from the date on which he becomes liable to registration","15 days from the date","7 days from the date","None of the above"],"answer":0,"explanationHtml":"Section 25(1) requires applying for GST registration within 30 days from the date liability to register arises."},{"id":113,"topic":"Indirect Taxation","questionHtml":"Tax invoice shall be prepared in _________ in case of supply of goods and in ________ in case of supply of services","optionsHtml":["Duplicate, Duplicate","Duplicate, Triplicate","Triplicate, Duplicate","Triplicate, Triplicate"],"answer":2,"explanationHtml":"Rule 48/47 specifies tax invoice for supply of goods in Triplicate (Original, Duplicate, Triplicate) and services in Duplicate."},{"id":114,"topic":"Indirect Taxation","questionHtml":"Annual return is summary of:","optionsHtml":["GSTR 1","GSTR 3B","GSTR 4","All of the above"],"answer":3,"explanationHtml":"Annual return (GSTR-9 / GSTR-9A) summarizes all outward/inward details filed across monthly/quarterly returns during the financial year."},{"id":115,"topic":"Indirect Taxation","questionHtml":"Payment of tax is required _____ filing return.","optionsHtml":["Before","After","Before or after","Before or at the time of"],"answer":3,"explanationHtml":"Section 39(7) mandates paying net tax due before or at the time of filing the valid return."},{"id":116,"topic":"Indirect Taxation","questionHtml":"Aggregate turnover Limit for Opting Compounding Scheme is:","optionsHtml":["₹ 50 Lakh","₹ 60 Lakh","₹ 1 Crore","₹ 1.5 Crore"],"answer":3,"explanationHtml":"Under Section 10, the statutory aggregate turnover threshold for opting Composition Scheme is ₹ 1.5 Crore (₹ 75 Lakhs for special category States)."},{"id":117,"topic":"Indirect Taxation","questionHtml":"The calculation of the aggregate turnover to decide the Taxable Minimum Turnover will be based on:","optionsHtml":["State wise Turnover Basis","All India Turnover basis","State wise Turnover Excluding Export","All India Turnover Excluding Export"],"answer":1,"explanationHtml":"Section 2(6) defines aggregate turnover as all taxable, exempt, and export supplies calculated on All-India basis under same PAN."},{"id":118,"topic":"Indirect Taxation","questionHtml":"Certificate of registration is issued in which form?","optionsHtml":["GST REG-06","GST REG-02","GST REG-01","GST REG-10"],"answer":0,"explanationHtml":"GST Registration Certificate is issued online in Form GST REG-06."},{"id":119,"topic":"Indirect Taxation","questionHtml":"Dealers who are not eligible for Compounding Scheme:","optionsHtml":["Exporters","Importers","Interstate Suppliers and those liable to remit tax on Reverse Charge basis","Manufacturing dealers"],"answer":2,"explanationHtml":"Inter-state suppliers and persons liable to pay tax under RCM are excluded from composition scheme."},{"id":120,"topic":"Indirect Taxation","questionHtml":"Various taxes have been subsumed in GST to make one nation one market for consumers . Out of following , determine which taxes have been subsumed in GST (i) basic customs duty levied under Customs Act, 1962, (ii) Taxes on lotteries ,(iii) Taxes on advertisements","optionsHtml":["(ii)","(ii) and (iii)","(iii)","(i),(ii) and (iii)"],"answer":1,"explanationHtml":"Taxes on lotteries and taxes on advertisements were subsumed in GST, while Basic Customs Duty remains separate under Customs Act."},{"id":121,"topic":"Indirect Taxation","questionHtml":"Which of the following is not considered as &#39;goods&#39; under the CGST Act, 2017 (i)Ten-paisa coin having sale value of Rs 100 , (ii) Shares of unlisted Company, (iii) Lottery Tickets","optionsHtml":["(i)","(ii)","(ii) and (iii)","(i),(ii) and (iii)"],"answer":1,"explanationHtml":"Securities (shares) are excluded from definition of goods. Coins sold above face value and actionable claims (lottery) are treated as goods."},{"id":122,"topic":"Indirect Taxation","questionHtml":"If tobacco leaves procured from Agriculturist by a registered person , the applicability of RCM will be:","optionsHtml":["Reverse charge is applicable as this is a notified service","Reverse charge is applicable if ABC Travels is not registered","Joint charge is applicable","None of the above"],"answer":0,"explanationHtml":"Procurement of tobacco leaves from an agriculturist by a registered person is a notified supply subject to Reverse Charge Mechanism (RCM)."},{"id":123,"topic":"Indirect Taxation","questionHtml":"For a registered person threshold limits of turnover in the preceding financial year for opting composition scheme shall not exceeds:","optionsHtml":["₹ 20 lakh","₹ 1.5 crore","₹ 75 lakh","None of the above"],"answer":1,"explanationHtml":"The general threshold limit for opting composition scheme in preceding FY is ₹ 1.5 crore."},{"id":124,"topic":"Indirect Taxation","questionHtml":"A supply that consists of two or even more services would be classified as the provision that describes the variables that are subject to a higher rate of taxation, is called:","optionsHtml":["Composite","Mixed","Both (a) and (b)","None of the above"],"answer":1,"explanationHtml":"Under Section 8(b), a mixed supply comprising multiple independent services is taxed at the rate of the item attracting the highest tax rate."},{"id":125,"topic":"Indirect Taxation","questionHtml":"GST stands for Goods and Services Tax, and it is a tax system that covers a wide range of:","optionsHtml":["Goods","Services","Goods, companies and imports","Products, systems, and exports"],"answer":2,"explanationHtml":"GST is a comprehensive destination-based tax covering supply of goods, services, and imports."},{"id":126,"topic":"Indirect Taxation","questionHtml":"Which of the following is the exclusions from the computation of aggregate turnover?","optionsHtml":["Value of taxable supplies","value of exempt supplies","Exports of goods or services or both","Value of inward supplies on which tax is paid on reverse charge basis"],"answer":3,"explanationHtml":"Section 2(6) explicitly excludes inward supplies on which tax is payable under reverse charge from aggregate turnover."},{"id":127,"topic":"Indirect Taxation","questionHtml":"In case of Manufacturer (except Ice cream , pan masala, tobacco) for whom concessional rate applicable under composition scheme, the rate of tax is:","optionsHtml":["2.50%","0.50%","1%","No composition for manufacturer"],"answer":2,"explanationHtml":"Under Rule 7, eligible manufacturers under Composition Scheme pay 1% (0.5% CGST + 0.5% SGST) of total turnover."},{"id":128,"topic":"Indirect Taxation","questionHtml":"Whether a registered person under composition scheme shall claim input tax credit?","optionsHtml":["yes","no","Input tax credit on inward supply of goods only can be claimed","Input tax credit on inward supply of service only can be claimed"],"answer":1,"explanationHtml":"Under Section 10(4), composition taxpayers are strictly prohibited from claiming input tax credit."},{"id":129,"topic":"Indirect Taxation","questionHtml":"What is time of supply of goods, in case of forward charge?","optionsHtml":["Date of issue of invoice","Due date of issue of invoice","Date of receipt of consideration by the supplier","Earlier of (a) &amp; (b)"],"answer":3,"explanationHtml":"Time of supply of goods under forward charge is earlier of actual invoice date or statutory due date of invoice."},{"id":130,"topic":"Indirect Taxation","questionHtml":"What is the time of supply of vouchers when the supply with respect to the voucher is identifiable?","optionsHtml":["Date of issue of voucher","Date of redemption of voucher","Earlier of (a) &amp; (b)","(a) &amp; (b) whichever is later"],"answer":0,"explanationHtml":"Under Section 12(4)(a), if supply is identifiable at the time of voucher issuance, the date of issue of voucher is time of supply."},{"id":131,"topic":"Indirect Taxation","questionHtml":"Which of the following shall not be included in value of supply?","optionsHtml":["GST","Interest","Late fee","Commission"],"answer":0,"explanationHtml":"Under Section 15(2)(a), GST taxes (CGST, SGST, IGST, UTGST) charged separately are excluded from value of supply."},{"id":132,"topic":"Indirect Taxation","questionHtml":"The value of supply should include:","optionsHtml":["Any non-GST taxes, duties, cesses, fees charged separately by supplier","Interest, late fee or penalty for delayed payment","Subsidies directly linked to price except Govt subsidies","All of the above"],"answer":3,"explanationHtml":"Under Section 15(2), non-GST taxes, late fees/interest, and non-government price-linked subsidies are included in value of supply."},{"id":133,"topic":"Indirect Taxation","questionHtml":"When can the transaction value be rejected for computation of value of supply?","optionsHtml":["When buyer and seller are related and price is not sole consideration","When buyer and seller are unrelated","It can never be rejected","When goods are sold at low margins"],"answer":0,"explanationHtml":"Transaction value is rejected under Section 15(1) if parties are related or price is not sole consideration."},{"id":134,"topic":"Indirect Taxation","questionHtml":"What deductions are allowed from the transaction value?","optionsHtml":["Discounts offered to customers, subject to conditions","Packing Charges, subject to conditions","Amount paid by customer on behalf of supplier","Freight charges incurred by supplier"],"answer":0,"explanationHtml":"Under Section 15(3), trade/cash discounts given before or at time of supply are deductible from transaction value."},{"id":135,"topic":"Indirect Taxation","questionHtml":"Rule 30 of the CGST Rules inter alia provides value of supply of goods or services or both based on cost shall be ...................% of cost of production or manufacture or the cost of acquisition of such goods or the cost of provision of such services","optionsHtml":["100","10","110","120"],"answer":2,"explanationHtml":"Rule 30 prescribes valuation at 110% of cost of production/manufacture/acquisition."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

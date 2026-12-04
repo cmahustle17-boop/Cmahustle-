@@ -342,7 +342,7 @@ function renderMotionSceneFrame(
       ctx.fillStyle = colors.muted;
       ctx.font = '600 11px monospace';
       ctx.fillText(
-        `${totalQuizzes > 0 ? totalQuizzes : 177} SYSTEM QUIZZES · LIVE LEADERBOARD SYNC`,
+        `${totalQuizzes > 0 ? totalQuizzes : 191} SYSTEM QUIZZES · LIVE LEADERBOARD SYNC`,
         padX,
         pillY + 12,
       );

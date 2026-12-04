@@ -70,13 +70,13 @@ export function Hero({
             </div>
             <div>
               <p className="font-heading text-xl sm:text-2xl font-bold font-mono tabular-nums text-[var(--studio-ink)]">
-                {totalQuizzes > 0 ? totalQuizzes : 177}
+                {totalQuizzes > 0 ? totalQuizzes : 191}
               </p>
               <p className="text-xs text-[var(--studio-muted)] mt-0.5">System Quizzes</p>
             </div>
             <div>
               <p className="font-heading text-xl sm:text-2xl font-bold font-mono tabular-nums text-[var(--studio-ink)]">
-                9,400+
+                11,250+
               </p>
               <p className="text-xs text-[var(--studio-muted)] mt-0.5">Practice MCQs</p>
             </div>
@@ -126,7 +126,7 @@ export function Hero({
               CMA Intermediate
             </p>
             <p className="text-xs text-[var(--studio-muted)] tabular-nums mt-0.5">
-              08 Papers · 100 Quizzes
+              08 Papers · 114 Quizzes
             </p>
           </div>
           <ArrowRight className="w-4 h-4 text-[var(--studio-accent)] shrink-0" aria-hidden="true" />

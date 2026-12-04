@@ -41,7 +41,7 @@ export const APP_PAGE_META: Record<AppPageId, PageMeta> = {
     id: 'quizzes',
     label: 'Practice Quizzes',
     shortLabel: 'Quizzes',
-    description: '177 interactive MCQ sets across Module Questions, Topic-Wise banks, MQPs, and PYQs.',
+    description: '191 interactive MCQ sets across Module Questions, Topic-Wise banks, MQPs, and PYQs.',
   },
   'mock-test': {
     id: 'mock-test',

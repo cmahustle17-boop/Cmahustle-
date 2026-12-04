@@ -1,5 +1,26 @@
 [
   {
+    "title": "MCQ Bank – Part 1 (100 MCQs)",
+    "subSubject": "Full Paper (Both Sections)",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "subjects/intermediate/paper-8-cost-accounting/quizzes/mcq-bank-part-1.html"
+  },
+  {
+    "title": "MCQ Bank – Part 2 (100 MCQs)",
+    "subSubject": "Full Paper (Both Sections)",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "subjects/intermediate/paper-8-cost-accounting/quizzes/mcq-bank-part-2.html"
+  },
+  {
+    "title": "MCQ Bank – Part 3 (60 MCQs)",
+    "subSubject": "Full Paper (Both Sections)",
+    "category": "Topic-Wise",
+    "type": "html",
+    "file": "subjects/intermediate/paper-8-cost-accounting/quizzes/mcq-bank-part-3.html"
+  },
+  {
     "title": "MQP – Dec 2026 Term (Set 1 & 2) (15 MCQs)",
     "subSubject": "Full Paper (Both Sections)",
     "category": "MQPs",

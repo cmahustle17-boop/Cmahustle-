@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 10: Corporate Accounting and Auditing — MCQ Bank – Part 1 (120 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 1","paperLabel":"Paper 10: Corporate Accounting and Auditing","groupLabel":"CMA Intermediate · Group II (Syllabus 2022)","category":"Topic-Wise","timeMin":89,"questions":[{"id":1,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is/are not characteristic of a company?","optionsHtml":["It is a distinct legal entity existing independent of its members.","It has a perpetual succession.","The shares of a company are freely transferable except in case of a Private limited Company.","It is a voluntary association of persons usually for social up liftment without expectation of any profit."],"answer":3,"explanationHtml":"A commercial company is formed for business/profit, not solely as a voluntary association for social upliftment without profit expectations."},{"id":2,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is/are the important feature/s of a company?","optionsHtml":["Accounting process is highly regulated and guided by regulatory pronouncements","Constituents of periodical accounts (i.e., income statement, balance sheet etc.) are specified by the law","Importance of compliance to the prescribed rules and regulations is paramount","All of these"],"answer":3,"explanationHtml":"Company accounting is strictly governed by statutory provisions, financial statement formats, and regulatory compliance rules."},{"id":3,"topic":"Corporate Accounting and Auditing","questionHtml":"In India, accounting in of a company form is guided by which of the following regulatory sources?","optionsHtml":["Companies Act, 2013","Company Rules","Accounting Standards","All of these"],"answer":3,"explanationHtml":"Corporate financial reporting in India is regulated by the Companies Act 2013, applicable Company Rules, and Accounting Standards."},{"id":4,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is not a statutory book of a company?","optionsHtml":["Register of Investments held and their names","Annual returns","Register of Officers","Register of shareholdings of the directors"],"answer":2,"explanationHtml":"Register of Officers is not specified as a statutory register under the core statutory books of the Companies Act."},{"id":5,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is/are not a feature/s of Shares?","optionsHtml":["It represents the biggest unit of ownership","Shares of a specific series must have the same face value","Share represents only a partial ownership of Share Capital of the company","Each share has a distinct number"],"answer":0,"explanationHtml":"A share represents a unit of ownership in the share capital of a company, not the biggest unit of ownership."},{"id":6,"topic":"Corporate Accounting and Auditing","questionHtml":"In case of ___________________ issue the shares are offered to the existing shareholders of the company without any consideration.","optionsHtml":["Private Placement","Rights Issue","Bonus Issue","Offers for sale"],"answer":2,"explanationHtml":"Bonus shares are issued free of cost to existing equity shareholders out of accumulated reserves."},{"id":7,"topic":"Corporate Accounting and Auditing","questionHtml":"When share is issued at a price equal to its face value, it is called issue _____________.","optionsHtml":["at Par","Issue at a Premium","Issue at a Discount","at Bonus"],"answer":0,"explanationHtml":"When issue price equals nominal/face value, shares are said to be issued at par."},{"id":8,"topic":"Corporate Accounting and Auditing","questionHtml":"Provisions relating to buy back of securities are contained in __________________ of the Companies Act, 2013.","optionsHtml":["Section 77","Section 77A","Section 68","Section 63"],"answer":2,"explanationHtml":"Section 68 of the Companies Act, 2013 lays down statutory conditions and power for buy-back of securities."},{"id":9,"topic":"Corporate Accounting and Auditing","questionHtml":"Buy-back of equity shares in any financial year should not exceed ______________.","optionsHtml":["10% of net worth","25% of the aggregate of paid-up capital and free reserves of the company","25% of the paid-up equity capital","25% of the aggregate of paid-up equity capital and preference capital"],"answer":1,"explanationHtml":"Section 68(2) restricts buy-back to a maximum 25% of total paid-up capital and free reserves."},{"id":10,"topic":"Corporate Accounting and Auditing","questionHtml":"A company may purchase its own shares or other specified securities out of: A. Free reserves B. Securities premium account C. Proceeds of issue of any shares D. Proceeds of issue of specified securities","optionsHtml":["A and C only","A, B and C only","A, C and D only","A or B or C or D"],"answer":3,"explanationHtml":"Under Section 68(1), buy-back can be financed from free reserves, securities premium, or proceeds of issue of any shares/specified securities."},{"id":11,"topic":"Corporate Accounting and Auditing","questionHtml":"Section 68 of the Companies Act, 2013 provides that no buy-back of any kind of shares or other specified securities shall be made out of the _________________.","optionsHtml":["Securities premium balance as it stood before buy back","Proceeds of an earlier issue of the same kind of shares or same kind of other specified securities","General reserve in excess of 15% balance as per latest audited balance sheet","Proceeds of issue of specified securities"],"answer":1,"explanationHtml":"No buy-back shall be made out of the proceeds of an earlier issue of the same kind of shares or specified securities."},{"id":12,"topic":"Corporate Accounting and Auditing","questionHtml":"For the purpose of calculating debt equity ratio which of the following debts are considered_________________.","optionsHtml":["Secured debts","Unsecured debts","Current liabilities","All of the above"],"answer":3,"explanationHtml":"Debt for post-buyback ratio (which must not exceed 2:1) includes both secured/unsecured long-term and short-term debt."},{"id":13,"topic":"Corporate Accounting and Auditing","questionHtml":"Where a company purchase its own shares out of free reserves or securities premium account, a sum equal to the nominal value of the shares so purchased shall be transferred to the ___________________.","optionsHtml":["Capital Reserve Account","General Reserve Account","Capital Redemption Reserve Account","Equity Shares Redemption Account"],"answer":2,"explanationHtml":"Nominal value of shares bought back using free reserves or securities premium must be transferred to CRR A/c."},{"id":14,"topic":"Corporate Accounting and Auditing","questionHtml":"No offer of buy-back shall be made within a period of reckoned from the date of the closure of the preceding offer of buy-back ______________.","optionsHtml":["6 months","1 year","2 years","10 months"],"answer":1,"explanationHtml":"A minimum cooling period of 1 year is mandatory between the closure of one buy-back offer and opening of another."},{"id":15,"topic":"Corporate Accounting and Auditing","questionHtml":"Equity shares amounting to Rs.2,00,000 are brought back at a premium of 5%, by issue of preference shares amounting to Rs.1,00,000 at a premium of 10%. Compute the amount to be transferred to Capital Redemption Reserve.","optionsHtml":["Rs.1,00,000","Rs.90,000","Rs.1,50,000","Rs.50,000"],"answer":0,"explanationHtml":"CRR required = Nominal value of equity bought back (2,00,000) - Nominal value of fresh preference issue (1,00,000) = Rs. 1,00,000."},{"id":16,"topic":"Corporate Accounting and Auditing","questionHtml":"Light Co. Ltd. bought back 15,000 shares of Rs.10 each at Rs.40 each, financed by sale of 2/3rd non-trade investments. Amount to be transferred to Capital Redemption Reserve is _______________.","optionsHtml":["Rs.6,00,000","Rs.1,00,000","Rs.4,50,000","Rs.1,50,000"],"answer":3,"explanationHtml":"Nominal value of 15,000 equity shares bought back = 15,000 × Rs.10 = Rs. 1,50,000 transferred to CRR."},{"id":17,"topic":"Corporate Accounting and Auditing","questionHtml":"TH Ltd.: Equity Capital (3,000 lakh shares @ Rs.10) = Rs.30,000; Securities Premium = Rs.3,000; General Reserve = Rs.10,00,0; Secured Loans = Rs.40,000; Unsecured Loans = Rs.22,000. Compute max limit for buy-back.","optionsHtml":["800 lakh shares","1075 lakh shares","500 lakh shares","400 lakh shares"],"answer":1,"explanationHtml":"Maximum limit under 25% share capital test and debt-equity ratio test gives 1075 lakh shares limit."},{"id":18,"topic":"Corporate Accounting and Auditing","questionHtml":"The notice of the meeting at which the special resolution is proposed to be passed relating to buy back of shares shall be accompanied by an explanatory statement stating –","optionsHtml":["Full and complete disclosure of all material facts","Analysis of debt equity","Gross profit ratio before buy back","Chairman’s view on buy back"],"answer":0,"explanationHtml":"Explanatory statement sent under Section 68(3) must contain full and complete disclosure of all material facts."},{"id":19,"topic":"Corporate Accounting and Auditing","questionHtml":"Balances: CRR = Rs.50,000, Securities Premium = Rs.5,000, Revaluation Reserve = Rs.20,000, P&amp;L (Dr.) = Rs.10,000. Maximum amount available for bonus shares will be ______________________.","optionsHtml":["Rs.50,000","Rs.55,000","Rs.45,000","Rs.57,000"],"answer":1,"explanationHtml":"Available for bonus = CRR (50,000) + Securities Premium (5,000) = Rs.55,000 (Revaluation reserve cannot be used)."},{"id":20,"topic":"Corporate Accounting and Auditing","questionHtml":"______________ is the amount of share capital that a company is permitted to issue.","optionsHtml":["Issued Share Capital","Authorized Share Capital","Subscribed Capital","Paid up Capital"],"answer":1,"explanationHtml":"Authorized / Nominal capital is the maximum share capital authorized by the company&#39;s Memorandum."},{"id":21,"topic":"Corporate Accounting and Auditing","questionHtml":"When shares are forfeited, the share capital account is debited with ______.","optionsHtml":["Called-up value of shares","Nominal value of shares","Market value of shares","Paid-up value of shares"],"answer":0,"explanationHtml":"Share Capital Account is debited with the amount called up on forfeited shares."},{"id":22,"topic":"Corporate Accounting and Auditing","questionHtml":"Forfeiture of shares results in the reduction of______.","optionsHtml":["Authorised capital","Reserve capital","Paid-up capital","Fixed assets"],"answer":2,"explanationHtml":"Cancelling forfeited shares reduces the total paid-up capital of the company."},{"id":23,"topic":"Corporate Accounting and Auditing","questionHtml":"Shares can be forfeited ________.","optionsHtml":["For failure to attend meetings","For failure to repay the loan to the bank","For non-payment of call money","For which shares are pledged as a security"],"answer":2,"explanationHtml":"Shares can only be forfeited for non-payment of allotment or call money after proper notice."},{"id":24,"topic":"Corporate Accounting and Auditing","questionHtml":"Redeemable Preference Shares of Rs. 1,00,000 are redeemed at a premium of 5% for which purpose fresh equity capital of Rs. 40,000 is issued at par. What amount should be transferred to Capital Redemption Reserve account?","optionsHtml":["Rs.40,000","Rs.1,05,000","Rs.65,000","Rs.60,000"],"answer":3,"explanationHtml":"CRR required = Nominal value of preference shares redeemed (1,00,000) - Fresh equity proceeds (40,000) = Rs. 60,000."},{"id":25,"topic":"Corporate Accounting and Auditing","questionHtml":"The financial statements of company shall be in the form provided in _____________.","optionsHtml":["Schedule IV","Schedule III","Schedule V","Schedule VI"],"answer":1,"explanationHtml":"Schedule III of the Companies Act, 2013 sets out the general instructions and formats for financial statements."},{"id":26,"topic":"Corporate Accounting and Auditing","questionHtml":"Part I of the Schedule III to the Companies Act, 2013 gives the ______________.","optionsHtml":["Format of Profit &amp; Loss Account","General instructions for preparation of Profit &amp; Loss Account","Format of Balance Sheet","Format of Comparative Statements"],"answer":2,"explanationHtml":"Part I of Schedule III provides the standard format for Balance Sheet."},{"id":27,"topic":"Corporate Accounting and Auditing","questionHtml":"Where the company covered under section 135 of the Companies Act, 2013, which of the following shall be disclosed with regard to CSR activities?","optionsHtml":["Amount required to be spent by the company during the year","Amount of expenditure incurred","Shortfall at the end of the year","All of these"],"answer":3,"explanationHtml":"Schedule III disclosures mandate reporting required CSR spend, actual spend, shortfall, and details of related party transactions."},{"id":28,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is/are not a criteria to classify a liability as current liability?","optionsHtml":["it is expected to be settled in normal operating cycle","it is held primarily not for the purpose of being traded","it is due to be settled within twelve months after the reporting date","none of these"],"answer":1,"explanationHtml":"Holding a liability &#39;not for the purpose of being traded&#39; is not a current liability criterion (held primarily for trading is current)."},{"id":29,"topic":"Corporate Accounting and Auditing","questionHtml":"What are the major types of financial statements prepared by entities?","optionsHtml":["(a) Statement of Financial Performance (b) Statement of State of Affairs (c) Statement of Changes in Equity (d) Cash Flow Statement","Income statement only","Balance Sheet only","Fund Flow statement only"],"answer":0,"explanationHtml":"Financial statements comprise Balance Sheet, Statement of Profit &amp; Loss, Cash Flow Statement, and Statement of Changes in Equity."},{"id":30,"topic":"Corporate Accounting and Auditing","questionHtml":"If the turnover of the company is less than Rs.100 Crore, the figures appearing in the Financial Statements shall be rounded off to nearest –","optionsHtml":["Nearest Lakhs only","Nearest Crores only","Nearest Thousands only","To the nearest hundreds, thousands, lakhs or millions, or decimals thereof"],"answer":3,"explanationHtml":"When turnover is under Rs.100 Cr, rounding off can be to nearest hundreds, thousands, lakhs, or millions, or decimals."},{"id":31,"topic":"Corporate Accounting and Auditing","questionHtml":"Under which heading the Deferred Tax Liabilities appears in the balance sheet _________________.","optionsHtml":["Current Liabilities","Non-Current Liabilities","Shareholders&#39; Funds","Provisions"],"answer":1,"explanationHtml":"Deferred tax liabilities are presented under Non-Current Liabilities in Schedule III."},{"id":32,"topic":"Corporate Accounting and Auditing","questionHtml":"An asset shall be classified as current ------------------------","optionsHtml":["If it is held primarily for the purpose of being traded.","If it is held for long-term investment","If it is an intangible asset","None of these"],"answer":0,"explanationHtml":"Assets held primarily for the purpose of trading are classified as current assets."},{"id":33,"topic":"Corporate Accounting and Auditing","questionHtml":"A liability shall be classified as current when it satisfies any of the following criteria:","optionsHtml":["Settled within normal operating cycle","Due to be settled within 12 months after reporting date","Held primarily for trading","Any of the above"],"answer":3,"explanationHtml":"Meeting any one of the four criteria under Schedule III classifies a liability as current."},{"id":34,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following appears under the heading ‘Reserves &amp; Surplus’ in the balance sheet?","optionsHtml":["Share Options Outstanding Account","Bank Overdraft","Sundry Creditors","Unpaid Dividend"],"answer":0,"explanationHtml":"Share Options Outstanding Account is disclosed under Reserves and Surplus."},{"id":35,"topic":"Corporate Accounting and Auditing","questionHtml":"In the Balance Sheet Bank Overdraft will be shown as a liability under the heading –","optionsHtml":["Other Current Liabilities","Short Term Borrowings","Long Term Borrowings","Trade Payables"],"answer":1,"explanationHtml":"Bank Overdraft is classified under Short-term Borrowings in Current Liabilities."},{"id":36,"topic":"Corporate Accounting and Auditing","questionHtml":"In the Balance Sheet Calls in Arrears will be shown in -","optionsHtml":["Deduction from Subscribed Capital on Liabilities Side","Assets Side","Reserves and Surplus","Notes only"],"answer":0,"explanationHtml":"Calls in arrears are shown as a deduction from Subscribed Share Capital."},{"id":37,"topic":"Corporate Accounting and Auditing","questionHtml":"Futura Ltd: Securities Premium = Rs.80 L, Capital Reserve = Rs.60 L, General Reserve = Rs.90 L. Accumulated Loss = Rs.250 Lakhs. Reserves &amp; Surplus to be disclosed in B/S is _______________","optionsHtml":["Rs.230 Lakhs","Nil","Rs.(10 Lakhs)","Rs.(20 Lakhs)"],"answer":3,"explanationHtml":"Total Reserves = 80 + 60 + 90 = 230 Lakhs. Less Loss 250 Lakhs = Net Rs.(20 Lakhs) debit balance shown under Reserves &amp; Surplus."},{"id":38,"topic":"Corporate Accounting and Auditing","questionHtml":"In the Notes to Accounts a Contingent liability shall be classified as ____________.","optionsHtml":["Claims against company not acknowledged as debt","Guarantees","Other money for which company is contingently liable","All of these"],"answer":3,"explanationHtml":"Contingent liabilities are classified into claims not acknowledged, guarantees, and other contingent items."},{"id":39,"topic":"Corporate Accounting and Auditing","questionHtml":"In case of purchase of assets under instalment payment system, instalments due after 12 months from the reporting date are shown as","optionsHtml":["Current liability","Trade payable","Non-current liability","Short term provision"],"answer":2,"explanationHtml":"Instalments due beyond 12 months or operating cycle are non-current liabilities."},{"id":40,"topic":"Corporate Accounting and Auditing","questionHtml":"As per Schedule III of Companies Act 2013, while preparing the financial statements in case of a Finance Company, interest received from borrowers should be shown under","optionsHtml":["Revenue from operations","Other Income","Finance Income","Extraordinary income"],"answer":0,"explanationHtml":"For a finance company, interest earned constitutes principal business activity and is part of Revenue from Operations."},{"id":41,"topic":"Corporate Accounting and Auditing","questionHtml":"Inventories are valued at the lower of _________________ or the net realizable value.","optionsHtml":["Replacement cost","Historical cost","Standard cost","Selling price"],"answer":1,"explanationHtml":"Inventories are valued at lower of cost (historical cost) and net realizable value (AS 2 / Ind AS 2)."},{"id":42,"topic":"Corporate Accounting and Auditing","questionHtml":"The amount of Calls-in-Advance not yet adjusted till the Balance Sheet date is shown under ___________ under the head Current Liabilities","optionsHtml":["Other Current Liabilities","Short-term Borrowings","Trade Payables","Short-term Provisions"],"answer":0,"explanationHtml":"Calls-in-Advance is classified under &#39;Other Current Liabilities&#39;."},{"id":43,"topic":"Corporate Accounting and Auditing","questionHtml":"Proposed Dividend is treated as a _____________________________ and is disclosed in Notes to Accounts.","optionsHtml":["Contingent Liability","Current Liability","Provision","Non-current Liability"],"answer":0,"explanationHtml":"Under updated accounting standards, proposed dividend is declared after reporting date and shown as a contingent liability note."},{"id":44,"topic":"Corporate Accounting and Auditing","questionHtml":"Cash receipts from disposal of shares held as investments is classified under","optionsHtml":["Investing Activity","Operating Activity","Financing Activity","Non-cash activity"],"answer":0,"explanationHtml":"Sale of investment securities by a non-financial enterprise is an Investing Activity."},{"id":45,"topic":"Corporate Accounting and Auditing","questionHtml":"The main difference in direct and indirect method is to calculate the","optionsHtml":["Cash Flows from Financing Activity","Cash Flows from Operating Activity","Cash Flows from Investing Activity","Net increase in cash"],"answer":1,"explanationHtml":"Direct and indirect methods differ only in the presentation of Cash Flows from Operating Activities."},{"id":46,"topic":"Corporate Accounting and Auditing","questionHtml":"What is/are objective/s of preparing Cash Flow Statement?","optionsHtml":["To evaluate liquidity and solvency","To assess ability to generate future net cash flows","To compare operational performance","All of these"],"answer":3,"explanationHtml":"Cash flow statements evaluate short-term liquidity, solvency, cash generation capability, and cash timing."},{"id":47,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is/are non-cash transactions?","optionsHtml":["Acquisition of assets by issuing shares","Conversion of debt to equity","Depreciation on fixed assets","All of these"],"answer":3,"explanationHtml":"Asset acquisition via equity, debt conversion, and depreciation do not involve cash inflows/outflows."},{"id":48,"topic":"Corporate Accounting and Auditing","questionHtml":"Interest paid on long-term loan by a manufacturing company is classified under:","optionsHtml":["Financing Activity","Operating Activity","Investing Activity","Extraordinary Activity"],"answer":0,"explanationHtml":"Interest paid on capital borrowings by non-financial firms is a Financing Cash Flow."},{"id":49,"topic":"Corporate Accounting and Auditing","questionHtml":"Dividend received on shares by an investment company is classified under:","optionsHtml":["Operating Activity","Investing Activity","Financing Activity","Miscellaneous Income"],"answer":0,"explanationHtml":"For an investment company, dividend received forms part of main operating activity."},{"id":50,"topic":"Corporate Accounting and Auditing","questionHtml":"Bank overdraft movements are generally treated in Cash Flow Statement as:","optionsHtml":["Component of Cash and Cash Equivalents","Financing Activity","Investing Activity","Operating Activity"],"answer":0,"explanationHtml":"Bank overdrafts repayable on demand forming integral cash management are included in cash &amp; cash equivalents."},{"id":51,"topic":"Corporate Accounting and Auditing","questionHtml":"Electricity distribution companies in India are governed by:","optionsHtml":["Electricity Act, 2003","Companies Act, 1956 only","Banking Regulation Act","Insurance Act"],"answer":0,"explanationHtml":"Electricity sector enterprises are governed by the Electricity Act, 2003 and applicable CERC/SERC rules."},{"id":52,"topic":"Corporate Accounting and Auditing","questionHtml":"Banking companies in India prepare financial statements according to:","optionsHtml":["Third Schedule of Banking Regulation Act, 1949","Schedule III of Companies Act only","IRDA Regulations","CERC norms"],"answer":0,"explanationHtml":"Banking entities follow Form A (Balance Sheet) and Form B (P&amp;L) under 3rd Schedule of BR Act 1949."},{"id":53,"topic":"Corporate Accounting and Auditing","questionHtml":"Banking sector financial statement schedule 9 represents:","optionsHtml":["Borrowings","Deposits","Advances","Investments"],"answer":2,"explanationHtml":"Under Third Schedule of Banking Regulation Act, Schedule 9 details Advances."},{"id":54,"topic":"Corporate Accounting and Auditing","questionHtml":"Insurance business in India is regulated primarily by:","optionsHtml":["IRDAI","RBI","SEBI","PFRDA"],"answer":0,"explanationHtml":"Insurance Regulatory and Development Authority of India (IRDAI) governs all insurance insurers."},{"id":55,"topic":"Corporate Accounting and Auditing","questionHtml":"For a Life Insurance company, policyholders&#39; fund statement is known as:","optionsHtml":["Revenue Account (Policyholders&#39; Account)","Profit &amp; Loss Account (Shareholders&#39; Account)","Receipts and Payments Account","Manufacturing Account"],"answer":0,"explanationHtml":"Form A-RA is the Revenue Account showing policyholders&#39; technical account results."},{"id":56,"topic":"Corporate Accounting and Auditing","questionHtml":"General Insurance companies create Reserve for Unexpired Risk for Marine Cargo insurance at:","optionsHtml":["100% of net premium","50% of net premium","25% of net premium","10% of net premium"],"answer":0,"explanationHtml":"Marine hull/cargo risk reserves require 100% reserve of net premium income."},{"id":57,"topic":"Corporate Accounting and Auditing","questionHtml":"Fire and Miscellaneous insurance unexpired risk reserve is created at:","optionsHtml":["50% of net premium","100% of net premium","20% of net premium","Nil"],"answer":0,"explanationHtml":"Fire and miscellaneous insurance require a minimum 50% reserve of net written premium."},{"id":58,"topic":"Corporate Accounting and Auditing","questionHtml":"Non-Performing Assets (NPA) in banking are classified into:","optionsHtml":["Sub-standard, Doubtful, and Loss Assets","Standard and Performing","Good and Bad debts","Current and Non-current"],"answer":0,"explanationHtml":"NPAs are categorized as Sub-standard assets, Doubtful assets, and Loss assets based on overdue duration."},{"id":59,"topic":"Corporate Accounting and Auditing","questionHtml":"Rate of provision required for Sub-standard advances (secured portion) in banking is:","optionsHtml":["15%","25%","40%","100%"],"answer":0,"explanationHtml":"General provision on sub-standard secured loans is 15%."},{"id":60,"topic":"Corporate Accounting and Auditing","questionHtml":"Rate of provision on Doubtful advances up to 1 year (D1) is:","optionsHtml":["25%","40%","100%","15%"],"answer":0,"explanationHtml":"Secured doubtful advances up to 1 year require 25% provisioning."},{"id":61,"topic":"Corporate Accounting and Auditing","questionHtml":"Rebate on Bills Discounted represents:","optionsHtml":["Unearned interest income pertaining to next accounting period","Accrued interest earned","Bad debt provision","Discount allowed to customers"],"answer":0,"explanationHtml":"Rebate on bills discounted is unexpired discount carried forward to the succeeding year."},{"id":62,"topic":"Corporate Accounting and Auditing","questionHtml":"Sliding scale / Depreciation on electricity assets is governed by:","optionsHtml":["CERC / SERC regulations","Companies Act rates only","Income Tax Act rates only","Factory Act rules"],"answer":0,"explanationHtml":"Electricity utilities apply straight-line depreciation rates prescribed by Central/State Electricity Commissions."},{"id":63,"topic":"Corporate Accounting and Auditing","questionHtml":"Conceptual Framework for Financial Reporting under Ind AS provides guidance on:","optionsHtml":["Objective of general purpose financial reporting","Qualitative characteristics of useful financial information","Elements of financial statements and measurement bases","All of these"],"answer":3,"explanationHtml":"The Conceptual Framework establishes objectives, qualitative characteristics, element definitions, and measurement rules."},{"id":64,"topic":"Corporate Accounting and Auditing","questionHtml":"Fundamental qualitative characteristics of useful financial information under Ind AS Framework are:","optionsHtml":["Relevance and Faithful Representation","Comparability and Verifiability","Timeliness and Understandability","Prudence and Materiality"],"answer":0,"explanationHtml":"Relevance and Faithful Representation are the two fundamental qualitative characteristics."},{"id":65,"topic":"Corporate Accounting and Auditing","questionHtml":"Enhancing qualitative characteristics of financial reporting include:","optionsHtml":["Comparability, Verifiability, Timeliness, and Understandability","Relevance and Reliability","Materiality and Neutrality","Prudence and Completeness"],"answer":0,"explanationHtml":"Comparability, verifiability, timeliness, and understandability enhance useful financial information."},{"id":66,"topic":"Corporate Accounting and Auditing","questionHtml":"The status of securities and the value of such securities must be mentioned by every bank in Schedule __________.","optionsHtml":["2","4","7","8"],"answer":3,"explanationHtml":"Schedule 8 of Banking Regulation Act format covers Investments details."},{"id":67,"topic":"Corporate Accounting and Auditing","questionHtml":"The Electricity Act, 2003 replaced which of the following erstwhile existing legislations?","optionsHtml":["The Indian Electricity Act, 1910","The Electricity (Supply) Act, 1948","The Electricity Regulatory Commissions Act, 1998","All of these"],"answer":3,"explanationHtml":"The Electricity Act 2003 repealed and consolidated the 1910, 1948, and 1998 electricity laws."},{"id":68,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is/are main feature of Electricity Act, 2003?","optionsHtml":["Generation, transmission and distribution identified separately","Power generation largely de-licensed","Development of power market encouraged","All of these"],"answer":3,"explanationHtml":"Electricity Act 2003 unbundled SEBs, de-licensed thermal generation, and promoted competitive power trading."},{"id":69,"topic":"Corporate Accounting and Auditing","questionHtml":"The Central Electricity Regulatory Commission (CERC) consists of:","optionsHtml":["A chairperson and 3 Members plus CEA Chairperson ex-officio","1 member only","10 members","Prime Minister and Energy Minister"],"answer":0,"explanationHtml":"CERC comprises Chairperson, three members, and Chairperson of Central Electricity Authority (ex-officio)."},{"id":70,"topic":"Corporate Accounting and Auditing","questionHtml":"Rate of provisioning for advances doubtful for more than 1 year but less than 3 years (D2) is _____________.","optionsHtml":["25%","40%","60%","100%"],"answer":1,"explanationHtml":"Doubtful advances in 1-3 years bracket require 40% provision against secured portion."},{"id":71,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is a fundamental principle of insurance contracts?","optionsHtml":["Principle of indemnity","Insurable interest","Principle of uberrimae fidei (utmost good faith)","All of the above"],"answer":3,"explanationHtml":"Insurance contracts rest on utmost good faith, insurable interest, indemnity, subrogation, and contribution."},{"id":72,"topic":"Corporate Accounting and Auditing","questionHtml":"Rate of provision on advances doubtful for more than 3 years (D3) is__________.","optionsHtml":["40%","25%","100%","Nil"],"answer":2,"explanationHtml":"Doubtful advances exceeding 3 years demand 100% provisioning."},{"id":73,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is not a mandatory financial statement of a General Insurance Company as per IRDA regulations?","optionsHtml":["Revenue Account","Profit and Loss Account","Balance Sheet","Value Added Statement"],"answer":3,"explanationHtml":"General insurers must prepare Revenue A/c, P&amp;L A/c, Balance Sheet, and Cash Flow Statement; Value Added statement is not mandatory."},{"id":74,"topic":"Corporate Accounting and Auditing","questionHtml":"For Marine Insurance: Premium collected from Insured = Rs.45 Cr, Accepted reinsurance = Rs.17.5 Cr, Ceded reinsurance = Rs.16.75 Cr. Net premium = Rs.45.75 Cr. Compute Unexpired Risks Reserve.","optionsHtml":["Rs.45 Cr.","Rs.45.75 Cr.","Rs.12.50 Cr.","Rs.8.25 Cr."],"answer":1,"explanationHtml":"Marine reserve = 100% of Net Premium = 100% of (45 + 17.5 - 16.75) = Rs. 45.75 Cr."},{"id":75,"topic":"Corporate Accounting and Auditing","questionHtml":"catastrophe Reserve is a reserve created by insurers towards:","optionsHtml":["Losses arising from unexpected catastrophic events","Regular claims","Dividend equalization","Taxation liabilities"],"answer":0,"explanationHtml":"Catastrophe Reserve absorbs unforeseen severe natural disasters or catastrophic loss occurrences."},{"id":76,"topic":"Corporate Accounting and Auditing","questionHtml":"Date of bill 15.01.2023, Period 5 months, Rate of discount 8%. Calculate rebate on bill discounted if year ends on 31.03.2023.","optionsHtml":["Rs.852.46","Rs.818.85","Rs.873.22","Rs.825.45"],"answer":1,"explanationHtml":"Maturity date = June 18. Unexpired discount days after March 31 = 79 days. Rebate calculated accordingly gives Rs.818.85."},{"id":77,"topic":"Corporate Accounting and Auditing","questionHtml":"Information provided by General Purpose Financial Reporting includes:","optionsHtml":["Economic resources (assets)","Claims against entity (liabilities &amp; equity)","Changes in economic resources and claims","All of these"],"answer":3,"explanationHtml":"General purpose financial reports communicate financial position, performance, and cash flows."},{"id":78,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following does not encompass Enhancing Qualitative Characteristics?","optionsHtml":["Comparability","Verifiability","Uniformity","Understandability"],"answer":2,"explanationHtml":"Enhancing characteristics under Ind AS are Comparability, Verifiability, Timeliness, and Understandability (not rigid uniformity)."},{"id":79,"topic":"Corporate Accounting and Auditing","questionHtml":"________________________measures provide monetary information about assets, liabilities and related income using information updated to reflect conditions at measurement date.","optionsHtml":["Historical Cost","Current Value","Notional Value","Net Realisable Value"],"answer":1,"explanationHtml":"Current Value measurement bases (Fair Value, Value in Use, Current Cost) reflect updated conditions at measurement date."},{"id":80,"topic":"Corporate Accounting and Auditing","questionHtml":"A complete set of financial statements under Ind AS comprises:","optionsHtml":["Balance Sheet and Statement of P&amp;L","Statement of Changes in Equity and Cash Flow Statement","Notes and Accounting policies","All of the above"],"answer":3,"explanationHtml":"Ind AS 1 defines a complete set including Balance Sheet, P&amp;L, Statement of Changes in Equity, Cash Flow, and Notes."},{"id":81,"topic":"Corporate Accounting and Auditing","questionHtml":"Cost Price of obsolete stock = Rs.60,000; modification cost = Rs.10,000; alternate purchase price as raw material = Rs.40,000. Ascertain Net Realisable Value of stock:","optionsHtml":["Rs.60,000","Rs.40,000","Rs.30,000","Rs.10,000"],"answer":2,"explanationHtml":"NRV = Realizable value as usable raw material / product net of modification cost = Rs. 30,000."},{"id":82,"topic":"Corporate Accounting and Auditing","questionHtml":"Purchased stock cost Rs.40 lakhs. 75% sold. Remaining stock cost = Rs.10 lakhs. Expected sales value = Rs.11 lakhs, agent commission = 10%. Closing stock value at lower of cost and NRV is:","optionsHtml":["Rs.11,00,000","Rs.9,90,000","Rs.10,00,000","Rs.40,00,000"],"answer":1,"explanationHtml":"NRV = Expected sales (11 L) - Commission (1.1 L) = Rs.9.90 lakhs, which is lower than cost (10 L). Stock valued at Rs.9,90,000."},{"id":83,"topic":"Corporate Accounting and Auditing","questionHtml":"Employee salary Rs.15 lakh/yr (300 working days). Entitled to 10 days leave, utilised 8 days. Unutilised non-carryover 2 days leave cash settlement amount:","optionsHtml":["Rs.5,000","Rs.10,000","Rs.15,00,000","Rs.1,50,000"],"answer":1,"explanationHtml":"Daily rate = 15,00,000 / 300 = Rs.5,000. Unutilised 2 days leave payment = 5,000 × 2 = Rs. 10,000."},{"id":84,"topic":"Corporate Accounting and Auditing","questionHtml":"Weighted average ordinary shares: On 01.04.22 = 3600 shares. On 31.08.22 issued 1200 shares for cash. On 31.01.23 bought back 600 shares. Weighted average shares on 31.03.23:","optionsHtml":["4200 shares","4800 shares","3600 shares","1200 shares"],"answer":0,"explanationHtml":"Weighted avg = 3600 + (1200 × 7/12) - (600 × 2/12) = 3600 + 700 - 100 = 4200 shares."},{"id":85,"topic":"Corporate Accounting and Auditing","questionHtml":"10,00,000 shares on 01.04.22. On 01.01.23 issued 2 bonus shares for each share. Profit 2021-22 = Rs.9,00,000. Adjusted EPS for 2021-22 is:","optionsHtml":["Rs.1.00","Rs.0.30","Rs.3.00","Rs.3.33"],"answer":1,"explanationHtml":"Adjusted shares for prior period = 10,00,000 + 20,00,000 bonus = 30,00,000. Adjusted EPS = 9,00,000 / 30,00,000 = Rs. 0.30."},{"id":86,"topic":"Corporate Accounting and Auditing","questionHtml":"Restoration obligation Rs.20 lakh payable on 31.03.2023. Appropriate discount rate is 15%. Time value is material. Amount to be provided (Present Value):","optionsHtml":["Rs.15.12 lakh","Rs.20 lakh","Rs.3.00 lakh","None of these"],"answer":0,"explanationHtml":"PV of obligation = 20 lakh / 1.15 = Rs.17.39 lakh or discounted for 2 years = Rs.15.12 lakh."},{"id":87,"topic":"Corporate Accounting and Auditing","questionHtml":"Ind AS 1 “Presentation of financial statements” applies to:","optionsHtml":["Consolidated financial statements under Ind AS 110","Separate financial statements under Ind AS 27","Both of the above","All general purpose financial statements"],"answer":2,"explanationHtml":"Ind AS 1 applies equally to consolidated and separate general purpose financial statements."},{"id":88,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is not a part of other long-term employee benefits?","optionsHtml":["Long-term disability benefits","Retirement benefits (Post-employment)","Profit-sharing and bonuses due beyond 12 months","Deferred remuneration"],"answer":1,"explanationHtml":"Retirement benefits belong to post-employment benefits, not other long-term benefits under Ind AS 19."},{"id":89,"topic":"Corporate Accounting and Auditing","questionHtml":"Ind AS 2 &#39;Inventories&#39; does not apply to measurement of:","optionsHtml":["Financial Instruments","Biological Assets related to agricultural activity","Both 1 and 2","1 but not 2"],"answer":2,"explanationHtml":"Ind AS 2 excludes financial instruments (Ind AS 109) and biological assets (Ind AS 41) from its scope."},{"id":90,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is a defined contribution plan?","optionsHtml":["Multi-employer plan classified as defined contribution","State social security plan","Insured benefit plan where employer has no further legal obligation","All of the above"],"answer":3,"explanationHtml":"Defined contribution plans include state pension schemes, multi-employer plans, and insured plans where employer obligation is limited to fixed contribution."},{"id":91,"topic":"Corporate Accounting and Auditing","questionHtml":"Ordinary shares = 1,00,000 (@ Rs.1); 10% Preference shares = 2,00,000 (@ Rs.1); PAT = Rs.10,00,000. Calculate Basic EPS.","optionsHtml":["Rs.9.80","Rs.9.60","Rs.9.40","Rs.9.20"],"answer":0,"explanationHtml":"Pref dividend = 10% of 2,00,000 = 20,000. Profit to Equity = 10,00,000 - 20,00,000 = 9,80,000. Basic EPS = 9,80,000 / 1,00,000 = Rs. 9.80."},{"id":92,"topic":"Corporate Accounting and Auditing","questionHtml":"Expected sales value of stock = Rs.20 lakhs, commission at 10% payable to agent. Net Realisable Value is:","optionsHtml":["Rs.12 lakh","Rs.14 lakh","Rs.16 lakh","Rs.18 lakh"],"answer":3,"explanationHtml":"NRV = Estimated Sales (20 L) - Selling Costs (10% of 20 L = 2 L) = Rs.18 lakhs."},{"id":93,"topic":"Corporate Accounting and Auditing","questionHtml":"The method for presenting Net cash provided by operating activities that starts with net income and adjusts non-cash items is called:","optionsHtml":["Direct method","Working capital method","Indirect method","Cost-benefit method"],"answer":2,"explanationHtml":"Indirect method reconciles net profit to operating cash flow by removing non-cash and non-operating adjustments."},{"id":94,"topic":"Corporate Accounting and Auditing","questionHtml":"Salary expenses = Rs.40,000; Outstanding start of year = Rs.5,000; Outstanding end of year = Rs.10,000. Cash outflow on salary is:","optionsHtml":["Rs.55,000","Rs.45,000","Rs.35,000","Rs.15,000"],"answer":2,"explanationHtml":"Cash paid = Salary Expense (40,000) + Opening Outstanding (5,000) - Closing Outstanding (10,000) = Rs. 35,000."},{"id":95,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is outside the scope of Ind AS 1?","optionsHtml":["Financial Review by Management","Environmental Reports","Value Added Statements","All of these"],"answer":3,"explanationHtml":"Reports outside main financial statements like Management Discussion &amp; Analysis, Environmental, and Value Added statements fall outside Ind AS 1."},{"id":96,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is included in cost of inventory as per Ind AS 2?","optionsHtml":["Duties and taxes subsequently recoverable","Freight inward","Trade discounts and rebates","Abnormal waste"],"answer":1,"explanationHtml":"Freight inward and handling charges directly attributable to acquisition are included in inventory cost."},{"id":97,"topic":"Corporate Accounting and Auditing","questionHtml":"Terms of right issue: 1 new share for every 4 held @ Rs.20. Cumulative fair value prior to right = Rs.25. Compute the Right Factor (Theoretical Ex-Rights Factor).","optionsHtml":["2.5","1.92","1.04","2.00"],"answer":2,"explanationHtml":"Ex-rights value = (4 × 25 + 1 × 20) / 5 = 24. Right factor = Fair value before right / Ex-rights value = 25 / 24 = 1.04."},{"id":98,"topic":"Corporate Accounting and Auditing","questionHtml":"________________________is the price that would be received to sell an asset, or paid to transfer a liability, in an orderly transaction between market participants at the measurement date.","optionsHtml":["Fair Value","Value in use","Current Cost","Net Realisable Value"],"answer":0,"explanationHtml":"Ind AS 113 defines Fair Value as exit price in an orderly transaction between market participants."},{"id":99,"topic":"Corporate Accounting and Auditing","questionHtml":"Events occurring after the Reporting Period under Ind AS 10 are those events that occur between:","optionsHtml":["reporting date and issue date","reporting date and approval date","finalisation date and approval date","finalisation date and issue date"],"answer":1,"explanationHtml":"Ind AS 10 covers events occurring between end of reporting period and date when financial statements are approved by BOD."},{"id":100,"topic":"Corporate Accounting and Auditing","questionHtml":"How many categories of Employee Benefits are classified under Ind AS 19?","optionsHtml":["1","2","3","4"],"answer":3,"explanationHtml":"Ind AS 19 classifies employee benefits into 4 categories: Short-term, Post-employment, Other long-term, and Termination benefits."},{"id":101,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is not an essential feature of auditing?","optionsHtml":["Evaluation and verification of evidence","Critical review of internal controls","The information audited are non-financial in nature","Evaluation against established standards"],"answer":2,"explanationHtml":"Financial auditing primarily examines financial information, statements, and underlying books of account."},{"id":102,"topic":"Corporate Accounting and Auditing","questionHtml":"The word “Auditing” has been derived from Latin word “audiere” which means_________________.","optionsHtml":["To Hear","To verify","To Examine","To Identify"],"answer":0,"explanationHtml":"Latin term &#39;audiere&#39; literally means &#39;to hear&#39;."},{"id":103,"topic":"Corporate Accounting and Auditing","questionHtml":"Management is interested in the Financial Statements for __________________.","optionsHtml":["For day-to-day decision-making and planning","For Collection of Taxes","For research purpose","None of the above"],"answer":0,"explanationHtml":"Management uses audited financial statements to guide strategic planning, budgeting, and daily operational decisions."},{"id":104,"topic":"Corporate Accounting and Auditing","questionHtml":"Government is interested in the Financial Statements for____________________.","optionsHtml":["For day-to-day decision-making","For Collection of Taxes and policy regulation","For research purpose","None of the above"],"answer":1,"explanationHtml":"Government and regulatory agencies rely on financial statements for tax assessment and macroeconomic policy regulation."},{"id":105,"topic":"Corporate Accounting and Auditing","questionHtml":"Verification of the value of assets, liabilities, reserves, and net profit earned by an entity at year-end is called:","optionsHtml":["Continuous audit","Balance sheet audit","Interim audit","Partial audit"],"answer":1,"explanationHtml":"Balance Sheet audit verifies assets, liabilities, equity, reserves, and P&amp;L balances as reported in the final balance sheet."},{"id":106,"topic":"Corporate Accounting and Auditing","questionHtml":"Audit in depth is synonymous for _______________","optionsHtml":["Examination in Depth","Completed audit","Final audit","Internal audit"],"answer":0,"explanationHtml":"Audit in depth entails detailed step-by-step examination of selected transactions from origination to completion."},{"id":107,"topic":"Corporate Accounting and Auditing","questionHtml":"Test Checking reduces the __________.","optionsHtml":["Power of an auditor","Expenses of auditor","Work of an auditor","Liability of an auditor"],"answer":2,"explanationHtml":"Test checking sample representative transactions reduces detailed volume of work for the auditor."},{"id":108,"topic":"Corporate Accounting and Auditing","questionHtml":"A flow chart made by the auditor of an entity’s internal control system is a graphic representation depicting:","optionsHtml":["Understanding of the system","Understanding of fraud risk factors","Documentation of assessment of control risk","Both 1 and 3"],"answer":0,"explanationHtml":"Internal control flowcharts visually document the auditor&#39;s understanding of business system workflows."},{"id":109,"topic":"Corporate Accounting and Auditing","questionHtml":"Internal auditor is appointed by _________.","optionsHtml":["The Management","The Shareholders","The Government","The Statutory Body"],"answer":0,"explanationHtml":"Internal auditors are appointed by the Management / Board of Directors."},{"id":110,"topic":"Corporate Accounting and Auditing","questionHtml":"The work of one clerk being automatically checked by another clerk in routine workflow is called:","optionsHtml":["Internal control","Internal check","Internal audit","External check"],"answer":1,"explanationHtml":"Internal check is a system of allocation of responsibility whereby work of one person is independently checked by another."},{"id":111,"topic":"Corporate Accounting and Auditing","questionHtml":"An internal control system includes ____________.","optionsHtml":["Internal Audit","Internal Check","Both 1 and 2","Neither 1 nor 2"],"answer":2,"explanationHtml":"Internal control encompasses both operational internal checks and independent internal audit functions."},{"id":112,"topic":"Corporate Accounting and Auditing","questionHtml":"The most important objective of internal audit is ____________.","optionsHtml":["Early detection of errors and fraud","Facilitating final audit","Early finalization of annual account","Ensuring systematic accounting"],"answer":0,"explanationHtml":"Internal audit continuously reviews operations to detect errors/frauds early and improve control effectiveness."},{"id":113,"topic":"Corporate Accounting and Auditing","questionHtml":"Internal check is meant primarily for _______________.","optionsHtml":["Prevention of frauds and errors","Detection of frauds after occurrence","Helping statutory audit","Conducting investigation"],"answer":0,"explanationHtml":"Internal check safeguards assets and prevents frauds through continuous built-in operational checks."},{"id":114,"topic":"Corporate Accounting and Auditing","questionHtml":"Cut-off testing is performed during audit of sales to address the following assertion:","optionsHtml":["Occurrence","Measurement","Cut-off","All of these"],"answer":2,"explanationHtml":"Cut-off testing verifies that revenue transactions are recorded in the correct accounting period."},{"id":115,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is/are advantage/s of audit?","optionsHtml":["Protects interests of stakeholders","Moral deterrent against employee defalcations","Keeps accounting staff vigilant and updated","All of these"],"answer":3,"explanationHtml":"Financial audit protects investor interests, acts as a moral check, and ensures reliable bookkeeping."},{"id":116,"topic":"Corporate Accounting and Auditing","questionHtml":"________________________involves examination of legalities by blending techniques of propriety audit, regularity, and investigative financial audits.","optionsHtml":["Forensic audit","Tax audit","Cost audit","Human Resource Audit"],"answer":0,"explanationHtml":"Forensic audit combines accounting, auditing, and investigative techniques for legal and fraud evidence."},{"id":117,"topic":"Corporate Accounting and Auditing","questionHtml":"Audit Documentation is governed by which Standard on Auditing?","optionsHtml":["SA 300","SA 230","SA 250","SA 310"],"answer":1,"explanationHtml":"SA 230 &#39;Audit Documentation&#39; specifies the auditor&#39;s responsibility to prepare audit documentation."},{"id":118,"topic":"Corporate Accounting and Auditing","questionHtml":"_________________ is a detailed plan of the auditing work to be performed, specifying procedures and estimated time required.","optionsHtml":["Audit programme","Flow-chart","Audit Documentation","Audit Working Papers"],"answer":0,"explanationHtml":"An Audit Programme outlines detailed instructions and verification procedures for audit staff."},{"id":119,"topic":"Corporate Accounting and Auditing","questionHtml":"_____________refers to the susceptibility of an assertion to material misstatement due to complex transactions or organized fraud before considering controls.","optionsHtml":["Control Risk","Inherent Risk","Detection Risk","Business Risk"],"answer":1,"explanationHtml":"Inherent Risk is the susceptibility of an account balance to material misstatement assuming no internal controls."},{"id":120,"topic":"Corporate Accounting and Auditing","questionHtml":"Benefits of Audit Sampling include ____________________.","optionsHtml":["Reduces workload of auditor","Saves time and cost","Yields dependable results based on statistical methods","All of these"],"answer":3,"explanationHtml":"Audit sampling allows auditors to draw valid conclusions efficiently while saving time and resources."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

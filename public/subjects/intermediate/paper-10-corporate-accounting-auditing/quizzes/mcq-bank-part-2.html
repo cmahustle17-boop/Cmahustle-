@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 10: Corporate Accounting and Auditing — MCQ Bank – Part 2 (120 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 2","paperLabel":"Paper 10: Corporate Accounting and Auditing","groupLabel":"CMA Intermediate · Group II (Syllabus 2022)","category":"Topic-Wise","timeMin":80,"questions":[{"id":1,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following Section of the Companies Act, 2013 deals with the qualification and disqualification of auditors?","optionsHtml":["Section 139","Section 140","Section 141","Section 142"],"answer":2,"explanationHtml":"Section 141 of the Companies Act, 2013 lays down the qualifications and disqualifications of auditors."},{"id":2,"topic":"Corporate Accounting and Auditing","questionHtml":"As per Section 141(1) of the Companies Act, 2013, a person shall be eligible for appointment as an auditor of a company only if he is a ____________.","optionsHtml":["Cost Accountant","Chartered Accountant","Company Secretary","Advocate"],"answer":1,"explanationHtml":"Only a Chartered Accountant holding a valid certificate of practice within the meaning of the Chartered Accountants Act, 1949 is eligible for appointment as auditor."},{"id":3,"topic":"Corporate Accounting and Auditing","questionHtml":"A firm whereof majority of partners practising in India are qualified for appointment as aforesaid may be appointed by its firm name to be auditor of a ____________.","optionsHtml":["Company","Partnership Firm only","Sole proprietorship","HUF only"],"answer":0,"explanationHtml":"Section 141(2) allows a firm/LLP where majority of partners practicing in India are CAs to be appointed as auditor of a company."},{"id":4,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following body corporate is eligible to be appointed as an auditor of a company?","optionsHtml":["A private limited company","A public limited company","A Limited Liability Partnership (LLP) registered under LLP Act, 2008","None of the above"],"answer":2,"explanationHtml":"Under Section 141(3)(a), a body corporate except a Limited Liability Partnership (LLP) is disqualified. Hence, an LLP is eligible."},{"id":5,"topic":"Corporate Accounting and Auditing","questionHtml":"An officer or employee of the company is ____________ to be appointed as an auditor of the company.","optionsHtml":["Qualified","Disqualified","Eligible with prior permission of CG","Eligible with Special Resolution"],"answer":1,"explanationHtml":"Section 141(3)(b) specifically disqualifies an officer or employee of the company from being appointed as its auditor."},{"id":6,"topic":"Corporate Accounting and Auditing","questionHtml":"A person who is a partner, or who is in the employment, of an officer or employee of the company is:","optionsHtml":["Eligible to be appointed as auditor","Disqualified from being appointed as auditor","Eligible if holding less than 10% shares","None of the above"],"answer":1,"explanationHtml":"Section 141(3)(c) disqualifies any person who is a partner or employee of an officer/employee of the company."},{"id":7,"topic":"Corporate Accounting and Auditing","questionHtml":"A person shall be disqualified for appointment as auditor if he, or his relative, or his partner is holding any security or interest in the company of face value exceeding ____________.","optionsHtml":["₹ 1,00,000","₹ 5,00,000","₹ 50,000","₹ 10,00,000"],"answer":0,"explanationHtml":"As per Rule 10 of Companies (Audit and Auditors) Rules, 2014, a relative may hold security/interest in the company of face value not exceeding ₹ 1,00,000."},{"id":8,"topic":"Corporate Accounting and Auditing","questionHtml":"A person or a firm who, whether directly or indirectly, has business relationship with the company, or its subsidiary, or its holding company is:","optionsHtml":["Disqualified to be appointed as auditor","Qualified to be appointed as auditor","Eligible if business relationship value is under ₹ 50 Lakhs","Eligible with Board approval"],"answer":0,"explanationHtml":"Section 141(3)(e) disqualifies any person or firm having a direct or indirect business relationship with the company, its subsidiary, holding, or associate."},{"id":9,"topic":"Corporate Accounting and Auditing","questionHtml":"A person whose relative is a director or is in the employment of the company as a director or Key Managerial Personnel is:","optionsHtml":["Disqualified to be appointed as auditor","Eligible to be appointed as auditor","Eligible if approved by shareholders","None of the above"],"answer":0,"explanationHtml":"Section 141(3)(f) disqualifies a person whose relative is a director or employed as a director or KMP in the company."},{"id":10,"topic":"Corporate Accounting and Auditing","questionHtml":"What is the maximum number of company audits a Chartered Accountant can accept as per Section 141(3)(g) of the Companies Act, 2013?","optionsHtml":["10 companies","15 companies","20 companies","30 companies"],"answer":2,"explanationHtml":"Section 141(3)(g) limits the maximum number of company audits an auditor can hold to 20 companies."},{"id":11,"topic":"Corporate Accounting and Auditing","questionHtml":"In calculating the limit of 20 company audits per auditor under Section 141(3)(g), which of the following companies are excluded?","optionsHtml":["One Person Companies (OPC)","Dormant Companies","Small Companies and Private Companies having paid-up capital less than ₹ 100 Crore","All of the above"],"answer":3,"explanationHtml":"OPCs, dormant companies, small companies, and private companies with paid-up capital &lt; ₹ 100 Cr are excluded from the 20-audit limit."},{"id":12,"topic":"Corporate Accounting and Auditing","questionHtml":"A person who has been convicted by a court of an offence involving fraud and a period of ____________ has not elapsed from the date of such conviction is disqualified.","optionsHtml":["5 years","7 years","10 years","12 years"],"answer":2,"explanationHtml":"Section 141(3)(h) disqualifies any person convicted of an offence involving fraud for 10 years from conviction date."},{"id":13,"topic":"Corporate Accounting and Auditing","questionHtml":"First auditor of a non-government company shall be appointed by the Board of Directors within ____________ days from the date of registration of the company.","optionsHtml":["15 days","30 days","60 days","90 days"],"answer":1,"explanationHtml":"Under Section 139(6), the Board of Directors must appoint the first auditor within 30 days of registration."},{"id":14,"topic":"Corporate Accounting and Auditing","questionHtml":"If the Board of Directors fails to appoint the first auditor of a non-government company within 30 days, the members shall appoint the auditor within ____________ days at an EGM.","optionsHtml":["30 days","60 days","90 days","120 days"],"answer":2,"explanationHtml":"If Board fails, members appoint the first auditor within 90 days at an Extraordinary General Meeting (EGM)."},{"id":15,"topic":"Corporate Accounting and Auditing","questionHtml":"First auditor of a Government Company shall be appointed by the Comptroller and Auditor General of India (CAG) within ____________ days from registration.","optionsHtml":["30 days","60 days","90 days","180 days"],"answer":1,"explanationHtml":"Section 139(7) mandates CAG to appoint first auditor of a Govt company within 60 days of registration."},{"id":16,"topic":"Corporate Accounting and Auditing","questionHtml":"If CAG fails to appoint the first auditor of a Government Company within 60 days, the Board of Directors shall appoint such auditor within next ____________ days.","optionsHtml":["30 days","60 days","90 days","120 days"],"answer":0,"explanationHtml":"Under Section 139(7), if CAG fails within 60 days, BOD must appoint the auditor within the next 30 days."},{"id":17,"topic":"Corporate Accounting and Auditing","questionHtml":"Subsequent auditor of a non-government company is appointed at the Annual General Meeting (AGM) to hold office from the conclusion of that AGM till the conclusion of its ____________ AGM.","optionsHtml":["1st","3rd","5th","6th"],"answer":3,"explanationHtml":"Under Section 139(1), a subsequent auditor holds office from conclusion of the meeting till conclusion of the 6th AGM (5 years term)."},{"id":18,"topic":"Corporate Accounting and Auditing","questionHtml":"Subsequent auditor of a Government Company is appointed by CAG within a period of ____________ days from the commencement of the financial year.","optionsHtml":["60 days","90 days","180 days","210 days"],"answer":2,"explanationHtml":"Section 139(5) requires CAG to appoint subsequent auditor of a Govt company within 180 days from commencement of FY."},{"id":19,"topic":"Corporate Accounting and Auditing","questionHtml":"Written consent and certificate from the proposed auditor must be obtained before appointment under Section ____________.","optionsHtml":["Section 139(1)","Section 140(1)","Section 141(1)","Section 142(1)"],"answer":0,"explanationHtml":"Proviso to Section 139(1) requires obtaining written consent and a certificate from the auditor before appointment."},{"id":20,"topic":"Corporate Accounting and Auditing","questionHtml":"The company shall inform the auditor concerned of his appointment and file a notice of such appointment with the Registrar in Form ____________ within 15 days.","optionsHtml":["ADT-1","ADT-2","ADT-3","ADT-4"],"answer":0,"explanationHtml":"Notice of appointment of auditor to ROC must be filed in Form ADT-1 within 15 days of AGM."},{"id":21,"topic":"Corporate Accounting and Auditing","questionHtml":"Rotation of auditors is mandatory for listed companies and unlisted public companies having paid-up share capital of ____________ or more.","optionsHtml":["₹ 5 Crore","₹ 10 Crore","₹ 20 Crore","₹ 50 Crore"],"answer":1,"explanationHtml":"As per Section 139(2) and Rule 5, rotation applies to unlisted public companies with paid-up capital of ₹ 10 Crore or more."},{"id":22,"topic":"Corporate Accounting and Auditing","questionHtml":"Rotation of auditors applies to private limited companies having paid-up share capital of ____________ or more.","optionsHtml":["₹ 10 Crore","₹ 20 Crore","₹ 50 Crore","₹ 100 Crore"],"answer":2,"explanationHtml":"Rule 5 of Companies (Audit and Auditors) Rules, 2014 specifies ₹ 50 Crore threshold for private companies."},{"id":23,"topic":"Corporate Accounting and Auditing","questionHtml":"Under rotation provisions, an individual auditor cannot be appointed for more than ____________ consecutive term(s) of 5 years.","optionsHtml":["One term","Two terms","Three terms","Four terms"],"answer":0,"explanationHtml":"Section 139(2)(a) restricts an individual auditor to one term of 5 consecutive years."},{"id":24,"topic":"Corporate Accounting and Auditing","questionHtml":"Under rotation provisions, an audit firm cannot be appointed for more than ____________ consecutive term(s) of 5 years.","optionsHtml":["One term","Two terms","Three terms","Five terms"],"answer":1,"explanationHtml":"Section 139(2)(b) restricts an audit firm to two terms of 5 consecutive years (total 10 years)."},{"id":25,"topic":"Corporate Accounting and Auditing","questionHtml":"What is the mandatory cooling-off period required after completion of max tenure under rotation of auditors?","optionsHtml":["2 years","3 years","5 years","7 years"],"answer":2,"explanationHtml":"Section 139(2) mandates a cooling-off period of 5 years before re-appointment of auditor or audit firm."},{"id":26,"topic":"Corporate Accounting and Auditing","questionHtml":"Casual vacancy in the office of an auditor (other than by resignation) shall be filled by the Board of Directors within ____________ days.","optionsHtml":["15 days","30 days","60 days","90 days"],"answer":1,"explanationHtml":"Section 139(8) provides that casual vacancy (except resignation) is filled by BOD within 30 days."},{"id":27,"topic":"Corporate Accounting and Auditing","questionHtml":"If casual vacancy arises due to resignation of auditor, such appointment by BOD must also be approved by members in general meeting within ____________ months.","optionsHtml":["1 month","3 months","6 months","9 months"],"answer":1,"explanationHtml":"Casual vacancy due to resignation filled by Board must be approved at a general meeting within 3 months."},{"id":28,"topic":"Corporate Accounting and Auditing","questionHtml":"An auditor who has resigned from the company shall file a statement in Form ____________ within 30 days of resignation.","optionsHtml":["ADT-1","ADT-2","ADT-3","ADT-4"],"answer":2,"explanationHtml":"Resigned auditor must file a statement indicating reasons for resignation in Form ADT-3 within 30 days."},{"id":29,"topic":"Corporate Accounting and Auditing","questionHtml":"Failure by the auditor to file Form ADT-3 on resignation attracts a minimum penalty of ____________.","optionsHtml":["₹ 10,000","₹ 50,000 or statutory remuneration, whichever is less","₹ 1,00,000","₹ 5,00,000"],"answer":1,"explanationHtml":"Section 140(3) prescribes penalty of ₹ 50,000 or statutory remuneration of auditor, whichever is less."},{"id":30,"topic":"Corporate Accounting and Auditing","questionHtml":"An auditor appointed under Section 139 may be removed from office before expiry of term only by a special resolution of company after obtaining approval of CG in Form ____________.","optionsHtml":["ADT-1","ADT-2","ADT-3","ADT-4"],"answer":1,"explanationHtml":"Central Government approval for removal of auditor before term expiry must be sought in Form ADT-2."},{"id":31,"topic":"Corporate Accounting and Auditing","questionHtml":"The application to Central Government in Form ADT-2 for removal of auditor shall be made within ____________ days of Board resolution.","optionsHtml":["15 days","30 days","45 days","60 days"],"answer":1,"explanationHtml":"Section 140(1) requires submitting Form ADT-2 within 30 days of Board resolution."},{"id":32,"topic":"Corporate Accounting and Auditing","questionHtml":"Company shall hold general meeting to pass special resolution for removal of auditor within ____________ days of receiving Central Government approval.","optionsHtml":["30 days","60 days","90 days","120 days"],"answer":1,"explanationHtml":"Rule 7(2) mandates holding general meeting within 60 days of CG approval."},{"id":33,"topic":"Corporate Accounting and Auditing","questionHtml":"Remuneration of the auditor of a company is fixed in general meeting or in such manner as may be determined therein as per Section ____________.","optionsHtml":["Section 141","Section 142","Section 143","Section 144"],"answer":1,"explanationHtml":"Section 142 of the Companies Act, 2013 deals with fixing auditor&#39;s remuneration."},{"id":34,"topic":"Corporate Accounting and Auditing","questionHtml":"First auditor&#39;s remuneration may be fixed by the ____________.","optionsHtml":["Board of Directors","Shareholders in AGM","Central Government","Registrar of Companies"],"answer":0,"explanationHtml":"Under Section 142(1), remuneration of the first auditor appointed by BOD may be fixed by the Board."},{"id":35,"topic":"Corporate Accounting and Auditing","questionHtml":"Auditor&#39;s remuneration includes:","optionsHtml":["Fee payable to auditor","Expenses incurred by auditor in connection with audit","Facility extended to auditor","All of the above"],"answer":3,"explanationHtml":"Remuneration includes fees, out-of-pocket audit expenses, and facilities, but excludes fee for other services."},{"id":36,"topic":"Corporate Accounting and Auditing","questionHtml":"Section 143 of the Companies Act, 2013 lays down the ____________ of auditors.","optionsHtml":["Powers and duties","Qualifications","Remuneration","Punishment for fraud"],"answer":0,"explanationHtml":"Section 143 specifies powers, rights, and duties of auditors including reporting requirements."},{"id":37,"topic":"Corporate Accounting and Auditing","questionHtml":"An auditor of a company has a statutory right of access at all times to the books of account and vouchers of the company kept at:","optionsHtml":["Registered office only","Head office only","Registered office or any other place","Branch offices only"],"answer":2,"explanationHtml":"Section 143(1) grants right of access at all times to books of account and vouchers kept at registered office or elsewhere."},{"id":38,"topic":"Corporate Accounting and Auditing","questionHtml":"Auditor of a holding company has the right of access to records of all its ____________ in so far as it relates to consolidation.","optionsHtml":["Subsidiaries and associate companies","Competitor companies","Unrelated vendor companies","None of the above"],"answer":0,"explanationHtml":"Holding company auditor has statutory right of access to records of subsidiary and associate companies for financial consolidation."},{"id":39,"topic":"Corporate Accounting and Auditing","questionHtml":"Duty of auditor to report on fraud to Central Government applies if fraud amount involved is ____________ or more.","optionsHtml":["₹ 10 Lakhs","₹ 50 Lakhs","₹ 1 Crore","₹ 5 Crore"],"answer":2,"explanationHtml":"Section 143(12) read with Rule 13 requires reporting fraud of ₹ 1 Crore or above to the Central Government."},{"id":40,"topic":"Corporate Accounting and Auditing","questionHtml":"Reporting of fraud involving amount less than ₹ 1 Crore by auditor shall be made to the ____________ within 2 days.","optionsHtml":["Audit Committee or Board of Directors","Central Government","Registrar of Companies","Institute of Chartered Accountants of India"],"answer":0,"explanationHtml":"Frauds under ₹ 1 Crore must be reported to Audit Committee / Board within 2 days of knowledge."},{"id":41,"topic":"Corporate Accounting and Auditing","questionHtml":"Auditor reports fraud to Central Government in Form ____________.","optionsHtml":["ADT-1","ADT-2","ADT-3","ADT-4"],"answer":3,"explanationHtml":"Rule 13(1) mandates reporting fraud to Central Government in Form ADT-4."},{"id":42,"topic":"Corporate Accounting and Auditing","questionHtml":"Prohibition of auditor from rendering non-audit services like accounting, internal audit, design of financial system is specified under Section ____________.","optionsHtml":["Section 141","Section 143","Section 144","Section 145"],"answer":2,"explanationHtml":"Section 144 of Companies Act 2013 lists prohibited services that statutory auditor cannot provide to the company."},{"id":43,"topic":"Corporate Accounting and Auditing","questionHtml":"Auditor shall sign the auditor&#39;s report or sign or certify any other document of the company as per Section ____________.","optionsHtml":["Section 143","Section 144","Section 145","Section 146"],"answer":2,"explanationHtml":"Section 145 specifies auditor&#39;s duty to sign audit reports and financial certifications."},{"id":44,"topic":"Corporate Accounting and Auditing","questionHtml":"Under Section 146, auditor has a right to attend general meeting and shall be entitled to be heard on any part of business which concerns him as ____________.","optionsHtml":["Shareholder","Auditor","Director","Employee"],"answer":1,"explanationHtml":"Section 146 confers right to attend general meetings and be heard on business concerning auditor."},{"id":45,"topic":"Corporate Accounting and Auditing","questionHtml":"Punishment for contravention of provisions of Section 139, 143, 144, 145 by auditor is specified under Section ____________.","optionsHtml":["Section 146","Section 147","Section 148","Section 149"],"answer":1,"explanationHtml":"Section 147 lays down penalties for company and auditors for non-compliance with statutory audit provisions."},{"id":46,"topic":"Corporate Accounting and Auditing","questionHtml":"Section 148 of the Companies Act, 2013 relates to ____________.","optionsHtml":["Statutory Financial Audit","Internal Audit","Cost Audit","Secretarial Audit"],"answer":2,"explanationHtml":"Section 148 empowers Central Government to specify audit of cost records (Cost Audit)."},{"id":47,"topic":"Corporate Accounting and Auditing","questionHtml":"Cost Auditor is appointed by the Board of Directors within ____________ days of commencement of financial year.","optionsHtml":["30 days","60 days","90 days","180 days"],"answer":3,"explanationHtml":"Rule 6(1) of Companies (Cost Records and Audit) Rules requires appointing cost auditor within 180 days of FY commencement."},{"id":48,"topic":"Corporate Accounting and Auditing","questionHtml":"Company files notice of appointment of Cost Auditor with Central Government in Form ____________ within 30 days of Board meeting.","optionsHtml":["CRA-1","CRA-2","CRA-3","CRA-4"],"answer":1,"explanationHtml":"Form CRA-2 is filed for notice of appointment of Cost Auditor with Central Government."},{"id":49,"topic":"Corporate Accounting and Auditing","questionHtml":"Cost Auditor submits cost audit report to Board of Directors in Form ____________.","optionsHtml":["CRA-1","CRA-2","CRA-3","CRA-4"],"answer":2,"explanationHtml":"Cost Audit Report is submitted by cost auditor to Board in Form CRA-3."},{"id":50,"topic":"Corporate Accounting and Auditing","questionHtml":"Company files Cost Audit Report along with explanations to Central Government in Form ____________ within 30 days of receipt.","optionsHtml":["CRA-1","CRA-2","CRA-3","CRA-4"],"answer":3,"explanationHtml":"Form CRA-4 is used by company to submit cost audit report to Central Government."},{"id":51,"topic":"Corporate Accounting and Auditing","questionHtml":"Cost Audit is conducted by a ____________ in practice.","optionsHtml":["Chartered Accountant","Cost Accountant","Company Secretary","Advocate"],"answer":1,"explanationHtml":"Cost audit can be conducted only by a Cost Accountant (CMA) holding a valid certificate of practice."},{"id":52,"topic":"Corporate Accounting and Auditing","questionHtml":"Statutory auditor appointed under Section 139 ____________ be appointed as Cost Auditor under Section 148.","optionsHtml":["Can","Cannot","Can with CG permission","Can with Special Resolution"],"answer":1,"explanationHtml":"Section 148(5) explicitly states statutory auditor cannot be appointed as cost auditor of the same company."},{"id":53,"topic":"Corporate Accounting and Auditing","questionHtml":"Internal Audit under Section 138 is mandatory for every listed company and unlisted public company having turnover of ____________ or more.","optionsHtml":["₹ 50 Crore","₹ 100 Crore","₹ 200 Crore","₹ 500 Crore"],"answer":2,"explanationHtml":"Rule 13 requires internal audit for unlisted public companies with turnover &gt;= ₹ 200 Crore in preceding FY."},{"id":54,"topic":"Corporate Accounting and Auditing","questionHtml":"Internal Audit is mandatory for unlisted public companies having outstanding loans/borrowings from banks/FIs exceeding ____________ at any point during preceding FY.","optionsHtml":["₹ 25 Crore","₹ 50 Crore","₹ 100 Crore","₹ 200 Crore"],"answer":2,"explanationHtml":"Threshold for loans/borrowings for internal audit in unlisted public company is exceeding ₹ 100 Crore."},{"id":55,"topic":"Corporate Accounting and Auditing","questionHtml":"Internal Audit is mandatory for private companies having turnover of ____________ or more.","optionsHtml":["₹ 50 Crore","₹ 100 Crore","₹ 200 Crore","₹ 500 Crore"],"answer":2,"explanationHtml":"Rule 13 mandates internal audit for private companies with turnover of ₹ 200 Crore or more."},{"id":56,"topic":"Corporate Accounting and Auditing","questionHtml":"Internal Auditor may be:","optionsHtml":["A Chartered Accountant","A Cost Accountant","Such other professional as determined by Board","All of the above"],"answer":3,"explanationHtml":"Section 138(1) permits CA, Cost Accountant, or any other professional decided by Board to be internal auditor."},{"id":57,"topic":"Corporate Accounting and Auditing","questionHtml":"Internal Auditor ____________ an employee of the company.","optionsHtml":["Must be","Cannot be","May or may not be","None of the above"],"answer":2,"explanationHtml":"Explanation to Section 138 clarifies internal auditor may or may not be an employee of the company."},{"id":58,"topic":"Corporate Accounting and Auditing","questionHtml":"Secretarial Audit under Section 204 of Companies Act 2013 is applicable to listed companies and public companies having paid-up capital of ____________ or more.","optionsHtml":["₹ 10 Crore","₹ 25 Crore","₹ 50 Crore","₹ 100 Crore"],"answer":2,"explanationHtml":"Rule 9 of Companies (Appointment and Remuneration of Managerial Personnel) Rules specifies paid-up capital threshold of ₹ 50 Crore for Secretarial Audit."},{"id":59,"topic":"Corporate Accounting and Auditing","questionHtml":"Secretarial Audit is conducted by a ____________ in practice.","optionsHtml":["Chartered Accountant","Cost Accountant","Company Secretary","Legal Practitioner"],"answer":2,"explanationHtml":"Secretarial Audit can be conducted exclusively by a practicing Company Secretary (PCS)."},{"id":60,"topic":"Corporate Accounting and Auditing","questionHtml":"Secretarial Audit Report is submitted in Form ____________.","optionsHtml":["MR-1","MR-2","MR-3","MR-4"],"answer":2,"explanationHtml":"Secretarial Audit Report is issued by PCS in Form MR-3."},{"id":61,"topic":"Corporate Accounting and Auditing","questionHtml":"CARO 2020 (Companies Auditor&#39;s Report Order, 2020) applies to every company including foreign company except:","optionsHtml":["Banking company &amp; Insurance company","Section 8 company (charitable)","One Person Company (OPC) &amp; Small Company","All of the above"],"answer":3,"explanationHtml":"CARO 2020 excludes banking, insurance, Section 8 companies, OPCs, and small companies."},{"id":62,"topic":"Corporate Accounting and Auditing","questionHtml":"Private company is exempt from CARO 2020 if paid-up capital + reserves &lt;= ₹ 1 Cr, borrowings &lt;= ₹ 1 Cr and total revenue &lt;= ____________.","optionsHtml":["₹ 5 Crore","₹ 10 Crore","₹ 20 Crore","₹ 50 Crore"],"answer":1,"explanationHtml":"Exemption from CARO 2020 for private company requires total revenue (including discontinued ops) &lt;= ₹ 10 Crore during FY."},{"id":63,"topic":"Corporate Accounting and Auditing","questionHtml":"How many reporting clauses are contained in CARO 2020?","optionsHtml":["12 clauses","16 clauses","21 clauses","25 clauses"],"answer":2,"explanationHtml":"CARO 2020 contains 21 specific reporting clauses for statutory auditors."},{"id":64,"topic":"Corporate Accounting and Auditing","questionHtml":"In CARO 2020, Clause (i) deals with reporting on ____________.","optionsHtml":["Inventories","Property, Plant and Equipment and Intangible Assets","Loans and Advances","Internal Audit System"],"answer":1,"explanationHtml":"Clause (i) of CARO 2020 focuses on verification and title deeds of Property, Plant &amp; Equipment and Intangibles."},{"id":65,"topic":"Corporate Accounting and Auditing","questionHtml":"In CARO 2020, Clause (ii) covers reporting on physical verification of ____________.","optionsHtml":["Fixed Assets","Inventories &amp; Working Capital limits","Investments","Statutory dues"],"answer":1,"explanationHtml":"Clause (ii) covers physical verification of inventory and working capital sanctions exceeding ₹ 5 Cr."},{"id":66,"topic":"Corporate Accounting and Auditing","questionHtml":"Under CARO 2020 Clause (vii), auditor reports on regularity in depositing statutory dues like GST, EPF, ESI, Income Tax if unpaid for more than ____________ months.","optionsHtml":["1 month","3 months","6 months","12 months"],"answer":2,"explanationHtml":"Statutory dues outstanding for more than 6 months from due date must be reported under Clause (vii)."},{"id":67,"topic":"Corporate Accounting and Auditing","questionHtml":"In CARO 2020 Clause (xi), auditor reports whether any fraud by or on the company has been noticed or reported during the year under Section ____________.","optionsHtml":["143(12)","141(3)","140(2)","148(3)"],"answer":0,"explanationHtml":"Clause (xi) requires reporting on frauds noticed/reported and Form ADT-4 filed u/s 143(12)."},{"id":68,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 200 deals with:","optionsHtml":["Overall Objectives of the Independent Auditor and Conduct of an Audit","Agreeing the Terms of Audit Engagements","Quality Control for an Audit","Audit Documentation"],"answer":0,"explanationHtml":"SA 200 lays down overall objectives of independent auditor and conduct of audit in accordance with SAs."},{"id":69,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 210 deals with:","optionsHtml":["Audit Documentation","Agreeing the Terms of Audit Engagements","The Auditor&#39;s Responsibilities Relating to Fraud","Planning an Audit of Financial Statements"],"answer":1,"explanationHtml":"SA 210 governs agreeing terms of audit engagement between auditor and management."},{"id":70,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 240 deals with auditor&#39;s responsibilities relating to ____________ in an audit of financial statements.","optionsHtml":["Laws and regulations","Fraud","Errors only","Internal check"],"answer":1,"explanationHtml":"SA 240 sets out responsibilities regarding fraud in financial statement audits."},{"id":71,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 300 deals with:","optionsHtml":["Audit Sampling","Planning an Audit of Financial Statements","Audit Evidence","Substantive Procedures"],"answer":1,"explanationHtml":"SA 300 specifies requirements for planning an audit of financial statements."},{"id":72,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 500 deals with:","optionsHtml":["Audit Evidence","Audit Sampling","External Confirmations","Analytical Procedures"],"answer":0,"explanationHtml":"SA 500 governs audit evidence requirements and evaluation."},{"id":73,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 505 deals with:","optionsHtml":["Written Representations","External Confirmations","Initial Audit Engagements","Subsequent Events"],"answer":1,"explanationHtml":"SA 505 provides guidance on external confirmation procedures (bank, debtors, creditors)."},{"id":74,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 530 deals with:","optionsHtml":["Audit Sampling","Audit Documentation","Going Concern","Related Parties"],"answer":0,"explanationHtml":"SA 530 applies when auditor uses audit sampling in performing audit procedures."},{"id":75,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 570 deals with auditor&#39;s responsibilities regarding ____________ assumption.","optionsHtml":["Accrual basis","Consistency","Going Concern","Materiality"],"answer":2,"explanationHtml":"SA 570 focuses on auditor responsibilities regarding management&#39;s use of Going Concern assumption."},{"id":76,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 700 deals with:","optionsHtml":["Forming an Opinion and Reporting on Financial Statements","Modifications to the Opinion","Emphasis of Matter Paragraphs","Comparative Information"],"answer":0,"explanationHtml":"SA 700 specifies forming an opinion and structure of unmodified audit report."},{"id":77,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 705 deals with:","optionsHtml":["Forming an Unmodified Opinion","Modifications to the Opinion in the Independent Auditor&#39;s Report","Key Audit Matters","Audit Planning"],"answer":1,"explanationHtml":"SA 705 governs issuing modified audit opinions (Qualified, Adverse, Disclaimer)."},{"id":78,"topic":"Corporate Accounting and Auditing","questionHtml":"Types of modified audit opinions under SA 705 are:","optionsHtml":["Qualified Opinion","Adverse Opinion","Disclaimer of Opinion","All of the above"],"answer":3,"explanationHtml":"SA 705 defines three types of modified opinions: Qualified, Adverse, and Disclaimer of Opinion."},{"id":79,"topic":"Corporate Accounting and Auditing","questionHtml":"When auditor concludes that misstatements are material but not pervasive to financial statements, auditor issues a/an:","optionsHtml":["Unmodified Opinion","Qualified Opinion","Adverse Opinion","Disclaimer of Opinion"],"answer":1,"explanationHtml":"Qualified opinion is issued when misstatements are material but not pervasive."},{"id":80,"topic":"Corporate Accounting and Auditing","questionHtml":"When auditor obtains sufficient evidence that misstatements are both material AND pervasive, auditor issues a/an:","optionsHtml":["Qualified Opinion","Adverse Opinion","Disclaimer of Opinion","Emphasis of Matter"],"answer":1,"explanationHtml":"Adverse opinion is expressed when misstatements are both material and pervasive to financial statements."},{"id":81,"topic":"Corporate Accounting and Auditing","questionHtml":"When auditor is unable to obtain sufficient audit evidence and possible effects of undetected misstatements could be both material AND pervasive, auditor issues a/an:","optionsHtml":["Adverse Opinion","Disclaimer of Opinion","Qualified Opinion","Clean Opinion"],"answer":1,"explanationHtml":"Disclaimer of opinion is expressed when inability to obtain evidence could be material and pervasive."},{"id":82,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 706 deals with Emphasis of Matter Paragraphs and ____________ Paragraphs in the Independent Auditor&#39;s Report.","optionsHtml":["Key Audit Matters","Other Matter","Going Concern","Management Responsibility"],"answer":1,"explanationHtml":"SA 706 covers Emphasis of Matter and Other Matter paragraphs in auditor&#39;s report."},{"id":83,"topic":"Corporate Accounting and Auditing","questionHtml":"SA 701 applies to listed entities for reporting ____________ in auditor&#39;s report.","optionsHtml":["Key Audit Matters (KAM)","Embezzlement details","Taxation liabilities","Director qualification"],"answer":0,"explanationHtml":"SA 701 mandates communicating Key Audit Matters (KAM) in audit reports of listed entities."},{"id":84,"topic":"Corporate Accounting and Auditing","questionHtml":"Vouching refers to the examination of documentary evidence in support of transactions recorded in:","optionsHtml":["Books of Prime Entry / Journal","Final Balance Sheet","Trial Balance","Audit Report"],"answer":0,"explanationHtml":"Vouching involves examining underlying documentary evidence supporting entries in prime books."},{"id":85,"topic":"Corporate Accounting and Auditing","questionHtml":"Verification of assets involves confirming:","optionsHtml":["Existence and ownership","Valuation and possession","Freedom from unrecorded charge","All of the above"],"answer":3,"explanationHtml":"Verification ensures assets exist, belong to entity, are properly valued, and free from undisclosed liens."},{"id":86,"topic":"Corporate Accounting and Auditing","questionHtml":"Valuation of assets is the primary responsibility of:","optionsHtml":["Statutory Auditor","Management of the company","Internal Auditor","Government Valuer"],"answer":1,"explanationHtml":"Valuation of assets is management&#39;s responsibility; auditor tests and verifies management&#39;s valuation."},{"id":87,"topic":"Corporate Accounting and Auditing","questionHtml":"Physical verification of fixed assets is the responsibility of:","optionsHtml":["Statutory Auditor","Management","Cost Auditor","CAG"],"answer":1,"explanationHtml":"Management is responsible for conducting physical verification of fixed assets at reasonable intervals."},{"id":88,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is an internal documentary evidence?","optionsHtml":["Bank statement","Supplier invoice","Sales invoice copy issued to customer","Transporter LR receipt"],"answer":2,"explanationHtml":"Sales invoice copy generated inside the business entity is internal documentary evidence."},{"id":89,"topic":"Corporate Accounting and Auditing","questionHtml":"Which of the following is an external documentary evidence?","optionsHtml":["Goods Received Note (GRN)","Purchase Order copy","Bank Confirmation Letter","Store requisition slip"],"answer":2,"explanationHtml":"Bank confirmation letters sent directly by third-party banks are external evidence."},{"id":90,"topic":"Corporate Accounting and Auditing","questionHtml":"Audit of educational institutions involves verifying:","optionsHtml":["Fee receipts and concessions","Grants received from Govt/UGC","Capital expenditure on lab/library","All of the above"],"answer":3,"explanationHtml":"Educational institution audit checks fee register, Govt grants, staff salaries, library and infrastructure spends."},{"id":91,"topic":"Corporate Accounting and Auditing","questionHtml":"Audit of a hospital includes special verification of:","optionsHtml":["Patients collection register &amp; bed charges","Purchase &amp; consumption of medicines","Free treatment / charity compliance","All of the above"],"answer":3,"explanationHtml":"Hospital audit verifies indoor/outdoor patient fees, pharmacy stock, medical equipment, and concessions."},{"id":92,"topic":"Corporate Accounting and Auditing","questionHtml":"Audit of a hotel includes verification of:","optionsHtml":["Visitors&#39; Boarding and Lodging Register","Food and Beverage sales","Housekeeping and laundry expenses","All of the above"],"answer":3,"explanationHtml":"Hotel audit covers room occupancy registers, bar/restaurant collections, room charges, and store controls."},{"id":93,"topic":"Corporate Accounting and Auditing","questionHtml":"Joint Audit refers to audit conducted by:","optionsHtml":["Two or more statutory auditors jointly","Statutory auditor and internal auditor","Cost auditor and secretarial auditor","CAG and private firm"],"answer":0,"explanationHtml":"SA 299 deals with Joint Audit where two or more auditors conduct audit jointly."},{"id":94,"topic":"Corporate Accounting and Auditing","questionHtml":"Branch Audit under Section 143(8) can be conducted by company auditor or:","optionsHtml":["Any person qualified for appointment as auditor under Section 141","A foreign accountant for foreign branch","Both (1) and (2)","None of the above"],"answer":2,"explanationHtml":"Branch audit can be done by statutory auditor or another CA, or local qualified accountant for foreign branch."},{"id":95,"topic":"Corporate Accounting and Auditing","questionHtml":"Branch auditor submits his audit report to:","optionsHtml":["Company&#39;s Statutory Auditor","Registrar of Companies","Shareholders directly","Central Government"],"answer":0,"explanationHtml":"Section 143(8) requires branch auditor to prepare report and send it to main statutory auditor."},{"id":96,"topic":"Corporate Accounting and Auditing","questionHtml":"Under Section 139(9), a retiring auditor may be re-appointed at AGM unless:","optionsHtml":["He is disqualified for re-appointment","He has given notice in writing of unwillingness","A special resolution has been passed appointing someone else","All of the above"],"answer":3,"explanationHtml":"Section 139(9) states retiring auditor can be re-appointed unless disqualified, unwilling, or another auditor is appointed."},{"id":97,"topic":"Corporate Accounting and Auditing","questionHtml":"Where at any AGM, no auditor is appointed or re-appointed, the existing auditor shall:","optionsHtml":["Continue to be auditor of company","Vacate office immediately","Be replaced by CAG","Be replaced by ROC"],"answer":0,"explanationHtml":"Section 139(10) specifies if no auditor is appointed/reappointed at AGM, existing auditor continues."},{"id":98,"topic":"Corporate Accounting and Auditing","questionHtml":"Auditor&#39;s Civil Liability for negligence arises when:","optionsHtml":["Auditor fails to exercise reasonable care and skill resulting in financial loss to client","Auditor makes a minor typo error","Company makes profits","Auditor charges higher fees"],"answer":0,"explanationHtml":"Civil liability for negligence requires proof of duty of care, breach/negligence, and consequential financial loss."},{"id":99,"topic":"Corporate Accounting and Auditing","questionHtml":"Auditor&#39;s Criminal Liability under Companies Act arises for:","optionsHtml":["Making false statements in audit report knowingly (Section 448/447)","Failure to file ADT-3 within time","Non-compliance with procedural technicalities","All of the above"],"answer":0,"explanationHtml":"Section 448 read with Section 447 imposes criminal liability for fraudulent or false statements in audit reports."},{"id":100,"topic":"Corporate Accounting and Auditing","questionHtml":"National Financial Reporting Authority (NFRA) is constituted under Section ____________ of Companies Act 2013.","optionsHtml":["Section 132","Section 133","Section 134","Section 135"],"answer":0,"explanationHtml":"Section 132 of Companies Act 2013 provides for establishment of NFRA to oversee accounting and auditing standards."},{"id":101,"topic":"Corporate Accounting and Auditing","questionHtml":"NFRA has powers to investigate professional misconduct of auditors of listed companies and large unlisted companies, and can impose penalty up to:","optionsHtml":["5 times of fees received (individuals) and 10 times (firms)","₹ 1 Lakh","₹ 5 Lakhs","₹ 10 Lakhs"],"answer":0,"explanationHtml":"NFRA can impose monetary penalty up to 5 times fees for individuals and 10 times for audit firms."},{"id":102,"topic":"Corporate Accounting and Auditing","questionHtml":"NFRA can debar an auditor or audit firm from practice for a minimum period of 6 months up to a maximum of ____________.","optionsHtml":["2 years","5 years","10 years","Life time"],"answer":2,"explanationHtml":"NFRA has power to debar member/firm from practice for 6 months to 10 years."},{"id":103,"topic":"Corporate Accounting and Auditing","questionHtml":"Auditing and Assurance Standards Board (AASB) is constituted by:","optionsHtml":["ICAI","ICSI","ICMAI","Ministry of Corporate Affairs"],"answer":0,"explanationHtml":"AASB is a standing committee of the Institute of Chartered Accountants of India (ICAI)."},{"id":104,"topic":"Corporate Accounting and Auditing","questionHtml":"Standard on Quality Control (SQC 1) applies to:","optionsHtml":["All audit firms performing audits and reviews of historical financial information","Cost audit firms only","Government departments","Tax authorities"],"answer":0,"explanationHtml":"SQC 1 sets quality control standards for firms performing financial statement audits and assurance engagements."},{"id":105,"topic":"Corporate Accounting and Auditing","questionHtml":"In internal reconstruction of a company, scheme of capital reduction requires confirmation by:","optionsHtml":["National Company Law Tribunal (NCLT)","Central Government","Reserve Bank of India","SEBI"],"answer":0,"explanationHtml":"Under Section 66 of Companies Act 2013, capital reduction scheme must be confirmed by NCLT."},{"id":106,"topic":"Corporate Accounting and Auditing","questionHtml":"Account opened to execute Internal Reconstruction scheme is known as:","optionsHtml":["Capital Reduction / Reconstruction Account","Revaluation Account","Realisation Account","Profit &amp; Loss Adjustment Account"],"answer":0,"explanationHtml":"Capital Reduction or Reconstruction Account absorbs sacrifices made by stakeholders and writes off accumulated losses."},{"id":107,"topic":"Corporate Accounting and Auditing","questionHtml":"Balance remaining in Capital Reduction Account after writing off accumulated losses and fictitious assets is transferred to:","optionsHtml":["Capital Reserve","General Reserve","Securities Premium","Profit &amp; Loss Account"],"answer":0,"explanationHtml":"Any surplus balance in Capital Reduction Account is transferred to Capital Reserve."},{"id":108,"topic":"Corporate Accounting and Auditing","questionHtml":"Amalgamation in the nature of merger under AS 14 / Ind AS 103 requires all assets and liabilities of transferor company to be recorded at:","optionsHtml":["Carrying amounts (Book values)","Fair values","Liquidation values","Revalued amounts"],"answer":0,"explanationHtml":"Pooling of interest method for merger records assets/liabilities at their existing book values."},{"id":109,"topic":"Corporate Accounting and Auditing","questionHtml":"Amalgamation in the nature of purchase under AS 14 records assets and liabilities at:","optionsHtml":["Book values or agreed Fair values","Cost minus 50%","Historical cost always","Nil"],"answer":0,"explanationHtml":"Purchase method records assets and liabilities at agreed fair values."},{"id":110,"topic":"Corporate Accounting and Auditing","questionHtml":"Excess of purchase consideration paid over net assets acquired in amalgamation is debited to:","optionsHtml":["Goodwill Account","Capital Reserve Account","General Reserve Account","P&amp;L Account"],"answer":0,"explanationHtml":"When purchase consideration exceeds net assets acquired, the difference is Goodwill."},{"id":111,"topic":"Corporate Accounting and Auditing","questionHtml":"Excess of net assets acquired over purchase consideration paid in amalgamation is credited to:","optionsHtml":["Capital Reserve Account","Goodwill Account","General Reserve","Revenue Reserve"],"answer":0,"explanationHtml":"When net assets acquired exceed purchase consideration, the gain is credited to Capital Reserve."},{"id":112,"topic":"Corporate Accounting and Auditing","questionHtml":"In liquidation of a company, liquidator prepares a statement of accounts known as:","optionsHtml":["Liquidator&#39;s Final Statement of Account","Realisation Account","Deficiency Account","Statement of Affairs"],"answer":0,"explanationHtml":"Liquidator submits Liquidator&#39;s Final Statement of Account showing cash realizations and payments."},{"id":113,"topic":"Corporate Accounting and Auditing","questionHtml":"Preferential creditors in corporate liquidation include:","optionsHtml":["Revenues, taxes, cesses due to Govt within 12 months","Wages/salaries of employees for period &lt;= 4 months","Accrued holiday remuneration to employees","All of the above"],"answer":3,"explanationHtml":"Preferential payments under Companies Act include Govt taxes due within 12 months, employee wages up to 4 months, and holiday remuneration."},{"id":114,"topic":"Corporate Accounting and Auditing","questionHtml":"Under Section 326 of Companies Act 2013, workmen&#39;s dues are paid ____________ with secured creditors.","optionsHtml":["Pari Passu (equally)","After unsecured creditors","Before all secured creditors","At the discretion of liquidator"],"answer":0,"explanationHtml":"Workmen&#39;s dues rank pari passu with secured creditors&#39; claims over assets."},{"id":115,"topic":"Corporate Accounting and Auditing","questionHtml":"Intrinsic value of an equity share is calculated as:","optionsHtml":["Net Assets available for Equity Shareholders / Number of Equity Shares","Total Assets / Total Liabilities","Dividend / Market Price","Earnings / Total Capital"],"answer":0,"explanationHtml":"Intrinsic Value (Net Assets Method) = Net Assets attributable to equity shareholders / Number of equity shares."},{"id":116,"topic":"Corporate Accounting and Auditing","questionHtml":"Yield value of a share is calculated based on:","optionsHtml":["Expected rate of return / Normal rate of return × Paid-up value per share","Book value of assets","Liquidation value","Face value only"],"answer":0,"explanationHtml":"Yield method values share based on expected dividend/earning rate relative to normal market rate."},{"id":117,"topic":"Corporate Accounting and Auditing","questionHtml":"Fair value of a share is equal to:","optionsHtml":["(Intrinsic Value + Yield Value) / 2","Intrinsic Value × Yield Value","Market Price + Book Value","Face Value + Premium"],"answer":0,"explanationHtml":"Fair Value is the arithmetic average of Intrinsic Value and Yield Value."},{"id":118,"topic":"Corporate Accounting and Auditing","questionHtml":"Goodwill is valued under Super Profit Method as:","optionsHtml":["Super Profit × Number of years&#39; purchase","Average Profit × Number of years&#39; purchase","Capital Employed × Normal rate","Total Assets - Total Liabilities"],"answer":0,"explanationHtml":"Goodwill under Super Profit method = Super Profit (Actual Maintainable Profit - Normal Profit) × Number of Years&#39; Purchase."},{"id":119,"topic":"Corporate Accounting and Auditing","questionHtml":"Super Profit is computed as:","optionsHtml":["Average Maintainable Profit - Normal Profit","Normal Profit - Average Profit","Gross Profit - Net Profit","Operating Profit - Tax"],"answer":0,"explanationHtml":"Super Profit = Future Maintainable Average Profits minus Normal Profits (Capital Employed × Normal Rate of Return)."},{"id":120,"topic":"Corporate Accounting and Auditing","questionHtml":"Capitalization of Super Profit method computes Goodwill as:","optionsHtml":["Super Profit / Normal Rate of Return × 100","Average Profit / Normal Rate of Return × 100","Super Profit × Capital Employed","Normal Profit / 100"],"answer":0,"explanationHtml":"Capitalized Value of Super Profit = (Super Profit / Normal Rate of Return) × 100."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

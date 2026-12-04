@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 9: Operations Management and Strategic Management — MCQ Bank (150 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank","paperLabel":"Paper 9: Operations Management and Strategic Management","groupLabel":"CMA Intermediate · Group II (Syllabus 2022)","category":"Topic-Wise","timeMin":96,"questions":[{"id":1,"topic":"Operations Management","questionHtml":"Which of the following best defines Operations Management?","optionsHtml":["Management of financial resources","Transformation of inputs into outputs","Marketing of goods and services","Recruitment of personnel"],"answer":1,"explanationHtml":"Operations management is concerned with converting inputs like raw materials into outputs like goods and services."},{"id":2,"topic":"Operations Management","questionHtml":"In qualitative forecasting, which technique uses a panel of experts through iterative questionnaires?","optionsHtml":["Delphi Technique","Moving Average","Exponential Smoothing","Regression Analysis"],"answer":0,"explanationHtml":"The Delphi method collects expert opinions iteratively and anonymously to reach a consensus forecast."},{"id":3,"topic":"Operations Management","questionHtml":"Which forecasting method assigns higher weight to recent data using a smoothing constant alpha?","optionsHtml":["Simple Average","Exponential Smoothing","Linear Trend","Weighted Index"],"answer":1,"explanationHtml":"Exponential smoothing uses a smoothing constant alpha (0 to 1) to weight recent actual demand vs prior forecast."},{"id":4,"topic":"Operations Management","questionHtml":"If actual demand is 120 units and forecasted demand was 100 units, what is the forecast error?","optionsHtml":["20 units","-20 units","1.2 units","0.8 units"],"answer":0,"explanationHtml":"Forecast error = Actual Demand - Forecasted Demand = 120 - 100 = 20 units."},{"id":5,"topic":"Operations Management","questionHtml":"Which component of time series represents long-term upward or downward movement?","optionsHtml":["Seasonal variation","Cyclical variation","Trend","Random fluctuation"],"answer":2,"explanationHtml":"Trend reflects the long-term direction of data over an extended period of time."},{"id":6,"topic":"Operations Management","questionHtml":"Which of the following is a long-term decision in Operations Management?","optionsHtml":["Daily scheduling","Facility location selection","Inventory reordering","Shift allocation"],"answer":1,"explanationHtml":"Facility location involves heavy capital investment and is a strategic long-term decision."},{"id":7,"topic":"Operations Management","questionHtml":"In 3-month simple moving average forecasting, what is the weight assigned to each month?","optionsHtml":["0.5","0.333","0.25","1.0"],"answer":1,"explanationHtml":"In a 3-month simple moving average, each month receives an equal weight of 1/3 (0.333)."},{"id":8,"topic":"Operations Management","questionHtml":"Tracking signal is used in demand forecasting to measure:","optionsHtml":["Forecast bias","Inventory turnover","Machine capacity","Product quality"],"answer":0,"explanationHtml":"Tracking signal monitors forecast performance by measuring cumulative forecast error against MAD."},{"id":9,"topic":"Operations Management","questionHtml":"Mean Absolute Deviation (MAD) measures which aspect of a forecast?","optionsHtml":["Direction of error","Average magnitude of error","Trend percentage","Seasonal index"],"answer":1,"explanationHtml":"MAD calculates the average magnitude of absolute errors regardless of direction."},{"id":10,"topic":"Operations Management","questionHtml":"Which forecasting technique relies on historical demand patterns without causal variables?","optionsHtml":["Time Series Analysis","Econometric Modeling","Market Research","Delphi Method"],"answer":0,"explanationHtml":"Time series methods forecast future values based solely on past historical trends."},{"id":11,"topic":"Operations Management","questionHtml":"Short-term demand forecasts are typically used for:","optionsHtml":["Plant expansion","New product introduction","Production scheduling","Technology selection"],"answer":2,"explanationHtml":"Short-term forecasts (days/weeks) guide operational activities like master production scheduling."},{"id":12,"topic":"Operations Management","questionHtml":"Which type of transformation process is used in oil refineries?","optionsHtml":["Job Shop Process","Batch Process","Continuous Process","Project Process"],"answer":2,"explanationHtml":"Continuous process involves non-stop automated flow of standardized liquids or chemicals."},{"id":13,"topic":"Operations Management","questionHtml":"The primary objective of operations management is to optimize:","optionsHtml":["Customer satisfaction and efficiency","Tax liability","Advertising spend","Share capital"],"answer":0,"explanationHtml":"Operations management aims to maximize operational efficiency and deliver customer satisfaction."},{"id":14,"topic":"Operations Management","questionHtml":"Seasonality in demand forecasting refers to patterns that repeat within:","optionsHtml":["1 year or less","5 to 10 years","Decades","Random intervals"],"answer":0,"explanationHtml":"Seasonal variations recur at regular intervals within a single year (e.g., weather, holidays)."},{"id":15,"topic":"Operations Management","questionHtml":"Which model uses linear equation Y = a + bX to project demand?","optionsHtml":["Linear Regression","Exponential Smoothing","Moving Average","Delphi Technique"],"answer":0,"explanationHtml":"Simple linear regression fits a straight line trend equation Y = a + bX to historical data."},{"id":16,"topic":"Operations Management","questionHtml":"Which plant layout is best suited for high-volume, standardized product manufacture?","optionsHtml":["Process Layout","Product Layout","Fixed Position Layout","Cellular Layout"],"answer":1,"explanationHtml":"Product layout arranges machines in sequential line flow ideal for mass production."},{"id":17,"topic":"Operations Management","questionHtml":"In which layout are machines grouped together based on similar functions or processes?","optionsHtml":["Process Layout","Product Layout","Combination Layout","Fixed Position Layout"],"answer":0,"explanationHtml":"Process layout groups similar operations together (e.g., all lathes in one department)."},{"id":18,"topic":"Operations Management","questionHtml":"Shipbuilding and construction of bridges use which type of layout?","optionsHtml":["Process Layout","Product Layout","Fixed Position Layout","Cellular Layout"],"answer":2,"explanationHtml":"Fixed position layout keeps the heavy main product stationary while men and tools move around it."},{"id":19,"topic":"Operations Management","questionHtml":"Group Technology (GT) forms the basis for which type of layout?","optionsHtml":["Product Layout","Cellular Layout","Process Layout","Fixed Position Layout"],"answer":1,"explanationHtml":"Cellular manufacturing uses Group Technology to group part families into self-contained cells."},{"id":20,"topic":"Operations Management","questionHtml":"Line balancing is a technique primarily associated with which layout?","optionsHtml":["Product Layout","Process Layout","Fixed Position Layout","Hybrid Layout"],"answer":0,"explanationHtml":"Line balancing assigns tasks to workstation assembly lines to equalize workstation times."},{"id":21,"topic":"Operations Management","questionHtml":"What is cycle time in assembly line balancing?","optionsHtml":["Total time to make a product","Time interval between successive finished units","Downtime of machines","Setup time for machines"],"answer":1,"explanationHtml":"Cycle time is the maximum time allowed at each workstation to meet required output rate."},{"id":22,"topic":"Operations Management","questionHtml":"Which of the following is a quantitative facility location evaluation method?","optionsHtml":["Center of Gravity Method","Delphi Technique","Brainstorming","Swot Analysis"],"answer":0,"explanationHtml":"Center of Gravity method uses mathematical coordinates and shipping volumes to locate distribution hubs."},{"id":23,"topic":"Operations Management","questionHtml":"Line efficiency in line balancing is calculated as:","optionsHtml":["(Total Task Time / (Number of Workstations x Cycle Time)) x 100","(Cycle Time / Total Task Time) x 100","(Idle Time / Cycle Time) x 100","(Number of Workstations / Cycle Time) x 100"],"answer":0,"explanationHtml":"Line efficiency = (Sum of task times / (Actual stations * Cycle time)) * 100."},{"id":24,"topic":"Operations Management","questionHtml":"Smooth material flow with minimal material handling cost is a key goal of:","optionsHtml":["Plant Layout","Financial Auditing","Sales Promotion","Legal Compliance"],"answer":0,"explanationHtml":"An optimal plant layout reduces material movement distance and handling expenses."},{"id":25,"topic":"Operations Management","questionHtml":"Which factor is most critical when selecting location for a heavy brick manufacturing plant?","optionsHtml":["Proximity to raw material","Proximity to capital market","Availability of high-speed internet","Climatic temperature"],"answer":0,"explanationHtml":"Bulky and heavy raw materials dictate placing production near raw material deposits to cut freight costs."},{"id":26,"topic":"Operations Management","questionHtml":"Balance delay in line balancing represents:","optionsHtml":["Percentage of idle time on assembly line","Total time to balance line","Delay in raw material delivery","Machine maintenance period"],"answer":0,"explanationHtml":"Balance delay = 100% - Line Efficiency, representing percentage of unutilized line capacity."},{"id":27,"topic":"Operations Management","questionHtml":"Job shop production systems generally exhibit:","optionsHtml":["High volume, low variety","Low volume, high variety","High volume, high variety","Continuous standardized flow"],"answer":1,"explanationHtml":"Job shops handle customized products with low batch volumes and high variety."},{"id":28,"topic":"Operations Management","questionHtml":"Which layout has highest flexibility to handle product changes?","optionsHtml":["Product Layout","Process Layout","Continuous Flow Layout","Automated Transfer Line"],"answer":1,"explanationHtml":"Process layout offers flexible general-purpose machines capable of diverse operations."},{"id":29,"topic":"Operations Management","questionHtml":"Break-even analysis in location selection compares:","optionsHtml":["Total cost vs output volume for alternative sites","Labor wage rates only","Tax rates across states","Distance to sea ports"],"answer":0,"explanationHtml":"Location break-even analysis charts fixed and variable costs against output volume for different locations."},{"id":30,"topic":"Operations Management","questionHtml":"Which of the following is an advantage of a product layout?","optionsHtml":["High machine utilization and low unit cost","High flexibility","Low capital investment","Simple general-purpose machinery"],"answer":0,"explanationHtml":"Product layout achieves low unit variable costs and high efficiency in mass production."},{"id":31,"topic":"Operations Management","questionHtml":"Which function of PPC determines the exact path or sequence of operations?","optionsHtml":["Routing","Scheduling","Dispatching","Expediting"],"answer":0,"explanationHtml":"Routing fixes the chronological flow and machine path that materials follow."},{"id":32,"topic":"Operations Management","questionHtml":"Which function of PPC assigns specific starting and completion times to jobs?","optionsHtml":["Routing","Scheduling","Loading","Dispatching"],"answer":1,"explanationHtml":"Scheduling sets timetable for start and finish dates of work orders."},{"id":33,"topic":"Operations Management","questionHtml":"Issuing work orders, job cards, and tool requests to shop floor is called:","optionsHtml":["Scheduling","Dispatching","Routing","Follow-up"],"answer":1,"explanationHtml":"Dispatching is the execution phase releasing actual production orders to machines."},{"id":34,"topic":"Operations Management","questionHtml":"Master Production Schedule (MPS) specifies:","optionsHtml":["What end items to produce and when","Raw material purchase dates","Employee shift timings","Financial budget allocations"],"answer":0,"explanationHtml":"MPS details specific end-item quantities to be manufactured in each time period."},{"id":35,"topic":"Operations Management","questionHtml":"Gantt charts are widely used in operations for:","optionsHtml":["Quality control","Production scheduling and progress tracking","Facility location","Job evaluation"],"answer":1,"explanationHtml":"Gantt charts visually plot scheduled tasks against time scales to track job status."},{"id":36,"topic":"Operations Management","questionHtml":"The process of assigning specific jobs to specific machines or work centers is called:","optionsHtml":["Routing","Loading","Dispatching","Expediting"],"answer":1,"explanationHtml":"Loading allocates total workload onto specific machines or work centers."},{"id":37,"topic":"Operations Management","questionHtml":"Expediting (or Follow-up) in PPC is primarily concerned with:","optionsHtml":["Designing new products","Monitoring progress to eliminate delays","Calculating EOQ","Hiring shop floor workers"],"answer":1,"explanationHtml":"Expediting tracks actual progress against schedule to resolve bottlenecks and delays."},{"id":38,"topic":"Operations Management","questionHtml":"Which scheduling rule prioritizes jobs based on earliest due date?","optionsHtml":["FCFS (First Come First Served)","EDD (Earliest Due Date)","SPT (Shortest Processing Time)","LPT (Longest Processing Time)"],"answer":1,"explanationHtml":"EDD rule sequences jobs with the closest deadline first to minimize tardiness."},{"id":39,"topic":"Operations Management","questionHtml":"Shortest Processing Time (SPT) rule in job sequencing tends to minimize:","optionsHtml":["Average flow time and job queue","Maximum tardiness","Setup costs","Total work hours"],"answer":0,"explanationHtml":"SPT minimizes average completion/flow time and number of in-process jobs."},{"id":40,"topic":"Operations Management","questionHtml":"Johnson&#39;s Rule is used for sequencing N jobs through:","optionsHtml":["Two machines in series","Ten machines in parallel","Random job paths","Assembly lines only"],"answer":0,"explanationHtml":"Johnson&#39;s algorithm finds optimal job sequence for N jobs processed sequentially on 2 machines."},{"id":41,"topic":"Operations Management","questionHtml":"In Material Requirements Planning (MRP I), the Bill of Materials (BOM) provides:","optionsHtml":["Product structure listing components and quantities","Employee salary details","Customer addresses","Machine breakdown history"],"answer":0,"explanationHtml":"BOM lists all sub-assemblies, parts, and raw materials needed for one unit of end item."},{"id":42,"topic":"Operations Management","questionHtml":"MRP II stands for:","optionsHtml":["Material Resource Planning","Manufacturing Resource Planning","Management Resource Processing","Master Requirement Program"],"answer":1,"explanationHtml":"MRP II integrates financial, human, and engineering resources with manufacturing planning."},{"id":43,"topic":"Operations Management","questionHtml":"Enterprise Resource Planning (ERP) extends MRP II by:","optionsHtml":["Integrating all functional areas across enterprise","Focusing only on inventory control","Replacing shop floor machinery","Eliminating management overheads"],"answer":0,"explanationHtml":"ERP links finance, HR, sales, supply chain, and manufacturing into a single enterprise system."},{"id":44,"topic":"Operations Management","questionHtml":"Critical Ratio (CR) in scheduling is computed as:","optionsHtml":["Time Remaining / Work Remaining","Work Remaining / Time Remaining","Actual Time / Standard Time","Setup Time / Processing Time"],"answer":0,"explanationHtml":"Critical Ratio = (Due Date - Current Date) / Work Processing Time. CR &lt; 1 indicates behind schedule."},{"id":45,"topic":"Operations Management","questionHtml":"Forward scheduling starts scheduling activities from:","optionsHtml":["Known due date backwards","Date job requirements are known forward","Middle of the project","Completion date backwards"],"answer":1,"explanationHtml":"Forward scheduling schedules tasks as soon as requirements are released."},{"id":46,"topic":"Operations Management","questionHtml":"Work Study consists of which two primary techniques?","optionsHtml":["Method Study and Work Measurement (Time Study)","Cost Study and Quality Study","Sales Study and Market Study","Safety Study and Health Study"],"answer":0,"explanationHtml":"Work study combines Method Study (to simplify work) and Work Measurement (to set standard times)."},{"id":47,"topic":"Operations Management","questionHtml":"The main objective of Method Study is:","optionsHtml":["Setting wage incentives","Finding the best and most efficient way of doing work","Calculating taxes","Designing company logos"],"answer":1,"explanationHtml":"Method study systematically analyzes existing work methods to eliminate waste and optimize process."},{"id":48,"topic":"Operations Management","questionHtml":"In process charts, a circle symbol represents which activity?","optionsHtml":["Inspection","Operation","Transport","Storage"],"answer":1,"explanationHtml":"Standard ASME symbol circle denotes an operation where material is changed or processed."},{"id":49,"topic":"Operations Management","questionHtml":"In process charts, a square symbol represents:","optionsHtml":["Operation","Inspection","Delay","Storage"],"answer":1,"explanationHtml":"A square symbol represents inspection of quality or quantity."},{"id":50,"topic":"Operations Management","questionHtml":"An inverted triangle symbol in process flow charts denotes:","optionsHtml":["Storage","Transport","Delay","Operation"],"answer":0,"explanationHtml":"An inverted triangle symbolizes controlled storage of material."},{"id":51,"topic":"Operations Management","questionHtml":"In process flow chart, an arrow symbol represents:","optionsHtml":["Transport / Movement","Inspection","Operation","Delay"],"answer":0,"explanationHtml":"An arrow indicates transportation or movement of workers/materials from place to place."},{"id":52,"topic":"Operations Management","questionHtml":"Therbligs are 17 fundamental micro-motion elemental hand actions introduced by:","optionsHtml":["F.W. Taylor","Frank and Lillian Gilbreth","Henry Gantt","Elton Mayo"],"answer":1,"explanationHtml":"Gilbreth family analyzed micro-motions and coined Therbligs (anagram of Gilbreth)."},{"id":53,"topic":"Operations Management","questionHtml":"Standard Time is calculated as:","optionsHtml":["Normal Time + Allowances","Observed Time x Rating Factor","Observed Time - Allowances","Normal Time / Rating Factor"],"answer":0,"explanationHtml":"Standard Time = Normal Time + Personal, Fatigue, and Delay (PFD) Allowances."},{"id":54,"topic":"Operations Management","questionHtml":"Normal Time in time study is calculated as:","optionsHtml":["Observed Time x Performance Rating Factor","Observed Time + Allowances","Standard Time x Rating","Observed Time / 100"],"answer":0,"explanationHtml":"Normal Time = Observed Average Time * Performance Rating Factor."},{"id":55,"topic":"Operations Management","questionHtml":"PMTS in work measurement stands for:","optionsHtml":["Predetermined Motion Time System","Process Motion Time Scale","Production Management Tool System","Performance Measurement Time Standard"],"answer":0,"explanationHtml":"PMTS establishes standard times for basic human motions from predetermined tables."},{"id":56,"topic":"Operations Management","questionHtml":"Work Sampling technique is based on:","optionsHtml":["Statistical probability and random observations","Continuous stopwatch timing","Mathematical calculus","Historical wage cards"],"answer":0,"explanationHtml":"Work sampling takes random observations of workers/machines to estimate activity percentage."},{"id":57,"topic":"Operations Management","questionHtml":"Relaxation allowance given to workers covers:","optionsHtml":["Personal needs and fatigue relief","Machine setup time","Material delay","Power failure"],"answer":0,"explanationHtml":"Relaxation allowance accounts for physical fatigue recovery and personal necessity breaks."},{"id":58,"topic":"Operations Management","questionHtml":"A string diagram is used in Method Study to trace:","optionsHtml":["Path and movement of workers/materials during work cycle","Financial cost trends","Organizational hierarchy","Chemical composition"],"answer":0,"explanationHtml":"A string diagram uses thread on a scale layout map to measure total travel distance."},{"id":59,"topic":"Operations Management","questionHtml":"SIMO chart stands for:","optionsHtml":["Simultaneous Motion Chart","Systematic Industrial Motion Operation","Standard Input Machine Output","Sequential Internal Method Observation"],"answer":0,"explanationHtml":"SIMO (Simultaneous Motion) chart records micro-motions of left and right hands against a common time line."},{"id":60,"topic":"Operations Management","questionHtml":"Rating factor above 100% (or 1.0) is given to a worker performing:","optionsHtml":["Faster than standard pace","Slower than standard pace","At exact standard pace","With defective machinery"],"answer":0,"explanationHtml":"Workers operating above normal baseline speed receive performance rating &gt; 100%."},{"id":61,"topic":"Operations Management","questionHtml":"Economic Order Quantity (EOQ) formula balances which two costs?","optionsHtml":["Ordering Cost and Carrying (Holding) Cost","Purchase Cost and Shipping Cost","Direct Labor and Overhead Cost","Setup Cost and Scrap Cost"],"answer":0,"explanationHtml":"EOQ minimizes the total sum of annual inventory ordering costs and holding costs."},{"id":62,"topic":"Operations Management","questionHtml":"Formula for basic Economic Order Quantity (EOQ) is:","optionsHtml":["sqrt((2 * D * S) / H)","(2 * D * S) / H","sqrt((D * S) / (2 * H))","sqrt((2 * D * H) / S)"],"answer":0,"explanationHtml":"EOQ = sqrt((2 * Demand * Ordering Cost) / Holding Cost per unit)."},{"id":63,"topic":"Operations Management","questionHtml":"ABC Analysis categorizes inventory items based on:","optionsHtml":["Annual monetary usage value","Physical weight","Supplier location","Durability"],"answer":0,"explanationHtml":"ABC analysis applies Pareto&#39;s law based on annual cumulative usage value."},{"id":64,"topic":"Operations Management","questionHtml":"In ABC Analysis, &#39;A&#39; items typically account for roughly:","optionsHtml":["70-80% of value and 10-20% of items","10% of value and 70% of items","50% of value and 50% of items","5% of value and 90% of items"],"answer":0,"explanationHtml":"&#39;A&#39; class items represent small quantity proportion (~15%) but high monetary consumption (~75%)."},{"id":65,"topic":"Operations Management","questionHtml":"VED classification categorizes inventory items based on:","optionsHtml":["Criticality to production (Vital, Essential, Desirable)","Value of items","Vendor location","Volume of storage"],"answer":0,"explanationHtml":"VED classifies spare parts into Vital, Essential, and Desirable based on functional criticality."},{"id":66,"topic":"Operations Management","questionHtml":"Safety Stock (Buffer Stock) is maintained to protect against:","optionsHtml":["Uncertainties in demand and lead time","High purchase price","Storage space limitations","Annual auditing delays"],"answer":0,"explanationHtml":"Safety stock prevents stockouts caused by demand spikes or supply lead time delays."},{"id":67,"topic":"Operations Management","questionHtml":"Reorder Level (ROL) formula under constant lead time and constant demand is:","optionsHtml":["Lead Time x Daily Consumption Rate","EOQ + Safety Stock","Max Consumption x Min Lead Time","Average Stock / 2"],"answer":0,"explanationHtml":"Reorder level = Demand rate per day * Lead time in days (plus safety stock if present)."},{"id":68,"topic":"Operations Management","questionHtml":"FSN classification categorizes inventory items based on:","optionsHtml":["Fast moving, Slow moving, Non-moving","Financial, Social, National","Factory, Store, Network","Fixed, Seasonal, Normal"],"answer":0,"explanationHtml":"FSN classifies inventory by consumption rate into Fast-moving, Slow-moving, and Non-moving."},{"id":69,"topic":"Operations Management","questionHtml":"If annual demand D = 10,000 units, Ordering cost S = ₹ 50, Holding cost H = ₹ 4 per unit/year, what is EOQ?","optionsHtml":["500 units","1,000 units","250 units","2,000 units"],"answer":0,"explanationHtml":"EOQ = sqrt((2 * 10000 * 50) / 4) = sqrt(250000) = 500 units."},{"id":70,"topic":"Operations Management","questionHtml":"At Economic Order Quantity (EOQ), annual ordering cost is equal to:","optionsHtml":["Annual inventory holding cost","Zero","Total purchase cost","Double the holding cost"],"answer":0,"explanationHtml":"At the EOQ point, the curve of annual ordering cost intersects and equals annual holding cost."},{"id":71,"topic":"Operations Management","questionHtml":"JIT (Just-In-Time) inventory philosophy aims for:","optionsHtml":["Zero inventory","Maximum buffer inventory","High safety stock","Bulk purchase discounts"],"answer":0,"explanationHtml":"JIT strives to eliminate inventory waste by producing/delivering items exactly when needed."},{"id":72,"topic":"Operations Management","questionHtml":"Kanban system in JIT manufacturing acts as a:","optionsHtml":["Visual signal card to pull material","Cost audit document","Wage slip","Quality certificate"],"answer":0,"explanationHtml":"Kanban is a visual pull signal card authorization mechanism in Lean production."},{"id":73,"topic":"Operations Management","questionHtml":"Inventory turnover ratio is calculated as:","optionsHtml":["Cost of Goods Sold / Average Inventory","Average Inventory / Sales","Total Purchases / EOQ","Holding Cost / Ordering Cost"],"answer":0,"explanationHtml":"Inventory Turnover Ratio = Cost of Goods Sold divided by Average Inventory Value."},{"id":74,"topic":"Operations Management","questionHtml":"Maximum Inventory Level formula is:","optionsHtml":["Reorder Level + Reorder Quantity - (Min Consumption x Min Lead Time)","EOQ + Safety Stock","Reorder Level - Safety Stock","Average Inventory x 2"],"answer":0,"explanationHtml":"Max Level = ROL + ROQ - (Minimum consumption rate * Minimum lead time)."},{"id":75,"topic":"Operations Management","questionHtml":"Perpetual Inventory System involves:","optionsHtml":["Continuous recording of stock additions and withdrawals","Annual physical stock counting only","Quarterly audit review","Random spot checks only"],"answer":0,"explanationHtml":"Perpetual inventory updates stock balances continuously after every receipt or issue transaction."},{"id":76,"topic":"Operations Management","questionHtml":"Total Productive Maintenance (TPM) aims to achieve:","optionsHtml":["Zero breakdowns, zero defects, zero accidents","100% outsourcing","Highest inventory","Maximum overtime"],"answer":0,"explanationHtml":"TPM targets autonomous maintenance to reach 0 breakdowns, 0 defects, and 0 safety accidents."},{"id":77,"topic":"Operations Management","questionHtml":"Mean Time Between Failures (MTBF) measures:","optionsHtml":["Average operational time between machine breakdowns","Time to repair a machine","Time to install a new machine","Total plant age"],"answer":0,"explanationHtml":"MTBF = Total Operating Hours / Number of Failures, indicating reliability."},{"id":78,"topic":"Operations Management","questionHtml":"Mean Time To Repair (MTTR) measures:","optionsHtml":["Average time required to repair a failed machine","Time between two failures","Total machine lifetime","Operator shift duration"],"answer":0,"explanationHtml":"MTTR measures maintainability efficiency by calculating average repair duration."},{"id":79,"topic":"Operations Management","questionHtml":"Breakdown (Corrective) maintenance is performed:","optionsHtml":["After machine failure occurs","Before machine failure occurs on schedule","Daily by operators","Predictively through sensors"],"answer":0,"explanationHtml":"Breakdown maintenance repairs equipment only after an actual failure has stopped operation."},{"id":80,"topic":"Operations Management","questionHtml":"Preventive Maintenance is executed to:","optionsHtml":["Reduce likelihood of equipment failure","Increase scrap","Replace workers","Delay production"],"answer":0,"explanationHtml":"Scheduled preventive inspection and servicing prevents unexpected equipment breakdowns."},{"id":81,"topic":"Operations Management","questionHtml":"Which quality control chart is used to monitor variable data (e.g., length, weight)?","optionsHtml":["X-bar and R chart","p-chart","c-chart","np-chart"],"answer":0,"explanationHtml":"X-bar (mean) and R (range) charts track continuous measurable variable characteristics."},{"id":82,"topic":"Operations Management","questionHtml":"Which quality control chart monitors proportion of defective items in attribute data?","optionsHtml":["p-chart","X-bar chart","R chart","R-bar chart"],"answer":0,"explanationHtml":"p-chart tracks fraction or percentage of defective items per sample lot."},{"id":83,"topic":"Operations Management","questionHtml":"c-chart in Statistical Process Control (SPC) is used for:","optionsHtml":["Number of defects per unit item","Fraction defective","Sample mean","Sample standard deviation"],"answer":0,"explanationHtml":"c-chart counts total number of defect occurrences per single unit product."},{"id":84,"topic":"Operations Management","questionHtml":"Six Sigma quality standard corresponds to how many defects per million opportunities (DPMO)?","optionsHtml":["3.4 DPMO","66,807 DPMO","233 DPMO","1,000 DPMO"],"answer":0,"explanationHtml":"Six Sigma level represents 99.99966% accuracy or maximum 3.4 defects per million opportunities."},{"id":85,"topic":"Operations Management","questionHtml":"Cause and Effect Diagram is also known as:","optionsHtml":["Ishikawa or Fishbone Diagram","Gantt Chart","Pareto Chart","Scatter Plot"],"answer":0,"explanationHtml":"Kaoru Ishikawa developed the fishbone root-cause analysis diagram."},{"id":86,"topic":"Operations Management","questionHtml":"Pareto Principle in quality management is commonly called:","optionsHtml":["80/20 Rule","50/50 Rule","90/10 Rule","60/40 Rule"],"answer":0,"explanationHtml":"Pareto principle states 80% of quality problems stem from 20% vital causes."},{"id":87,"topic":"Operations Management","questionHtml":"ISO 9000 family of standards deals primarily with:","optionsHtml":["Quality Management Systems","Environmental Management","Occupational Health &amp; Safety","Information Security"],"answer":0,"explanationHtml":"ISO 9000 sets international guidelines for organizational Quality Management Systems."},{"id":88,"topic":"Operations Management","questionHtml":"Deming&#39;s PDCA cycle stands for:","optionsHtml":["Plan - Do - Check - Act","Prepare - Develop - Control - Analyze","Process - Design - Calculate - Audit","Perform - Direct - Choice - Assess"],"answer":0,"explanationHtml":"PDCA cycle represents continuous improvement steps: Plan, Do, Check, Act."},{"id":89,"topic":"Operations Management","questionHtml":"Poka-Yoke is a Japanese quality concept meaning:","optionsHtml":["Mistake-proofing / Error prevention","Continuous improvement","Visual workspace","Just in time"],"answer":0,"explanationHtml":"Poka-Yoke mechanisms prevent human errors from passing down the manufacturing process."},{"id":90,"topic":"Operations Management","questionHtml":"Overall Equipment Effectiveness (OEE) combines which three factors?","optionsHtml":["Availability, Performance, and Quality","Cost, Price, and Sales","Speed, Torque, and Power","Labor, Material, and Overhead"],"answer":0,"explanationHtml":"OEE % = Availability % * Performance Rate % * Quality Rate %."},{"id":91,"topic":"Operations Management","questionHtml":"Critical Path in a project network diagram is defined as:","optionsHtml":["The longest path of activities specifying minimum project duration","The shortest path","Path with maximum total slack","Path with most activities"],"answer":0,"explanationHtml":"Critical path determines overall completion time because it is the longest sequence without float."},{"id":92,"topic":"Operations Management","questionHtml":"Total Float (Slack) of a critical activity on the critical path is:","optionsHtml":["Zero","Equal to project length","Negative","One day"],"answer":0,"explanationHtml":"Critical activities have zero total float/slack; any delay delays project completion."},{"id":93,"topic":"Operations Management","questionHtml":"PERT technique is primarily suited for projects that are:","optionsHtml":["Probabilistic and R&amp;D nature","Deterministic and routine construction","Short daily shifts","Manufacturing assembly"],"answer":0,"explanationHtml":"PERT handles non-repetitive R&amp;D projects with uncertain probabilistic activity times."},{"id":94,"topic":"Operations Management","questionHtml":"CPM technique is primarily suited for projects that are:","optionsHtml":["Deterministic and repetitive","Highly uncertain research","Creative arts","Exploration drilling"],"answer":0,"explanationHtml":"CPM assumes known, fixed activity durations common in construction and routine engineering."},{"id":95,"topic":"Operations Management","questionHtml":"In PERT, expected time (Te) calculation formula using Optimistic (a), Most Likely (m), and Pessimistic (b) times is:","optionsHtml":["(a + 4m + b) / 6","(a + m + b) / 3","(a + 2m + b) / 4","(a + 6m + b) / 8"],"answer":0,"explanationHtml":"Expected time Te = (Optimistic + 4 * Most Likely + Pessimistic) / 6."},{"id":96,"topic":"Operations Management","questionHtml":"Variance of an activity time in PERT is calculated as:","optionsHtml":["((b - a) / 6)^2","(b - a) / 6","(b + a) / 2","(m - a)^2"],"answer":0,"explanationHtml":"Standard deviation = (b - a) / 6; Variance is the square of standard deviation."},{"id":97,"topic":"Operations Management","questionHtml":"Crashing a project network involves:","optionsHtml":["Reducing project duration by adding extra resources to critical activities at minimum cost","Canceling the project","Extending due dates","Reducing non-critical tasks"],"answer":0,"explanationHtml":"Project crashing compresses schedule by spending extra direct crash cost on critical path tasks."},{"id":98,"topic":"Operations Management","questionHtml":"Cost Slope formula in project crashing is:","optionsHtml":["(Crash Cost - Normal Cost) / (Normal Time - Crash Time)","(Normal Cost - Crash Cost) / (Normal Time - Crash Time)","(Crash Time - Normal Time) / (Crash Cost - Normal Cost)","Crash Cost / Normal Cost"],"answer":0,"explanationHtml":"Cost slope = Increase in cost per unit time reduced = (Crash Cost - Normal Cost) / (Normal Time - Crash Time)."},{"id":99,"topic":"Operations Management","questionHtml":"Free Float of an activity measures delay allowed without affecting:","optionsHtml":["Early start of successor activities","Late start of predecessor activities","Project completion time only","Resource budgets"],"answer":0,"explanationHtml":"Free Float = Early Start of next activity - Early Finish of current activity."},{"id":100,"topic":"Operations Management","questionHtml":"Independent Float measures slack available when preceding activity finishes at:","optionsHtml":["Latest possible time and succeeding activity starts at earliest possible time","Earliest time","Random time","Project completion"],"answer":0,"explanationHtml":"Independent Float = Early Start of next task - Late Finish of prior task - Duration."},{"id":101,"topic":"Operations Management","questionHtml":"An activity in network diagram requires:","optionsHtml":["Both time and resources","Neither time nor resources","Money only","No predecessors"],"answer":0,"explanationHtml":"An activity represents an operational task consuming time, labor, and resources."},{"id":102,"topic":"Operations Management","questionHtml":"A dummy activity in network diagram is used to:","optionsHtml":["Maintain logical sequence without consuming time or resources","Increase project duration","Add safety buffer","Represent machine breakdown"],"answer":0,"explanationHtml":"Dummy activities (dashed arrows) show precedence dependencies with zero time/cost consumption."},{"id":103,"topic":"Operations Management","questionHtml":"In PERT, beta probability distribution is assumed for:","optionsHtml":["Individual activity durations","Overall project completion","Cost slope","Slack values"],"answer":0,"explanationHtml":"PERT models individual activity time variability using Beta distribution."},{"id":104,"topic":"Operations Management","questionHtml":"Overall project completion time in PERT follows which distribution due to Central Limit Theorem?","optionsHtml":["Normal Distribution","Poisson Distribution","Binomial Distribution","Uniform Distribution"],"answer":0,"explanationHtml":"Sum of independent activity expected times on critical path approaches Normal distribution."},{"id":105,"topic":"Operations Management","questionHtml":"As project duration is compressed by crashing, indirect costs:","optionsHtml":["Decrease","Increase","Remain constant","Drop to zero instantly"],"answer":0,"explanationHtml":"Shorter project timeframe reduces overhead and daily indirect supervision expenses."},{"id":106,"topic":"Strategic Management","questionHtml":"Strategic Management primarily deals with decisions made by:","optionsHtml":["Top Management","First-line supervisors","Machine operators","External customers"],"answer":0,"explanationHtml":"Strategic management focuses on long-range vision, goals, and direction determined by top executives."},{"id":107,"topic":"Strategic Management","questionHtml":"A company&#39;s Vision statement describes:","optionsHtml":["Where the organization wants to be in the future","Daily production targets","Past financial records","Employee welfare rules"],"answer":0,"explanationHtml":"Vision articulates the long-term aspirations and ultimate future destination of a firm."},{"id":108,"topic":"Strategic Management","questionHtml":"A Mission statement defines:","optionsHtml":["The fundamental business purpose and reason for existence","Specific 1-year profit target","Machine maintenance schedule","Tax audit deadlines"],"answer":0,"explanationHtml":"Mission outlines core business identity, target customers, and underlying values."},{"id":109,"topic":"Strategic Management","questionHtml":"Which level of strategy is concerned with overall scope and corporate portfolio of a diversified firm?","optionsHtml":["Corporate Level Strategy","Business Level Strategy","Functional Level Strategy","Operational Level Strategy"],"answer":0,"explanationHtml":"Corporate level strategy manages multi-business portfolio investments and expansion directions."},{"id":110,"topic":"Strategic Management","questionHtml":"Strategic Business Units (SBUs) operate at which strategy level?","optionsHtml":["Business Level Strategy","Corporate Level Strategy","Operational Level Strategy","Global Level Strategy"],"answer":0,"explanationHtml":"Business level strategy focuses on competitive positioning within specific market segments via SBUs."},{"id":111,"topic":"Strategic Management","questionHtml":"SWOT Analysis evaluates an organization&#39;s:","optionsHtml":["Strengths, Weaknesses, Opportunities, Threats","Sales, Wages, Operations, Taxes","Systems, Workflows, Outputs, Targets","Strategies, Workers, Options, Tasks"],"answer":0,"explanationHtml":"SWOT analyzes internal (Strengths, Weaknesses) and external (Opportunities, Threats) factors."},{"id":112,"topic":"Strategic Management","questionHtml":"In SWOT analysis, Strengths and Weaknesses are:","optionsHtml":["Internal environmental factors","External environmental factors","Uncontrollable market forces","Macroeconomic factors"],"answer":0,"explanationHtml":"Strengths and weaknesses arise from internal resources, capabilities, and competencies."},{"id":113,"topic":"Strategic Management","questionHtml":"PESTLE analysis examines macro-environment factors comprising:","optionsHtml":["Political, Economic, Socio-cultural, Technological, Legal, Environmental","Product, Price, Place, Promotion, Process, People","Planning, Execution, Strategy, Testing, Logistics, Evaluation","Profit, Equity, Sales, Tax, Leverage, Earnings"],"answer":0,"explanationHtml":"PESTLE assesses broader external macro-environmental influences on business."},{"id":114,"topic":"Strategic Management","questionHtml":"Porter&#39;s Five Forces framework is used for analyzing:","optionsHtml":["Industry attractiveness and competitive intensity","Employee turnover","Plant layout options","Internal financial ratios"],"answer":0,"explanationHtml":"Michael Porter&#39;s model assesses 5 industry structural forces determining profitability potential."},{"id":115,"topic":"Strategic Management","questionHtml":"Which of the following is NOT one of Porter&#39;s Five Forces?","optionsHtml":["Threat of new entrants","Bargaining power of buyers","Bargaining power of suppliers","Government tax rates"],"answer":3,"explanationHtml":"Five forces: Rivalry, Entrants, Substitutes, Buyer power, Supplier power (Tax rates fall under PESTLE)."},{"id":116,"topic":"Strategic Management","questionHtml":"Core Competencies concept was popularized by:","optionsHtml":["C.K. Prahalad and Gary Hamel","Michael Porter","Igor Ansoff","Peter Drucker"],"answer":0,"explanationHtml":"Prahalad and Hamel defined core competencies as unique internal resource combinations providing competitive advantage."},{"id":117,"topic":"Strategic Management","questionHtml":"Value Chain Analysis was introduced by:","optionsHtml":["Michael Porter","Philip Kotler","Henry Mintzberg","W. Edwards Deming"],"answer":0,"explanationHtml":"Michael Porter divided firm activities into primary and support activities creating customer value."},{"id":118,"topic":"Strategic Management","questionHtml":"In Porter&#39;s Value Chain, which of the following is a Primary Activity?","optionsHtml":["Inbound Logistics","Procurement","Technology Development","Human Resource Management"],"answer":0,"explanationHtml":"Primary activities: Inbound logistics, Operations, Outbound logistics, Marketing/Sales, Service."},{"id":119,"topic":"Strategic Management","questionHtml":"Competitive Advantage gained by offering products at lowest cost in industry is called:","optionsHtml":["Cost Leadership Strategy","Differentiation Strategy","Focus Strategy","Diversification Strategy"],"answer":0,"explanationHtml":"Cost leadership aims to become low-cost producer across industry."},{"id":120,"topic":"Strategic Management","questionHtml":"Competitive Advantage gained by offering unique product features valued by customers is called:","optionsHtml":["Differentiation Strategy","Cost Leadership Strategy","Market Penetration","Turnaround Strategy"],"answer":0,"explanationHtml":"Differentiation creates perceived unique product attributes enabling premium pricing."},{"id":121,"topic":"Strategic Management","questionHtml":"In BCG Matrix, products with high market growth rate and high relative market share are:","optionsHtml":["Stars","Cash Cows","Question Marks","Dogs"],"answer":0,"explanationHtml":"Stars occupy high growth and high market share quadrant requiring investment to sustain lead."},{"id":122,"topic":"Strategic Management","questionHtml":"In BCG Matrix, products with low market growth rate and high relative market share are:","optionsHtml":["Cash Cows","Stars","Dogs","Question Marks"],"answer":0,"explanationHtml":"Cash Cows generate strong cash inflows in mature low-growth markets with minimal capital needs."},{"id":123,"topic":"Strategic Management","questionHtml":"In BCG Matrix, products with high market growth rate but low relative market share are:","optionsHtml":["Question Marks (Problem Children)","Stars","Cash Cows","Dogs"],"answer":0,"explanationHtml":"Question Marks require heavy cash infusion to expand share in growing markets."},{"id":124,"topic":"Strategic Management","questionHtml":"In BCG Matrix, products with low market growth rate and low relative market share are:","optionsHtml":["Dogs","Cash Cows","Stars","Question Marks"],"answer":0,"explanationHtml":"Dogs generate low or zero profits in stagnant markets, candidate for divestment."},{"id":125,"topic":"Strategic Management","questionHtml":"Ansoff&#39;s Product-Market Growth Matrix strategy of selling existing products in existing markets is:","optionsHtml":["Market Penetration","Market Development","Product Development","Diversification"],"answer":0,"explanationHtml":"Market Penetration aims to increase market share with existing products in current markets."},{"id":126,"topic":"Strategic Management","questionHtml":"Ansoff&#39;s strategy of selling existing products in NEW markets is called:","optionsHtml":["Market Development","Market Penetration","Product Development","Diversification"],"answer":0,"explanationHtml":"Market Development expands existing product reach into new geographical or demographic regions."},{"id":127,"topic":"Strategic Management","questionHtml":"Ansoff&#39;s strategy of launching NEW products in existing markets is called:","optionsHtml":["Product Development","Market Penetration","Market Development","Diversification"],"answer":0,"explanationHtml":"Product Development introduces modified or new products to current existing customer segments."},{"id":128,"topic":"Strategic Management","questionHtml":"Ansoff&#39;s strategy of launching NEW products in NEW markets is called:","optionsHtml":["Diversification","Market Penetration","Product Development","Market Development"],"answer":0,"explanationHtml":"Diversification enters completely new product categories and unchartered markets."},{"id":129,"topic":"Strategic Management","questionHtml":"Entering a business related to firm&#39;s existing value chain (e.g., shoe maker opening leather tannery) is:","optionsHtml":["Backward Vertical Integration","Forward Vertical Integration","Horizontal Integration","Conglomerate Diversification"],"answer":0,"explanationHtml":"Backward integration moves up supply chain toward raw material sourcing."},{"id":130,"topic":"Strategic Management","questionHtml":"A manufacturer opening its own retail showroom outlets represents:","optionsHtml":["Forward Vertical Integration","Backward Vertical Integration","Concentric Diversification","Horizontal Integration"],"answer":0,"explanationHtml":"Forward integration moves down value chain closer to final retail consumers."},{"id":131,"topic":"Strategic Management","questionHtml":"Acquiring a direct competitor operating in same industry at same stage is:","optionsHtml":["Horizontal Integration","Vertical Integration","Conglomerate Integration","Concentric Integration"],"answer":0,"explanationHtml":"Horizontal integration merges competing firms operating at same industry level."},{"id":132,"topic":"Strategic Management","questionHtml":"GE 9-Cell Matrix evaluates business units based on which two axes?","optionsHtml":["Industry Attractiveness and Business Unit Strength","Market Share and Market Growth","Risk and Return","Cost and Quality"],"answer":0,"explanationHtml":"McKinsey/GE matrix uses 3x3 grid plotting Industry Attractiveness vs Business Strength."},{"id":133,"topic":"Strategic Management","questionHtml":"Turnaround Strategy is adopted when an organization experiences:","optionsHtml":["Severe financial decline and performance crisis","Rapid market boom","Excess cash reserves","Monopoly dominance"],"answer":0,"explanationHtml":"Turnaround reverses negative profit trends through cost cutting and restructuring."},{"id":134,"topic":"Strategic Management","questionHtml":"Selling off a business unit or major division of a firm is called:","optionsHtml":["Divestment Strategy","Liquidation Strategy","Joint Venture","Forward Integration"],"answer":0,"explanationHtml":"Divestment sells or spins off an SBU to reallocate capital to core areas."},{"id":135,"topic":"Strategic Management","questionHtml":"Closing down firm operations completely and selling off remaining assets is:","optionsHtml":["Liquidation Strategy","Turnaround Strategy","Divestment Strategy","Stability Strategy"],"answer":0,"explanationHtml":"Liquidation is ultimate retrenchment terminating business existence to pay creditors."},{"id":136,"topic":"Strategic Management","questionHtml":"McKinsey 7S Framework includes Strategy, Structure, Systems, Shared Values, Style, Staff, and:","optionsHtml":["Skills","Speed","Safety","Suppliers"],"answer":0,"explanationHtml":"McKinsey 7S elements: Strategy, Structure, Systems, Shared Values, Style, Staff, Skills."},{"id":137,"topic":"Strategic Management","questionHtml":"Balanced Scorecard performance management tool was developed by:","optionsHtml":["Robert Kaplan and David Norton","Michael Porter and Igor Ansoff","Peter Drucker and Tom Peters","W.E. Deming and J.M. Juran"],"answer":0,"explanationHtml":"Kaplan &amp; Norton created Balanced Scorecard incorporating financial and non-financial metrics."},{"id":138,"topic":"Strategic Management","questionHtml":"Balanced Scorecard evaluates performance across which four perspectives?","optionsHtml":["Financial, Customer, Internal Business Processes, Learning &amp; Growth","Sales, Production, HR, IT","Cost, Price, Value, Profit","Past, Present, Future, Vision"],"answer":0,"explanationHtml":"Balanced Scorecard balances Financial, Customer, Internal Process, and Learning/Growth metrics."},{"id":139,"topic":"Strategic Management","questionHtml":"Benchmarking refers to:","optionsHtml":["Comparing firm processes and performance against best-in-class industry leaders","Setting minimum wage rates","Testing raw material strength","Setting tax rates"],"answer":0,"explanationHtml":"Benchmarking identifies best practice standards across external industry leaders for adoption."},{"id":140,"topic":"Strategic Management","questionHtml":"Business Process Re-engineering (BPR) emphasizes:","optionsHtml":["Fundamental rethinking and radical redesign of core processes","Incremental minor changes","Filing tax documents","Manual record keeping"],"answer":0,"explanationHtml":"Michael Hammer defined BPR as radical redesign to achieve breakthrough performance gains."},{"id":141,"topic":"Strategic Management","questionHtml":"Strategic Control is focused on tracking strategy implementation to detect:","optionsHtml":["Underlying premise changes and strategic drift","Daily worker attendance","Minor stationery expenses","Typographical errors"],"answer":0,"explanationHtml":"Strategic control monitors ongoing strategy validity against environment changes."},{"id":142,"topic":"Strategic Management","questionHtml":"Premise Control in strategic management continuously checks:","optionsHtml":["Validity of environmental and organizational assumptions","Office rent payments","Machine lubricant levels","Employee lunch breaks"],"answer":0,"explanationHtml":"Premise control verifies if initial assumptions regarding market growth and inflation hold true."},{"id":143,"topic":"Strategic Management","questionHtml":"A Matrix organizational structure combines which two departmentalization bases?","optionsHtml":["Functional and Product/Project bases","Regional and National bases","Financial and Legal bases","Temporary and Permanent bases"],"answer":0,"explanationHtml":"Matrix structures create dual reporting relationships combining functional expertise with project focus."},{"id":144,"topic":"Strategic Management","questionHtml":"Corporate Governance refers to:","optionsHtml":["System of rules, practices, and processes by which a firm is directed and controlled","Government taxation rules","Police protection","Local municipality laws"],"answer":0,"explanationHtml":"Corporate governance establishes accountability, transparency, and fairness to stakeholders."},{"id":145,"topic":"Strategic Management","questionHtml":"Blue Ocean Strategy focuses on creating:","optionsHtml":["Uncontested market space with new demand","Cutthroat price war in existing market","Monopolistic government tariffs","Heavy legal lawsuits"],"answer":0,"explanationHtml":"Kim &amp; Mauborgne defined Blue Ocean strategy as making competition irrelevant by creating fresh market space."},{"id":146,"topic":"Strategic Management","questionHtml":"Red Ocean Strategy refers to competing in:","optionsHtml":["Existing crowded market space with fierce rivalry","Unexplored markets","Non-profit domain","Space technology"],"answer":0,"explanationHtml":"Red Ocean represents established market boundaries where rivals battle for market share."},{"id":147,"topic":"Strategic Management","questionHtml":"Strategic Alliance is defined as:","optionsHtml":["Cooperative partnership between two or more firms to achieve common strategic goals","Outright acquisition","Forced merger","Legal lawsuit settlement"],"answer":0,"explanationHtml":"Strategic alliances share resources and risks while maintaining independent corporate identities."},{"id":148,"topic":"Strategic Management","questionHtml":"Joint Venture involves creation of:","optionsHtml":["A new independent legal business entity co-owned by parent firms","Sub-contract arrangement","Temporary informal agreement","Employee union"],"answer":0,"explanationHtml":"Joint ventures establish a distinct new corporate entity jointly controlled by partner firms."},{"id":149,"topic":"Strategic Management","questionHtml":"Strategic Intent hierarchy starts with Vision followed by:","optionsHtml":["Mission, Goals, Objectives, Tactical Plans","Budget, Expense, Tax, Audit","Profit, Loss, Balance Sheet","Design, Build, Sell, Close"],"answer":0,"explanationHtml":"Strategic intent flows down: Vision -&gt; Mission -&gt; Goals -&gt; Objectives -&gt; Action Plans."},{"id":150,"topic":"Strategic Management","questionHtml":"In Strategic Management, &#39;First Mover Advantage&#39; refers to:","optionsHtml":["Competitive benefits gained by initial entrant into a market segment","Being the oldest company","Having largest number of workers","Paying lowest tax"],"answer":0,"explanationHtml":"First movers establish early brand loyalty, scale economies, and distribution lock-in."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

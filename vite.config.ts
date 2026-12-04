@@ -21,7 +21,7 @@ export default defineConfig(() => {
           name: 'CMA Hustle — ICMAI Practice Studio',
           short_name: 'CMA Hustle',
           description:
-            'Study notes, formula revision cards, exam countdown planner, and 177 MCQ practice quizzes for ICMAI CMA Foundation and Intermediate.',
+            'Study notes, formula revision cards, exam countdown planner, and 191 MCQ practice quizzes for ICMAI CMA Foundation and Intermediate.',
           theme_color: '#080D1A',
           background_color: '#080D1A',
           display: 'standalone',
@@ -65,9 +65,10 @@ export default defineConfig(() => {
           runtimeCaching: [
             {
               urlPattern: ({url}) => url.pathname.includes('/subjects/'),
-              handler: 'StaleWhileRevalidate',
+              handler: 'NetworkFirst',
               options: {
-                cacheName: 'cma-subjects-v3',
+                cacheName: 'cma-subjects-v4',
+                networkTimeoutSeconds: 4,
                 expiration: {
                   maxEntries: 250,
                   maxAgeSeconds: 60 * 60 * 24 * 30,

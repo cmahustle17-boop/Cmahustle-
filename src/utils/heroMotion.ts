@@ -21,7 +21,7 @@ export const HERO_MOTION_SCENES: HeroMotionScene[] = [
   {
     id: 'practice',
     chapter: '02 · Exam Engine',
-    title: '9,400+ MCQs & Mock Simulator',
+    title: '11,250+ MCQs & Mock Simulator',
     subtitle: 'Run topic tests or timed ICMAI exams with instant review.',
     statLabel: 'Instant Review',
   },

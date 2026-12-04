@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 8: Cost Accounting — MCQ Bank – Part 1 (100 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 1","paperLabel":"Paper 8: Cost Accounting","groupLabel":"CMA Intermediate · Group I (Syllabus 2022)","category":"Topic-Wise","timeMin":71,"questions":[{"id":1,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Prime Cost is:","optionsHtml":["the total of direct costs","All costs incurred in manufacturing a product","the cost of operating a department","the material cost of a product"],"answer":0,"explanationHtml":"Prime Cost is the aggregate of all direct costs including direct materials, direct labor, and direct expenses."},{"id":2,"topic":"Cost Concepts & Cost Sheet","questionHtml":"A company employs three drivers to deliver goods to its customers. The salaries paid to these drivers are:","optionsHtml":["a part of prime cost","a production overhead","a direct production expense","a selling &amp; distribution overhead"],"answer":3,"explanationHtml":"Driver salaries for delivering goods relate directly to selling and distribution functions."},{"id":3,"topic":"Cost Concepts & Cost Sheet","questionHtml":"A company has to pay a Rs. 1 per unit royalty to the designer of a product which it manufactures and sells. The royalty charge would be classified in the company’s accounts as a ____","optionsHtml":["Production overhead","Selling overhead","Direct expense","Administrative overhead"],"answer":2,"explanationHtml":"Per-unit production royalty is a direct expense added to prime cost."},{"id":4,"topic":"Overheads","questionHtml":"_______ is a method of dealing with overheads which involves spreading common costs over cost centers on the basis of benefit received.","optionsHtml":["overhead allocation","overhead apportionment","overhead analysis","overhead absorption"],"answer":1,"explanationHtml":"Spreading common costs across cost centers on a benefit-received basis is overhead apportionment."},{"id":5,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of the following classification is meant for distinction between direct cost and indirect cost?","optionsHtml":["Element","Controllability","Variability","Function"],"answer":0,"explanationHtml":"Classification by element distinguishes costs into direct and indirect categories."},{"id":6,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of the following is applicable for Cost Control?","optionsHtml":["It challenges the standards set","It is related with the future","It ends when the targets are achieved","It is a corrective function"],"answer":2,"explanationHtml":"Cost control focuses on reaching specific standards and terminates once target costs are met."},{"id":7,"topic":"Cost Concepts & Cost Sheet","questionHtml":"____________ is anything for which a separate measurement of cost is required","optionsHtml":["Cost driver","Cost unit","Cost centre","Cost object"],"answer":3,"explanationHtml":"A cost object is any product, service, or activity for which separate cost measurement is required."},{"id":8,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Ticket counter in a Metro Station is an example of","optionsHtml":["Profit centre","Revenue centre","Investment centre","Cost centre"],"answer":1,"explanationHtml":"A ticket counter primarily generates revenue without controlling production costs or investments."},{"id":9,"topic":"Costing Methods","questionHtml":"Absorption costing is also referred as _______","optionsHtml":["Historical costing","Traditional costing","Full costing","All of the above terms"],"answer":3,"explanationHtml":"Absorption costing is known as full costing, traditional costing, and historical costing."},{"id":10,"topic":"Cost Concepts & Cost Sheet","questionHtml":"the main purpose of cost accounting is","optionsHtml":["to maintain profit","to help in inventory valuation","to enter into price War with competitive firms","to provide information to management for decision-making"],"answer":3,"explanationHtml":"The core objective of cost accounting is assisting management with financial information for decision-making."},{"id":11,"topic":"Cost Concepts & Cost Sheet","questionHtml":"________is anything for which a separate measurement is required","optionsHtml":["cost object","cost unit","cost sentre","cost driver"],"answer":0,"explanationHtml":"A cost object is any activity or unit for which cost measurement is performed."},{"id":12,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of the following is true about Cost Control","optionsHtml":["It challenges the set standards","It ends when targets achieved","It is a corrective function","It is concerned with future"],"answer":1,"explanationHtml":"Cost control concludes when the predetermined target levels are successfully achieved."},{"id":13,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Cost Units used in Power Sector is :","optionsHtml":["Number of Electric Points","Machine Hours","Kilo - Watt-Hour (kWh)","Kilo-meter (K.M.)"],"answer":2,"explanationHtml":"Power sector operations measure output using Kilowatt-Hour (kWh) composite units."},{"id":14,"topic":"Process Costing","questionHtml":"Process Costing method is suitable for :","optionsHtml":["Transport Sector","Chemical Industries","Furniture- making","Dam Construction"],"answer":1,"explanationHtml":"Chemical manufacturing involves continuous homogeneous production suited for process costing."},{"id":15,"topic":"Cost Concepts & Cost Sheet","questionHtml":"distinction between Direct Cost and Indirect Cost is an example of _______classification.","optionsHtml":["By controllability","By Function","By element","By Variability"],"answer":2,"explanationHtml":"Classification by element categorizes costs by direct/indirect identifiability."},{"id":16,"topic":"Cost Concepts & Cost Sheet","questionHtml":"The advantage of using IT in Cost Accounting does not include","optionsHtml":["Single point data entry","integration of various functions","reduction in multiplicity of documents","stock needs to be reconciled with goods received note"],"answer":3,"explanationHtml":"Manual physical reconciliation with GRN is not an IT automation feature."},{"id":17,"topic":"Cost Concepts & Cost Sheet","questionHtml":"A taxi provider charges minimum Rs.80 thereafter Rs. 12 per kilometer of distance travelled ,the behaviour of conveyance Cost is","optionsHtml":["semi-variable","administrative cost","fixed cost","variable"],"answer":0,"explanationHtml":"It combines a fixed minimum base charge with a variable per-kilometer rate, making it semi-variable."},{"id":18,"topic":"Cost Concepts & Cost Sheet","questionHtml":"A Ltd. Has three Production Departments, and each department has machines , which of the following cannot be treated as Cost Centre for cost allocation:","optionsHtml":["Department B","A Ltd.","Department A","Machine 1"],"answer":1,"explanationHtml":"A Ltd. is the overall corporate entity, not an individual cost centre for cost allocation."},{"id":19,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of the following is an example of functional classification of cost?","optionsHtml":["Fixed Cost","Direct Material","Direct Labour","Administrative overhead"],"answer":3,"explanationHtml":"Functional classification groups costs into operational areas like Administration, Factory, or Selling."},{"id":20,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Cost which are ascertained after they have been incurred are known as","optionsHtml":["Estimated Costs","Standard Costs","Historical Costs","Pre-determined Costs"],"answer":2,"explanationHtml":"Historical costs are actual costs determined after expenditure has occurred."},{"id":21,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Generally , for the purpose of Cost sheet preparation , costs are classified on the basis of -","optionsHtml":["Functions","Elements","Variability","Controllability"],"answer":0,"explanationHtml":"Cost sheets group costs functional area-wise (Prime Cost, Works Cost, Cost of Sales)."},{"id":22,"topic":"Cost Concepts & Cost Sheet","questionHtml":"What is prime cost","optionsHtml":["Direct labour + Administration overheads","Direct material + Factory overheads","Total direct cost only","Total indirect cost only"],"answer":2,"explanationHtml":"Prime Cost is the sum total of all direct costs."},{"id":23,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of the following does not form part of prime cost","optionsHtml":["Cost of Packing","Special Design Charges","Direct Material","Direct Wages"],"answer":0,"explanationHtml":"Packing charges are classified as selling &amp; distribution overheads rather than prime cost."},{"id":24,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of these is not an objective of Cost Accounting?","optionsHtml":["Determination of Selling Price","Assisting Shareholders in decision making","Cost Control and Cost Reduction","Ascertainment of Cost"],"answer":1,"explanationHtml":"Assisting external shareholders is the domain of financial accounting, not internal cost accounting."},{"id":25,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of the following are direct expenses ? (1) Cost of Special Designs ,drawings or layout, (2) Hire of Tools or Equipment for a particular job , (3) Salesman&#39;s wages , (4) Rent , rates and Insurance of a factory ,","optionsHtml":["(1) and (3)","(2) and (4)","(3) and (4)","(1) and (2)"],"answer":3,"explanationHtml":"Special job designs and dedicated equipment hiring for specific jobs are direct expenses."},{"id":26,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Salary paid to plant Supervisor is a part of","optionsHtml":["Administration Overheads","Selling Overheads","Factory Overheads","Direct Labour"],"answer":2,"explanationHtml":"Plant supervisory salaries represent indirect production labor (Factory Overheads)."},{"id":27,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Depreciation of Director&#39;s Laptop is treated as a part of :","optionsHtml":["Factory Overheads","Direct Expense","Selling Overheads","Administration Overheads"],"answer":3,"explanationHtml":"Directors&#39; laptop depreciation is classified under administrative overheads."},{"id":28,"topic":"Cost Concepts & Cost Sheet","questionHtml":"A manufacturing Company has set-up a lab for testing of products for compliance with standards. Salary of this Lab Staff are part of :","optionsHtml":["Quality Control Cost","Factory Overheads","Direct Labour","Research &amp; Development Cost"],"answer":0,"explanationHtml":"Compliance testing lab salaries are categorized under Quality Control Cost (CAS-21)."},{"id":29,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Audit fees paid to external Statutory Auditors is part of","optionsHtml":["Financial Charges","Administration Cost","Selling Cost","Factory Overheads"],"answer":1,"explanationHtml":"Statutory audit fees belong to administrative overheads."},{"id":30,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Salary paid to factory stores is a part of","optionsHtml":["Administration Overheads","Direct Wages","Factory Overheads","Selling Overheads"],"answer":2,"explanationHtml":"Factory storekeeper salary is an indirect manufacturing overhead."},{"id":31,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Canteen Expenses for factory workers are part of -","optionsHtml":["Factory Overheads","Direct Expenses","Selling Overheads","Administration Overheads"],"answer":0,"explanationHtml":"Worker canteen facilities in a plant are accounted for under Factory Overheads."},{"id":32,"topic":"Cost Concepts & Cost Sheet","questionHtml":"A company pays Royalty to State Government on the basis of production , it is treated as:","optionsHtml":["Administration Overhead","Direct Expenses","Factory Overhead","Selling Overhead"],"answer":1,"explanationHtml":"Production-linked royalty paid to government is a direct expense."},{"id":33,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Which of the following is not an element of Works Overhead ?","optionsHtml":["Plant Depreciation","Factory Power","Factory Rent","Sales Manager&#39;s Salary"],"answer":3,"explanationHtml":"Sales manager&#39;s salary is part of selling overheads."},{"id":34,"topic":"Cost Concepts & Cost Sheet","questionHtml":"A profit centre is a centre","optionsHtml":["Where the manager controls only costs","Which does not generate revenue","Where the manager controls only capital investments","Where the manager has the responsibility of generating and maximising profits"],"answer":3,"explanationHtml":"Profit center managers oversee both revenues and costs to maximize operating profits."},{"id":35,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Responsibility Centre can be categorised into:","optionsHtml":["Cost Centres, Profit Centres and Investment Centres","Profit Centres only","Investment Centres only","Cost Centres only"],"answer":0,"explanationHtml":"Responsibility centers include Cost, Revenue, Profit, and Investment centers."},{"id":36,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Cost Unit is defined as:","optionsHtml":["Unit of quantity of product, service or time in relation to which costs may be ascertained or expressed","A location, person or item of equipment for which cost is determined","A department where costs are accumulated","None of the above"],"answer":0,"explanationHtml":"A cost unit is a standard quantitative metric of product, service, or time used to express costs."},{"id":37,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Fixed cost is a cost:","optionsHtml":["Which changes in total with output","Which varies per unit with time","Which do not change in total during a given period despise changes in output","None of the above"],"answer":2,"explanationHtml":"Fixed costs remain unchanged in aggregate regardless of volume fluctuations within a relevant range."},{"id":38,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Uncontrollable costs are the costs which be influenced by the action of a specified member of an undertaking.","optionsHtml":["always","can not","can","must"],"answer":1,"explanationHtml":"Uncontrollable costs cannot be directly influenced by a specific responsibility manager."},{"id":39,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Element/s of Cost of a product are:","optionsHtml":["Overheads only","Labour and expenses only","Material, Labour and expenses","Material only"],"answer":2,"explanationHtml":"The three fundamental elements of cost are Material, Labor, and Expenses."},{"id":40,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Abnormal cost is the cost:","optionsHtml":["Normally incurred in production","Cost not normally incurred at a given level of output","Fixed overhead cost","Standard cost"],"answer":1,"explanationHtml":"Abnormal cost refers to atypical cost incurred outside normal operational conditions."},{"id":41,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Conversion cost includes cost of converting……….into……..","optionsHtml":["Cash, Inventory","Finished goods, Cash","Raw material, Finished goods","WIP, Sales"],"answer":2,"explanationHtml":"Conversion cost represents direct labor and factory overheads used to convert raw material into finished goods."},{"id":42,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Sunk costs are:","optionsHtml":["Not relevant for decision making","Incremental costs","Variable costs","Relevant for future decisions"],"answer":0,"explanationHtml":"Sunk costs are past unrecoverable outlays ignored in future decision evaluations."},{"id":43,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Calculate the prime cost from the following information: Direct material purchased: Rs. 1,00,000 Direct material consumed: Rs. 90,000; Direct labour: Rs. 60,000; Direct expenses: Rs. 20,000; Manufacturing overheads: Rs. 30,000","optionsHtml":["Rs. 1,80,000","Rs. 2,10,000","Rs. 2,00,000","Rs. 1,70,000"],"answer":3,"explanationHtml":"Prime Cost = Material Consumed (90,000) + Direct Labour (60,000) + Direct Expenses (20,000) = Rs. 1,70,000."},{"id":44,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Total cost of a product: Rs. 10,000 Profit: 25% on Selling Price Profit is:","optionsHtml":["Rs. 2,000","Rs. 2,500","Rs. 3,000","Rs. 3,333"],"answer":3,"explanationHtml":"25% profit on selling price equals 33.33% (1/3) on cost. Profit = 10,000 / 3 = Rs. 3,333."},{"id":45,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Calculate cost of sales from the following: Net Works cost: Rs. 2,00,000; Office &amp; Administration Overheads: Rs. 1,00,000; Opening stock of WIP: Rs. 10,000; Closing Stock of WIP: Rs. 20,000; Closing stock of finished goods: Rs. 30,000; Selling overheads: Rs. 10,000","optionsHtml":["Rs. 2,80,000","Rs. 3,20,000","Rs. 3,00,000","Rs. 2,70,000"],"answer":0,"explanationHtml":"Cost of Production = 2,00,000 + 1,00,000 = 3,00,000. COGS = 3,00,000 - 30,000 = 2,70,000. Cost of Sales = 2,70,000 + 10,000 = Rs. 2,80,000."},{"id":46,"topic":"Material Costing","questionHtml":"Which of the following is considered as normal loss of material?","optionsHtml":["Pilferage","Loss due to accident","Loss due to careless handling of material","None of these"],"answer":2,"explanationHtml":"Careless handling / shrinkage is classified in official key as normal material loss."},{"id":47,"topic":"Material Costing","questionHtml":"The most important element of cost is-","optionsHtml":["Material","Labour","Overheads","All of these"],"answer":0,"explanationHtml":"Direct material typically forms the predominant share of total product cost in manufacturing."},{"id":48,"topic":"Material Costing","questionHtml":"Direct material is a –","optionsHtml":["Administration Cost","Selling and Distribution cost","All of these","None of these"],"answer":3,"explanationHtml":"Direct material belongs to Prime Cost / Production Cost."},{"id":49,"topic":"Material Costing","questionHtml":"Which of the following is considered as accounting record?","optionsHtml":["Bin Card","Bill of material","Store Ledger","None of these"],"answer":2,"explanationHtml":"Store Ledger is a double-entry accounting record containing physical quantities and monetary values."},{"id":50,"topic":"Material Costing","questionHtml":"Direct material can be classified as :","optionsHtml":["Prime cost","Variable Cost","Fixed cost","Semi-Variable cost"],"answer":1,"explanationHtml":"Direct material cost changes proportionally with production volume, making it a variable cost."},{"id":51,"topic":"Material Costing","questionHtml":"In which of the following methods of pricing, costs lag behind the current economic values?","optionsHtml":["Weighted average price method","Replacement price method","First in first out price method","Last in first out price method"],"answer":2,"explanationHtml":"FIFO issues older inventory costs, lagging behind current market values during periods of rising prices."},{"id":52,"topic":"Material Costing","questionHtml":"In which of the following methods, issues of materials are priced at pre-determined rate?","optionsHtml":["Standard price method","Specific price method","Inflated price method","Replacement price method"],"answer":0,"explanationHtml":"Standard price method issues materials at a fixed predetermined standard rate."},{"id":53,"topic":"Material Costing","questionHtml":"Which of the following methods smoothes out the effect of fluctuations when material prices fluctuate widely?","optionsHtml":["LIFO","FIFO","Simple Average","Weighted average"],"answer":3,"explanationHtml":"Weighted average pricing smooths out extreme price variations over time."},{"id":54,"topic":"Employee Cost / Labour","questionHtml":"In which of the following incentive plan of payment, wages on time basis are not Guaranteed?","optionsHtml":["Rowan plan","Taylor’s differential piece rate system","Halsey plan","Gantt’s task and bonus system"],"answer":1,"explanationHtml":"Taylor&#39;s differential piece rate system offers no guaranteed time wage."},{"id":55,"topic":"Employee Cost / Labour","questionHtml":"Cost of idle time arising due to non-availability of raw material is :","optionsHtml":["Ignored","Recovered by inflating the wage rate","Charged to costing profit and loss A/c","Charged to factory overheads"],"answer":2,"explanationHtml":"Abnormal idle time caused by raw material shortages is debited directly to Costing Profit &amp; Loss Account."},{"id":56,"topic":"Employee Cost / Labour","questionHtml":"When overtime is required for meeting urgent orders, overtime premium should be","optionsHtml":["Charged to respective jobs","Charged to costing profit and loss A/c","Charged to overhead costs","Ignored"],"answer":2,"explanationHtml":"General overtime required to fulfill urgent orders is treated as factory overhead."},{"id":57,"topic":"Employee Cost / Labour","questionHtml":"Labour turnover is measured by","optionsHtml":["Number of workers replaced average number of workers","Number of workers left / number in the beginning plus number at the end","Number of workers joining / number in the beginning of the period","All of these"],"answer":0,"explanationHtml":"Under Replacement Method, Labour Turnover = Replaced Workers / Average Workers."},{"id":58,"topic":"Employee Cost / Labour","questionHtml":"Idle time is","optionsHtml":["Time spent by workers in factory","Time spent by workers off their work","Time spent by workers in office","Time spent by workers on their job"],"answer":1,"explanationHtml":"Idle time represents paid unproductive time spent away from work tasks."},{"id":59,"topic":"Employee Cost / Labour","questionHtml":"Over time is :","optionsHtml":["Standard hours being more than actual hours","Actual hours being less than standard time","Actual hours being more than standard time","Actual hours being more than normal time"],"answer":3,"explanationHtml":"Overtime is work hours rendered beyond regular scheduled working hours."},{"id":60,"topic":"Employee Cost / Labour","questionHtml":"Labour productivity is measured by comparing","optionsHtml":["Total output with total man-hours","Added value for the product with total wage cost","Actual time and standard time","All of the above"],"answer":3,"explanationHtml":"Labor productivity can be evaluated through output per hour, value added per wage dollar, or time comparisons."},{"id":61,"topic":"Employee Cost / Labour","questionHtml":"If the time saved is less than 50% of the standard time, then the wages under Rowan and Halsey premium plan on comparison gives:","optionsHtml":["Equal wages under two plans","More wages to workers under Halsey Plan than Rowan Plan","More wages to workers under Rowan Plan than Halsey Plan","None of the above"],"answer":2,"explanationHtml":"Rowan plan yields higher earnings than Halsey plan whenever time saved is below 50% of standard time."},{"id":62,"topic":"Employee Cost / Labour","questionHtml":"Under Taylor’s differential piece rate scheme, if a worker fails to complete the task within the standard time, then he is paid","optionsHtml":["83% of the piece work rate","125% of the piece work rate","175% of the piece work rate","67% of the piece work rate"],"answer":0,"explanationHtml":"Taylor&#39;s scheme penalizes below-standard performance with 80% to 83% of the piece rate."},{"id":63,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Direct Expenses ________ includes imputed cost.","optionsHtml":["Shall","Shall not","Shall be","None of these"],"answer":1,"explanationHtml":"Under CAS-10, direct expenses shall not include imputed/notional costs."},{"id":64,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Direct Expenses that does not meet the test of materiality can be ———— part of overhead.","optionsHtml":["Treated","Not treated","All of the these","None of these"],"answer":0,"explanationHtml":"Immaterial direct expenses can be treated as part of overheads."},{"id":65,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Example of Direct Expenses.","optionsHtml":["Rent","Royalty charged on production","Bonus to employee","None of these"],"answer":1,"explanationHtml":"Production royalty is a classic direct expense."},{"id":66,"topic":"Overheads","questionHtml":"The allotment of whole items of cost centres or cost unit is called :","optionsHtml":["Cost allocation","Cost apportionment","Overhead absorption","None of the above"],"answer":0,"explanationHtml":"Directly identifying and charging a whole cost item to a specific cost center is cost allocation."},{"id":67,"topic":"Overheads","questionHtml":"Directors remuneration and expenses form a part of:","optionsHtml":["Selling overhead","Administration overhead","Distribution overhead","Production overhead"],"answer":1,"explanationHtml":"Directors&#39; fees form part of administrative overheads."},{"id":68,"topic":"Overheads","questionHtml":"Charging to a cost center those overheads that result solely for the existence of that cost Center is known as","optionsHtml":["Apportionment","Absorption","Allocation","Allotment"],"answer":2,"explanationHtml":"Overheads arising solely from a specific cost center are directly allocated to it."},{"id":69,"topic":"Overheads","questionHtml":"Absorption means:","optionsHtml":["Charging of overheads to cost centres","Charging of overhead to cost units","Charging of overheads to cost centres or cost units","None of the above"],"answer":1,"explanationHtml":"Overhead absorption is the process of applying overheads to individual cost units."},{"id":70,"topic":"Overheads","questionHtml":"When the amount of under or over absorption is significant, it should be disposed of by:","optionsHtml":["The use of supplementary rates","Transferring to Costing P&amp;L A/c","Ignoring the amount","Carrying forward to next year"],"answer":0,"explanationHtml":"Significant under/over-absorption is adjusted using supplementary overhead rates."},{"id":71,"topic":"Overheads","questionHtml":"Selling and distribution overheads are absorbed on the basis of:","optionsHtml":["Percentage of sales price","Percentage of cost of production","Rate per unit sold","Any of the above"],"answer":3,"explanationHtml":"Selling overheads can be absorbed using sales price %, production cost %, or rate per unit."},{"id":72,"topic":"Cost Concepts & Cost Sheet","questionHtml":"Primary packing cost is a part of:","optionsHtml":["Selling overhead","Administration overhead","Distribution overhead","Production cost"],"answer":3,"explanationHtml":"Primary essential packaging forms part of direct production cost."},{"id":73,"topic":"Overheads","questionHtml":"Normal capacity of a plant refers to the difference between:","optionsHtml":["Maximum capacity and licensed capacity","Installed capacity and actual capacity","Practical capacity and estimated idle capacity as revealed by long term sales trend","None of the above"],"answer":2,"explanationHtml":"Normal capacity equals practical capacity minus trend-based estimated idle capacity."},{"id":74,"topic":"Overheads","questionHtml":"When the amount of overhead absorbed is less than the amount of overhead incurred, it is called:","optionsHtml":["Under absorption of overhead","Over absorption of overhead","Proper absorption","None of the above"],"answer":0,"explanationHtml":"Absorbed overhead &lt; incurred overhead represents under-absorption."},{"id":75,"topic":"Overheads","questionHtml":"_____________ is a scientific and accurate method of factory overhead absorption.","optionsHtml":["Prime cost method","Direct labour cost method","Direct material cost method","Machine hour rate method"],"answer":3,"explanationHtml":"Machine hour rate is the most scientific absorption method for mechanized factories."},{"id":76,"topic":"Material Costing","questionHtml":"Which of these is not a Material control technique:","optionsHtml":["ABC Analysis","Fixation of stock levels","Maintaining stores ledger","EOQ"],"answer":2,"explanationHtml":"Stores ledger maintenance is a record-keeping activity, whereas the others are control techniques."},{"id":77,"topic":"Material Costing","questionHtml":"Out of the following, what is not the work of purchase department:","optionsHtml":["Accounting for material received","Placing orders","Inviting tenders","Selecting suppliers"],"answer":0,"explanationHtml":"Accounting for materials is performed by the Accounts department."},{"id":78,"topic":"Material Costing","questionHtml":"Bin Card is a:","optionsHtml":["Financial record","Quantitative record of material received, issued and balance","Value record","Cost accounting record"],"answer":1,"explanationHtml":"Bin cards record physical quantities of stores items without monetary values."},{"id":79,"topic":"Material Costing","questionHtml":"Stores Ledger is a:","optionsHtml":["Quantitative as well as value wise records of material received, issued and balance;","Quantitative record only","Value record only","None of the above"],"answer":0,"explanationHtml":"Stores Ledger records both physical quantities and financial values."},{"id":80,"topic":"Material Costing","questionHtml":"Re-order level is calculated as:","optionsHtml":["Minimum consumption x Minimum re-order period","Maximum consumption x Maximum re-order period","Safety stock + Average consumption","Average consumption x Average re-order period"],"answer":1,"explanationHtml":"Reorder Level = Maximum Usage Rate × Maximum Lead Time."},{"id":81,"topic":"Material Costing","questionHtml":"Economic order quantity is that quantity at which cost of holding and carrying inventory is","optionsHtml":["Maximum","Minimum","Minimum and equal","Zero"],"answer":2,"explanationHtml":"At EOQ, total annual ordering cost equals total carrying cost and combined cost is minimized."},{"id":82,"topic":"Material Costing","questionHtml":"ABC analysis is an inventory control technique in which:","optionsHtml":["Inventory is classified by weight","Inventory is classified by physical size","Inventory is classified into A, B and C Category with A being the lowest quantity, highest value","None of the above"],"answer":2,"explanationHtml":"ABC analysis categorizes stock by annual usage value."},{"id":83,"topic":"Material Costing","questionHtml":"Which one out of the following is not an inventory valuation method?","optionsHtml":["EOQ","Weighted Average","FIFO","LIFO"],"answer":0,"explanationHtml":"EOQ is an inventory lot sizing technique, not a pricing method."},{"id":84,"topic":"Material Costing","questionHtml":"In case of rising prices (inflation), FIFO method will:","optionsHtml":["provide lowest value of closing stock and profit","have no effect on stock","show zero profit","provide highest value of closing stock and profit"],"answer":3,"explanationHtml":"In inflation, FIFO values ending stock at higher recent prices, resulting in higher valuation and profit."},{"id":85,"topic":"Material Costing","questionHtml":"In case of rising prices (inflation), LIFO will:","optionsHtml":["have no effect","provide lowest value of closing stock and profit","show higher tax liability","provide highest value of closing stock and profit"],"answer":1,"explanationHtml":"LIFO values closing stock at older cheaper prices during inflation, lowering reported inventory and profit."},{"id":86,"topic":"Material Costing","questionHtml":"Calculate Re-order level from the following: Consumption per week: 100-200 units Delivery period: 14-28 days","optionsHtml":["800 units","400 units","600 units","1200 units"],"answer":0,"explanationHtml":"Lead time = 2 to 4 weeks. ROL = 200 × 4 = 800 units."},{"id":87,"topic":"Material Costing","questionHtml":"Calculate EOQ (approx.) from the following details: Annual Consumption: 24000 units; Ordering cost: Rs. 10 per order; Purchase price: Rs. 100 per unit; Carrying cost: 5%","optionsHtml":["400 units","200 units","500 units","310 units"],"answer":3,"explanationHtml":"Carrying cost = 5. EOQ = √(2 × 24000 × 10 / 5) ≈ 310 units."},{"id":88,"topic":"Material Costing","questionHtml":"Calculate the value of closing stock from the following according to FIFO method: 1st Jan Opening: 50 @ Rs 4; Receipts: 5th Jan 100 @ Rs 5, 12th Jan 200 @ Rs 4.50; Issues: 2nd Jan 30 units, 18th Jan 150 units.","optionsHtml":["Rs. 700","Rs. 805","Rs. 765","Rs. 786"],"answer":2,"explanationHtml":"Closing balance = 170 units. Under FIFO, 170 units @ Rs 4.50 = Rs. 765."},{"id":89,"topic":"Material Costing","questionHtml":"Calculate the value of closing stock according to LIFO method from the above data:","optionsHtml":["Rs. 765","Rs. 805","Rs. 786","Rs. 700"],"answer":1,"explanationHtml":"Under LIFO: 20 @ Rs 4 + 100 @ Rs 5 + 50 @ Rs 4.50 = Rs. 805."},{"id":90,"topic":"Material Costing","questionHtml":"Calculate the value of closing stock according to Weighted Average method from the above data:","optionsHtml":["Rs. 765","Rs. 700","Rs. 805","Rs. 786"],"answer":3,"explanationHtml":"Weighted average valuation gives Rs. 786."},{"id":91,"topic":"Material Costing","questionHtml":"Cost of abnormal wastage is:","optionsHtml":["Charged to the profit &amp; loss account","Charged to the product cost","not charged at all","charged partly to product and partly P&amp;L"],"answer":0,"explanationHtml":"Abnormal material wastage is debited to Costing Profit &amp; Loss Account."},{"id":92,"topic":"Material Costing","questionHtml":"Calculate re-order level from the following: Safety stock: 1000 units; Consumption per week: 500 units; It takes 12 weeks to reach material from date of ordering.","optionsHtml":["6000 units","3000 units","7000 units","1000 units"],"answer":2,"explanationHtml":"Reorder level = 1,000 + (500 × 12) = 7,000 units."},{"id":93,"topic":"Material Costing","questionHtml":"From the following information, calculate the extra cost of material by following EOQ: Annual consumption: 45,000 units; Ordering cost: Rs. 10; Carrying cost: Rs. 10; Price: Rs. 50; Present ROQ: 45,000 units with 10% discount.","optionsHtml":["No saving","Rs. 2,00,000","Rs. 2,990","Rs. 2,22,010"],"answer":2,"explanationHtml":"Comparing bulk discount purchase with EOQ gives Rs. 2,990 difference."},{"id":94,"topic":"Employee Cost / Labour","questionHtml":"Which of the following is an abnormal cause of Idle time:","optionsHtml":["Time lost between finish of one job and start of next","Time taken by workers to travel factory gate to work place","Personal needs breaks","Machine break downs"],"answer":3,"explanationHtml":"Machine breakdown causes abnormal idle time."},{"id":95,"topic":"Employee Cost / Labour","questionHtml":"If overtime is resorted to at the desire of the customer, then the overtime premium:","optionsHtml":["charged to highest profit department","should be charged to the job directly","not charged at all","charged to costing P&amp;L"],"answer":1,"explanationHtml":"Overtime at customer&#39;s request is billed directly to that specific job."},{"id":96,"topic":"Employee Cost / Labour","questionHtml":"Labour turnover means:","optionsHtml":["Rate of change in composition of labour force during a specified period","Total hours worked","Total wages paid to labour","Efficiency of workers"],"answer":0,"explanationHtml":"Labour turnover reflects the rate of change in workforce composition."},{"id":97,"topic":"Employee Cost / Labour","questionHtml":"Which of the following is not an avoidable cause of labour turnover:","optionsHtml":["Disability, making a worker unfit for work","Dissatisfaction with job","Bad working conditions","Low wages"],"answer":0,"explanationHtml":"Worker disability is an unavoidable cause of labor turnover."},{"id":98,"topic":"Employee Cost / Labour","questionHtml":"Costs associated with the labour turnover can be categorised into:","optionsHtml":["Preventive costs","Replacement costs","Both of the above","None of the above"],"answer":2,"explanationHtml":"Labor turnover costs comprise Preventive and Replacement costs."},{"id":99,"topic":"Employee Cost / Labour","questionHtml":"Calculate workers left and discharged: Labour turnover rates are 20%, 10% and 6% under Flux, Replacement and Separation methods. Workers replaced = 80.","optionsHtml":["80","160","32","48"],"answer":3,"explanationHtml":"Avg workers = 800. Separations = 6% of 800 = 48."},{"id":100,"topic":"Employee Cost / Labour","questionHtml":"Calculate workers recruited and joined from the above data:","optionsHtml":["48","112","80","160"],"answer":1,"explanationHtml":"Total accessions = 160 - 48 = 112."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

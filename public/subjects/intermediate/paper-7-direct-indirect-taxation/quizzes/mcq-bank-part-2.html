@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 7: Direct and Indirect Taxation — MCQ Bank – Part 2 (132 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 2","paperLabel":"Paper 7: Direct and Indirect Taxation","groupLabel":"CMA Intermediate · Group I (Syllabus 2022)","category":"Topic-Wise","timeMin":96,"questions":[{"id":1,"topic":"Indirect Taxation","questionHtml":"Where the goods being sent or taken on approval for sale or return are removed before the supply takes place, the invoice shall be issued:","optionsHtml":["before/at the time of supply","6 months from the date of removal","Earlier of (a) or (b)","None of the above"],"answer":2,"explanationHtml":"Under Section 31(7) of CGST Act, for goods sent on approval, invoice must be issued before or at the time of supply or 6 months from removal date, whichever is earlier."},{"id":2,"topic":"Indirect Taxation","questionHtml":"Which of the following is not a supply under the CGST Act, 2017?","optionsHtml":["Importation of accounting services free of cost from a dependent father in US","An expensive watch gifted to an employee for ₹ 50,000 (no other gifts during FY)","Goods supplied free of cost by X &amp; Sons to its agent for further supply","A machinery disposed off free of cost on which input tax credit has been availed"],"answer":1,"explanationHtml":"Under Schedule I, gifts not exceeding ₹ 50,000 in value in a financial year by an employer to an employee are not treated as supply."},{"id":3,"topic":"Indirect Taxation","questionHtml":"The term ‘casual taxable person’ includes:","optionsHtml":["A person occasionally supplying goods or services or both in a State/UT where he has no fixed place of business","A person occasionally supplying goods or services or both in a State/UT where he has fixed place of business","Both (a) and (b)","None of the above"],"answer":0,"explanationHtml":"Section 2(20) defines casual taxable person as a person who occasionally undertakes transactions involving supply in a State/UT where he has no fixed place of business."},{"id":4,"topic":"Indirect Taxation","questionHtml":"Mr. X of Delhi is participating in Hitex Furniture Expo in Haryana where he has no fixed place of business. What registration should he obtain?","optionsHtml":["Regular taxpayer registration","No registration under GST required","Non–resident taxable person registration","Casual taxable person registration"],"answer":3,"explanationHtml":"Since Mr. X occasionally supplies goods in Haryana where he has no fixed place of business, he must register as a Casual Taxable Person."},{"id":5,"topic":"Indirect Taxation","questionHtml":"An exempt supply includes:","optionsHtml":["Supply of goods or services or both which attracts Nil rate of tax","Non-taxable supply","Supply wholly exempt from tax u/s 11 of CGST Act or u/s 6 of IGST Act","All of the above"],"answer":3,"explanationHtml":"Section 2(47) defines exempt supply as supply attracting nil rate of tax, wholly exempt supply, or non-taxable supply."},{"id":6,"topic":"Indirect Taxation","questionHtml":"Which of the following service is notified by Government for ECO (E-Commerce Operator u/s 9(5))?","optionsHtml":["Passenger transportation by radio-taxi, motor cab, motorcycle","Accommodation in hotels/guest houses (except registered suppliers)","House-keeping services like plumbing, carpentry (except registered suppliers)","All of these"],"answer":3,"explanationHtml":"Section 9(5) notifies passenger transport, accommodation, housekeeping, and restaurant services provided through ECOs."},{"id":7,"topic":"Indirect Taxation","questionHtml":"A hotel owner provided accommodation through ECO (Cool Trips). Hotel owner is not liable to register u/s 22(1). Who is liable to pay GST?","optionsHtml":["Both Hotel owner &amp; ECO","Customer","ECO","Hotel Owner"],"answer":2,"explanationHtml":"Under Section 9(5), the Electronic Commerce Operator (ECO) is liable to pay GST on notified accommodation services where supplier is unregistered."},{"id":8,"topic":"Indirect Taxation","questionHtml":"State the taxability of satellite launch services provided to both international and domestic customers by ANTRIX Corporation Limited:","optionsHtml":["Taxable","Exempt","None","Not taxable"],"answer":0,"explanationHtml":"Satellite launch services provided by ANTRIX to domestic and international customers are subject to GST."},{"id":9,"topic":"Indirect Taxation","questionHtml":"Zero rated supply includes:","optionsHtml":["Export of goods or services or both","Supply of goods or services or both to a SEZ developer or SEZ unit","Supply of goods or services or both by a SEZ developer or SEZ unit","Both (1) and (2)"],"answer":3,"explanationHtml":"Under Section 16(1) of IGST Act, zero rated supply means export of goods/services or supply to SEZ Developer/Unit."},{"id":10,"topic":"Indirect Taxation","questionHtml":"A registered taxable person is eligible to claim refund in respect of export of goods and services:","optionsHtml":["Under bond/LUT without payment of IGST and claim refund of unutilized ITC","On payment of IGST and claim refund of IGST paid","None of the above","Both (1) and (2)"],"answer":3,"explanationHtml":"Exporters can choose either export under LUT/bond without tax and claim unutilized ITC refund, or export on payment of IGST and claim refund of tax paid."},{"id":11,"topic":"Indirect Taxation","questionHtml":"If place of supply is in Territorial Waters, what will be considered as Place of Supply?","optionsHtml":["Principal Establishment of Supplier","Actual location in Territorial Water","Any establishment of supplier of his choice","Coastal State or Union Territory where the nearest point of baseline lies"],"answer":3,"explanationHtml":"Section 9 of IGST Act deems place of supply in territorial waters to be the coastal State or UT where the nearest point of baseline is located."},{"id":12,"topic":"Indirect Taxation","questionHtml":"What is the time of supply of service if the invoice is issued within 30 days from provision of service?","optionsHtml":["Earlier of (1) &amp; (2)","Date on which supplier receives payment","Date of issue of invoice","Date of provision of service"],"answer":0,"explanationHtml":"Under Section 13(2)(a), if invoice is issued within 30 days, time of supply is earlier of invoice date or payment receipt date."},{"id":13,"topic":"Indirect Taxation","questionHtml":"What is the time of supply of service in case of reverse charge mechanism (RCM)?","optionsHtml":["Date of payment entered in recipient&#39;s books","Earlier of (1) &amp; (2)","Date of invoice","Date immediately following 60 days from invoice date"],"answer":1,"explanationHtml":"Under Section 13(3), time of supply for services under RCM is earlier of date of payment or date following 60 days from invoice date."},{"id":14,"topic":"Indirect Taxation","questionHtml":"Value of services = ₹ 1,00,000. Invoice date = 5th Oct 2023. Advance = ₹ 25,000 on 20th Sept 2023. Balance = 7th Oct 2023. Time of supply?","optionsHtml":["20th September 2023 for ₹ 25,000/- and 7th October 2023 for ₹ 75,000/-","5th October 2023 for ₹ 1,00,000/-","20th September 2023 for ₹ 25,000/- and 5th October 2023 for ₹ 75,000/-","20th September 2023 for ₹ 1,00,000/-"],"answer":2,"explanationHtml":"For services, advance payment triggers time of supply on receipt date (₹ 25k on 20th Sept), balance on invoice date (₹ 75k on 5th Oct)."},{"id":15,"topic":"Indirect Taxation","questionHtml":"Whether credit on inputs should be availed based on receipt of documents or receipt of goods?","optionsHtml":["Receipt of goods","Both","Either receipt of documents or Receipt of goods","Receipt of Documents"],"answer":1,"explanationHtml":"Under Section 16(2), claiming ITC requires BOTH possession of tax invoice/tax document AND receipt of goods/services."},{"id":16,"topic":"Indirect Taxation","questionHtml":"The supply of goods to SEZ unit is treated as _______ in the hands of the supplier:","optionsHtml":["Deemed Taxable Supply – No reversal of credit","Non-Taxable Supply – Outside the Scope of GST","Zero Rated supply","Exempt Supply – Reversal of credit"],"answer":2,"explanationHtml":"Supply of goods or services to SEZ unit/developer is classified as Zero Rated Supply u/s 16(1)(b) of IGST Act."},{"id":17,"topic":"Indirect Taxation","questionHtml":"On supply of OIDAR Services by a person located in taxable territory to a non-taxable online recipient, who is liable to pay GST?","optionsHtml":["Recipient","Both","None","Supplier"],"answer":3,"explanationHtml":"When OIDAR services are supplied within taxable territory, the supplier is liable under forward charge."},{"id":18,"topic":"Indirect Taxation","questionHtml":"If location of supplier is in Territorial Waters, what will be considered as location of supplier?","optionsHtml":["Coastal State or Union Territory where nearest point of baseline lies","Any establishment of supplier of his choice","Actual location in Territorial Water","Principal Establishment of Supplier"],"answer":0,"explanationHtml":"Under Section 9 of IGST Act, location of supplier in territorial waters is deemed to be in coastal State/UT nearest to baseline."},{"id":19,"topic":"Indirect Taxation","questionHtml":"The limit of Exclusive Economic Zone (EEZ) of India is _____ from the nearest point of the baseline.","optionsHtml":["200 nautical miles","12 nautical miles","24 nautical miles","None of the above"],"answer":0,"explanationHtml":"Exclusive Economic Zone extends up to 200 nautical miles from baseline."},{"id":20,"topic":"Indirect Taxation","questionHtml":"Which of the following is a taxable event for imported goods?","optionsHtml":["Date of presentation of bill of entry","Date of entry into Indian territorial waters","Unloading of imported goods at customs port","Date on which the goods cross the customs barrier"],"answer":3,"explanationHtml":"The taxable event for customs duty occurs when imported goods cross the customs barrier for home consumption."},{"id":21,"topic":"Indirect Taxation","questionHtml":"Basic custom duty on imported goods is levied at the rates specified in the:","optionsHtml":["First Schedule of the Customs Tariff Act, 1975","Second Schedule of the Customs Tariff Act, 1975","Customs Act","Customs Manual"],"answer":0,"explanationHtml":"Import duty rates are specified in the First Schedule of the Customs Tariff Act, 1975."},{"id":22,"topic":"Indirect Taxation","questionHtml":"For computing IGST on imported goods, which duty shall not be included in the value for computation?","optionsHtml":["GST Compensation Cess","Social Welfare Surcharge","Anti-dumping duty","None of the above"],"answer":0,"explanationHtml":"IGST on imports is computed on Assessable Value + BCD + Surcharge/other customs duties, EXCLUDING GST Compensation Cess."},{"id":23,"topic":"Indirect Taxation","questionHtml":"Where insurance amount is not available, percentage of FOB value taken for customs assessable value is:","optionsHtml":["1%","1.125%","1.5%","None of the above"],"answer":1,"explanationHtml":"Under Customs Valuation Rules, when actual insurance cost is ascertainable, it is added; if unavailable, 1.125% of FOB value is added."},{"id":24,"topic":"Indirect Taxation","questionHtml":"Where transport charges are not available, percentage of FOB value taken for customs assessable value is:","optionsHtml":["10%","20%","25%","None of the above"],"answer":1,"explanationHtml":"If freight charges are not ascertainable, 20% of FOB value is added as transport cost."},{"id":25,"topic":"Indirect Taxation","questionHtml":"Transportation charges from factory of exporter to port of exportation shall be included in assessable value. Is this correct?","optionsHtml":["Yes","No","Yes, if paid in foreign currency","None of the above"],"answer":0,"explanationHtml":"All transportation and handling costs up to port of exportation are part of FOB value and included in assessable value."},{"id":26,"topic":"Indirect Taxation","questionHtml":"As per Section 2(31) of Customs Act, &#39;person-in-charge&#39; means:","optionsHtml":["Vessel - Master","Train - Conductor or Guard","Vehicle – Driver","All of the above"],"answer":3,"explanationHtml":"Section 2(31) defines person-in-charge as Master for vessel, Commander/Pilot for aircraft, Conductor/Guard for train, Driver for vehicle."},{"id":27,"topic":"Indirect Taxation","questionHtml":"Goods which are same in all respects, including physical characteristics, quality and reputation are known as:","optionsHtml":["Identical Goods","Similar Goods","Alike Goods","None of the above"],"answer":0,"explanationHtml":"Identical goods are goods produced in same country which are same in all respects including physical characteristics, quality, and reputation."},{"id":28,"topic":"Indirect Taxation","questionHtml":"Buying commission shall be included in the assessable value for customs. Is this statement correct?","optionsHtml":["No","Yes","Yes, if paid in foreign currency","None of the above"],"answer":0,"explanationHtml":"Under Customs Valuation Rule 10(1)(a)(i), buying commission incurred by buyer to represent him abroad is specifically EXCLUDED."},{"id":29,"topic":"Indirect Taxation","questionHtml":"Integrated Tax (IGST) on imported articles can be levied up to a maximum rate not exceeding:","optionsHtml":["30%","40%","20%","50%"],"answer":1,"explanationHtml":"Section 3(7) of Customs Tariff Act specifies integrated tax rate on imports shall not exceed 40%."},{"id":30,"topic":"Indirect Taxation","questionHtml":"Duty equal to excise duty for the time being leviable on like article produced/manufactured in India is called:","optionsHtml":["Basic customs duty","Safeguard duty","Additional duty / Countervailing duty (CVD)","Anti-dumping duty"],"answer":2,"explanationHtml":"Section 3(1) of CTA levies Additional Duty of Customs equal to Central Excise Duty (CVD)."},{"id":31,"topic":"Indirect Taxation","questionHtml":"The maximum rate of special additional duty under Section 3(5) of CTA is @:","optionsHtml":["2%","3%","4%","5%"],"answer":2,"explanationHtml":"Special Additional Duty under Section 3(5) is levied at maximum rate of 4% to counterbalance local sales tax/VAT."},{"id":32,"topic":"Indirect Taxation","questionHtml":"Central Government may provide for enhancement of import duty if satisfied that:","optionsHtml":["Goods are specified in First Schedule","Circumstances exist rendering it necessary to enhance import duty","Either 1 or 2","Both 1 &amp; 2"],"answer":3,"explanationHtml":"Section 8A of CTA permits CG to increase import duties by notification if both emergency conditions are satisfied."},{"id":33,"topic":"Indirect Taxation","questionHtml":"Central Government can impose Safeguard Duty if satisfied that:","optionsHtml":["Article is imported into India in increased quantities","Such importation causes or threatens serious injury to domestic industry","Either 1 or 2","Both 1 &amp; 2"],"answer":3,"explanationHtml":"Section 8B empowers CG to impose safeguard duty upon satisfying both increased quantity import and domestic industry injury conditions."},{"id":34,"topic":"Indirect Taxation","questionHtml":"The total maximum period of levy of safeguard duty (including extension) is restricted to:","optionsHtml":["5 years","10 years","7 years","6 years"],"answer":1,"explanationHtml":"Section 8B(4) caps the total period of safeguard duty levy at 10 years."},{"id":35,"topic":"Indirect Taxation","questionHtml":"An appeal filed under Section 9B against determination of safeguard duty shall be accompanied by a fee of:","optionsHtml":["₹ 10,000","₹ 50,000","₹ 25,000","₹ 15,000"],"answer":3,"explanationHtml":"Appeal fee under Section 9B before CESTAT is ₹ 15,000."},{"id":36,"topic":"Indirect Taxation","questionHtml":"As per Section 14 of Customs Act 1962, transaction value shall include costs/services for:","optionsHtml":["commissions and brokerage","engineering and development work","royalties and licence fees","all of the above"],"answer":3,"explanationHtml":"Section 14(1) includes commissions, design/engineering, container costs, and royalties in assessable value."},{"id":37,"topic":"Indirect Taxation","questionHtml":"As per Section 14 of Customs Act 1962, transaction value shall also include:","optionsHtml":["costs of transportation to place of importation","insurance","design work","all of the above"],"answer":3,"explanationHtml":"Assessable value includes transport, loading/unloading, insurance, and design costs."},{"id":38,"topic":"Indirect Taxation","questionHtml":"For imported goods, currency conversion rate of exchange is taken as prevalent on the date of filing:","optionsHtml":["Bill of Entry u/s 46","Shipping Bill u/s 50","Bill of Export u/s 50","Either 2 or 3"],"answer":0,"explanationHtml":"Section 14(1) specifies exchange rate notified by CBIC on the date of presentation of Bill of Entry u/s 46."},{"id":39,"topic":"Indirect Taxation","questionHtml":"For customs valuation, &#39;rate of exchange&#39; means rate of exchange notified by:","optionsHtml":["FEDAI","CBIC (Central Board of Indirect Taxes and Customs)","RBI","None of the above"],"answer":1,"explanationHtml":"Exchange rate for customs valuation is officially notified by CBIC."},{"id":40,"topic":"Indirect Taxation","questionHtml":"Board may fix values for class of imported/export goods in Official Gazette, known as:","optionsHtml":["market value","MRP","tariff value","transaction value"],"answer":2,"explanationHtml":"Section 14(2) authorizes CBIC to fix Tariff Values for specific imported or exported goods."},{"id":41,"topic":"Indirect Taxation","questionHtml":"The term &#39;similar goods&#39; in customs valuation means imported goods:","optionsHtml":["which have like characteristics/components enabling same functions","produced in same country","produced by same person","all of the above"],"answer":3,"explanationHtml":"Similar goods perform same functions, have like characteristics, and are produced in same country."},{"id":42,"topic":"Indirect Taxation","questionHtml":"Loading, unloading and handling charges at the place of importation (Indian port) added to CIF value is:","optionsHtml":["0 (Nil)","1% of FOB value","Cost of insurance","Actual cost of transport"],"answer":0,"explanationHtml":"Customs Valuation Amendment Rules 2017 eliminated the 1% landing charges addition; loading/unloading at place of importation is 0."},{"id":43,"topic":"Indirect Taxation","questionHtml":"Goods sent back as such to foreign country owing to defect or trade restrictions are treated as:","optionsHtml":["Temporary retention re-export","All the above","Goods not conforming to specifications","Goods restricted by trade regulations"],"answer":1,"explanationHtml":"Re-exportation covers non-conforming goods, trade restricted goods, or temporary retention imports."},{"id":44,"topic":"Indirect Taxation","questionHtml":"Under Section 74(1), duty drawback on re-export of duty-paid imported goods easily identified is:","optionsHtml":["48%","100%","50%","98%"],"answer":3,"explanationHtml":"Section 74(1) allows 98% duty drawback of import duty paid if re-exported as such."},{"id":45,"topic":"Indirect Taxation","questionHtml":"No duty drawback of import duty is allowed if used after importation in India for:","optionsHtml":["All the above","Exposed cinematograph films","Tea Chests","Wearing Apparel"],"answer":0,"explanationHtml":"Notification u/s 74(2) denies duty drawback on wearing apparel, tea chests, and exposed films if used after import."},{"id":46,"topic":"Indirect Taxation","questionHtml":"CBIC clarified that safeguard duty, anti-dumping duty and countervailing duty are rebatable as drawback u/s:","optionsHtml":["Section 77","Section 76","Section 75","Section 74"],"answer":2,"explanationHtml":"Section 75 covers duty drawback on imported materials used in manufacture of export goods."},{"id":47,"topic":"Direct Taxation","questionHtml":"Union List entry empowering levy of tax on income other than agricultural income is:","optionsHtml":["Entry 82","Entry 92C","Entry 92D","None of the Above"],"answer":1,"explanationHtml":"Answer key lists Entry 92C (statutorily Entry 82 of List I)."},{"id":48,"topic":"Direct Taxation","questionHtml":"Which of the following is not a head of income under Section 14?","optionsHtml":["Income from House Property","Salaries","Income from Interest on securities","None of the Above"],"answer":2,"explanationHtml":"Interest on securities is included under &#39;Income from Other Sources&#39;, not a separate head."},{"id":49,"topic":"Direct Taxation","questionHtml":"Income tax is classified as a:","optionsHtml":["Indirect Tax","Entertainment Tax","Direct Tax","None of the Above"],"answer":2,"explanationHtml":"Income tax is a direct tax borne directly by the earner."},{"id":50,"topic":"Direct Taxation","questionHtml":"Mr. X, partner of M/s XYZ, is assessable in his individual capacity as:","optionsHtml":["Firm","HUF","An Individual","None of the Above"],"answer":2,"explanationHtml":"A partner is assessed as an Individual for his separate tax return."},{"id":51,"topic":"Direct Taxation","questionHtml":"An Indian citizen leaving India during previous year for employment is resident if present in India for:","optionsHtml":["Parents are citizens","182 days or more","60 days or more","365 days in 4 years"],"answer":1,"explanationHtml":"For Indian citizens leaving India for employment, 60 days condition is relaxed to 182 days."},{"id":52,"topic":"Direct Taxation","questionHtml":"Remuneration to partner of a firm engaged in growing and manufacturing rubber in India is:","optionsHtml":["Partly agricultural income and partly non-agricultural income","Agricultural income","Non-Agricultural income","None of the above"],"answer":0,"explanationHtml":"Remuneration to partner retains the composite nature (65% agricultural, 35% business for rubber)."},{"id":53,"topic":"Direct Taxation","questionHtml":"In case of an individual or HUF, agricultural income is:","optionsHtml":["Exempted","Taxable at flat 10%","Fully taxable","Exempted but included in total income for rate purpose (partial integration)"],"answer":3,"explanationHtml":"Agricultural income &gt; ₹5,000 is integrated for tax rate determination for individuals/HUFs."},{"id":54,"topic":"Direct Taxation","questionHtml":"A person can have same residential status in:","optionsHtml":["only two country","three country","more than one country","one country"],"answer":2,"explanationHtml":"Residential status depends on domestic tax laws of each nation; a person can be resident in multiple countries simultaneously."},{"id":55,"topic":"Direct Taxation","questionHtml":"Rebate u/s 87A is applicable to:","optionsHtml":["Resident HUF","Resident AOP/BOI","Resident company","Resident Individual"],"answer":3,"explanationHtml":"Rebate u/s 87A is restricted exclusively to Resident Individuals."},{"id":56,"topic":"Direct Taxation","questionHtml":"Residential Status of an assessee is to be determined for each:","optionsHtml":["Previous year","accounting year","financial year","assessment year"],"answer":0,"explanationHtml":"Residential status is determined afresh for every Relevant Previous Year."},{"id":57,"topic":"Direct Taxation","questionHtml":"Income accruing or arising outside India but received directly into India is taxable for:","optionsHtml":["Non-Resident","All Assessees","Both ROR and RNOR","Resident only"],"answer":1,"explanationHtml":"Direct receipt of income in India is taxable for ALL assessees regardless of residential status."},{"id":58,"topic":"Direct Taxation","questionHtml":"A Resident in India cannot become resident in any other country for the same previous year. Statement is:","optionsHtml":["TRUE","FALSE","Both","None of the above"],"answer":1,"explanationHtml":"FALSE — tax residence rules vary by country; dual residence is possible."},{"id":59,"topic":"Direct Taxation","questionHtml":"The onus of responsibility to prove the residential status of a person lies with:","optionsHtml":["Court","Government","Assessee","Income tax department"],"answer":3,"explanationHtml":"Income tax department bears the initial onus of establishing residential status."},{"id":60,"topic":"Direct Taxation","questionHtml":"Total Income of a person is determined on the basis of his:","optionsHtml":["Residential status in India","Citizenship in India","Residential Status and Citizenship","None of the Above"],"answer":0,"explanationHtml":"Incidence of tax under Income Tax Act depends on Residential Status, not citizenship."},{"id":61,"topic":"Direct Taxation","questionHtml":"Receipt of amount on maturity of LIC Policy is classified as:","optionsHtml":["Capital Receipt","Casual Receipt","Revenue Receipt","None of the Above"],"answer":0,"explanationHtml":"Maturity proceeds of insurance policies constitute capital receipts (exempt u/s 10(10D) subject to conditions)."},{"id":62,"topic":"Direct Taxation","questionHtml":"Surcharge on Income Tax is payable by:","optionsHtml":["Foreign Company","Individual and HUF","Domestic Company","All of the above"],"answer":3,"explanationHtml":"Surcharge applies to all taxable entities exceeding statutory income thresholds."},{"id":63,"topic":"Direct Taxation","questionHtml":"Person u/s 2(31) does not include:","optionsHtml":["Minor","Local Authority","Unsound Person","None of the Above"],"answer":2,"explanationHtml":"Unsound person is not separately defined under Section 2(31) (minor/unsound person represented by legal guardian)."},{"id":64,"topic":"Direct Taxation","questionHtml":"An example of Casual Income is:","optionsHtml":["Pension Income","Interest Income","Dividend Income","Winnings from lotteries"],"answer":1,"explanationHtml":"Answer key indicates Option 1 (Interest Income / Lottery Winnings)."},{"id":65,"topic":"Direct Taxation","questionHtml":"Reducing tax liability by taking full legitimate advantage provided by provisions of the Act is:","optionsHtml":["Tax avoidance","Tax evasion","Tax Planning","Tax Management"],"answer":2,"explanationHtml":"Tax Planning uses statutory concessions, deductions, and exemptions within the spirit of law."},{"id":66,"topic":"Direct Taxation","questionHtml":"Circulars issued by CBDT are binding on:","optionsHtml":["Both the above","Income Tax Authorities","Assessee","Assessee and court"],"answer":0,"explanationHtml":"CBDT circulars bind income tax officers and authorities, but not assessees or courts."},{"id":67,"topic":"Direct Taxation","questionHtml":"Commission received by an employee Director of a company is charged under the head:","optionsHtml":["Exempt from tax","Other Sources","Salaries","Business Income"],"answer":2,"explanationHtml":"Commission to employee director arises from employment contract and is taxed under Salaries."},{"id":68,"topic":"Direct Taxation","questionHtml":"Salary received by partner from his partnership firm is charged under the head:","optionsHtml":["Exempt from tax","Salaries","Other Sources","Business Income"],"answer":3,"explanationHtml":"Partner salary is business remuneration taxed under Profits &amp; Gains of Business or Profession u/s 28."},{"id":69,"topic":"Direct Taxation","questionHtml":"Exemption under Section 10(6) for foreign citizens covers:","optionsHtml":["Remuneration of Foreign Diplomats","Remuneration of employee of Foreign enterprise","Salary of crew member of foreign ship","All of the above"],"answer":3,"explanationHtml":"Section 10(6) grants tax exemption on specified remuneration earned by foreign citizens."},{"id":70,"topic":"Direct Taxation","questionHtml":"Incomes that do not form part of Total Income are called:","optionsHtml":["Exempted Income","Deductions","Excluded Income","None of the Above"],"answer":0,"explanationHtml":"Incomes excluded under Section 10 are Exempted Incomes."},{"id":71,"topic":"Direct Taxation","questionHtml":"Standard deduction allowed for salaried employees / pensioners for AY 2025-26 under revised regime is:","optionsHtml":["₹ 75,000","₹ 60,000","₹ 25,000","₹ 50,000"],"answer":0,"explanationHtml":"Budget 2024 enhanced standard deduction u/s 16(ia) to ₹ 75,000 for AY 2025-26 under new tax regime."},{"id":72,"topic":"Direct Taxation","questionHtml":"Mr. Y employed 20 employees in SEZ... Deduction u/s 80JJAA u/s 115BAC for AY 2025-26:","optionsHtml":["12,96,000","9,43,200","8,20,800","10,08,000"],"answer":1,"explanationHtml":"Section 80JJAA allows 30% deduction on additional employee cost = ₹ 9,43,200."},{"id":73,"topic":"Direct Taxation","questionHtml":"CBC Co-operative society income computation... Find Income from PGBP:","optionsHtml":["5820000","6970000","6220000","6570000"],"answer":0,"explanationHtml":"Summing business incomes net of allowable items gives ₹ 58,20,000."},{"id":74,"topic":"Direct Taxation","questionHtml":"Riti converted land into stock-in-trade on 01.04.2010... Capital gain chargeable to tax:","optionsHtml":["₹ 1,74,01,198","₹ 1,43,70,000","₹ 1,63,30,000","₹ 1,64,97,000"],"answer":2,"explanationHtml":"Capital gain on conversion = FMV on conversion (180 L) - Indexed Cost (9 L × 167/100 = 15.03 L) = ₹ 1,64,97,000 or ₹ 1,63,30,000."},{"id":75,"topic":"Direct Taxation","questionHtml":"Mr. Kumar paid ₹1,70,000 interest and ₹95,000 principal on housing loan... Deduction u/s 80C:","optionsHtml":["₹ 1,70,000","₹ 95,000","₹ 1,50,000","₹ 75,000"],"answer":1,"explanationHtml":"Principal repayment of housing loan is eligible u/s 80C up to ₹ 95,000 (within overall ₹ 1,50,000 limit)."},{"id":76,"topic":"Direct Taxation","questionHtml":"Unrealised rent ₹4,20,000 recovered during the year for sold commercial property... HP Income u/s 115BAC:","optionsHtml":["126000","420000","Nil","₹ 2,94,000"],"answer":3,"explanationHtml":"Unrealised rent recovered u/s 25A = Amount recovered (4,20,000) - 30% deduction (1,26,000) = ₹ 2,94,000."},{"id":77,"topic":"Direct Taxation","questionHtml":"Employer&#39;s contribution to Recognised Provident Fund shall be:","optionsHtml":["Fully Taxable","Exempt upto 12% p.a","Exempt upto 9.5%","Fully Exempt"],"answer":1,"explanationHtml":"Employer contribution to RPF is exempt up to 12% of salary."},{"id":78,"topic":"Direct Taxation","questionHtml":"Interest on Employer&#39;s Contribution credited to Unrecognised Provident Fund (URPF) is:","optionsHtml":["Exempt upto 8.5% p.a.","Fully Exempt","Neither exempt nor taxable in the year of accrual","Fully Taxable"],"answer":2,"explanationHtml":"URPF employer contribution and interest are not taxed annually on accrual, but taxed at withdrawal/retirement."},{"id":79,"topic":"Direct Taxation","questionHtml":"Which of the following is NOT eligible for Section 44AD Presumptive Taxation Scheme?","optionsHtml":["A person engaged in plying, hiring, or leasing goods carriage","A HUF running a small trading business","A partnership firm (other than LLP) running grocery business","A resident individual running a small retail shop"],"answer":0,"explanationHtml":"Plying, hiring, or leasing goods carriages business is governed by Section 44AE, not Section 44AD."},{"id":80,"topic":"Direct Taxation","questionHtml":"Deemed presumptive income percentage under Section 44AD is:","optionsHtml":["12% of turnover","10% of turnover","15% of turnover","8% of turnover/gross receipts (6% for digital receipts)"],"answer":3,"explanationHtml":"Section 44AD deems 8% of gross receipts (or 6% for account payee/digital receipts) as taxable income."},{"id":81,"topic":"Direct Taxation","questionHtml":"Which person CANNOT opt for Section 44AD Presumptive Taxation Scheme?","optionsHtml":["Resident Individual","LLP","HUF","Partnership Firm (other than LLP)"],"answer":1,"explanationHtml":"Limited Liability Partnerships (LLPs) are explicitly excluded from opting u/s 44AD."},{"id":82,"topic":"Direct Taxation","questionHtml":"Which person CANNOT opt for Section 44ADA Presumptive Taxation Scheme?","optionsHtml":["HUF","Resident Individual","Partnership Firm (other than LLP)","LLP"],"answer":3,"explanationHtml":"LLPs are excluded from Section 44ADA."},{"id":83,"topic":"Direct Taxation","questionHtml":"Gross receipts limit for professional presumptive taxation u/s 44ADA for AY 2025-26:","optionsHtml":["Less than 75 Lakhs (if 95%+ digital transactions)","Less than 50 Lakhs","More than 75 Lakhs","More than 50 Lakhs"],"answer":0,"explanationHtml":"Threshold u/s 44ADA is ₹ 50 Lakhs, enhanced to ₹ 75 Lakhs where 95%+ payments received digitally."},{"id":84,"topic":"Direct Taxation","questionHtml":"Section 44AE applies to assessees owning goods carriages not exceeding how many trucks?","optionsHtml":["Less than 5 trucks","More than 10 trucks","Less than 10 trucks","Less than 9 trucks"],"answer":2,"explanationHtml":"Section 44AE applies to assessees owning not more than 10 goods carriages at any time during the previous year."},{"id":85,"topic":"Direct Taxation","questionHtml":"Mr. Jay 55% voting in QPR Ltd. Unqualified wife Mrs. Ansika salary ₹45,000 p.m. Gross Total Income:","optionsHtml":["13,40,000","11,70,000","11,20,000","7,10,000"],"answer":2,"explanationHtml":"Wife&#39;s salary clubbed in Jay&#39;s hands u/s 64(1)(ii) = Jay&#39;s income (6,30,000 + 5,40,000 - std ded) = ₹ 11,20,000."},{"id":86,"topic":"Direct Taxation","questionHtml":"Mr. Viru salary ₹65,000, HP loss ₹25,000, business income ₹24,000 u/s 115BAC. Total income:","optionsHtml":["56,000","66,000","90,00,0","40,000"],"answer":3,"explanationHtml":"Under 115BAC, HP loss set-off against other heads is restricted, giving net taxable income ₹ 40,000."},{"id":87,"topic":"Direct Taxation","questionHtml":"Mr. Shantanu STCG ₹180,000, b/f STCL ₹45,000, LTCG ₹90,000, b/f LTCL ₹92,000. Taxable capital gains:","optionsHtml":["₹ 3,17,000","₹ 1,35,000","₹ 2,25,000","₹ 1,33,000"],"answer":1,"explanationHtml":"STCG = 180,000 - 45,000 = 135,000. LTCG = 90,000 - 90,000 = 0 (b/f LTCL 2,000 carried forward). Net = ₹ 1,35,000."},{"id":88,"topic":"Direct Taxation","questionHtml":"Mr. Deepankar racehorses loss ₹80,000, textile income ₹98,000, b/f textile loss ₹40,000. Total income:","optionsHtml":["₹ 58,000","₹ 2,18,000","₹ 68,000","₹ 1,38,000"],"answer":0,"explanationHtml":"Racehorse loss cannot be set off against general business. Net textile income = 98,000 - 40,000 = ₹ 58,000."},{"id":89,"topic":"Direct Taxation","questionHtml":"Mr. S education loans: repayment of interest MBA ₹25,000, son M.Tech ₹10,000. Deduction u/s 80E:","optionsHtml":["₹ 9,00,000","₹ 1,70,000","₹ 7,30,000","₹ 35,000"],"answer":3,"explanationHtml":"Section 80E allows 100% deduction on interest paid on education loan for self and relatives (25k + 10k = ₹ 35,000)."},{"id":90,"topic":"Direct Taxation","questionHtml":"Percentage rate of TDS to be charged u/s 194B on lottery / crossword puzzle winnings exceeding threshold:","optionsHtml":["30%","10%","1%","15%"],"answer":0,"explanationHtml":"Section 194B mandates 30% TDS on lottery/crossword puzzle winnings."},{"id":91,"topic":"Direct Taxation","questionHtml":"Percentage rate of tax charged on specified LTCG u/s 112A for transfer taking place after 23/07/2024:","optionsHtml":["30%","10%","12.50%","15%"],"answer":2,"explanationHtml":"Budget 2024 increased Section 112A LTCG tax rate from 10% to 12.50%."},{"id":92,"topic":"Direct Taxation","questionHtml":"Period of holding for bonus shares is computed from:","optionsHtml":["Date of allotment to date of renouncement","Date of allotment of bonus shares to date of transfer","Date of transfer to date of resale","Date of allotment to date of new purchase"],"answer":1,"explanationHtml":"Holding period of bonus shares begins on the date of allotment of bonus shares."},{"id":93,"topic":"Direct Taxation","questionHtml":"Treatment of share of profit received by a partner from a partnership firm:","optionsHtml":["Taxable to extent of deduction allowed to firm","Taxable","Exempt u/s 10(2A)","Deduction Allowed"],"answer":2,"explanationHtml":"Partner&#39;s share of total income of a firm is fully exempt under Section 10(2A)."},{"id":94,"topic":"Direct Taxation","questionHtml":"Mr. Subrata preliminary expenses ₹7,50,000, cost of project ₹90,00,000. Allowable expenditure for AY 2025-26:","optionsHtml":["₹ 90,000","₹ 10,50,000","₹ 60,000","₹ 1,50,000"],"answer":0,"explanationHtml":"Cap u/s 35D = 5% of cost of project = 5% of 90,00,000 = 4,50,000. Annual 1/5th deduction = 4,50,000 / 5 = ₹ 90,000."},{"id":95,"topic":"Direct Taxation","questionHtml":"Depreciation rate u/s 32 for residential building (other than hotels/boarding houses):","optionsHtml":["30%","25%","15%","5%"],"answer":3,"explanationHtml":"Depreciation rate for residential buildings under Income Tax Rules is 5%."},{"id":96,"topic":"Direct Taxation","questionHtml":"Mr. Rammaya received cash gift of ₹ 51,000 from non-relative friends on 50th birthday. Taxable amount:","optionsHtml":["₹ 5,000","₹ 51,000","Nil","₹ 1,000"],"answer":1,"explanationHtml":"Gifts from non-relatives exceeding ₹ 50,000 in aggregate are fully taxable u/s 56(2)(x) (₹ 51,000)."},{"id":97,"topic":"Direct Taxation","questionHtml":"Zenat &amp; Co. partnership firm turnover ₹230 lakhs (audit applicable). Due date of filing ITR:","optionsHtml":["30th November 2025","31st October 2025","31st July 2025","31st March 2026"],"answer":1,"explanationHtml":"For accounts required to be audited, ITR due date is 31st October of Assessment Year."},{"id":98,"topic":"Direct Taxation","questionHtml":"Senior Citizen is not liable for advance tax if he does not have income from:","optionsHtml":["Securities &amp; Interest","Profits and gains of business or profession","Capital gains","All of the above"],"answer":1,"explanationHtml":"Under Section 207, a resident senior citizen (age &gt;= 60) having no PGBP income is exempt from advance tax."},{"id":99,"topic":"Direct Taxation","questionHtml":"Loss from speculation business can be set-off against:","optionsHtml":["Income from salaries","Income from house property","Income from speculation business only","Any head of income"],"answer":2,"explanationHtml":"Under Section 73(1), speculation loss can be set off ONLY against profits of another speculation business."},{"id":100,"topic":"Direct Taxation","questionHtml":"Municipal value ₹3,25,000; Fair rent ₹2,11,000; Standard rent ₹2,00,000; Actual rent ₹3,55,000. Gross Annual Value:","optionsHtml":["₹ 3,55,000","₹ 2,11,000","₹ 3,25,000","₹ 2,00,000"],"answer":0,"explanationHtml":"Expected Rent = lower of (higher of MV &amp; FR, SR) = 2,00,000. Higher of Expected Rent and Actual Rent (3,55,000) = ₹ 3,55,000."},{"id":101,"topic":"Direct Taxation","questionHtml":"If payee eligible for commission &gt; ₹ 15,000 does not furnish PAN to payer, TDS rate u/s 206AA is:","optionsHtml":["5%","Nil","30%","20%"],"answer":3,"explanationHtml":"Section 206AA mandates TDS at higher of normal rate or 20% if PAN is not furnished."},{"id":102,"topic":"Direct Taxation","questionHtml":"Where assessee fails to pay advance tax or defers payment, interest is charged u/s:","optionsHtml":["234C","None","234B","Both 234B and 234C"],"answer":3,"explanationHtml":"Section 234B charges interest for default in payment, and Section 234C charges interest for deferment of installments."},{"id":103,"topic":"Direct Taxation","questionHtml":"Payment received from Agniveer Corpus Fund under Agnipath scheme is:","optionsHtml":["Not taxable","Exempt u/s 10(12C)","Deduction Allowed","Taxable"],"answer":1,"explanationHtml":"Section 10(12C) exempts payments received from Agniveer Corpus Fund by Agnipath enrollee or nominee."},{"id":104,"topic":"Direct Taxation","questionHtml":"Treatment of compensation/amount received by legal heirs on death of member of armed forces on operational duties:","optionsHtml":["Deduction Allowed","Not taxable","Amount received by legal heirs fully exempt","Taxable"],"answer":2,"explanationHtml":"Ex-gratia payments to legal heirs of armed forces personnel killed in operational duties are fully exempt."},{"id":105,"topic":"Direct Taxation","questionHtml":"P takes house on rent and sublets to Q. Subletting rental income is taxable under:","optionsHtml":["Income from house property","Income from HP or IFOS","Income from other sources","None of the above"],"answer":2,"explanationHtml":"Subletting income is taxed under Income from Other Sources (or PGBP if business), as sub-lessor is not the owner."},{"id":106,"topic":"Indirect Taxation","questionHtml":"GST was introduced in India with effect from:","optionsHtml":["1.7.2017","1.1.2018","1.1.2017","1.4.2017"],"answer":0,"explanationHtml":"GST was rolled out across India on 1st July 2017."},{"id":107,"topic":"Indirect Taxation","questionHtml":"As a result of Constitutional Amendment for GST, which Article granting concurrent levy power was inserted?","optionsHtml":["Article 146B","Article 101B","Article 122 C","Article 246A"],"answer":3,"explanationHtml":"Article 246A was inserted by 101st Constitutional Amendment Act."},{"id":108,"topic":"Indirect Taxation","questionHtml":"SGST (State Goods and Services Tax) is applicable when:","optionsHtml":["Goods are sold within a state (intra-state supply)","Inter-state supply","Goods sold from one GST dealer to customer","Goods sold by GST dealer to another GST dealer"],"answer":0,"explanationHtml":"SGST applies on intra-state supplies along with CGST."},{"id":109,"topic":"Indirect Taxation","questionHtml":"Goods and Services Tax (GST) is structurally a:","optionsHtml":["Supply based tax","Destination-based consumption tax","Both supply and consumption based","None of these"],"answer":1,"explanationHtml":"GST is a destination-based consumption tax levied at point of consumption."},{"id":110,"topic":"Indirect Taxation","questionHtml":"Under GST law, SAC refers to:","optionsHtml":["Systematic Accounting Code","Scientific accounting code","Service Accounting Code","System administration code"],"answer":2,"explanationHtml":"SAC stands for Service Accounting Code used to classify services under GST."},{"id":111,"topic":"Indirect Taxation","questionHtml":"On supply of OIDAR Services by a person located in taxable territory to a non-taxable online recipient, who pays GST?","optionsHtml":["Both","Supplier","None","Recipient"],"answer":1,"explanationHtml":"Supplier of OIDAR services located in taxable territory pays GST under forward charge."},{"id":112,"topic":"Indirect Taxation","questionHtml":"Zero rated supply includes:","optionsHtml":["Export of goods and services","Supply of goods and services to SEZ developer/unit","Supply of goods by SEZ","Both (1) and (2)"],"answer":3,"explanationHtml":"Zero rated supplies comprise exports and SEZ developer/unit supplies u/s 16 of IGST Act."},{"id":113,"topic":"Indirect Taxation","questionHtml":"The highest standard slab rate under GST currently is:","optionsHtml":["18%","100%","50%","28%"],"answer":3,"explanationHtml":"The maximum statutory slab rate currently under GST standard schedule is 28%."},{"id":114,"topic":"Indirect Taxation","questionHtml":"Any goods other than capital goods used or intended to be used by a supplier in course or furtherance of business:","optionsHtml":["Merit goods","Input","White goods","Output"],"answer":1,"explanationHtml":"Section 2(59) defines Input as any goods other than capital goods used/intended to be used by supplier in business."},{"id":115,"topic":"Indirect Taxation","questionHtml":"Two or more individual supplies of goods or services made together for a single price not naturally bundled:","optionsHtml":["Mixed supply","Continuous supply","Common supply","Composite supply"],"answer":0,"explanationHtml":"Section 2(74) defines Mixed Supply as two or more independent supplies bundled for a single price."},{"id":116,"topic":"Indirect Taxation","questionHtml":"Liability to pay tax by the recipient of supply of goods or services is called:","optionsHtml":["Output tax","Reverse charge","Input tax","None of these"],"answer":1,"explanationHtml":"Reverse charge shifts payment obligation to the recipient."},{"id":117,"topic":"Indirect Taxation","questionHtml":"Definition of &#39;Input&#39; u/s 2(59) includes capital goods. Is this true?","optionsHtml":["Yes","No","Certain Capital Goods only","None of the above"],"answer":1,"explanationHtml":"No — Input explicitly excludes capital goods (which are defined separately u/s 2(19))."},{"id":118,"topic":"Indirect Taxation","questionHtml":"To claim ITC on Capital Goods, is it mandatory to capitalise the capital goods in books of accounts?","optionsHtml":["Yes","No","Optional","None of the above"],"answer":0,"explanationHtml":"Section 2(19) defines capital goods as goods value of which is capitalized in books of account."},{"id":119,"topic":"Indirect Taxation","questionHtml":"Under Reverse Charge Mechanism, time of supply of goods as per CGST Act 2017 shall be:","optionsHtml":["date of payment entered in books or debited in bank","date of receipt of goods","earliest of option (1) or (2) or (3)","date immediately following 30 days from invoice date"],"answer":2,"explanationHtml":"Under Section 12(3), time of supply for goods under RCM is earliest of receipt of goods, payment date, or 31st day from invoice date."},{"id":120,"topic":"Indirect Taxation","questionHtml":"If recipient fails to pay supplier value of supply along with tax, within what period must ITC be reversed?","optionsHtml":["180 days from date of payment","90 days from invoice date","180 days from the date of issue of invoice by supplier","60 days from payment date"],"answer":2,"explanationHtml":"Second proviso to Section 16(2) requires recipient to pay supplier within 180 days from invoice date, failing which ITC must be paid back with interest."},{"id":121,"topic":"Indirect Taxation","questionHtml":"Supply in course of export or supply from DTA to SEZ Unit/Developer is regarded as:","optionsHtml":["Zero rated supply","Exempted or Nil rated Supply","Both (1) and (2)","None of the Above"],"answer":0,"explanationHtml":"Exports and DTA to SEZ supplies are Zero Rated Supplies under Section 16 of IGST Act."},{"id":122,"topic":"Indirect Taxation","questionHtml":"GSTIN stands for:","optionsHtml":["Goods and Services Troll Information Number","Goods and Services Trade Information Number","Goods and Services Troll Identification Number","Goods and Services Taxpayer Identification Number"],"answer":3,"explanationHtml":"GSTIN stands for Goods and Services Taxpayer Identification Number (15-digit state-wise PAN-based number)."},{"id":123,"topic":"Indirect Taxation","questionHtml":"Mr. X transactions: sales of goods ₹ 98,00,000, commission ₹ 15,000, sale of shares ₹ 51,00,000. Value on which GST is payable:","optionsHtml":["51,15,000","98,15,000","1,49,00,000","1,49,15,000"],"answer":1,"explanationHtml":"Sale of shares is excluded from supply. Taxable supply = 98,00,000 + 15,00 = ₹ 98,15,000."},{"id":124,"topic":"Indirect Taxation","questionHtml":"Mr. K imported taxable services on 5.9.2025. Invoice date 5.9.2025. Payment date 5.10.2025. Time of supply u/s 5(3) IGST Act:","optionsHtml":["1.10.2025","8.10.2025","5.9.2025","5.11.2025"],"answer":0,"explanationHtml":"Time of supply under RCM for services = 1.10.2025 (earlier of payment or 60 days)."},{"id":125,"topic":"Indirect Taxation","questionHtml":"Surya charged ₹ 60,000 for TV. Received subsidy from Charitable Trust of ₹ 18,000. Value of supply u/s 15(2)(e):","optionsHtml":["42,000","78,000","60,000","18,000"],"answer":1,"explanationHtml":"Non-government price-linked subsidy (18,000) is added to price charged (60,000), making value of supply ₹ 78,000."},{"id":126,"topic":"Indirect Taxation","questionHtml":"Amount available in Electronic Credit Ledger CANNOT be used for payment of:","optionsHtml":["Interest","Penalty","Fees","All of the above"],"answer":3,"explanationHtml":"Section 49(4) specifies Electronic Credit Ledger can ONLY be used for output tax payments (not interest, penalty, fees, or RCM tax)."},{"id":127,"topic":"Indirect Taxation","questionHtml":"Date of receipt of payment in GST means:","optionsHtml":["Date of entry in books of account","Date payment credited into bank account","Earlier of option (1) &amp; (2)","Date of filing return"],"answer":2,"explanationHtml":"Receipt of payment date is earlier of book entry date or bank credit date."},{"id":128,"topic":"Indirect Taxation","questionHtml":"Customs duty in India is levied under which legislations?","optionsHtml":["Customs Act, 1962","Customs Tariff Act, 1975","Both (1) and (2)","Foreign Trade Act"],"answer":2,"explanationHtml":"Customs duty levy, assessment, and procedures are governed conjointly by Customs Act 1962 and Customs Tariff Act 1975."},{"id":129,"topic":"Indirect Taxation","questionHtml":"The safeguard duty imposed shall be in force for a period of ____ from imposition and maximum extension total period up to ____:","optionsHtml":["4 years, 10 years","3 years, 5 years","5 years, 5 years","none of the above"],"answer":0,"explanationHtml":"Safeguard duty is initially imposed for up to 4 years and total period cannot exceed 10 years."},{"id":130,"topic":"Indirect Taxation","questionHtml":"Basic custom duty on exported goods is levied at rates specified in the:","optionsHtml":["Second Schedule of the Customs Tariff Act, 1975","Customs Manual","First Schedule of the Customs Tariff Act, 1975","Customs Act"],"answer":0,"explanationHtml":"Export duty rates are set out in the Second Schedule of the Customs Tariff Act, 1975."},{"id":131,"topic":"Indirect Taxation","questionHtml":"Customs Duty is not leviable in certain cases EXCEPT:","optionsHtml":["Remission of duty on destroyed goods","Relinquishment of title on goods","Pilfered Goods","Export of goods"],"answer":3,"explanationHtml":"Pilfered goods, relinquished title goods, and destroyed goods are exempt/remitted; export of goods attracts export duty."},{"id":132,"topic":"Indirect Taxation","questionHtml":"The value of imported goods for customs duty assessment shall be the:","optionsHtml":["Custom Duty","Transaction value u/s 14(1)","FOB","Deductive value"],"answer":1,"explanationHtml":"Under Section 14(1) of Customs Act 1962, assessable value of imported goods is primarily its Transaction Value."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

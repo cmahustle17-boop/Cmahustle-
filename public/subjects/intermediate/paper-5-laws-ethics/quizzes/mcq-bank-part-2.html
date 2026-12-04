@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 5: Business Laws and Ethics — MCQ Bank – Part 2 (245 MCQs) — CMA Intermediate Quiz</title>
+<style>
+  :root {
+    --bg: #f7f4ec;
+    --surface: #ffffff;
+    --surface-alt: #f2ede1;
+    --ink: #12263a;
+    --muted: #526375;
+    --border: #d9d0be;
+    --border-strong: #c2b69f;
+    --primary: #0f766e;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(15, 118, 110, 0.11);
+    --accent: #f4a21d;
+    --accent-ink: #12263a;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.11);
+    --review: #b45309;
+    --review-soft: rgba(180, 83, 9, 0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162032;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --border-strong: #475569;
+    --primary: #2dd4bf;
+    --primary-ink: #042f2e;
+    --primary-soft: rgba(45, 212, 191, 0.14);
+    --accent: #fbbf24;
+    --accent-ink: #0f172a;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden { display: none !important; }
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-wrap { min-width: 0; }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 16px; }
+  }
+
+  /* Instructions Screen */
+  .inst-wrap { max-width: 680px; margin: 12px auto 0; }
+  .inst-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  h1.inst-h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .inst-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spec-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .spec-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .toggle-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toggle-hint { display: block; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.18s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    width: 100%;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover { background: var(--surface-alt); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Active Quiz Layout */
+  .quiz-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .timer-pill.low {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-grid { grid-template-columns: 1fr; }
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Rich Tables inside questions */
+  .q-table-wrap {
+    margin: 12px 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-table th, .q-table td {
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .q-table th:last-child, .q-table td:last-child { border-right: none; }
+  .q-table tbody tr:last-child th,
+  .q-table tbody tr:last-child td { border-bottom: none; }
+  .q-table thead th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-table th.num-col, .q-table td.num-cell { text-align: center; }
+  .q-table--horizontal th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .q-table--horizontal tr.h-first-row td { text-align: center; }
+  .q-table--horizontal tr.h-first-row td,
+  .q-table--horizontal tr.h-first-row th.row-head {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .q-table--wide th, .q-table--wide td { padding: 7px 8px; font-size: 13px; }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 600;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .exp-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 14px;
+  }
+  .exp-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+  .exp-box.is-wrong .exp-title { color: var(--danger); }
+  .exp-box.is-right .exp-title { color: var(--success); }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-review-active {
+    border-color: var(--review);
+    background: var(--review-soft);
+    color: var(--review);
+  }
+
+  /* Palette */
+  .palette-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .palette-title { font-size: 14px; font-weight: 800; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-dot {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pal-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .pal-dot.marked {
+    background: var(--review-soft);
+    border-color: var(--review);
+    color: var(--review);
+  }
+  .pal-dot.current {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    color: var(--ink);
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--border-strong); }
+  .leg-sw.ans { background: var(--primary); border-color: var(--primary); }
+  .leg-sw.mrk { background: var(--review); border-color: var(--review); }
+
+  /* Results Screen */
+  .res-hero {
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-pct {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-line {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .res-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .res-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+  .rev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { color: var(--success); }
+  .status-wrong { color: var(--danger); }
+  .status-skip { color: var(--muted); }
+  .rev-q { font-weight: 600; margin-bottom: 10px; }
+  .rev-opts { display: grid; gap: 6px; font-size: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .rev-opt.is-correct { border-color: var(--success); background: var(--success-soft); font-weight: 600; }
+  .rev-opt.is-user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+  .rev-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    font-size: 13px;
+  }
+
+  @media print {
+    .topbar, .res-actions, .filter-bar { display: none !important; }
+    .card { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-kicker" id="hdrKicker"></div>
+      <div class="brand-title" id="hdrTitle"></div>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">Dark Mode</button>
+  </header>
+
+  <!-- SCREEN 1: INSTRUCTIONS -->
+  <section id="screenInstructions" class="inst-wrap card">
+    <span class="inst-cat" id="instCategory"></span>
+    <h1 class="inst-h1" id="instTitle"></h1>
+    <p class="inst-sub" id="instPaper"></p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-val" id="specCount">0</div>
+        <div class="spec-lbl">Questions</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specTime">0m</div>
+        <div class="spec-lbl">Time Limit</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-val" id="specMarks">+1 / 0</div>
+        <div class="spec-lbl">Marking</div>
+      </div>
+    </div>
+
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Questions</strong>
+          <span class="toggle-hint">Randomize question order on start</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleQ">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Shuffle Options</strong>
+          <span class="toggle-hint">Randomize choices A–D for each question</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optShuffleO">
+          <span class="slider"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>
+          <strong>Negative Marking (-0.25)</strong>
+          <span class="toggle-hint">Deduct 0.25 marks for each incorrect answer</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="optNeg">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="startBtn">Start Quiz</button>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUIZ -->
+  <section id="screenQuiz" class="hidden">
+    <div class="quiz-bar">
+      <div class="q-meta">
+        <span class="q-num" id="qCounter">Question 1 of 1</span>
+        <span class="topic-tag hidden" id="qTopic"></span>
+      </div>
+      <div class="bar-right">
+        <span class="timer-pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-accent btn-sm" id="submitTopBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <main class="card">
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-title" id="expTitle">Explanation</div>
+          <div id="expBody"></div>
+        </div>
+
+        <div class="actions-row">
+          <div class="actions-left">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">Previous</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+            <button type="button" class="btn btn-outline btn-sm" id="markBtn">Mark for Review</button>
+          </div>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline btn-sm" id="checkBtn">Check Answer</button>
+            <button type="button" class="btn btn-accent btn-sm" id="nextBtn">Save &amp; Next</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" aria-label="Question palette">
+        <div class="palette-head">
+          <span class="palette-title">Question Palette</span>
+          <span class="topic-tag" id="palSummary">0 / 0</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="palette-legend">
+          <div class="leg-item"><span class="leg-sw ans"></span><span>Answered</span></div>
+          <div class="leg-item"><span class="leg-sw mrk"></span><span>Review</span></div>
+          <div class="leg-item"><span class="leg-sw"></span><span>Unanswered</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screenResult" class="hidden card">
+    <div class="res-hero">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-line" id="scoreLine">Score: 0 / 0</div>
+      <div class="res-meta" id="resTimeMeta">Completed in 00:00</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWrong">0</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSkipped">0</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAccuracy">0%</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary" style="width:auto" id="restartBtn">Retake Quiz</button>
+      <button type="button" class="btn btn-outline" id="printBtn">Print Review</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="btn btn-outline btn-sm filter-btn active" data-filter="all">All</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="wrong">Wrong</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="correct">Correct</button>
+      <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="skipped">Skipped</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </section>
+</div>
+
+<script id="quiz-data" type="application/json">{"title":"MCQ Bank – Part 2","paperLabel":"Paper 5: Business Laws and Ethics","groupLabel":"CMA Intermediate · Group I (Syllabus 2022)","category":"Topic-Wise","timeMin":159,"questions":[{"id":1,"topic":"Indian Contract Act","questionHtml":"An agreement enforceable by law at the option of one or more of the parties thereto, but not at the option of the other or others, is a:","optionsHtml":["Voidable Contract","Void Contract","Valid Contract","Illegal Agreement"],"answer":0,"explanationHtml":"Section 2(i) of the Indian Contract Act defines a voidable contract as one enforceable by law at the option of aggrieved party only."},{"id":2,"topic":"Indian Contract Act","questionHtml":"Which of the following contracts is void ab initio under Indian law?","optionsHtml":["Contract induced by fraud","Contract induced by coercion","Contract with a minor","Contract induced by undue influence"],"answer":2,"explanationHtml":"An agreement with a minor is void ab initio as held in Mohori Bibee v. Dharmodas Ghose."},{"id":3,"topic":"Indian Contract Act","questionHtml":"When a proposal is accepted, it becomes a:","optionsHtml":["Enforceable agreement","Contract","Offer","Promise"],"answer":3,"explanationHtml":"Section 2(b) states that a proposal when accepted becomes a promise."},{"id":4,"topic":"Indian Contract Act","questionHtml":"Communication of a proposal is complete when it comes to the knowledge of:","optionsHtml":["The public","The person to whom it is made","The proposer","A third party"],"answer":1,"explanationHtml":"Section 4 provides that communication of a proposal is complete when it comes to the knowledge of the person to whom it is made."},{"id":5,"topic":"Indian Contract Act","questionHtml":"Revocation of proposal by the proposer is complete against the proposer:","optionsHtml":["When put into transmission to the offeree","When it comes to knowledge of offeree","When offeree posts acceptance","When offeree signs agreement"],"answer":0,"explanationHtml":"Under Section 4, communication of revocation is complete against the person who makes it when it is put into transmission."},{"id":6,"topic":"Indian Contract Act","questionHtml":"Cross offers do NOT result in a contract because:","optionsHtml":["They are voidable","Consideration is missing","There is no mutual acceptance of each other&#39;s offer","They are illegal"],"answer":2,"explanationHtml":"Cross offers occur when two parties make identical offers to each other in ignorance of each other&#39;s offer; since neither accepts the other&#39;s offer, no contract arises."},{"id":7,"topic":"Indian Contract Act","questionHtml":"Standing offer means:","optionsHtml":["An offer made to a specific person","An offer allowed to remain open for acceptance over a period of time","An offer accepted immediately","A counter offer"],"answer":1,"explanationHtml":"A standing or open offer is continuous and remains open for acceptance over a specified duration (e.g., tenders)."},{"id":8,"topic":"Indian Contract Act","questionHtml":"Privity of contract means:","optionsHtml":["Contracts must be private","Contracts must be in writing","Strangers to consideration cannot sue","Only parties to a contract can sue and be sued"],"answer":3,"explanationHtml":"The doctrine of privity of contract dictates that only contracting parties confer rights and obligations on each other."},{"id":9,"topic":"Indian Contract Act","questionHtml":"Stranger to consideration can sue under Indian Law if:","optionsHtml":["The contract is oral","He is a beneficiary under a trust or family settlement","The contract is for sale of goods","He is a stranger to contract"],"answer":1,"explanationHtml":"Indian law allows a stranger to consideration to sue, and beneficiaries under trusts/family settlements can enforce the agreement despite being strangers to contract."},{"id":10,"topic":"Indian Contract Act","questionHtml":"Consideration must move at the desire of:","optionsHtml":["The promisee","A third party","The promisor","Any stranger"],"answer":2,"explanationHtml":"Section 2(d) mandates that act or abstinence constituting consideration must be done at the desire of the promisor."},{"id":11,"topic":"Indian Contract Act","questionHtml":"Under Section 25, an agreement made out of natural love and affection is valid if:","optionsHtml":["In writing, registered, and between near relations","Unregistered but written","Oral and between friends","Supported by monetary value"],"answer":0,"explanationHtml":"Section 25(1) requires natural love and affection agreements to be expressed in writing, registered under law, and between parties in near relation."},{"id":12,"topic":"Indian Contract Act","questionHtml":"A promise to pay a time-barred debt is enforceable if it is:","optionsHtml":["Made to a court official","Oral","Without signature","In writing and signed by the debtor or his authorized agent"],"answer":3,"explanationHtml":"Section 25(3) makes a written and signed promise to pay a time-barred debt legally binding despite absence of fresh consideration."},{"id":13,"topic":"Indian Contract Act","questionHtml":"Coercion under Section 15 of Indian Contract Act involves:","optionsHtml":["Making false statements knowingly","Dominating the will of another","Committing or threatening to commit any act forbidden by Indian Penal Code","Active concealment of fact"],"answer":2,"explanationHtml":"Coercion is committing or threatening to commit an IPC-forbidden act or detaining property unlawfully to force consent."},{"id":14,"topic":"Indian Contract Act","questionHtml":"Threatening to commit suicide is treated under Indian Law as:","optionsHtml":["Coercion","Misrepresentation","Undue Influence","Fraud"],"answer":0,"explanationHtml":"Chikham Ammiraju v. Seshamma established that a threat to commit suicide amounts to coercion under Section 15."},{"id":15,"topic":"Indian Contract Act","questionHtml":"A contract is presumed to be induced by undue influence where one party stands in a fiduciary relation to another, such as:","optionsHtml":["Buyer and Seller","Doctor and Patient","Debtor and Creditor","Landlord and Tenant"],"answer":1,"explanationHtml":"Fiduciary relationships (doctor-patient, parent-child, solicitor-client) raise a presumption of undue influence under Section 16(2)."},{"id":16,"topic":"Indian Contract Act","questionHtml":"Unconscionable transactions where one party dominates the will of another with grossly inadequate consideration are voidable on grounds of:","optionsHtml":["Coercion","Misrepresentation","Mistake of law","Undue Influence"],"answer":3,"explanationHtml":"Section 16(3) lays down that unconscionable bargains struck by dominant parties bear the burden of proving no undue influence was used."},{"id":17,"topic":"Indian Contract Act","questionHtml":"Silence as to facts does NOT amount to fraud unless:","optionsHtml":["The price is low","The contract is for purchase of groceries","There is a duty to speak or silence is equivalent to speech","The buyer asks no questions"],"answer":2,"explanationHtml":"Explanation to Section 17 states mere silence is not fraud unless the person has a duty to speak or silence is equivalent to speech."},{"id":18,"topic":"Indian Contract Act","questionHtml":"Contracts of Uberrimae Fidei mean:","optionsHtml":["Contracts of equal gain","Void contracts","Statutory contracts","Contracts of utmost good faith"],"answer":3,"explanationHtml":"Uberrimae Fidei contracts (e.g., insurance, family settlements) require full disclosure of all material facts by both parties."},{"id":19,"topic":"Indian Contract Act","questionHtml":"Mistake of foreign law is treated under Indian Contract Act as:","optionsHtml":["Mistake of fact","Voidable at government option","Valid contract always","Mistake of Indian law"],"answer":0,"explanationHtml":"Section 21 provides that mistake as to a law not in force in India (foreign law) is treated as a mistake of fact."},{"id":20,"topic":"Indian Contract Act","questionHtml":"Mistake as to identity of the contracting party renders the contract:","optionsHtml":["Valid","Void","Illegal","Voidable"],"answer":1,"explanationHtml":"Bilateral mistake regarding the identity of a party goes to the root of consent (no consensus ad idem), rendering the contract void."},{"id":21,"topic":"Indian Contract Act","questionHtml":"An agreement whose object or consideration is unlawful under Section 23 is:","optionsHtml":["Voidable","Unenforceable","Valid","Void"],"answer":3,"explanationHtml":"Section 23 states that any agreement with an illegal, fraudulent, or immoral object/consideration is void."},{"id":22,"topic":"Indian Contract Act","questionHtml":"An agreement to stifle prosecution for a non-compoundable offense is:","optionsHtml":["Enforceable in civil court","Voidable at victim&#39;s option","Void as opposed to public policy","Valid if money is repaid"],"answer":2,"explanationHtml":"Stifling criminal prosecution for non-compoundable offenses interferes with justice and is void as opposed to public policy."},{"id":23,"topic":"Indian Contract Act","questionHtml":"Maintenance under contract law refers to:","optionsHtml":["Assisting a party in litigation without any just interest","Paying house rent","Maintaining dependents","Sharing proceeds of litigation"],"answer":0,"explanationHtml":"Maintenance is officious intermeddling in a suit by assisting a party with money/support without legal interest."},{"id":24,"topic":"Indian Contract Act","questionHtml":"Champerty refers to an agreement whereby a person agrees to assist another in litigation in exchange for:","optionsHtml":["Moral support","A share in the proceeds of the litigation","Interest on loan","Fixed salary"],"answer":1,"explanationHtml":"Champerty is a bargain where a party agrees to assist another in recovering property/money in return for a share of the proceeds."},{"id":25,"topic":"Indian Contract Act","questionHtml":"A contract dependent on the happening or non-happening of an uncertain future event collateral to the contract is a:","optionsHtml":["Executed Contract","Quasi Contract","Contingent Contract","Wagering Contract"],"answer":2,"explanationHtml":"Section 31 defines a contingent contract as a contract to do or not to do something if some event collateral to it does or does not happen."},{"id":26,"topic":"Indian Contract Act","questionHtml":"A contingent contract dependent on the happening of an uncertain future event becomes void if the event:","optionsHtml":["Is performed by third party","Becomes impossible","Is delayed by 1 day","Happens"],"answer":1,"explanationHtml":"Section 32 provides that contingent contracts dependent on a future event become void if the event becomes impossible."},{"id":27,"topic":"Indian Contract Act","questionHtml":"Wagering agreements are void, but in the State of Maharashtra and Gujarat they are by local statute:","optionsHtml":["Valid","Voidable","Taxable","Illegal"],"answer":3,"explanationHtml":"In Maharashtra and Gujarat, wagering agreements have been declared illegal by state amendment acts."},{"id":28,"topic":"Indian Contract Act","questionHtml":"The time of performance of a contract is considered of the essence when:","optionsHtml":["The parties intended time to be essential or nature of contract requires it","It is for sale of immovable property","Payment is by cheque","No date is mentioned"],"answer":0,"explanationHtml":"Section 55 lays down that failure to perform at agreed time makes contract voidable if time was of the essence."},{"id":29,"topic":"Indian Contract Act","questionHtml":"Reciprocal promises mean:","optionsHtml":["Promises without consideration","Promises made by minor","Promises which form the consideration or part of consideration for each other","Unilateral offers"],"answer":2,"explanationHtml":"Section 2(f) defines reciprocal promises as promises which form the consideration or part of the consideration for each other."},{"id":30,"topic":"Indian Contract Act","questionHtml":"Rule in Clayton&#39;s Case relates to:","optionsHtml":["Appropriation of payments in running accounts","Breach of contract","Discharge of surety","Minor liability"],"answer":0,"explanationHtml":"The rule in Clayton&#39;s case (Section 61) governs appropriation of payments in running accounts in order of time (FIFO)."},{"id":31,"topic":"Indian Contract Act","questionHtml":"Under Section 59, if a debtor owes several distinct debts and makes a payment with explicit instructions to apply it to a specific debt, the creditor:","optionsHtml":["Can apply it to any debt","Can apply it to time-barred debt","Must return the money","Must apply it to that specified debt"],"answer":3,"explanationHtml":"Section 59 provides that the debtor has the primary right to direct appropriation of payment upon debt settlement."},{"id":32,"topic":"Indian Contract Act","questionHtml":"Supervening impossibility (frustration of contract) under Section 56 renders the contract:","optionsHtml":["Valid","Void","Voidable","Illegal"],"answer":1,"explanationHtml":"When performance of an act becomes impossible or unlawful after contract formation without fault of parties, the contract becomes void."},{"id":33,"topic":"Indian Contract Act","questionHtml":"Which of the following does NOT constitute supervening impossibility?","optionsHtml":["Commercial hardship or increase in cost","Change of law","Death of party in personal service contract","Destruction of subject matter"],"answer":0,"explanationHtml":"Commercial difficulty, strikes, inflation, or profitability reduction do not excuse performance under supervening impossibility."},{"id":34,"topic":"Indian Contract Act","questionHtml":"Remission of performance under Section 63 means:","optionsHtml":["Assigning contract to third party","Substituting a new contract","Accepting lesser performance or dispensing with performance","Cancelling contract with penalty"],"answer":2,"explanationHtml":"Section 63 allows a promisee to dispense with or remit, wholly or in part, the performance of the promise made to him."},{"id":35,"topic":"Indian Contract Act","questionHtml":"Quasi contracts are based on the principle of:","optionsHtml":["Express agreement","Prevention of unjust enrichment of one person at the expense of another","Customary practice","Strict penalty"],"answer":1,"explanationHtml":"Quasi-contractual obligations (Sections 68-72) enforce equity to prevent unjust enrichment without formal consensus."},{"id":36,"topic":"Indian Contract Act","questionHtml":"Section 69 of Indian Contract Act deals with reimbursement of money paid by a person who is:","optionsHtml":["A stranger paying voluntarily","A surety","A minor","Interested in the payment of money which another is bound by law to pay"],"answer":3,"explanationHtml":"Section 69 states that a person interested in payment of money which another is legally bound to pay is entitled to reimbursement."},{"id":37,"topic":"Indian Contract Act","questionHtml":"Section 70 deals with obligation of person enjoying benefit of non-gratuitous act to:","optionsHtml":["Apologize in court","Sign a written contract","Make compensation or restore the thing done/delivered","Pay double amount"],"answer":2,"explanationHtml":"Section 70 mandates compensation when a person lawfully does something non-gratuitously and another enjoys the benefit."},{"id":38,"topic":"Indian Contract Act","questionHtml":"Under Section 72, a person to whom money has been paid or anything delivered by mistake or under coercion must:","optionsHtml":["Submit to arbitration","Repay or return it","Pay interest only","Keep it as a gift"],"answer":1,"explanationHtml":"Section 72 requires restitution for money paid or goods delivered by mistake or under coercion."},{"id":39,"topic":"Indian Contract Act","questionHtml":"Damages awarded to put the injured party in the same financial position as if contract had been performed are called:","optionsHtml":["Compensatory / Ordinary Damages","Nominal Damages","Vindictive Damages","Exemplary Damages"],"answer":0,"explanationHtml":"Hadley v. Baxendale laid down that ordinary damages compensate natural and direct losses arising from breach."},{"id":40,"topic":"Indian Contract Act","questionHtml":"Special damages can be recovered for breach of contract only if:","optionsHtml":["The breach is deliberate","The contract is registered","Court permits exemplary punishment","Special circumstances were communicated to the defendant at contract time"],"answer":3,"explanationHtml":"Special damages for remote losses are recoverable only if special circumstances were made known at contract formation."},{"id":41,"topic":"Indian Contract Act","questionHtml":"Exemplary or Vindictive damages are awarded by courts in cases of:","optionsHtml":["Late delivery of goods","Ordinary commercial sale breach","Breach of promise to marry or banker dishonouring customer&#39;s cheque wrongfully","Non-payment of rent"],"answer":2,"explanationHtml":"Exemplary damages aim to punish the wrongdoer and are restricted to specific tortious breaches like dishonour of cheque or breach of promise to marry."},{"id":42,"topic":"Indian Contract Act","questionHtml":"Nominal damages are awarded when the injured party has suffered:","optionsHtml":["Reputational damage","No actual financial loss, but a legal right has been infringed","Huge financial loss","Physical injury"],"answer":1,"explanationHtml":"Nominal damages are small token amounts awarded merely to establish infringement of a legal right without pecuniary loss."},{"id":43,"topic":"Indian Contract Act","questionHtml":"Liquidated damages mean:","optionsHtml":["A genuine pre-estimate of probable loss agreed upon at contract formation","Damages for physical destruction","Unliquidated sum assessed by court","A penalty to scare the promisor"],"answer":0,"explanationHtml":"Liquidated damages represent a fair and reasonable pre-estimation of loss stipulated in advance by contracting parties."},{"id":44,"topic":"Indian Contract Act","questionHtml":"Under Indian Law (Section 74), if a contract stipulates a penalty for breach, the court will award:","optionsHtml":["No damages","Double the penalty amount","Full penalty amount automatically","Reasonable compensation not exceeding the amount stated"],"answer":3,"explanationHtml":"Section 74 abolishes English law distinction; courts grant reasonable compensation up to the maximum stipulated penalty limit."},{"id":45,"topic":"Indian Contract Act","questionHtml":"An injunction granted by court during suit proceedings to restrain a party until further orders is a:","optionsHtml":["Mandatory Injunction","Ex-parte Injunction","Perpetual Injunction","Temporary / Interlocutory Injunction"],"answer":3,"explanationHtml":"Temporary injunctions maintain status quo during pending court proceedings under Civil Procedure Code."},{"id":46,"topic":"Indian Contract Act","questionHtml":"Rights of indemnified (indemnity-holder) under Section 125 include recovery of:","optionsHtml":["Only 50% of expenses","Loss of profit only","All damages, costs, and sums paid in compromise","Punitive fines"],"answer":2,"explanationHtml":"Section 125 entitles the indemnity-holder to recover all damages, suit costs, and compromise sums incurred acting within authority."},{"id":47,"topic":"Indian Contract Act","questionHtml":"A continuing guarantee may at any time be revoked by the surety as to future transactions by:","optionsHtml":["Giving notice to the creditor","Insolvent declaration","Notice to principal debtor","Application in court"],"answer":0,"explanationHtml":"Section 130 allows a surety to revoke a continuing guarantee for future transactions by notice to the creditor."},{"id":48,"topic":"Indian Contract Act","questionHtml":"The finder of lost goods has a right to retain the goods against the owner until he receives compensation, which is a right of:","optionsHtml":["General Lien","Particular Lien","Ownership","Resale"],"answer":1,"explanationHtml":"Section 168 grants finder of goods a right to retain goods for trouble/expenses incurred, and under Section 169 right to sell if perishable or expenses exceed 2/3 value."},{"id":49,"topic":"Indian Contract Act","questionHtml":"Del Credere Agent is an agent who, in consideration of extra commission, guarantees his principal:","optionsHtml":["Solvency of buyers and payment for credit sales","Highest profit margin","Quality of goods","Prompt delivery of goods"],"answer":0,"explanationHtml":"A Del Credere agent accepts financial responsibility for buyer solvency in credit sales in return for extra Del Credere commission."},{"id":50,"topic":"Indian Contract Act","questionHtml":"An agent acting beyond authority can bind the principal if the principal:","optionsHtml":["Cancels agency","Disowns the act","Files a suit","Ratifies the act"],"answer":3,"explanationHtml":"Section 196 permits a principal to ratify acts done on his behalf without authority, making them binding retrospectively."},{"id":51,"topic":"Sale of Goods Act","questionHtml":"Under Section 2(7) of Sale of Goods Act, &#39;Goods&#39; excludes which of the following?","optionsHtml":["Standing timber","Growing crops","Actionable claims and money","Stock and shares"],"answer":2,"explanationHtml":"Section 2(7) defines goods as every kind of movable property other than actionable claims and money."},{"id":52,"topic":"Sale of Goods Act","questionHtml":"A contract of sale of goods where ownership transfers immediately from seller to buyer is called a:","optionsHtml":["Agreement to sell","Sale","Pledge","Bailment"],"answer":1,"explanationHtml":"Section 4(3) defines a sale when property in goods is transferred immediately."},{"id":53,"topic":"Sale of Goods Act","questionHtml":"Where transfer of property in goods is to take place at a future time or subject to conditions, it is an:","optionsHtml":["Barter","Executed sale","Gift","Agreement to sell"],"answer":3,"explanationHtml":"Section 4(3) defines an agreement to sell when transfer of ownership is deferred."},{"id":54,"topic":"Sale of Goods Act","questionHtml":"An agreement to sell becomes a sale when:","optionsHtml":["Time lapses or conditions are fulfilled","Contract is registered","Price is paid","Delivery is made"],"answer":0,"explanationHtml":"Section 4(4) states an agreement to sell becomes a sale when time lapses or conditions subject to which property is to be transferred are fulfilled."},{"id":55,"topic":"Sale of Goods Act","questionHtml":"If specific goods perish before contract formation without seller&#39;s knowledge, the contract is:","optionsHtml":["Voidable","Void ab initio","Valid","Illegal"],"answer":1,"explanationHtml":"Section 7 states that a contract for sale of specific goods is void if goods perished without knowledge of seller before contract."},{"id":56,"topic":"Sale of Goods Act","questionHtml":"If specific goods perish after agreement to sell but before risk passes without fault of seller or buyer, agreement becomes:","optionsHtml":["Enforceable","Valid","Void","Voidable"],"answer":2,"explanationHtml":"Section 8 states that agreement to sell specific goods becomes void if goods perish before risk passes."},{"id":57,"topic":"Sale of Goods Act","questionHtml":"Where price is not determined in contract of sale, buyer must pay:","optionsHtml":["Market price only","Wholesale price","A reasonable price","Zero price"],"answer":2,"explanationHtml":"Section 9(2) provides that where price is not fixed, buyer must pay a reasonable price depending on facts."},{"id":58,"topic":"Sale of Goods Act","questionHtml":"Stipulation essential to the main purpose of the contract of sale is a:","optionsHtml":["Warranty","Condition","Guarantee","Representation"],"answer":1,"explanationHtml":"Section 12(2) defines a condition as a stipulation essential to the main purpose."},{"id":59,"topic":"Sale of Goods Act","questionHtml":"Stipulation collateral to main purpose of contract of sale is a:","optionsHtml":["Warranty","Condition","Lien","Pledge"],"answer":0,"explanationHtml":"Section 12(3) defines a warranty as a collateral stipulation giving right to damages only."},{"id":60,"topic":"Sale of Goods Act","questionHtml":"Breach of a condition can be treated by the buyer as a breach of:","optionsHtml":["Contract invalidity","Criminal law","Torts","Warranty"],"answer":3,"explanationHtml":"Section 13(1) permits the buyer to waive condition or elect to treat breach of condition as breach of warranty."},{"id":61,"topic":"Sale of Goods Act","questionHtml":"In a contract of sale, there is an implied condition that the seller has a right to:","optionsHtml":["Store goods","Mortgage goods","Sell the goods","Inspect goods"],"answer":2,"explanationHtml":"Section 14(a) provides an implied condition that seller has right to sell in case of sale."},{"id":62,"topic":"Sale of Goods Act","questionHtml":"In a contract of sale of goods, there is an implied warranty that buyer shall have:","optionsHtml":["Free repair forever","Resale guarantee","Discount on next sale","Quiet possession of the goods"],"answer":3,"explanationHtml":"Section 14(b) provides an implied warranty that buyer shall enjoy quiet possession of goods."},{"id":63,"topic":"Sale of Goods Act","questionHtml":"In a sale by sample, there is an implied condition that bulk shall:","optionsHtml":["Be superior to sample","Correspond with the sample in quality","Be cheaper than sample","Be packed in wood"],"answer":1,"explanationHtml":"Section 17(2)(a) mandates that bulk must correspond with sample in quality."},{"id":64,"topic":"Sale of Goods Act","questionHtml":"Nemo dat quod non habet means:","optionsHtml":["No one can give what he does not possess / better title than he has","Seller beware","Buyer beware","Price must be fair"],"answer":0,"explanationHtml":"Section 27 embodies Nemo dat quod non habet rule; a seller cannot convey a better title than he himself has."},{"id":65,"topic":"Sale of Goods Act","questionHtml":"Which of the following is an exception to &#39;Nemo dat quod non habet&#39;?","optionsHtml":["Sale by finder of goods without right","Sale by a thief","Sale by a mercantile agent in ordinary course of business","Sale of stolen car"],"answer":2,"explanationHtml":"Section 27 proviso validates sale by a mercantile agent acting in ordinary course with owner&#39;s consent."},{"id":66,"topic":"Sale of Goods Act","questionHtml":"Sale by one of joint owners in possession with consent of co-owners conveys to buyer:","optionsHtml":["Good title if bought in good faith","No title","Void title","Conditional title"],"answer":0,"explanationHtml":"Section 28 validates sale by joint owner in sole possession with co-owners&#39; consent to a bona fide buyer."},{"id":67,"topic":"Sale of Goods Act","questionHtml":"Under Section 29, sale by a person in possession under a voidable contract before rescission gives buyer:","optionsHtml":["No title","Good title if bought in good faith without notice","Void title","Unenforceable title"],"answer":1,"explanationHtml":"Section 29 protects a bona fide buyer purchasing from a seller holding goods under a voidable contract prior to rescission."},{"id":68,"topic":"Sale of Goods Act","questionHtml":"Risk in goods prima facie passes with:","optionsHtml":["Delivery","Agreement date","Payment of price","Property / Ownership"],"answer":3,"explanationHtml":"Section 26 states risk follows ownership regardless of physical delivery."},{"id":69,"topic":"Sale of Goods Act","questionHtml":"Where goods are delivered on &#39;approval&#39; or &#39;sale or return&#39;, property passes to buyer when he:","optionsHtml":["Receives goods","Opens package","Asks for discount","Signifies approval or does any act adopting the transaction"],"answer":3,"explanationHtml":"Section 24 states property passes on approval when buyer signifies assent or retains goods beyond reasonable time without rejection."},{"id":70,"topic":"Sale of Goods Act","questionHtml":"Delivery of goods means:","optionsHtml":["Transportation","Voluntary transfer of possession from one person to another","Payment of price","Forced seizure"],"answer":1,"explanationHtml":"Section 2(2) defines delivery as voluntary transfer of possession."},{"id":71,"topic":"Sale of Goods Act","questionHtml":"Symbolic delivery is effected by delivering:","optionsHtml":["Actual physical goods","Cash receipt","Key of warehouse or Document of Title like Bill of Lading","Letter of intent"],"answer":2,"explanationHtml":"Symbolic delivery transfers control/means of obtaining possession."},{"id":72,"topic":"Sale of Goods Act","questionHtml":"Constructive delivery takes place when third party holding goods acknowledges holding them for buyer, known as:","optionsHtml":["Attornment","Pledge","Actual delivery","Symbolic delivery"],"answer":0,"explanationHtml":"Attornment occurs when bailee acknowledges holding goods for buyer."},{"id":73,"topic":"Sale of Goods Act","questionHtml":"If seller delivers a quantity of goods LESS than contracted for, buyer may:","optionsHtml":["Demand free goods","Be jailed","Reject all or accept goods delivered paying at contract rate","Cancel license"],"answer":2,"explanationHtml":"Section 37(1) allows buyer to reject short delivery or accept and pay at contract rate."},{"id":74,"topic":"Sale of Goods Act","questionHtml":"If seller delivers a quantity of goods LARGER than contracted for, buyer may:","optionsHtml":["Keep excess for free","Refuse payment","Sue seller criminally","Accept contract quantity and reject excess, or accept all, or reject all"],"answer":3,"explanationHtml":"Section 37(2) grants option to accept contract quantity, accept all paying for excess, or reject all."},{"id":75,"topic":"Sale of Goods Act","questionHtml":"An unpaid seller&#39;s right of lien is a right to:","optionsHtml":["Re-possess goods from buyer&#39;s home","Retain possession of goods until price is paid","Sell buyer&#39;s property","Cancel buyer&#39;s registration"],"answer":1,"explanationHtml":"Section 47 defines unpaid seller&#39;s lien as right to retain possession until payment."},{"id":76,"topic":"Sale of Goods Act","questionHtml":"Unpaid seller loses his right of lien when:","optionsHtml":["He delivers goods to a carrier without reserving right of disposal","Buyer becomes insolvent","Goods are stored","Price is demanded"],"answer":0,"explanationHtml":"Section 49(1) terminates lien when seller delivers goods to carrier or buyer lawfully obtains possession."},{"id":77,"topic":"Sale of Goods Act","questionHtml":"Right of stoppage in transit can be exercised by unpaid seller when buyer is:","optionsHtml":["Insolvent","Defaulting on another contract","Deceased","Out of town"],"answer":0,"explanationHtml":"Section 50 requires buyer insolvency to stop goods in transit after parting with possession."},{"id":78,"topic":"Sale of Goods Act","questionHtml":"Goods are deemed to be in transit from the time they are delivered to carrier until:","optionsHtml":["Carrier leaves factory","Goods reach destination railway station","Payment is made","Buyer or his agent takes delivery of them"],"answer":3,"explanationHtml":"Section 51(1) defines transit duration until buyer or agent takes physical delivery."},{"id":79,"topic":"Sale of Goods Act","questionHtml":"Unpaid seller who has exercised right of lien or stoppage in transit can resale goods if goods are:","optionsHtml":["Expensive","Of a perishable nature or after giving notice to buyer","Stored in public store","Heavy"],"answer":1,"explanationHtml":"Section 54(2) authorizes resale of perishable goods or after giving notice of intention to resale."},{"id":80,"topic":"Sale of Goods Act","questionHtml":"Where seller wrongfully neglects or refuses to deliver goods to buyer, buyer may sue seller for:","optionsHtml":["Winding up seller","Confiscation","Damages for non-delivery","Imprisonment"],"answer":2,"explanationHtml":"Section 57 allows buyer to sue for damages for non-delivery."},{"id":81,"topic":"Sale of Goods Act","questionHtml":"Where buyer wrongfully neglects or refuses to accept and pay for goods, seller may sue buyer for:","optionsHtml":["Tax penalty","Criminal theft","License revocation","Damages for non-acceptance and suit for price"],"answer":3,"explanationHtml":"Sections 55 &amp; 56 permit seller to sue for price and damages for non-acceptance."},{"id":82,"topic":"Sale of Goods Act","questionHtml":"In an auction sale, a bid may be retracted by bidder:","optionsHtml":["Only with written permission","After fall of hammer","Before the announcement of completion of sale by fall of hammer","Never"],"answer":2,"explanationHtml":"Section 64(2) permits retraction of bid prior to completion by fall of hammer."},{"id":83,"topic":"Sale of Goods Act","questionHtml":"Where auction sale is notified subject to a right to bid reserved by seller, seller may bid:","optionsHtml":["Explicitly by reserving such right in notice","Unlimited times illegally","Never","Secretly through buffer bidder without notice"],"answer":0,"explanationHtml":"Section 64(3) requires explicit reservation of right to bid by seller in auction notice."},{"id":84,"topic":"Sale of Goods Act","questionHtml":"If seller uses pretended bidding at auction without reserving right to bid, sale is:","optionsHtml":["Illegal","Voidable at option of buyer","Void ab initio","Valid"],"answer":1,"explanationHtml":"Section 64(4) makes auction sale voidable if seller uses secret pretended bidding."},{"id":85,"topic":"Sale of Goods Act","questionHtml":"In sale of goods by description and sample, implied condition is that bulk must match:","optionsHtml":["Both sample and description","Description only","Neither","Sample only"],"answer":0,"explanationHtml":"Section 15 mandates matching both sample and description."},{"id":86,"topic":"Partnership Act","questionHtml":"Real test of partnership laid down in Cox v. Hickman is:","optionsHtml":["Capital contribution","Mutual Agency","Registration","Sharing of profits"],"answer":1,"explanationHtml":"Mutual agency (each partner acting as principal and agent for all) is the conclusive test of partnership."},{"id":87,"topic":"Partnership Act","questionHtml":"Sharing of profits is a conclusive evidence of partnership:","optionsHtml":["True, always","False, it is illegal","True, for minor only","False, it is only prima facie evidence"],"answer":3,"explanationHtml":"Section 6 establishes profit sharing is prima facie evidence, whereas mutual agency is real test."},{"id":88,"topic":"Partnership Act","questionHtml":"A business carried on by all or any of them acting for all defines:","optionsHtml":["Company","Cooperative","Partnership","Sole proprietorship"],"answer":2,"explanationHtml":"Section 4 defines partnership relation based on business carried on by all or any acting for all."},{"id":89,"topic":"Partnership Act","questionHtml":"Partnership Deed is also called:","optionsHtml":["Articles of Partnership","Prospectus","Memorandum","Certificate of Incorporation"],"answer":0,"explanationHtml":"Partnership deed containing internal terms is called Articles of Partnership."},{"id":90,"topic":"Partnership Act","questionHtml":"In absence of agreement, interest on capital is allowed to partners at:","optionsHtml":["18% p.a.","12% p.a.","6% p.a.","Nil"],"answer":3,"explanationHtml":"Section 13(c) specifies no interest on capital is payable unless agreed upon."},{"id":91,"topic":"Partnership Act","questionHtml":"In absence of agreement, partners share profits and losses:","optionsHtml":["At discretion of active partner","In capital ratio","Equally","In age ratio"],"answer":2,"explanationHtml":"Section 13(b) mandates equal profit and loss sharing among partners."},{"id":92,"topic":"Partnership Act","questionHtml":"Every partner has a right to take part in the conduct of:","optionsHtml":["Court cases","The business","Other firms","Personal matters of partners"],"answer":1,"explanationHtml":"Section 12(a) grants every partner right to participate in firm business management."},{"id":93,"topic":"Partnership Act","questionHtml":"Implied authority of a partner does NOT empower him to:","optionsHtml":["Buy goods for firm","Submit a dispute relating to firm business to arbitration","Engage employees","Sell firm inventory"],"answer":1,"explanationHtml":"Section 19(2)(a) excludes submitting business disputes to arbitration from implied authority."},{"id":94,"topic":"Partnership Act","questionHtml":"Implied authority of a partner does NOT empower him to:","optionsHtml":["Open a banking account on behalf of firm in his own name","Borrow money for trading firm","Receive payments","Pledge firm goods"],"answer":0,"explanationHtml":"Section 19(2)(b) excludes opening bank account in personal name from implied authority."},{"id":95,"topic":"Partnership Act","questionHtml":"A partner may retire from firm with consent of all partners or in accordance with:","optionsHtml":["Police permission","Court order only","Express agreement or by notice in partnership at will","Bank approval"],"answer":2,"explanationHtml":"Section 32 allows retirement by consent, agreement, or notice in partnership at will."},{"id":96,"topic":"Partnership Act","questionHtml":"An outgoing partner is entitled to share in subsequent profits or interest @ 6% p.a. on capital until final settlement under Section:","optionsHtml":["Section 25","Section 10","Section 45","Section 37"],"answer":3,"explanationHtml":"Section 37 gives outgoing partner right to share subsequent profits or 6% p.a. interest."},{"id":97,"topic":"Partnership Act","questionHtml":"A new partner can be admitted into an existing firm only with the consent of:","optionsHtml":["Senior partner only","Registrar","Majority of partners","All existing partners"],"answer":3,"explanationHtml":"Section 31 requires consent of all existing partners for admitting a new partner."},{"id":98,"topic":"Partnership Act","questionHtml":"An insolvent partner ceases to be a partner on the date of:","optionsHtml":["Death","Notice","Order of adjudication","Filing application"],"answer":2,"explanationHtml":"Section 34 specifies partner ceases to be partner on date order of adjudication is passed."},{"id":99,"topic":"Partnership Act","questionHtml":"Dissolution of firm without intervention of court takes place by agreement or by:","optionsHtml":["Compulsory dissolution / Notice in partnership at will","Registrar order","High Court decree","Police order"],"answer":0,"explanationHtml":"Sections 40-43 provide dissolution by agreement, compulsory events, or notice in partnership at will."},{"id":100,"topic":"Partnership Act","questionHtml":"Firm is compulsorily dissolved when all partners or all except one are adjudicated:","optionsHtml":["Absent","Insolvent","Sick","Minor"],"answer":1,"explanationHtml":"Section 41(a) mandates compulsory dissolution when all or all but one partner become insolvent."},{"id":101,"topic":"Partnership Act","questionHtml":"Court may dissolve a firm at suit of a partner on grounds of partner&#39;s:","optionsHtml":["Unsound mind or permanent incapacity or persistent breach of agreement","Residence change","Old age","Marriage"],"answer":0,"explanationHtml":"Section 44 grants court power to dissolve firm on grounds of insanity, incapacity, or misconduct."},{"id":102,"topic":"Partnership Act","questionHtml":"Effects of non-registration of a firm under Section 69 include inability to:","optionsHtml":["Open bank account","Carry on business","Pay taxes","File a suit in civil court against third party for enforcing contract right exceeding ₹ 100"],"answer":3,"explanationHtml":"Section 69 bars unregistered firm from suing third parties to enforce contractual rights exceeding ₹ 100."},{"id":103,"topic":"Partnership Act","questionHtml":"Non-registration of a firm does NOT affect the right of:","optionsHtml":["Firm to sue third party for ₹ 10,000","Third parties to sue the firm or partners","Unregistered firm to set off claim exceeding ₹ 100","Partners to sue each other for breach"],"answer":1,"explanationHtml":"Section 69(3) leaves third party rights to sue unregistered firm completely unaffected."},{"id":104,"topic":"Partnership Act","questionHtml":"Partner by Holding Out (Estoppel) under Section 28 is liable as a partner to anyone who:","optionsHtml":["Is a stranger","Is a relative","Gave credit to firm on faith of such representation","Is a bank employee"],"answer":2,"explanationHtml":"Section 28 makes a person representing himself as partner liable to credit givers relying on such representation."},{"id":105,"topic":"Partnership Act","questionHtml":"Public notice under Partnership Act is given by publishing in Official Gazette and in:","optionsHtml":["A vernacular newspaper circulating in district where firm has principal place of business","Television","Radio","National English daily only"],"answer":0,"explanationHtml":"Section 72 requires notice in Official Gazette and local vernacular newspaper."},{"id":106,"topic":"Partnership Act","questionHtml":"Goodwill of a firm on dissolution is treated as:","optionsHtml":["A tax expense","A fictitious item","An asset of the firm to be sold separately or along with business","A liability"],"answer":2,"explanationHtml":"Section 55 treats goodwill as a firm asset in settling accounts upon dissolution."},{"id":107,"topic":"Partnership Act","questionHtml":"Sub-partner is a third person with whom a partner agrees to share:","optionsHtml":["Firm&#39;s management","Firm&#39;s assets","Firm&#39;s losses only","His share of profit from the firm"],"answer":3,"explanationHtml":"Sub-partnership arises when a partner agrees to share his personal profit share with a third party."},{"id":108,"topic":"Partnership Act","questionHtml":"Nominal partner is one who:","optionsHtml":["Contributes 90% capital","Lends his name to firm without having real interest or sharing profits","Takes active management","Is a minor"],"answer":1,"explanationHtml":"Nominal partner allows name usage without capital contribution or profit interest."},{"id":109,"topic":"Partnership Act","questionHtml":"Minor admitted to benefits of partnership is personally liable for firm debts:","optionsHtml":["True, fully","True, after age 10","True, jointly with parents","False, only his share in firm assets is liable"],"answer":3,"explanationHtml":"Section 30(3) restricts minor&#39;s liability to his share in firm property, excluding personal liability."},{"id":110,"topic":"Partnership Act","questionHtml":"In partnership firm, liability of partners for acts of firm is:","optionsHtml":["Joint and several","Separate only","Zero","Limited to capital"],"answer":0,"explanationHtml":"Section 25 makes every partner jointly and severally liable for all acts of firm."},{"id":111,"topic":"LLP Act","questionHtml":"Limited Liability Partnership (LLP) is a body corporate formed and incorporated under LLP Act Section:","optionsHtml":["Section 25","Section 50","Section 3","Section 10"],"answer":2,"explanationHtml":"Section 3(1) of LLP Act, 2008 establishes LLP as a body corporate having perpetual succession."},{"id":112,"topic":"LLP Act","questionHtml":"Any change in partners of an LLP does NOT affect the existence, rights or liabilities of LLP due to:","optionsHtml":["Mutual agency","Perpetual succession","Limited liability","Common seal"],"answer":1,"explanationHtml":"Section 3(2) provides perpetual succession ensuring entity continuity regardless of partner changes."},{"id":113,"topic":"LLP Act","questionHtml":"Every LLP must have at least how many designated partners who are individuals?","optionsHtml":["2","3","7","5"],"answer":0,"explanationHtml":"Section 7(1) mandates at least two designated partners who are individuals."},{"id":114,"topic":"LLP Act","questionHtml":"At least one designated partner of an LLP must be a:","optionsHtml":["Chartered Accountant","Resident in India","Foreign national","Advocate"],"answer":1,"explanationHtml":"Section 7(1) requires at least one designated partner to be resident in India."},{"id":115,"topic":"LLP Act","questionHtml":"Designated Partner Identification Number (DPIN) / DIN is mandatory for:","optionsHtml":["Shareholders","Ordinary workers","Auditors","Every designated partner of LLP"],"answer":3,"explanationHtml":"Section 7(6) requires every designated partner to obtain DPIN/DIN before appointment."},{"id":116,"topic":"LLP Act","questionHtml":"If number of partners in an LLP is reduced below 2 and LLP carries business for more than 6 months, remaining partner is:","optionsHtml":["Jailed automatically","Fined ₹ 100","Personally liable for obligations incurred during that period","Exempted"],"answer":2,"explanationHtml":"Section 6(2) imposes personal liability on sole remaining partner continuing business beyond 6 months."},{"id":117,"topic":"LLP Act","questionHtml":"LLP agreement and any changes made therein must be filed with Registrar in Form:","optionsHtml":["Form 11","Form 1","Form 8","Form 3"],"answer":3,"explanationHtml":"Rule 21 requires filing LLP Agreement details in Form 3 within 30 days."},{"id":118,"topic":"LLP Act","questionHtml":"Incorporation document of LLP is filed with Registrar under Section 11 in Form:","optionsHtml":["Form 10","Form 2","Form 5","Form 12"],"answer":1,"explanationHtml":"Form 2 (incorporation document) is filed under Section 11 for LLP registration."},{"id":119,"topic":"LLP Act","questionHtml":"Statement of Account and Solvency of LLP must be prepared within 6 months from end of financial year and filed in Form:","optionsHtml":["Form 11","Form 3","Form 8","Form 4"],"answer":2,"explanationHtml":"Section 34(2) mandates filing Statement of Account &amp; Solvency in Form 8 within 30 days from 6 months of financial year close."},{"id":120,"topic":"LLP Act","questionHtml":"Annual Return of LLP must be filed within 60 days of closure of financial year in Form:","optionsHtml":["Form 11","Form 2","Form 3","Form 8"],"answer":0,"explanationHtml":"Section 35 requires filing Annual Return in Form 11 within 60 days of financial year end."},{"id":121,"topic":"LLP Act","questionHtml":"Mutual rights and duties of partners of an LLP are governed by:","optionsHtml":["Companies Act 2013","Factories Act","LLP Agreement","Indian Partnership Act 1932"],"answer":2,"explanationHtml":"Section 23 provides that mutual rights and duties are governed by the LLP Agreement."},{"id":122,"topic":"LLP Act","questionHtml":"In absence of an agreement on any matter, mutual rights and duties of LLP partners are governed by:","optionsHtml":["Third Schedule","Fourth Schedule","Second Schedule","First Schedule of LLP Act 2008"],"answer":3,"explanationHtml":"Section 23(4) applies default provisions in First Schedule if LLP agreement is silent."},{"id":123,"topic":"LLP Act","questionHtml":"Liability of a partner in an LLP for obligations of LLP is:","optionsHtml":["Limited to his agreed contribution in LLP","Unlimited personal liability","Jointly unlimited","Zero"],"answer":0,"explanationHtml":"Section 27(3) limits partner liability to agreed contribution, shielding personal assets."},{"id":124,"topic":"LLP Act","questionHtml":"Unlimited liability is imposed on LLP and its partners under Section 30 if acts are carried out with intent to:","optionsHtml":["Reduce tax","Defraud creditors or for any fraudulent purpose","Expand business","Hire employees"],"answer":1,"explanationHtml":"Section 30 removes limited liability shield in cases of fraud or intent to defraud creditors."},{"id":125,"topic":"LLP Act","questionHtml":"Conversion of a firm into LLP is governed by which schedule of LLP Act?","optionsHtml":["Third Schedule","Fourth Schedule","Second Schedule","First Schedule"],"answer":2,"explanationHtml":"Section 55 read with Second Schedule governs conversion of a partnership firm into LLP."},{"id":126,"topic":"LLP Act","questionHtml":"Conversion of a private company into LLP is governed by which schedule of LLP Act?","optionsHtml":["Third Schedule","Fourth Schedule","Second Schedule","First Schedule"],"answer":0,"explanationHtml":"Section 56 read with Third Schedule governs conversion of a private company into LLP."},{"id":127,"topic":"LLP Act","questionHtml":"Conversion of an unlisted public company into LLP is governed by which schedule?","optionsHtml":["Third Schedule","First Schedule","Second Schedule","Fourth Schedule"],"answer":3,"explanationHtml":"Section 57 read with Fourth Schedule governs conversion of unlisted public company into LLP."},{"id":128,"topic":"LLP Act","questionHtml":"Provisions of Indian Partnership Act, 1932 apply to an LLP:","optionsHtml":["True, fully","False, Indian Partnership Act does not apply to an LLP","True, if registered","True, partially"],"answer":1,"explanationHtml":"Section 4 explicitly states that Indian Partnership Act 1932 shall not apply to an LLP."},{"id":129,"topic":"LLP Act","questionHtml":"An individual ceases to be a partner of an LLP upon:","optionsHtml":["Going abroad","Taking loan","Marriage","Death or dissolution or declaration of unsound mind / insolvency"],"answer":3,"explanationHtml":"Section 24(2) states partner ceases upon death, dissolution, or being declared of unsound mind/insolvent."},{"id":130,"topic":"LLP Act","questionHtml":"Winding up of an LLP may be either voluntary or by:","optionsHtml":["High Court","Police","National Company Law Tribunal (NCLT)","District Magistrate"],"answer":2,"explanationHtml":"Section 63 provides winding up by NCLT or voluntary winding up."},{"id":131,"topic":"Negotiable Instruments Act","questionHtml":"A promissory note contains an unconditional:","optionsHtml":["Undertaking / Promise to pay","Request to pay","Order to pay","Conditional pledge"],"answer":0,"explanationHtml":"Section 4 defines a promissory note as containing an unconditional undertaking to pay."},{"id":132,"topic":"Negotiable Instruments Act","questionHtml":"A bill of exchange contains an unconditional:","optionsHtml":["Statement of account","Order in writing to pay","Promise to pay","Request to lend"],"answer":1,"explanationHtml":"Section 5 defines a bill of exchange as an unconditional order in writing addressed by drawer to drawee."},{"id":133,"topic":"Negotiable Instruments Act","questionHtml":"The person who draws a bill of exchange is called:","optionsHtml":["Drawee","Acceptor","Drawer","Payee"],"answer":2,"explanationHtml":"Section 7 defines the maker of a bill of exchange as the Drawer."},{"id":134,"topic":"Negotiable Instruments Act","questionHtml":"The person directed to pay by a bill of exchange is called:","optionsHtml":["Drawee","Indorser","Payee","Drawer"],"answer":0,"explanationHtml":"Section 7 defines the person directed to pay as the Drawee."},{"id":135,"topic":"Negotiable Instruments Act","questionHtml":"When the drawee signs his assent on the bill of exchange, he becomes the:","optionsHtml":["Holder","Acceptor","Payee","Drawer"],"answer":1,"explanationHtml":"Section 7 defines the drawee as Acceptor after signing assent on the bill."},{"id":136,"topic":"Negotiable Instruments Act","questionHtml":"A cheque is a bill of exchange drawn on a specified banker and payable:","optionsHtml":["At maturity","3 months after date","30 days after sight","Always on demand"],"answer":3,"explanationHtml":"Section 6 specifies a cheque is always payable on demand."},{"id":137,"topic":"Negotiable Instruments Act","questionHtml":"Cheque truncated during clearing process means a cheque truncated by clearing house or bank during:","optionsHtml":["Physical printing","Clearing cycle for electronic image transmission","Signature verification","Cancelling"],"answer":1,"explanationHtml":"Section 6 Explanation defines truncated cheque where physical movement is stopped and electronic image transmitted."},{"id":138,"topic":"Negotiable Instruments Act","questionHtml":"Electronic cheque means a cheque containing exact mirror image of paper cheque generated and signed in:","optionsHtml":["Ordinary email","Handwritten font","Secure system using digital signature","Photocopy"],"answer":2,"explanationHtml":"Section 6 defines electronic cheque signed with digital signature under IT Act."},{"id":139,"topic":"Negotiable Instruments Act","questionHtml":"Inland instrument means a promissory note, bill of exchange or cheque drawn and made payable in:","optionsHtml":["Foreign country","Sea vessel","USA","India, or drawn upon any person resident in India"],"answer":3,"explanationHtml":"Section 11 defines inland instrument drawn/made in India and payable in or drawn on Indian resident."},{"id":140,"topic":"Negotiable Instruments Act","questionHtml":"Any instrument not being an inland instrument is a:","optionsHtml":["Foreign instrument","Void note","Illegal cheque","Invalid instrument"],"answer":0,"explanationHtml":"Section 12 defines foreign instruments as those not meeting inland criteria."},{"id":141,"topic":"Negotiable Instruments Act","questionHtml":"At sight, on presentment, on demand in a negotiable instrument mean payable:","optionsHtml":["With 5 days of grace","With 3 days of grace","In 30 days","On demand without any days of grace"],"answer":3,"explanationHtml":"Section 21 states at sight or on demand instruments are payable immediately without grace days."},{"id":142,"topic":"Negotiable Instruments Act","questionHtml":"Maturity of a note or bill not payable on demand is the date on which it falls due with addition of:","optionsHtml":["5 days of grace","3 days of grace","0 days","7 days of grace"],"answer":1,"explanationHtml":"Section 22 grants 3 days of grace for calculating maturity date."},{"id":143,"topic":"Negotiable Instruments Act","questionHtml":"Holder of a negotiable instrument under Section 8 means any person entitled in his own name to:","optionsHtml":["Sign as witness","Cancel it","Possession thereof and to receive/recover the amount due thereon","Borrow money"],"answer":2,"explanationHtml":"Section 8 defines holder as entitled to possession and recovery of amount in his own name."},{"id":144,"topic":"Negotiable Instruments Act","questionHtml":"Holder in Due Course (HDC) under Section 9 acquires the instrument for consideration, before maturity, and:","optionsHtml":["In good faith without notice of defect in title","With knowledge of fraud","After maturity","Without paying money"],"answer":0,"explanationHtml":"Section 9 defines HDC as acquiring for value, before maturity, in good faith."},{"id":145,"topic":"Negotiable Instruments Act","questionHtml":"Endorsement in blank occurs when endorser signs his name:","optionsHtml":["With condition","Crossed","Specifying endorsee name","Only, without specifying any endorsee name"],"answer":3,"explanationHtml":"Section 16(1) defines endorsement in blank where signature alone is affixed, converting it to bearer instrument."},{"id":146,"topic":"Negotiable Instruments Act","questionHtml":"Endorsement in full occurs when endorser signs his name and adds a direction to pay to:","optionsHtml":["No one","A specified person or his order","Bank manager","Bearer only"],"answer":1,"explanationHtml":"Section 16(1) defines endorsement in full specifying endorsee name."},{"id":147,"topic":"Negotiable Instruments Act","questionHtml":"Sans Recourse endorsement means endorser excludes his personal liability to subsequent holders by adding words:","optionsHtml":["Cancelled","Pay to bearer","Without recourse to me","For collection"],"answer":2,"explanationHtml":"Section 52 allows endorser to exclude liability using &#39;Sans Recourse&#39; (without recourse)."},{"id":148,"topic":"Negotiable Instruments Act","questionHtml":"Facultative endorsement occurs when endorser waives some right, such as:","optionsHtml":["Notice of dishonour","Payment of price","Maturity date","Signature"],"answer":0,"explanationHtml":"Facultative endorsement waives statutory rights like notice of dishonour."},{"id":149,"topic":"Negotiable Instruments Act","questionHtml":"General crossing of a cheque consists of two parallel transverse lines on the face with or without words:","optionsHtml":["And Company or Not Negotiable","Payable at SBI","Draft","Account Payee only"],"answer":0,"explanationHtml":"Section 123 defines general crossing with two parallel transverse lines."},{"id":150,"topic":"Negotiable Instruments Act","questionHtml":"Special crossing of a cheque contains the name of a:","optionsHtml":["Branch manager","Company name","Individual payee name","Specified banker across its face"],"answer":3,"explanationHtml":"Section 124 defines special crossing bearing specified banker&#39;s name."},{"id":151,"topic":"Negotiable Instruments Act","questionHtml":"Dishonour of cheque for insufficiency of funds in account is an offense under Section:","optionsHtml":["Section 100","Section 10","Section 138","Section 50"],"answer":2,"explanationHtml":"Section 138 penalizes cheque bounce due to insufficient funds."},{"id":152,"topic":"Negotiable Instruments Act","questionHtml":"Punishment under Section 138 for cheque bounce includes imprisonment up to 2 years or fine up to:","optionsHtml":["5 times cheque amount","Twice the amount of the cheque, or both","₹ 10,000 fixed","Equal to cheque amount"],"answer":1,"explanationHtml":"Section 138 prescribes fine up to double cheque amount or imprisonment up to 2 years."},{"id":153,"topic":"Negotiable Instruments Act","questionHtml":"To enforce Section 138, demand notice in writing must be served on drawer within how many days of bank dishonour memo?","optionsHtml":["15 days","90 days","60 days","30 days"],"answer":3,"explanationHtml":"Section 138(b) mandates serving written demand notice within 30 days of receiving dishonour information."},{"id":154,"topic":"Negotiable Instruments Act","questionHtml":"Drawer of dishonoured cheque is given how many days from notice receipt to make payment before complaint can be filed?","optionsHtml":["30 days","7 days","15 days","60 days"],"answer":2,"explanationHtml":"Section 138(c) grants drawer 15 days to pay after notice receipt."},{"id":155,"topic":"Negotiable Instruments Act","questionHtml":"Complaint under Section 138 must be filed in court within how many months from cause of action arising?","optionsHtml":["2 months","1 month","6 months","3 months"],"answer":1,"explanationHtml":"Section 142(1)(b) requires filing complaint within 1 month from expiry of 15 days notice period."},{"id":156,"topic":"Factories Act","questionHtml":"Under Factories Act 1948, &#39;Adult&#39; means a person who has completed his:","optionsHtml":["18th year of age","14th year of age","21st year of age","15th year of age"],"answer":0,"explanationHtml":"Section 2(a) defines adult as person who completed 18 years."},{"id":157,"topic":"Factories Act","questionHtml":"Under Factories Act 1948, &#39;Adolescent&#39; means a person who has completed his 15th year but not completed his:","optionsHtml":["16th year of age","18th year of age","21st year of age","20th year of age"],"answer":1,"explanationHtml":"Section 2(b) defines adolescent between 15 and 18 years."},{"id":158,"topic":"Factories Act","questionHtml":"Under Factories Act, daily working hours limit for an adult worker is:","optionsHtml":["12 hours","10 hours","9 hours","8 hours"],"answer":2,"explanationHtml":"Section 54 limits daily work hours for adult workers to 9 hours."},{"id":159,"topic":"Factories Act","questionHtml":"Spreadover of working hours for an adult worker including rest intervals shall not exceed:","optionsHtml":["9 hours","12 hours","8 hours","10.5 hours"],"answer":3,"explanationHtml":"Section 56 caps spreadover at 10.5 hours in any day."},{"id":160,"topic":"Factories Act","questionHtml":"Overtime wages for an adult working beyond 9 hours a day or 48 hours a week are payable at:","optionsHtml":["Twice the ordinary rate of wages","Triple rate","1.5 times ordinary rate","Equal to ordinary rate"],"answer":0,"explanationHtml":"Section 59 prescribes double ordinary wage rate for overtime."},{"id":161,"topic":"Factories Act","questionHtml":"Safety Officer must be appointed in every factory wherein ordinary workers employed are:","optionsHtml":["100 or more","1,000 or more","500 or more","250 or more"],"answer":1,"explanationHtml":"Section 40B requires Safety Officer in factories with 1,000+ workers or hazardous processes."},{"id":162,"topic":"Factories Act","questionHtml":"Welfare Officer must be appointed in every factory employing at least:","optionsHtml":["100 workers","250 workers","1,000 workers","500 or more workers"],"answer":3,"explanationHtml":"Section 49 mandates Welfare Officer in factories with 500+ workers."},{"id":163,"topic":"Factories Act","questionHtml":"Canteen facility must be provided in every factory wherein workers ordinarily employed exceed:","optionsHtml":["100 workers","150 workers","250 workers","500 workers"],"answer":2,"explanationHtml":"Section 46 requires canteen where more than 250 workers are employed."},{"id":164,"topic":"Factories Act","questionHtml":"Creche facility for children under 6 years must be provided in factory employing women exceeding:","optionsHtml":["30 women workers","100 women workers","50 women workers","20 women workers"],"answer":0,"explanationHtml":"Section 48 mandates creche facility where 30+ women are employed."},{"id":165,"topic":"Factories Act","questionHtml":"Annual Leave with Wages is calculated at 1 day for every how many days of work performed in previous year by an adult?","optionsHtml":["20 days","10 days","15 days","30 days"],"answer":0,"explanationHtml":"Section 79 grants 1 day leave for every 20 days worked for adults."},{"id":166,"topic":"Factories Act","questionHtml":"Annual Leave with Wages for a child worker is calculated at 1 day for every how many days worked?","optionsHtml":["20 days","10 days","15 days","25 days"],"answer":2,"explanationHtml":"Section 79 grants 1 day leave for every 15 days worked for children."},{"id":167,"topic":"Factories Act","questionHtml":"Under Payment of Gratuity Act 1972, continuous service of 5 years is NOT mandatory in case of termination due to:","optionsHtml":["Resignation","Superannuation","Retirement","Death or disablement due to accident or disease"],"answer":3,"explanationHtml":"Section 4(1) proviso waives 5-year requirement in case of death or disablement."},{"id":168,"topic":"Payment of Gratuity Act","questionHtml":"Gratuity payable to a seasonal establishment employee is calculated at the rate of how many days&#39; wages for each season?","optionsHtml":["30 days&#39; wages","7 days&#39; wages","10 days&#39; wages","15 days&#39; wages"],"answer":1,"explanationHtml":"Section 4(2) specifies 7 days&#39; wages per season for seasonal employees."},{"id":169,"topic":"Payment of Gratuity Act","questionHtml":"Employer must pay gratuity amount to employee within how many days from date it becomes payable?","optionsHtml":["15 days","45 days","60 days","30 days"],"answer":3,"explanationHtml":"Section 7(3) requires payment of gratuity within 30 days."},{"id":170,"topic":"Payment of Gratuity Act","questionHtml":"If employer fails to pay gratuity within 30 days, he must pay simple interest @:","optionsHtml":["18% p.a.","Notified rate (presently 10% p.a.)","6% p.a.","12% p.a."],"answer":1,"explanationHtml":"Section 7(3A) obligates employer to pay simple interest for delayed gratuity."},{"id":171,"topic":"Payment of Gratuity Act","questionHtml":"Nomination for gratuity under Section 6 must be submitted by employee within how many days of completing 1 year of service?","optionsHtml":["180 days","90 days","30 days","60 days"],"answer":2,"explanationHtml":"Rule 6 requires submitting nomination in Form F within 30 days."},{"id":172,"topic":"Payment of Gratuity Act","questionHtml":"Forfeiture of gratuity wholly or partially under Section 4(6) is permissible if employee&#39;s services are terminated for:","optionsHtml":["Riotous or disorderly conduct or act of violence or moral turpitude","Slow work","Taking leave","Loss of key"],"answer":0,"explanationHtml":"Section 4(6) authorizes forfeiture for disorderly behavior or offense involving moral turpitude."},{"id":173,"topic":"EPF Act","questionHtml":"EPF &amp; MP Act 1952 applies to specified establishments employing:","optionsHtml":["100 or more persons","50 or more persons","20 or more persons","10 or more persons"],"answer":2,"explanationHtml":"Section 1(3) sets coverage threshold at 20 or more employees."},{"id":174,"topic":"EPF Act","questionHtml":"Under EPF Scheme, maximum wage ceiling for compulsory coverage is basic wages plus DA up to:","optionsHtml":["₹ 21,000 per month","₹ 25,000 per month","₹ 10,000 per month","₹ 15,000 per month"],"answer":3,"explanationHtml":"Statutory wage threshold for EPF eligibility is ₹ 15,000 per month."},{"id":175,"topic":"EPF Act","questionHtml":"Employees&#39; Deposit Linked Insurance (EDLI) Scheme 1976 contribution is borne entirely by:","optionsHtml":["Central Government","Employer","Employee","ESI Corporation"],"answer":1,"explanationHtml":"Employer pays EDLI contribution (0.5%) without any employee deduction."},{"id":176,"topic":"EPF Act","questionHtml":"Central Board of Trustees under EPF Act is a body corporate under Section:","optionsHtml":["Section 5A","Section 1","Section 20","Section 10"],"answer":0,"explanationHtml":"Section 5A constitutes Central Board as a body corporate."},{"id":177,"topic":"ESI Act","questionHtml":"ESI Act 1948 applies to non-seasonal factories employing:","optionsHtml":["50 or more persons","100 or more persons","10 or more persons","20 or more persons"],"answer":2,"explanationHtml":"Section 1(5) covers non-seasonal factories/establishments with 10+ employees."},{"id":178,"topic":"ESI Act","questionHtml":"Wage ceiling for ESI coverage of an employee per month is currently:","optionsHtml":["₹ 25,000 per month","₹ 21,000 per month","₹ 15,000 per month","₹ 30,000 per month"],"answer":1,"explanationHtml":"Statutory wage limit for ESI coverage is ₹ 21,000 per month (₹ 25,000 for disabled)."},{"id":179,"topic":"ESI Act","questionHtml":"Employer ESI contribution rate as percentage of employee wages is:","optionsHtml":["3.25%","0.75%","4.75%","1.75%"],"answer":0,"explanationHtml":"Current employer ESI contribution rate is 3.25%."},{"id":180,"topic":"ESI Act","questionHtml":"Employee ESI contribution rate as percentage of wages is:","optionsHtml":["3.25%","2.25%","1.75%","0.75%"],"answer":3,"explanationHtml":"Current employee ESI contribution rate is 0.75%."},{"id":181,"topic":"ESI Act","questionHtml":"Maternity Benefit under ESI Act is payable for confinement for a period of:","optionsHtml":["20 weeks","26 weeks","12 weeks","16 weeks"],"answer":1,"explanationHtml":"ESI Maternity benefit is payable up to 26 weeks."},{"id":182,"topic":"Code on Wages","questionHtml":"Under Code on Wages 2019, &#39;Wages&#39; excludes which allowance up to 50% threshold?","optionsHtml":["HRA, statutory bonus, conveyance allowance, overtime","Basic wage","Retaining allowance","Dearness allowance"],"answer":0,"explanationHtml":"Section 2(y) specifies excluded components like HRA/bonus capped at 50% total remuneration."},{"id":183,"topic":"Code on Wages","questionHtml":"Code on Wages 2019 amalgamates how many existing central labour laws?","optionsHtml":["2 laws","8 laws","4 laws (Equal Remuneration, Minimum Wages, Payment of Wages, Payment of Bonus)","10 laws"],"answer":2,"explanationHtml":"Code on Wages subsumes Payment of Wages Act, Minimum Wages Act, Payment of Bonus Act, and Equal Remuneration Act."},{"id":184,"topic":"Code on Wages","questionHtml":"Tripartite committee fixing Floor Wage under Code on Wages is appointed by:","optionsHtml":["Employer Association","Trade Union","State Government","Central Government"],"answer":3,"explanationHtml":"Section 9 empowers Central Government to fix national floor wage."},{"id":185,"topic":"Code on Wages","questionHtml":"Under Code on Wages, wages must be paid in case of daily basis at end of:","optionsHtml":["15 days","Month","Shift","Week"],"answer":2,"explanationHtml":"Section 17 requires daily wage payment at the end of the shift."},{"id":186,"topic":"Code on Wages","questionHtml":"Wages must be paid in case of monthly basis before expiry of which day of succeeding month?","optionsHtml":["10th day","15th day","1st day","7th day"],"answer":3,"explanationHtml":"Section 17 requires monthly wage payment before expiry of 7th day."},{"id":187,"topic":"Code on Wages","questionHtml":"Maximum permissible deduction from wages of an employee in any wage period under Code on Wages is capped at:","optionsHtml":["30% of wages","50% of wages","25% of wages","75% of wages"],"answer":1,"explanationHtml":"Section 18 caps aggregate wage deductions at 50%."},{"id":188,"topic":"Code on Wages","questionHtml":"Fine imposed on employee shall NOT exceed what percentage of wages payable in wage period?","optionsHtml":["3%","1%","10%","5%"],"answer":0,"explanationHtml":"Section 19 caps fine at 3% of wages."},{"id":189,"topic":"Code on Wages","questionHtml":"Fine imposed on an employee cannot be recovered after expiry of how many days from date imposed?","optionsHtml":["15 days","30 days","90 days","60 days"],"answer":2,"explanationHtml":"Section 19 provides fine cannot be recovered after 90 days."},{"id":190,"topic":"Code on Wages","questionHtml":"No fine shall be imposed on any employee who is under age of:","optionsHtml":["18 years","15 years","21 years","14 years"],"answer":1,"explanationHtml":"Section 19 prohibits imposing fine on employee under 15 years."},{"id":191,"topic":"Code on Wages","questionHtml":"Allocable surplus for bonus payment in case of a company other than banking company is what percentage of available surplus?","optionsHtml":["60%","75%","50%","67%"],"answer":3,"explanationHtml":"Allocable surplus is 67% of available surplus for non-banking companies."},{"id":192,"topic":"Code on Wages","questionHtml":"Allocable surplus for bonus in case of a banking company is what percentage of available surplus?","optionsHtml":["60%","67%","50%","75%"],"answer":0,"explanationHtml":"Allocable surplus is 60% of available surplus for banking companies."},{"id":193,"topic":"Code on Wages","questionHtml":"Set on and set off of allocable surplus for bonus can be carried forward up to:","optionsHtml":["2 accounting years","5 accounting years","8 accounting years","4 accounting years"],"answer":3,"explanationHtml":"Unutilized surplus bonus set on/set off carries forward up to 4 accounting years."},{"id":194,"topic":"Code on Wages","questionHtml":"Under Code on Wages, bonus must be paid by employer within how many months from close of accounting year?","optionsHtml":["8 months","3 months","6 months","12 months"],"answer":0,"explanationHtml":"Section 39 requires bonus payment within 8 months of accounting year close."},{"id":195,"topic":"Code on Wages","questionHtml":"An employee disqualified from receiving bonus under Code on Wages if dismissed for:","optionsHtml":["Asking raise","Fraud, or riotous/violent behavior, or theft/sabotage of employer property","Taking leave","Sick absence"],"answer":1,"explanationHtml":"Section 33 disqualifies employee dismissed for fraud, violence, or theft."},{"id":196,"topic":"Code on Wages","questionHtml":"Claims under Code on Wages must be filed before Authority within how many years from date claim arose?","optionsHtml":["5 years","2 years","3 years","1 year"],"answer":2,"explanationHtml":"Section 45 extends limitation period for wage claims to 3 years."},{"id":197,"topic":"Factories Act","questionHtml":"Under Factories Act, whitewashing of factory walls must be carried out at least once in every period of:","optionsHtml":["24 months","14 months","12 months","5 years"],"answer":1,"explanationHtml":"Section 11 mandates whitewashing walls every 14 months."},{"id":198,"topic":"Factories Act","questionHtml":"Painting of factory walls with washable paint must be done at least once in every:","optionsHtml":["3 years","5 years","2 years","1 year"],"answer":0,"explanationHtml":"Section 11 mandates painting walls every 3 years."},{"id":199,"topic":"Factories Act","questionHtml":"Under Factories Act, first aid box must be provided for every:","optionsHtml":["200 workers","100 workers","150 workers","50 workers"],"answer":2,"explanationHtml":"Section 45 requires 1 first aid box for every 150 workers."},{"id":200,"topic":"Factories Act","questionHtml":"Ambulance room must be provided in factory wherein workers employed exceed:","optionsHtml":["250 workers","1000 workers","300 workers","500 workers"],"answer":3,"explanationHtml":"Section 45(4) requires ambulance room in factories employing 500+ workers."},{"id":201,"topic":"Companies Act","questionHtml":"A company is an artificial person created by law having perpetual succession and a:","optionsHtml":["Partnership deed","Trade license","Common Seal","Voter ID"],"answer":2,"explanationHtml":"Solomon v. Solomon established separate corporate legal entity and common seal."},{"id":202,"topic":"Companies Act","questionHtml":"Provisions of Companies Act 2013 regarding corporate social responsibility (CSR) apply to company with net worth of ₹ 500 Cr or turnover of ₹ 1000 Cr or net profit of:","optionsHtml":["₹ 5 Crores or more","₹ 1 Crore","₹ 10 Crores","₹ 50 Crores"],"answer":0,"explanationHtml":"Section 135(1) triggers CSR for net profit &gt;= ₹ 5 Cr."},{"id":203,"topic":"Companies Act","questionHtml":"Every CSR eligible company must spend in every financial year at least what percentage of average net profits of preceding 3 years?","optionsHtml":["3%","2%","5%","1%"],"answer":1,"explanationHtml":"Section 135(5) mandates 2% average net profit spending on CSR."},{"id":204,"topic":"Companies Act","questionHtml":"Under Section 2(68), private company restricts share transfer and limits maximum members to:","optionsHtml":["50 members","500 members","100 members","200 members"],"answer":3,"explanationHtml":"Section 2(68) caps private company membership at 200."},{"id":205,"topic":"Companies Act","questionHtml":"Maximum number of members in a Public Company is:","optionsHtml":["1000","500","200","No limit / Unlimited"],"answer":3,"explanationHtml":"Public company has no upper ceiling on maximum membership."},{"id":206,"topic":"Companies Act","questionHtml":"Public company must have a minimum paid-up capital of:","optionsHtml":["No statutory minimum specified post 2015 amendment","₹ 5 Lakhs","₹ 10 Lakhs","₹ 1 Lakh"],"answer":0,"explanationHtml":"Companies Amendment Act 2015 removed minimum paid-up capital requirement."},{"id":207,"topic":"Companies Act","questionHtml":"Memorandum of Association (MOA) contains how many main clauses?","optionsHtml":["4 clauses","6 clauses (Name, Registered Office, Object, Liability, Capital, Association)","3 clauses","10 clauses"],"answer":1,"explanationHtml":"Section 4 specifies 6 principal clauses in MOA."},{"id":208,"topic":"Companies Act","questionHtml":"Doctrine of Ultra Vires renders any act beyond the scope of MOA object clause:","optionsHtml":["Valid","Illegal but ratifiable","Null and void ab initio and incapable of ratification","Voidable"],"answer":2,"explanationHtml":"Ashbury Railway Carriage Co. v. Riche established ultra vires acts are void ab initio."},{"id":209,"topic":"Companies Act","questionHtml":"Doctrine of Indoor Management protects outside third parties dealing with company in good faith from:","optionsHtml":["Fraudulent directors","Tax liability","Internal irregularities in compliance with Articles","Loss of money"],"answer":2,"explanationHtml":"Royal British Bank v. Turquand protects third parties assuming internal compliance."},{"id":210,"topic":"Companies Act","questionHtml":"Articles of Association (AOA) contains rules and regulations governing:","optionsHtml":["External relations","Internal management and administration of company","Factory safety","Tax returns"],"answer":1,"explanationHtml":"AOA lays down internal operational regulations."},{"id":211,"topic":"Companies Act","questionHtml":"A company can alter its Memorandum of Association (MOA) by passing a:","optionsHtml":["Special Resolution","Board Resolution","Ordinary Resolution","Unanimous Consent"],"answer":0,"explanationHtml":"Section 13 requires Special Resolution for altering MOA clauses."},{"id":212,"topic":"Companies Act","questionHtml":"Prospectus is an invitation issued to public to subscribe for:","optionsHtml":["Machinery","Employment","Goods","Securities (shares/debentures) of company"],"answer":3,"explanationHtml":"Section 2(70) defines prospectus as document inviting public subscription to securities."},{"id":213,"topic":"Companies Act","questionHtml":"Shelf Prospectus remains valid for a period not exceeding:","optionsHtml":["2 years","6 months","3 years","1 year from opening of first offer"],"answer":3,"explanationHtml":"Section 31 specifies 1-year validity for shelf prospectus."},{"id":214,"topic":"Companies Act","questionHtml":"Private Placement offer of securities cannot be made to more than how many persons in a financial year?","optionsHtml":["50 persons","500 persons","200 persons (excluding QIBs and employees)","100 persons"],"answer":2,"explanationHtml":"Section 42 limits private placement offerees to 200 per financial year."},{"id":215,"topic":"Companies Act","questionHtml":"Securities Premium Account under Section 52 can be utilized for:","optionsHtml":["Issuing fully paid bonus shares or writing off preliminary expenses","Paying dividends","Paying staff salary","Buying raw material"],"answer":0,"explanationHtml":"Section 52(2) restricts Securities Premium utilization to specified capital purposes."},{"id":216,"topic":"Companies Act","questionHtml":"Capital Redemption Reserve (CRR) is created upon buyback of shares out of free reserves under Section:","optionsHtml":["Section 50","Section 68","Section 100","Section 20"],"answer":1,"explanationHtml":"Section 69 mandates transferring nominal value of bought-back shares to CRR."},{"id":217,"topic":"Companies Act","questionHtml":"Reduction of Share Capital under Section 66 requires approval of:","optionsHtml":["SEBI","Registrar of Companies","Police","National Company Law Tribunal (NCLT) by special resolution"],"answer":3,"explanationHtml":"Section 66 requires special resolution and NCLT confirmation for capital reduction."},{"id":218,"topic":"Companies Act","questionHtml":"Company must maintain Register of Members under Section 88 at its registered office in Form:","optionsHtml":["MGT-7","MGT-1","SH-1","DIR-12"],"answer":1,"explanationHtml":"Rule 3 requires maintaining Register of Members in Form MGT-1."},{"id":219,"topic":"Companies Act","questionHtml":"Notice of Board Meeting must be given in writing to every director at least:","optionsHtml":["14 days","21 days","7 days before meeting","3 days"],"answer":2,"explanationHtml":"Section 173(3) requires at least 7 days&#39; written notice for Board meetings."},{"id":220,"topic":"Companies Act","questionHtml":"Minimum quorum for a Board Meeting of a company under Section 174 is:","optionsHtml":["1/3rd of total strength or 2 directors, whichever is higher","5 directors","3 directors","1/2 total strength"],"answer":0,"explanationHtml":"Section 174 sets quorum at 1/3rd total strength or 2 directors, whichever is higher."},{"id":221,"topic":"Companies Act","questionHtml":"Board of Directors of every public company must hold at least how many Board meetings every year?","optionsHtml":["12 meetings","2 meetings","1 meeting","4 meetings with max 120 days gap between two consecutive meetings"],"answer":3,"explanationHtml":"Section 173(1) mandates minimum 4 board meetings annually with max 120 days gap."},{"id":222,"topic":"Companies Act","questionHtml":"Every company must hold its first AGM within how many months from date of incorporation?","optionsHtml":["18 months","12 months","9 months from closing of first financial year","6 months"],"answer":2,"explanationHtml":"Section 96(1) requires first AGM within 9 months of first financial year close."},{"id":223,"topic":"Companies Act","questionHtml":"Subsequent AGM must be held within how many months from close of financial year?","optionsHtml":["9 months","6 months","3 months","12 months"],"answer":1,"explanationHtml":"Section 96(1) requires holding subsequent AGM within 6 months of financial year close."},{"id":224,"topic":"Companies Act","questionHtml":"Maximum gap between two consecutive AGMs shall NOT exceed:","optionsHtml":["15 months","24 months","12 months","18 months"],"answer":0,"explanationHtml":"Section 96(1) caps max gap between consecutive AGMs at 15 months."},{"id":225,"topic":"Companies Act","questionHtml":"Maximum number of directorships an individual can hold in total (including private companies) is:","optionsHtml":["5 companies","10 public companies","15 companies","20 companies"],"answer":3,"explanationHtml":"Section 165 caps total directorships at 20 (max 10 public companies)."},{"id":226,"topic":"Companies Act","questionHtml":"Director Identification Number (DIN) is applied in Form:","optionsHtml":["DIR-12","DIR-3","DIR-8","MGT-14"],"answer":1,"explanationHtml":"Rule 9 requires applying for DIN in Form DIR-3."},{"id":227,"topic":"Companies Act","questionHtml":"Auditor appointed under Section 139 holds office in an AGM from conclusion of that meeting till conclusion of:","optionsHtml":["3rd AGM","1st AGM","6th AGM (5 years term)","10th AGM"],"answer":2,"explanationHtml":"Section 139(1) prescribes 5-year tenure (till conclusion of 6th AGM) for individual/firm auditors."},{"id":228,"topic":"Companies Act","questionHtml":"Individual auditor cannot be re-appointed in same company for more than:","optionsHtml":["1 term of 5 consecutive years","2 terms","10 years","3 terms"],"answer":0,"explanationHtml":"Section 139(2) mandates 5-year cooling off after 1 term of 5 consecutive years for individual auditors."},{"id":229,"topic":"Companies Act","questionHtml":"Audit firm cannot be appointed as auditor in same company for more than:","optionsHtml":["15 years","1 term","2 terms of 5 consecutive years (10 years)","3 terms"],"answer":2,"explanationHtml":"Section 139(2) caps audit firm tenure at 2 consecutive 5-year terms followed by 5 years cooling off."},{"id":230,"topic":"Companies Act","questionHtml":"Financial statements under Section 129 must be prepared in accordance with Schedule:","optionsHtml":["Schedule I","Schedule III of Companies Act 2013","Schedule VII","Schedule V"],"answer":1,"explanationHtml":"Section 129 mandates preparing Balance Sheet and P&amp;L as per Schedule III."},{"id":231,"topic":"Business Ethics","questionHtml":"Ethics deals with the study of moral principles governing human conduct, originating from Greek word:","optionsHtml":["Juris","Legal","Moralis","Ethos"],"answer":3,"explanationHtml":"Ethics derives from Greek &#39;Ethos&#39; meaning character or custom."},{"id":232,"topic":"Business Ethics","questionHtml":"Meta-ethics studies:","optionsHtml":["Origin, meaning, and nature of ethical concepts and moral statements","Applied corporate rules","Tax codes","Environmental law"],"answer":0,"explanationHtml":"Meta-ethics examines fundamental philosophical nature of moral judgments."},{"id":233,"topic":"Business Ethics","questionHtml":"Normative ethics deals with:","optionsHtml":["Financial ratios","Court appeals","Arriving at moral standards that regulate right and wrong conduct","Audit vouchers"],"answer":2,"explanationHtml":"Normative ethics formulates practical guidelines for moral behavior."},{"id":234,"topic":"Business Ethics","questionHtml":"Applied ethics involves:","optionsHtml":["Examining specific controversial ethical issues like bioethics, business ethics, environmental ethics","Filing tax returns","Writing software","Theoretical formulas"],"answer":0,"explanationHtml":"Applied ethics applies moral theories to real-world operational problems."},{"id":235,"topic":"Business Ethics","questionHtml":"Deontological ethical theory associated with Immanuel Kant emphasizes:","optionsHtml":["Financial profit","Duty and moral rules regardless of consequences","Maximum pleasure","Personal power"],"answer":1,"explanationHtml":"Deontology holds that actions are intrinsically right or wrong based on moral duty."},{"id":236,"topic":"Business Ethics","questionHtml":"Teleological (Utilitarian) ethical theory associated with Jeremy Bentham and John Stuart Mill focuses on:","optionsHtml":["Historical custom","Legal fear","Strict duty","Consequences of actions (greatest good for greatest number)"],"answer":3,"explanationHtml":"Teleology/Utilitarianism evaluates morality based on outcome utility."},{"id":237,"topic":"Business Ethics","questionHtml":"Whistleblowing in business ethics refers to:","optionsHtml":["Blowing a sports whistle","Reporting illegal or unethical activities within an organization to authorities or public","Advertising products","Resigning quietly"],"answer":1,"explanationHtml":"Whistleblowing exposes wrongdoing or corruption to safeguard public interest."},{"id":238,"topic":"Business Ethics","questionHtml":"Corporate Social Responsibility (CSR) reflects firm&#39;s commitment to operate in an economically, socially, and environmentally sustainable manner, fulfilling the triple bottom line of:","optionsHtml":["People, Planet, Profit","Public, Private, Patron","Price, Product, Place","Planning, Power, Performance"],"answer":0,"explanationHtml":"Triple Bottom Line framework evaluates social (People), ecological (Planet), and economic (Profit) impact."},{"id":239,"topic":"Business Ethics","questionHtml":"Seven Principles of Public Life (Nolan Committee) include Selflessness, Integrity, Objectivity, Accountability, Openness, Leadership, and:","optionsHtml":["Wealth","Profitability","Secrecy","Honesty"],"answer":3,"explanationHtml":"Nolan Principles specify Honesty as one of the 7 core public values."},{"id":240,"topic":"Business Ethics","questionHtml":"Creating false impression through manipulative financial reporting is termed as:","optionsHtml":["Fair value accounting","Tax compliance","Creative Accounting / Window Dressing","Standard auditing"],"answer":2,"explanationHtml":"Window dressing alters financial presentation deceptively without violating literal accounting rules."},{"id":241,"topic":"Business Ethics","questionHtml":"Code of Conduct in an organization is a formal document defining:","optionsHtml":["Salary scale","Holiday list","Core values, ethical standards, and expected behavior of employees","Machine operating speed"],"answer":2,"explanationHtml":"Code of conduct sets operational ethical standards for employees."},{"id":242,"topic":"Business Ethics","questionHtml":"Ethical dilemma occurs when a decision maker faces:","optionsHtml":["Conflict between two competing moral choices where obeying one violates another","Clear legal rule","No choice","High monetary profit easily"],"answer":0,"explanationHtml":"Ethical dilemma involves conflicting moral imperatives."},{"id":243,"topic":"Business Ethics","questionHtml":"Insider trading refers to trading in listed company securities based on:","optionsHtml":["TV advertisement","Public newspaper news","Annual report","Unpublished Price Sensitive Information (UPSI)"],"answer":3,"explanationHtml":"Insider trading uses non-public UPSI unlawfully for market gains."},{"id":244,"topic":"Business Ethics","questionHtml":"Conflict of Interest arises when an individual&#39;s personal interest:","optionsHtml":["Is zero","Interferes with his professional duties and loyalty to organization","Matches company goal","Is written in contract"],"answer":1,"explanationHtml":"Conflict of interest occurs when private benefits bias professional duties."},{"id":245,"topic":"Business Ethics","questionHtml":"Greenwashing in environmental ethics refers to practice of:","optionsHtml":["Deceptively marketing products as eco-friendly when they are not","Solar power installation","Recycling waste genuinely","Washing trees"],"answer":0,"explanationHtml":"Greenwashing misleads consumers regarding environmental benefits of products."}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var THEME_KEY = 'cma-inter-quiz-theme';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = 'Light Mode';
+    } else {
+      root.removeAttribute('data-theme');
+      themeBtn.textContent = 'Dark Mode';
+    }
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') applyTheme('dark');
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Populate static headers & instructions
+  document.getElementById('hdrKicker').textContent = DATA.groupLabel;
+  document.getElementById('hdrTitle').textContent = DATA.paperLabel + ' · ' + DATA.title;
+  document.getElementById('instCategory').textContent = DATA.category;
+  document.getElementById('instTitle').textContent = DATA.title;
+  document.getElementById('instPaper').textContent = DATA.paperLabel + ' · ' + DATA.groupLabel;
+  document.getElementById('specCount').textContent = String(DATA.questions.length);
+  document.getElementById('specTime').textContent = DATA.timeMin + ' min';
+
+  var optNeg = document.getElementById('optNeg');
+  var specMarks = document.getElementById('specMarks');
+  optNeg.addEventListener('change', function () {
+    specMarks.textContent = optNeg.checked ? '+1 / -0.25' : '+1 / 0';
+  });
+
+  var screenInst = document.getElementById('screenInstructions');
+  var screenQuiz = document.getElementById('screenQuiz');
+  var screenResult = document.getElementById('screenResult');
+
+  var state = {
+    questions: [],
+    answers: [],
+    marked: [],
+    checked: [],
+    current: 0,
+    totalSec: 0,
+    remainSec: 0,
+    timerId: null,
+    negMark: false,
+    filter: 'all'
+  };
+
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestions() {
+    var shufQ = document.getElementById('optShuffleQ').checked;
+    var shufO = document.getElementById('optShuffleO').checked;
+    state.negMark = optNeg.checked;
+
+    var base = DATA.questions.map(function (q) {
+      if (!shufO) {
+        return {
+          topic: q.topic,
+          questionHtml: q.questionHtml,
+          optionsHtml: q.optionsHtml.slice(),
+          answer: q.answer,
+          explanationHtml: q.explanationHtml
+        };
+      }
+      var pairs = q.optionsHtml.map(function (html, idx) {
+        return { html: html, isCorrect: idx === q.answer };
+      });
+      var mixed = shuffleArr(pairs);
+      return {
+        topic: q.topic,
+        questionHtml: q.questionHtml,
+        optionsHtml: mixed.map(function (p) { return p.html; }),
+        answer: mixed.findIndex(function (p) { return p.isCorrect; }),
+        explanationHtml: q.explanationHtml
+      };
+    });
+
+    state.questions = shufQ ? shuffleArr(base) : base;
+    state.answers = new Array(state.questions.length).fill(null);
+    state.marked = new Array(state.questions.length).fill(false);
+    state.checked = new Array(state.questions.length).fill(false);
+    state.current = 0;
+    state.totalSec = DATA.timeMin * 60;
+    state.remainSec = state.totalSec;
+  }
+
+  function formatSec(sec) {
+    var s = Math.max(0, sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function renderPalette() {
+    var grid = document.getElementById('paletteGrid');
+    grid.innerHTML = '';
+    var answeredCount = 0;
+    state.questions.forEach(function (_, idx) {
+      if (state.answers[idx] !== null) answeredCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-dot';
+      if (state.answers[idx] !== null) btn.classList.add('answered');
+      if (state.marked[idx]) btn.classList.add('marked');
+      if (idx === state.current) btn.classList.add('current');
+      btn.textContent = String(idx + 1);
+      btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        state.current = idx;
+        renderQuestion();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('palSummary').textContent = answeredCount + ' / ' + state.questions.length;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[state.current];
+    var total = state.questions.length;
+    document.getElementById('qCounter').textContent = 'Question ' + (state.current + 1) + ' of ' + total;
+    var topicEl = document.getElementById('qTopic');
+    if (q.topic) {
+      topicEl.textContent = q.topic;
+      topicEl.classList.remove('hidden');
+    } else {
+      topicEl.classList.add('hidden');
+    }
+
+    var pct = Math.round(((state.current + 1) / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('qPrompt').innerHTML = q.questionHtml;
+
+    var optsWrap = document.getElementById('optionsList');
+    optsWrap.innerHTML = '';
+    var chosen = state.answers[state.current];
+    var isChecked = state.checked[state.current];
+
+    q.optionsHtml.forEach(function (optHtml, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      if (chosen === oi) btn.classList.add('selected');
+      if (isChecked) {
+        if (oi === q.answer) btn.classList.add('correct');
+        else if (chosen === oi) btn.classList.add('wrong');
+      }
+      var keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = LETTERS[oi] || String(oi + 1);
+      var textSpan = document.createElement('span');
+      textSpan.innerHTML = optHtml;
+      btn.appendChild(keySpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', function () {
+        state.answers[state.current] = oi;
+        renderQuestion();
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    var expBox = document.getElementById('expBox');
+    var expTitle = document.getElementById('expTitle');
+    var expBody = document.getElementById('expBody');
+    expBox.classList.remove('hidden', 'is-right', 'is-wrong');
+    if (isChecked) {
+      if (chosen === q.answer) {
+        expBox.classList.add('is-right');
+        expTitle.textContent = 'Correct (' + LETTERS[q.answer] + ')';
+      } else if (chosen !== null) {
+        expBox.classList.add('is-wrong');
+        expTitle.textContent = 'Incorrect · Correct Answer: ' + LETTERS[q.answer];
+      } else {
+        expTitle.textContent = 'Correct Answer: ' + LETTERS[q.answer];
+      }
+      expBody.innerHTML = q.explanationHtml || 'Correct option is <strong>' + LETTERS[q.answer] + '</strong>.';
+    } else {
+      expBox.classList.add('hidden');
+    }
+
+    var markBtn = document.getElementById('markBtn');
+    markBtn.textContent = state.marked[state.current] ? 'Marked' : 'Mark for Review';
+    markBtn.classList.toggle('btn-review-active', state.marked[state.current]);
+
+    document.getElementById('prevBtn').disabled = state.current === 0;
+    document.getElementById('nextBtn').textContent =
+      state.current === total - 1 ? 'Submit Quiz' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function startTimer() {
+    clearInterval(state.timerId);
+    var badge = document.getElementById('timerBadge');
+    function tick() {
+      badge.textContent = formatSec(state.remainSec);
+      badge.classList.toggle('low', state.remainSec <= 120);
+      if (state.remainSec <= 0) {
+        clearInterval(state.timerId);
+        finishQuiz();
+        return;
+      }
+      state.remainSec--;
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function renderReviewList() {
+    var list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    var shown = 0;
+
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      var status = ans === null ? 'skipped' : ans === q.answer ? 'correct' : 'wrong';
+      if (state.filter !== 'all' && state.filter !== status) return;
+      shown++;
+
+      var card = document.createElement('div');
+      card.className = 'rev-card';
+
+      var head = document.createElement('div');
+      head.className = 'rev-head';
+      var left = document.createElement('span');
+      left.textContent = 'Q' + (idx + 1) + (q.topic ? ' · ' + q.topic : '');
+      var right = document.createElement('span');
+      right.className = status === 'correct' ? 'status-right' : status === 'wrong' ? 'status-wrong' : 'status-skip';
+      right.textContent = status === 'correct' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Skipped';
+      head.appendChild(left);
+      head.appendChild(right);
+      card.appendChild(head);
+
+      var prompt = document.createElement('div');
+      prompt.className = 'rev-q';
+      prompt.innerHTML = q.questionHtml;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'rev-opts';
+      q.optionsHtml.forEach(function (optHtml, oi) {
+        var row = document.createElement('div');
+        row.className = 'rev-opt';
+        if (oi === q.answer) row.classList.add('is-correct');
+        else if (oi === ans && ans !== q.answer) row.classList.add('is-user-wrong');
+        row.innerHTML = '<strong>' + LETTERS[oi] + '.</strong> ' + optHtml;
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+
+      if (q.explanationHtml) {
+        var exp = document.createElement('div');
+        exp.className = 'rev-exp';
+        exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanationHtml;
+        card.appendChild(exp);
+      }
+
+      list.appendChild(card);
+    });
+
+    if (shown === 0) {
+      var empty = document.createElement('p');
+      empty.style.color = 'var(--muted)';
+      empty.style.textAlign = 'center';
+      empty.textContent = 'No questions in this filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(state.timerId);
+    var correct = 0, wrong = 0, skipped = 0;
+    state.questions.forEach(function (q, idx) {
+      var ans = state.answers[idx];
+      if (ans === null) skipped++;
+      else if (ans === q.answer) correct++;
+      else wrong++;
+    });
+
+    var total = state.questions.length;
+    var rawScore = state.negMark ? correct - wrong * 0.25 : correct;
+    var score = Math.max(0, Math.round(rawScore * 100) / 100);
+    var pct = total > 0 ? Math.max(0, Math.round((score / total) * 100)) : 0;
+    var attempted = correct + wrong;
+    var acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    var elapsed = Math.max(1, state.totalSec - state.remainSec);
+
+    document.getElementById('scorePct').textContent = pct + '%';
+    document.getElementById('scoreLine').textContent = 'Score: ' + score + ' / ' + total;
+    document.getElementById('resTimeMeta').textContent =
+      DATA.paperLabel + ' · ' + DATA.title + ' · Time used ' + formatSec(elapsed);
+    document.getElementById('statCorrect').textContent = String(correct);
+    document.getElementById('statWrong').textContent = String(wrong);
+    document.getElementById('statSkipped').textContent = String(skipped);
+    document.getElementById('statAccuracy').textContent = acc + '%';
+
+    state.filter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+    });
+    renderReviewList();
+
+    screenQuiz.classList.add('hidden');
+    screenResult.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    prepareQuestions();
+    screenInst.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.remove('hidden');
+    renderQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    if (state.current > 0) {
+      state.current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (state.current < state.questions.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    state.answers[state.current] = null;
+    state.checked[state.current] = false;
+    renderQuestion();
+  });
+
+  document.getElementById('markBtn').addEventListener('click', function () {
+    state.marked[state.current] = !state.marked[state.current];
+    renderQuestion();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', function () {
+    state.checked[state.current] = true;
+    renderQuestion();
+  });
+
+  document.getElementById('submitTopBtn').addEventListener('click', finishQuiz);
+
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    clearInterval(state.timerId);
+    screenResult.classList.add('hidden');
+    screenQuiz.classList.add('hidden');
+    screenInst.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('filterBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter') || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderReviewList();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (screenQuiz.classList.contains('hidden')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') {
+      if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+    } else if (e.key === 'ArrowLeft') {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      var idx = Number(e.key) - 1;
+      if (idx < state.questions[state.current].optionsHtml.length) {
+        state.answers[state.current] = idx;
+        renderQuestion();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

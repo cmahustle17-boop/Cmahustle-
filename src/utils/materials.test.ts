@@ -261,7 +261,7 @@ test('MQPs category normalization and combined full-paper sub-subject filtering 
   );
 });
 
-test('all Intermediate manifests parse cleanly, reference existing quiz HTMLs with score DOM contract, and preserve all 2277 MCQs', () => {
+test('all Intermediate manifests parse cleanly, reference existing quiz HTMLs with score DOM contract, and preserve all 4123 MCQs', () => {
   const interSubjects = getSubjectsByLevel('Intermediate');
   assert.equal(interSubjects.length, 8);
 
@@ -273,10 +273,13 @@ test('all Intermediate manifests parse cleanly, reference existing quiz HTMLs wi
     const raw = JSON.parse(fs.readFileSync(manifestFullPath, 'utf8'));
     const parsed = parseMaterialsPayload(raw, subject);
 
-    assert.ok(parsed.length >= 12, `${subject.code} should have at least 12 MQP/PYQ quizzes`);
+    assert.ok(parsed.length >= 12, `${subject.code} should have at least 12 MQP/PYQ/MCQ-Bank quizzes`);
 
     for (const item of parsed) {
-      assert.ok(item.category === 'MQPs' || item.category === 'PYQs');
+      assert.ok(
+        item.category === 'Topic-Wise' || item.category === 'MQPs' || item.category === 'PYQs',
+        `Unexpected category ${item.category} in ${subject.code}`,
+      );
       const fileFullPath = path.join(process.cwd(), 'public', resolveMaterialPath(item.file));
       assert.ok(fs.existsSync(fileFullPath), `Missing file: ${item.file}`);
 
@@ -302,8 +305,8 @@ test('all Intermediate manifests parse cleanly, reference existing quiz HTMLs wi
     }
   }
 
-  assert.equal(totalQuizzes, 100);
-  assert.equal(totalQuestions, 2277);
+  assert.equal(totalQuizzes, 114);
+  assert.equal(totalQuestions, 4123);
 });
 
 test('all Foundation manifests parse cleanly, reference system-enabled quiz HTMLs under subjects/foundation, and preserve all 7154 MCQs', () => {
