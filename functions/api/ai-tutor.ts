@@ -3,6 +3,7 @@ import {
   buildCmaConversationContents,
   buildCmaTutorSystemInstruction,
   classifyAiTutorError,
+  getAiMissingKeyMessage,
   isRetryableGeminiModelError,
   parseOpenAiCompatibleDelta,
   validateAiTutorInput,
@@ -236,7 +237,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
   if (targets.length === 0) {
     return new Response(
       JSON.stringify({
-        error: 'CMA AI Tutor is temporarily unavailable. Please try again shortly.',
+        error: getAiMissingKeyMessage('tutor'),
       }),
       { status: 503, headers: JSON_HEADERS },
     );
@@ -265,7 +266,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
           const target = targets[idx]!;
           let streamedText = '';
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 15000);
+          const timer = setTimeout(() => controller.abort(), 24000);
 
           try {
             if (target.kind === 'gemini') {
@@ -339,7 +340,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
   for (let idx = 0; idx < targets.length; idx += 1) {
     const target = targets[idx]!;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), 24000);
 
     try {
       const answer =

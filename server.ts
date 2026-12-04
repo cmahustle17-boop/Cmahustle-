@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,7 @@ import {
   classifyAiTutorError,
   extractErrorMessage,
   extractErrorStatus,
+  getAiMissingKeyMessage,
   isRetryableGeminiModelError,
   parseOpenAiCompatibleDelta,
   validateAiTutorInput,
@@ -35,6 +37,34 @@ import { ReviewsDatabase } from './server/database.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function loadLocalEnvFiles() {
+  for (const filename of ['.env.local', '.env']) {
+    const filePath = path.resolve(__dirname, filename);
+    if (!fs.existsSync(filePath)) continue;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eqIdx = trimmed.indexOf('=');
+      if (eqIdx <= 0) continue;
+      const key = trimmed.slice(0, eqIdx).trim();
+      if (!key || (process.env[key] ?? '').trim().length > 0) continue;
+      let val = trimmed.slice(eqIdx + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1).trim();
+      }
+      if (val) {
+        process.env[key] = val;
+      }
+    }
+  }
+}
+
+loadLocalEnvFiles();
 
 const db = new ReviewsDatabase();
 
@@ -322,7 +352,7 @@ async function startServer() {
     const targets = getOrderedTargets();
     if (targets.length === 0) {
       res.status(503).json({
-        error: 'CMA AI Tutor is temporarily unavailable. Please try again shortly.',
+        error: getAiMissingKeyMessage('tutor'),
       });
       return;
     }
@@ -380,7 +410,7 @@ async function startServer() {
                 contents,
                 config: buildGeminiConfig(target),
               }),
-              14000,
+              18000,
               target.id,
             );
 
@@ -407,7 +437,7 @@ async function startServer() {
                 },
                 abortController.signal,
               ),
-              9000,
+              16000,
               target.id,
             );
           }
@@ -467,7 +497,7 @@ async function startServer() {
               contents,
               config: buildGeminiConfig(target),
             }),
-            14000,
+            22000,
             target.id,
           );
           answer = response.text?.trim() || '';
@@ -480,7 +510,7 @@ async function startServer() {
               check.data.question,
               false,
             ),
-            12000,
+            18000,
             target.id,
           );
         }
@@ -543,7 +573,7 @@ async function startServer() {
     const targets = getOrderedTargets();
     if (targets.length === 0) {
       res.status(503).json({
-        error: 'CMA AI Quiz Generator is temporarily unavailable. Please try again shortly.',
+        error: getAiMissingKeyMessage('quiz'),
       });
       return;
     }
@@ -571,7 +601,7 @@ async function startServer() {
                   : {}),
               },
             }),
-            20000,
+            30000,
             `${target.id}-quiz`,
           );
           rawJson = response.text?.trim() || '';
@@ -584,7 +614,7 @@ async function startServer() {
               `${userPrompt} Return valid JSON only.`,
               false,
             ),
-            20000,
+            26000,
             `${target.id}-quiz`,
           );
         }

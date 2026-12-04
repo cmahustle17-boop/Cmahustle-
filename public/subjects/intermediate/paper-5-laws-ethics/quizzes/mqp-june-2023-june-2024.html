@@ -304,10 +304,14 @@
   }
 
   .q-prompt {
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 600;
-    line-height: 1.55;
+    line-height: 1.6;
     margin-bottom: 18px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
     color: var(--ink);
   }
 
@@ -378,9 +382,13 @@
     cursor: pointer;
     font-size: 15px;
     line-height: 1.45;
-    transition: border-color 0.14s, background 0.14s;
+    transition: border-color 0.14s, background 0.14s, transform 0.14s, box-shadow 0.14s;
   }
-  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn:hover {
+    border-color: var(--primary);
+    background: var(--surface-alt);
+    transform: translateY(-1px);
+  }
   .opt-btn.selected {
     border-color: var(--primary);
     background: var(--primary-soft);

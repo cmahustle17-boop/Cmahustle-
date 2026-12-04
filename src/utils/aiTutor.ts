@@ -268,13 +268,6 @@ export function buildAiProviderTargets(
     seenGeminiKeys.add(key);
     targets.push(
       {
-        id: `${idPrefix}-flash-lite`,
-        kind: 'gemini',
-        providerLabel,
-        apiKey: key,
-        model: 'gemini-3.1-flash-lite',
-      },
-      {
         id: `${idPrefix}-hydrogen`,
         kind: 'gemini',
         providerLabel,
@@ -282,11 +275,24 @@ export function buildAiProviderTargets(
         model: 'gemini-4-hydrogen',
         thinkingLevel: 'LOW',
       },
+      {
+        id: `${idPrefix}-flash-lite`,
+        kind: 'gemini',
+        providerLabel,
+        apiKey: key,
+        model: 'gemini-3.1-flash-lite',
+      },
     );
   };
 
+  const csvKeys = (env.GEMINI_API_KEYS ?? '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(isUsableSecret);
+
   const primaryCandidates = [
     env.GEMINI_API_KEY,
+    ...csvKeys,
     env.GOOGLE_GEMINI_API_KEY,
     env.GOOGLE_API_KEY,
     env.GOOGLE_AI_API_KEY,
@@ -409,6 +415,11 @@ export function isRetryableGeminiModelError(err: unknown): boolean {
   );
 }
 
+export function getAiMissingKeyMessage(service: 'tutor' | 'quiz' = 'tutor'): string {
+  const serviceLabel = service === 'quiz' ? 'CMA AI Quiz Generator' : 'CMA AI Tutor';
+  return `${serviceLabel} needs an active server API key. Add GEMINI_API_KEY in AI Studio Settings > Secrets (or your hosting Environment Variables) and restart/redeploy.`;
+}
+
 export function classifyAiTutorError(
   err: unknown,
   service: 'tutor' | 'quiz' = 'tutor',
@@ -434,7 +445,7 @@ export function classifyAiTutorError(
   ) {
     return {
       status: 403,
-      message: `${serviceLabel} is temporarily unavailable. Please try again shortly.`,
+      message: `${serviceLabel} could not authenticate with the configured API key. Check GEMINI_API_KEY in Settings > Secrets (or your hosting Environment Variables) and try again.`,
     };
   }
 

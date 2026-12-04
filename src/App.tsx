@@ -117,7 +117,7 @@ export default function App() {
     try {
       const results = await Promise.all(
         SYLLABUS_SUBJECTS.map(async (subject) => {
-          const response = await fetch(subject.manifestPath);
+          const response = await fetch(subject.manifestPath, { cache: 'no-cache' });
           if (!response.ok) {
             throw new Error(`HTTP ${response.status} for ${subject.manifestPath}`);
           }

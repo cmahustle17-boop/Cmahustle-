@@ -171,6 +171,7 @@ export function buildAiQuizSystemInstruction(req: AiQuizValidatedRequest): strin
     'Strict JSON output rules:',
     `- Return valid JSON with keys: "title" (string), "caseScenario" (string), and "questions" (array of exactly ${req.count} objects).`,
     '- Each question object MUST have: "question" (string), "options" (array of exactly 4 concise distinct strings), "correctIndex" (integer 0, 1, 2, or 3), and "explanation" (1–3 crisp sentences citing why the option is right).',
+    '- Double-check every numerical computation before setting "correctIndex", and ensure "options[correctIndex]" matches the exact result stated in "explanation".',
     '- Format math/currency cleanly with Unicode symbols (₹, ×, ÷, √, ², ≈) instead of raw LaTeX ($...$, \\frac).',
     '- Never include option prefixes like "A)" or "1." inside the option strings.',
   ].join('\n');

@@ -253,7 +253,7 @@ export function MockTestSimulatorSection({
     try {
       const htmlPages = await Promise.all(
         activeSubjectQuizzes.map(async (quizItem) => {
-          const response = await fetch(resolveMaterialPath(quizItem.file));
+          const response = await fetch(resolveMaterialPath(quizItem.file), { cache: 'no-cache' });
           if (!response.ok) return [];
           const html = await response.text();
           return extractQuestionsFromQuizHtml(html, quizItem);
@@ -397,143 +397,183 @@ export function MockTestSimulatorSection({
         {/* Two-Zone Education Simulator Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left Stage: Question + Options */}
-          <div className="lg:col-span-8 rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--studio-rule)] text-xs">
-              <span className="font-mono font-semibold text-[var(--studio-ink)] tabular-nums">
-                Question {currentIdx + 1} of {questions.length}
-                <span className="text-[var(--studio-muted)] font-normal">
-                  {' '}
-                  · {currentQ.subSubject} · {currentQ.category}
-                </span>
-              </span>
-
-              {marked[currentIdx] && (
-                <span className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400">
-                  <Flag className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Marked for Review</span>
-                </span>
-              )}
+          <div className="lg:col-span-8 rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] overflow-hidden shadow-xs">
+            {/* Completion Progress Bar */}
+            <div
+              aria-hidden="true"
+              className="w-full h-1.5 bg-[var(--studio-surface-subtle)]"
+            >
+              <div
+                className="h-full bg-[var(--studio-accent)] transition-all duration-200"
+                style={{
+                  width: `${questions.length > 0 ? Math.round(((currentIdx + 1) / questions.length) * 100) : 0}%`,
+                }}
+              />
             </div>
 
-            <div className="mt-5 text-base sm:text-lg font-medium text-[var(--studio-ink)]">
-              <MarkupDisplay html={currentQ.questionHtml} />
-            </div>
+            <div className="p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--studio-rule)] text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[var(--studio-surface-subtle)] border border-[var(--studio-rule)] font-mono font-bold text-[var(--studio-ink)] tabular-nums">
+                    Q{String(currentIdx + 1).padStart(2, '0')} / {questions.length}
+                  </span>
+                  <span className="text-[var(--studio-muted)] font-medium">
+                    {currentQ.subSubject} · {currentQ.category}
+                  </span>
+                </div>
 
-            <div className="mt-6 space-y-2.5">
-              {currentQ.optionsHtml.map((optHtml, oi) => {
-                const isSelected = chosen === oi;
-                return (
+                <div className="flex items-center gap-2">
+                  {marked[currentIdx] && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 font-semibold text-amber-700 dark:text-amber-300">
+                      <Flag className="w-3 h-3" aria-hidden="true" />
+                      <span>Review</span>
+                    </span>
+                  )}
+                  <span className="hidden sm:inline font-mono text-[11px] text-[var(--studio-muted)]">
+                    Keys 1–4 · ← →
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface-subtle)]/45 p-4 sm:p-5 text-base sm:text-[17px] font-medium text-[var(--studio-ink)]">
+                <MarkupDisplay html={currentQ.questionHtml} />
+              </div>
+
+              <div className="mt-5 space-y-2.5">
+                {currentQ.optionsHtml.map((optHtml, oi) => {
+                  const isSelected = chosen === oi;
+                  return (
+                    <button
+                      key={oi}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        setAnswers((prev) => {
+                          const next = prev.slice();
+                          next[currentIdx] = oi;
+                          return next;
+                        });
+                      }}
+                      className={`studio-focus group w-full min-h-[54px] px-4 py-3.5 rounded-xl border text-left flex items-start gap-3.5 transition-all duration-150 ${
+                        isSelected
+                          ? 'border-[var(--studio-accent)] bg-[var(--studio-accent-soft)]/55 text-[var(--studio-ink)] ring-1 ring-[var(--studio-accent)]/35'
+                          : 'border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:border-[var(--studio-accent)]/60 hover:bg-[var(--studio-surface-hover)] text-[var(--studio-ink)]'
+                      }`}
+                    >
+                      <span
+                        className={`w-7 h-7 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
+                          isSelected
+                            ? 'bg-[var(--studio-accent)] text-white border-[var(--studio-accent)]'
+                            : 'bg-[var(--studio-surface)] text-[var(--studio-muted)] border-[var(--studio-rule)] group-hover:text-[var(--studio-ink)]'
+                        }`}
+                      >
+                        {OPTION_LETTERS[oi] ?? oi + 1}
+                      </span>
+                      <span className="text-sm sm:text-base flex-1 min-w-0 leading-relaxed">
+                        <MarkupDisplay html={optHtml} />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-1 transition-colors ${
+                          isSelected
+                            ? 'bg-[var(--studio-accent)] border-[var(--studio-accent)] text-white'
+                            : 'border-[var(--studio-rule)] bg-[var(--studio-surface)]'
+                        }`}
+                      >
+                        {isSelected && <Check className="w-3 h-3" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 pt-5 border-t border-[var(--studio-rule)] flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
-                    key={oi}
                     type="button"
-                    aria-pressed={isSelected}
+                    disabled={currentIdx === 0}
+                    onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+                    className="studio-focus inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] disabled:opacity-40 text-xs font-semibold text-[var(--studio-ink)] whitespace-nowrap"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Previous</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={chosen === null}
                     onClick={() => {
                       setAnswers((prev) => {
                         const next = prev.slice();
-                        next[currentIdx] = oi;
+                        next[currentIdx] = null;
                         return next;
                       });
                     }}
-                    className={`studio-focus w-full min-h-[50px] p-3.5 rounded-xl border text-left flex items-start gap-3 transition-colors ${
-                      isSelected
-                        ? 'border-[var(--studio-accent)] bg-[var(--studio-accent-soft)]/60 text-[var(--studio-ink)]'
-                        : 'border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] text-[var(--studio-ink)]'
+                    className="studio-focus min-h-[40px] px-3.5 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] disabled:opacity-40 text-xs font-semibold text-[var(--studio-muted)] hover:text-[var(--studio-ink)] whitespace-nowrap"
+                  >
+                    Clear
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-pressed={marked[currentIdx]}
+                    onClick={() => {
+                      setMarked((prev) => {
+                        const next = prev.slice();
+                        next[currentIdx] = !next[currentIdx];
+                        return next;
+                      });
+                    }}
+                    className={`studio-focus inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-semibold whitespace-nowrap transition-colors ${
+                      marked[currentIdx]
+                        ? 'border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                        : 'border-[var(--studio-rule)] bg-[var(--studio-bg)] text-[var(--studio-ink)] hover:bg-[var(--studio-surface-hover)]'
                     }`}
                   >
-                    <span
-                      className={`w-7 h-7 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 border ${
-                        isSelected
-                          ? 'bg-[var(--studio-accent)] text-white border-[var(--studio-accent)]'
-                          : 'bg-[var(--studio-surface)] text-[var(--studio-muted)] border-[var(--studio-rule)]'
-                      }`}
-                    >
-                      {OPTION_LETTERS[oi] ?? oi + 1}
-                    </span>
-                    <span className="text-sm sm:text-base flex-1 min-w-0">
-                      <MarkupDisplay html={optHtml} />
-                    </span>
+                    <Flag className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{marked[currentIdx] ? 'Marked' : 'Mark Review'}</span>
                   </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-6 pt-5 border-t border-[var(--studio-rule)] flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  disabled={currentIdx === 0}
-                  onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                  className="studio-focus inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] disabled:opacity-40 text-xs font-semibold text-[var(--studio-ink)] whitespace-nowrap"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Previous</span>
-                </button>
+                </div>
 
                 <button
                   type="button"
-                  disabled={chosen === null}
                   onClick={() => {
-                    setAnswers((prev) => {
-                      const next = prev.slice();
-                      next[currentIdx] = null;
-                      return next;
-                    });
+                    if (currentIdx < questions.length - 1) {
+                      setCurrentIdx((i) => i + 1);
+                    } else {
+                      setConfirmSubmitOpen(true);
+                    }
                   }}
-                  className="studio-focus min-h-[40px] px-3.5 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] disabled:opacity-40 text-xs font-semibold text-[var(--studio-muted)] hover:text-[var(--studio-ink)] whitespace-nowrap"
+                  className="studio-focus inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2 rounded-xl bg-[var(--studio-ink)] text-[var(--studio-bg)] hover:opacity-90 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-opacity"
                 >
-                  Clear
-                </button>
-
-                <button
-                  type="button"
-                  aria-pressed={marked[currentIdx]}
-                  onClick={() => {
-                    setMarked((prev) => {
-                      const next = prev.slice();
-                      next[currentIdx] = !next[currentIdx];
-                      return next;
-                    });
-                  }}
-                  className={`studio-focus inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-semibold whitespace-nowrap transition-colors ${
-                    marked[currentIdx]
-                      ? 'border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                      : 'border-[var(--studio-rule)] bg-[var(--studio-bg)] text-[var(--studio-ink)] hover:bg-[var(--studio-surface-hover)]'
-                  }`}
-                >
-                  <Flag className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{marked[currentIdx] ? 'Marked' : 'Mark Review'}</span>
+                  <span>{currentIdx === questions.length - 1 ? 'Finish & Submit' : 'Save & Next'}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (currentIdx < questions.length - 1) {
-                    setCurrentIdx((i) => i + 1);
-                  } else {
-                    setConfirmSubmitOpen(true);
-                  }
-                }}
-                className="studio-focus inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2 rounded-xl bg-[var(--studio-ink)] text-[var(--studio-bg)] text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0"
-              >
-                <span>{currentIdx === questions.length - 1 ? 'Finish & Submit' : 'Save & Next'}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
             </div>
           </div>
 
           {/* Right Panel: Question Palette + Dual-Coded Legend */}
           <aside
             aria-label="Mock Test Question Palette"
-            className="lg:col-span-4 rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] p-5"
+            className="lg:col-span-4 lg:sticky lg:top-20 rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] p-5 shadow-xs"
           >
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--studio-rule)]">
               <h3 className="font-heading text-base font-bold text-[var(--studio-ink)]">
                 Question Palette
               </h3>
               <span className="text-xs font-mono font-semibold tabular-nums text-[var(--studio-accent)]">
-                {answeredCount}/{questions.length} done
+                {answeredCount}/{questions.length} answered
               </span>
+            </div>
+
+            <div className="mt-3 h-1.5 rounded-full bg-[var(--studio-surface-subtle)] overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[var(--studio-accent)] transition-all duration-200"
+                style={{
+                  width: `${questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0}%`,
+                }}
+              />
             </div>
 
             <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] font-medium text-[var(--studio-muted)]">
@@ -585,7 +625,7 @@ export function MockTestSimulatorSection({
             </div>
 
             <p className="mt-4 pt-3 border-t border-[var(--studio-rule)] text-[11px] text-[var(--studio-muted)]">
-              Keyboard shortcuts: keys 1–4 pick option, Left/Right arrows move questions.
+              Shortcuts: press 1–4 to pick an option, or Left/Right arrow keys to switch questions.
             </p>
           </aside>
         </div>

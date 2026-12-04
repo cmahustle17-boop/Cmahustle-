@@ -7,6 +7,7 @@ import {
   buildCmaTutorSystemInstruction,
   classifyAiTutorError,
   cleanFormulaLine,
+  getAiMissingKeyMessage,
   isRetryableGeminiModelError,
   parseOpenAiCompatibleDelta,
   validateAiTutorInput,
@@ -122,9 +123,13 @@ test('classifyAiTutorError maps Gemini status codes accurately without false 429
 
   const authErr = classifyAiTutorError({ status: 403, message: 'PERMISSION_DENIED' });
   assert.equal(authErr.status, 403);
+  assert.ok(authErr.message.includes('GEMINI_API_KEY'));
 
   const rateErr = classifyAiTutorError({ status: 429, message: 'RESOURCE_EXHAUSTED' });
   assert.equal(rateErr.status, 429);
+
+  assert.ok(getAiMissingKeyMessage('tutor').includes('Settings > Secrets'));
+  assert.ok(getAiMissingKeyMessage('quiz').includes('CMA AI Quiz Generator'));
 
   assert.equal(isRetryableGeminiModelError({ status: 429, message: 'RESOURCE_EXHAUSTED' }), true);
   assert.equal(isRetryableGeminiModelError({ status: 403, message: 'PERMISSION_DENIED' }), true);
@@ -135,7 +140,7 @@ test('classifyAiTutorError maps Gemini status codes accurately without false 429
   );
 });
 
-test('buildAiProviderTargets orders Gemini then backup Gemini, ChatGPT, Groq, and OpenRouter while ignoring placeholders', () => {
+test('buildAiProviderTargets orders Gemini hydrogen then flash-lite, backup Gemini, ChatGPT, Groq, and OpenRouter while ignoring placeholders', () => {
   const targets = buildAiProviderTargets({
     GEMINI_API_KEY: 'MY_GEMINI_API_KEY',
     OPENAI_API_KEY: 'sk-test-openai',
@@ -154,28 +159,33 @@ test('buildAiProviderTargets orders Gemini then backup Gemini, ChatGPT, Groq, an
   assert.deepEqual(
     fullTargets.map((t) => t.id),
     [
-      'gemini-primary-flash-lite',
       'gemini-primary-hydrogen',
-      'gemini-backup-flash-lite',
+      'gemini-primary-flash-lite',
       'gemini-backup-hydrogen',
+      'gemini-backup-flash-lite',
       'openai-chatgpt',
     ],
   );
 });
 
-test('buildAiProviderTargets strips accidental quotes and supports GOOGLE_GEMINI_API_KEY & API_KEY fallbacks', () => {
+test('buildAiProviderTargets strips accidental quotes and supports GEMINI_API_KEYS, GOOGLE_GEMINI_API_KEY & API_KEY fallbacks', () => {
   const targets = buildAiProviderTargets({
     GOOGLE_GEMINI_API_KEY: '"AIzaQuotedPrimary"',
+    GEMINI_API_KEYS: 'AIzaCsvOne, AIzaCsvTwo',
     API_KEY: 'AIzaAltKey',
   });
-  assert.equal(targets[0]?.apiKey, 'AIzaQuotedPrimary');
+  assert.equal(targets[0]?.apiKey, 'AIzaCsvOne');
   assert.deepEqual(
     targets.map((t) => t.id),
     [
-      'gemini-primary-flash-lite',
       'gemini-primary-hydrogen',
-      'gemini-alt-0-flash-lite',
+      'gemini-primary-flash-lite',
       'gemini-alt-0-hydrogen',
+      'gemini-alt-0-flash-lite',
+      'gemini-alt-1-hydrogen',
+      'gemini-alt-1-flash-lite',
+      'gemini-alt-2-hydrogen',
+      'gemini-alt-2-flash-lite',
     ],
   );
 

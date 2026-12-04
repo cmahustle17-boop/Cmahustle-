@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { BookOpen, ExternalLink, FileText, Moon, Search, Sun, Timer, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BookOpen,
+  ExternalLink,
+  FileText,
+  Moon,
+  Search,
+  Sun,
+  Timer,
+  X,
+} from 'lucide-react';
 import {
   filterNoteCollections,
   getNotesCollectionByLevel,
@@ -48,15 +58,15 @@ function StudioRows({
   onOpenItem: (item: MaterialItem) => void;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] overflow-hidden">
+    <div className="rounded-2xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] overflow-hidden shadow-xs">
       <div
         aria-hidden="true"
-        className="hidden md:grid md:grid-cols-[96px_minmax(0,1.5fr)_minmax(0,1fr)_auto] gap-4 px-5 py-3 text-xs font-semibold tracking-wide text-[var(--studio-muted)] bg-[var(--studio-surface-subtle)] border-b border-[var(--studio-rule)]"
+        className="hidden md:grid md:grid-cols-[108px_minmax(0,1.55fr)_minmax(0,1fr)_auto] gap-4 px-5 py-3 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--studio-muted)] bg-[var(--studio-surface-subtle)] border-b border-[var(--studio-rule)]"
       >
-        <span>Format</span>
-        <span>Title</span>
-        <span>{showPaper ? 'Paper & Sub-Subject' : 'Sub-Subject & Section'}</span>
-        <span className="text-right">Action</span>
+        <span>Type</span>
+        <span>Material Title</span>
+        <span>{showPaper ? 'Paper & Sub-Subject' : 'Section & Category'}</span>
+        <span className="text-right">Launch</span>
       </div>
 
       <ul className="divide-y divide-[var(--studio-rule)]">
@@ -67,30 +77,27 @@ function StudioRows({
           return (
             <li
               key={`${item.file}-${idx}`}
-              className="grid grid-cols-1 md:grid-cols-[96px_minmax(0,1.5fr)_minmax(0,1fr)_auto] items-start md:items-center gap-2.5 md:gap-4 px-4 sm:px-5 py-4 hover:bg-[var(--studio-surface-hover)]/65 transition-colors"
+              className="group grid grid-cols-1 md:grid-cols-[108px_minmax(0,1.55fr)_minmax(0,1fr)_auto] items-start md:items-center gap-2.5 md:gap-4 px-4 sm:px-5 py-4 hover:bg-[var(--studio-surface-hover)]/65 transition-colors"
             >
               <div className="flex items-center gap-2.5 text-xs font-mono tabular-nums">
-                <span className="text-[var(--studio-muted)]">{rowNumber}</span>
-                <span aria-hidden="true" className="text-[var(--studio-muted)]">
-                  ·
-                </span>
+                <span className="text-[var(--studio-muted)] font-semibold">{rowNumber}</span>
                 <span
-                  className="font-semibold"
+                  className="inline-flex items-center px-2 py-0.5 rounded-md border border-[var(--studio-rule)] bg-[var(--studio-bg)] font-semibold text-[11px]"
                   style={{
                     color: isHtml ? 'var(--studio-tag-html-ink)' : 'var(--studio-tag-pdf-ink)',
                   }}
                 >
-                  {isHtml ? 'Quiz' : 'PDF'}
+                  {isHtml ? 'QUIZ' : 'PDF'}
                 </span>
               </div>
 
               <div className="min-w-0">
-                <h4 className="text-base font-semibold text-[var(--studio-ink)] leading-snug">
+                <h4 className="text-sm sm:text-base font-semibold text-[var(--studio-ink)] leading-snug group-hover:text-[var(--studio-accent)] transition-colors">
                   {item.title}
                 </h4>
               </div>
 
-              <div className="min-w-0 text-sm text-[var(--studio-muted)] leading-snug">
+              <div className="min-w-0 text-xs sm:text-sm text-[var(--studio-muted)] leading-snug">
                 <span className="font-medium text-[var(--studio-ink)]">{item.subSubject}</span>
                 <span aria-hidden="true"> · </span>
                 <span>{showPaper ? item.paper : item.category}</span>
@@ -101,9 +108,10 @@ function StudioRows({
                   type="button"
                   onClick={() => onOpenItem(item)}
                   aria-label={`Open ${item.title}`}
-                  className="studio-focus min-h-[44px] md:min-h-[38px] px-4 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-ink)] hover:text-[var(--studio-bg)] hover:border-[var(--studio-ink)] text-[var(--studio-ink)] text-sm font-semibold transition-all duration-150 whitespace-nowrap shrink-0"
+                  className="studio-focus inline-flex items-center gap-1.5 min-h-[42px] md:min-h-[38px] px-4 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] group-hover:border-[var(--studio-accent)] hover:bg-[var(--studio-ink)] hover:text-[var(--studio-bg)] hover:border-[var(--studio-ink)] text-[var(--studio-ink)] text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap shrink-0"
                 >
-                  Open
+                  <span>{isHtml ? 'Start Quiz' : 'Open PDF'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
                 </button>
               </div>
             </li>

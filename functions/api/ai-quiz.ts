@@ -7,6 +7,7 @@ import {
 import {
   buildAiProviderTargets,
   classifyAiTutorError,
+  getAiMissingKeyMessage,
   isRetryableGeminiModelError,
   type AiProviderTarget,
 } from '../../src/utils/aiTutor.ts';
@@ -84,7 +85,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
   if (targets.length === 0) {
     return new Response(
       JSON.stringify({
-        error: 'CMA AI Quiz Generator is temporarily unavailable. Please try again shortly.',
+        error: getAiMissingKeyMessage('quiz'),
       }),
       { status: 503, headers: JSON_HEADERS },
     );
@@ -97,7 +98,7 @@ export async function onRequestPost(context: CfPagesContext): Promise<Response> 
   for (let idx = 0; idx < targets.length; idx += 1) {
     const target = targets[idx]!;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    const timer = setTimeout(() => controller.abort(), 28000);
 
     try {
       let rawJson = '';

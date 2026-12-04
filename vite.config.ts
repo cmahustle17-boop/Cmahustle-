@@ -49,12 +49,13 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          globPatterns: [
-            '**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}',
-            'subjects/**/materials.json',
-          ],
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
           globIgnores: [
+            'subjects/**/materials.json',
             'subjects/**/*.html',
             'subjects/**/*.pdf',
             'files/**',
@@ -64,17 +65,32 @@ export default defineConfig(() => {
           navigateFallbackDenylist: [/\/subjects\//, /\/files\//, /\/api\//],
           runtimeCaching: [
             {
+              urlPattern: ({url}) => url.pathname.endsWith('/materials.json'),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'cma-manifests-v5',
+                networkTimeoutSeconds: 2,
+                expiration: {
+                  maxEntries: 20,
+                  maxAgeSeconds: 60 * 60,
+                },
+                cacheableResponse: {
+                  statuses: [200],
+                },
+              },
+            },
+            {
               urlPattern: ({url}) => url.pathname.includes('/subjects/'),
               handler: 'NetworkFirst',
               options: {
-                cacheName: 'cma-subjects-v4',
-                networkTimeoutSeconds: 4,
+                cacheName: 'cma-subjects-v5',
+                networkTimeoutSeconds: 3,
                 expiration: {
                   maxEntries: 250,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {
-                  statuses: [0, 200],
+                  statuses: [200],
                 },
               },
             },
