@@ -12,6 +12,7 @@ import {
   Loader2,
   Play,
   RotateCcw,
+  Share2,
   Timer,
   XCircle,
 } from 'lucide-react';
@@ -34,14 +35,22 @@ import {
   type MockTestPresetId,
 } from '../utils/mockTest';
 import type { ParsedQuizResult } from '../utils/quizResults';
+import type { ThemePaletteId } from '../utils/themes';
+import { RankCardStudioModal } from './RankCardStudioModal';
 
 interface MockTestSimulatorSectionProps {
   activeLevel: StudyLevel;
   selectedSubject: SubjectDefinition;
   materialsBySubject: Record<string, MaterialItem[]>;
+  studentName?: string;
+  palette?: ThemePaletteId;
+  referralCode?: string;
+  badgesLabel?: string;
   onSelectLevel: (level: StudyLevel) => void;
   onSelectSubject: (subjectId: string) => void;
   onQuizCompleted: (item: MaterialItem, result: ParsedQuizResult) => void;
+  onRecordDownload?: () => void;
+  onRecordShare?: () => void;
 }
 
 type SimulatorPhase = 'lobby' | 'loading' | 'active' | 'result';
@@ -102,9 +111,15 @@ export function MockTestSimulatorSection({
   activeLevel,
   selectedSubject,
   materialsBySubject,
+  studentName = 'CMA Student',
+  palette = 'midnight',
+  referralCode = 'CMA-HUSTLE',
+  badgesLabel = 'Mock Finisher',
   onSelectLevel,
   onSelectSubject,
   onQuizCompleted,
+  onRecordDownload,
+  onRecordShare,
 }: MockTestSimulatorSectionProps) {
   const [phase, setPhase] = useState<SimulatorPhase>('lobby');
   const [presetId, setPresetId] = useState<MockTestPresetId>('sprint');
@@ -121,6 +136,7 @@ export function MockTestSimulatorSection({
 
   const [result, setResult] = useState<GradedMockTestResult | null>(null);
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
+  const [rankCardOpen, setRankCardOpen] = useState<boolean>(false);
 
   const levelSubjects = useMemo(() => getSubjectsByLevel(activeLevel), [activeLevel]);
   const activeSubject = useMemo(
@@ -675,7 +691,15 @@ export function MockTestSimulatorSection({
               </p>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setRankCardOpen(true)}
+                className="studio-focus inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl border border-[var(--studio-accent)]/50 bg-[var(--studio-accent-soft)]/50 hover:bg-[var(--studio-accent-soft)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] whitespace-nowrap"
+              >
+                <Share2 className="w-4 h-4 text-[var(--studio-accent)]" aria-hidden="true" />
+                <span>Share Rank Card</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setPhase('lobby')}
@@ -881,6 +905,24 @@ export function MockTestSimulatorSection({
             </div>
           )}
         </div>
+
+        <RankCardStudioModal
+          open={rankCardOpen}
+          initialData={{
+            studentName,
+            level: activeLevel,
+            headlineTitle: `${activeSubject.code}: ${activeSubject.title}`,
+            scorePct: result.percentage,
+            scoreDetail: `${result.netScore}/${result.totalQuestions} (${result.accuracyPct}% acc)`,
+            rankLabel: result.percentage >= 60 ? 'Exemption Zone' : 'Mock Finisher',
+            badgesLabel,
+          }}
+          referralCode={referralCode}
+          palette={palette}
+          onClose={() => setRankCardOpen(false)}
+          onRecordDownload={() => onRecordDownload?.()}
+          onRecordShare={() => onRecordShare?.()}
+        />
       </section>
     );
   }

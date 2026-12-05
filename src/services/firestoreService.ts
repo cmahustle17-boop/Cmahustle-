@@ -1,6 +1,7 @@
 import type { User } from 'firebase/auth';
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
   limit,
@@ -9,11 +10,13 @@ import {
   runTransaction,
   serverTimestamp,
   setDoc,
+  updateDoc,
   where,
   type Unsubscribe,
 } from 'firebase/firestore';
 import type { StudyLevel } from '../data/syllabus';
 import { db, handleFirestoreError, OperationType } from '../firebase';
+import type { DoubtPostRecord, DoubtReplyRecord } from '../utils/discussions';
 import type { MaterialItem } from '../utils/materials';
 import {
   computeNextLeaderboardStats,
@@ -599,4 +602,223 @@ export function subscribeAuthenticatedCommunityFeeds(
   },
 ): Unsubscribe {
   return subscribePublicCommunityFeeds(callbacks);
+}
+
+function mapDoubtPostsSnapshot(
+  docs: Array<{ id: string; data: () => Record<string, unknown> }>,
+): Omit<DoubtPostRecord, 'replies' | 'replyCount'>[] {
+  return docs
+    .map((d) => {
+      const data = d.data();
+      const rawSubjectId = String(data.subjectId ?? 'paper-1');
+      return {
+        id: d.id,
+        uid: String(data.uid ?? ''),
+        authorName: String(data.authorName ?? 'CMA Student'),
+        level: (data.level === 'Intermediate' ? 'Intermediate' : 'Foundation') as StudyLevel,
+        subjectId: /^paper-(?:[1-9]|1[0-2])$/.test(rawSubjectId) ? rawSubjectId : 'paper-1',
+        paper: String(data.paper ?? 'Paper 1'),
+        topic: String(data.topic ?? 'General Doubt'),
+        title: String(data.title ?? ''),
+        body: String(data.body ?? ''),
+        resolved: Boolean(data.resolved),
+        helpfulCount: Number(data.helpfulCount ?? 0),
+        createdAtMs: toTimestampMs(data.createdAt),
+        updatedAtMs: toTimestampMs(data.updatedAt),
+      };
+    })
+    .sort((a, b) => b.createdAtMs - a.createdAtMs);
+}
+
+function mapDoubtRepliesSnapshot(
+  docs: Array<{ id: string; data: () => Record<string, unknown> }>,
+): DoubtReplyRecord[] {
+  return docs
+    .map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        postId: String(data.postId ?? ''),
+        uid: String(data.uid ?? ''),
+        authorName: String(data.authorName ?? 'CMA Peer'),
+        body: String(data.body ?? ''),
+        helpfulCount: Number(data.helpfulCount ?? 0),
+        createdAtMs: toTimestampMs(data.createdAt),
+      };
+    })
+    .sort((a, b) => a.createdAtMs - b.createdAtMs);
+}
+
+export function subscribePublicDiscussions(callbacks: {
+  onPosts: (posts: Omit<DoubtPostRecord, 'replies' | 'replyCount'>[]) => void;
+  onReplies: (replies: DoubtReplyRecord[]) => void;
+}): Unsubscribe {
+  const unsubPosts = onSnapshot(
+    query(collection(db, 'doubtPosts'), where('isPublic', '==', true), limit(80)),
+    (snap) => callbacks.onPosts(mapDoubtPostsSnapshot(snap.docs)),
+    (error) => handleFirestoreError(error, OperationType.LIST, 'doubtPosts'),
+  );
+
+  const unsubReplies = onSnapshot(
+    query(collection(db, 'doubtReplies'), where('isPublic', '==', true), limit(200)),
+    (snap) => callbacks.onReplies(mapDoubtRepliesSnapshot(snap.docs)),
+    (error) => handleFirestoreError(error, OperationType.LIST, 'doubtReplies'),
+  );
+
+  return () => {
+    unsubPosts();
+    unsubReplies();
+  };
+}
+
+export async function createFirestoreDoubtPost(
+  user: User,
+  input: {
+    authorName: string;
+    level: StudyLevel;
+    subjectId: string;
+    paper: string;
+    topic: string;
+    title: string;
+    body: string;
+  },
+): Promise<DoubtPostRecord> {
+  const uid = safeId(user.uid, 'student');
+  const postId = makeDocId('dp');
+  const ref = doc(db, 'doubtPosts', postId);
+  const authorName = clampString(input.authorName, 60, resolveDisplayName(user));
+  const level: StudyLevel = input.level === 'Intermediate' ? 'Intermediate' : 'Foundation';
+  const subjectId = /^paper-(?:[1-9]|1[0-2])$/.test(input.subjectId) ? input.subjectId : 'paper-1';
+  const paper = clampString(input.paper, 120, 'CMA Paper');
+  const topic = clampString(input.topic, 80, 'General Doubt');
+  const title = clampString(input.title, 140);
+  const body = clampString(input.body, 1200);
+
+  try {
+    await setDoc(ref, {
+      uid,
+      authorName,
+      level,
+      subjectId,
+      paper,
+      topic,
+      title,
+      body,
+      resolved: false,
+      helpfulCount: 0,
+      isPublic: true,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    const now = Date.now();
+    return {
+      id: postId,
+      uid,
+      authorName,
+      level,
+      subjectId,
+      paper,
+      topic,
+      title,
+      body,
+      resolved: false,
+      helpfulCount: 0,
+      replyCount: 0,
+      createdAtMs: now,
+      updatedAtMs: now,
+      replies: [],
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `doubtPosts/${postId}`);
+  }
+}
+
+export async function createFirestoreDoubtReply(
+  user: User,
+  input: {
+    postId: string;
+    authorName: string;
+    body: string;
+  },
+): Promise<DoubtReplyRecord> {
+  const uid = safeId(user.uid, 'student');
+  const replyId = makeDocId('dr');
+  const postId = safeId(input.postId, '');
+  const ref = doc(db, 'doubtReplies', replyId);
+  const authorName = clampString(input.authorName, 60, resolveDisplayName(user));
+  const body = clampString(input.body, 800);
+
+  try {
+    await setDoc(ref, {
+      postId,
+      uid,
+      authorName,
+      body,
+      helpfulCount: 0,
+      isPublic: true,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    return {
+      id: replyId,
+      postId,
+      uid,
+      authorName,
+      body,
+      helpfulCount: 0,
+      createdAtMs: Date.now(),
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `doubtReplies/${replyId}`);
+  }
+}
+
+export async function toggleFirestoreDoubtResolved(
+  postId: string,
+  resolved: boolean,
+): Promise<void> {
+  const path = `doubtPosts/${postId}`;
+  try {
+    await updateDoc(doc(db, 'doubtPosts', postId), {
+      resolved,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, path);
+  }
+}
+
+export async function upvoteFirestoreDoubtPost(postId: string): Promise<void> {
+  const ref = doc(db, 'doubtPosts', postId);
+  try {
+    await runTransaction(db, async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) return;
+      const current = Number(snap.data().helpfulCount ?? 0);
+      tx.update(ref, {
+        helpfulCount: Math.min(1000000, current + 1),
+        updatedAt: serverTimestamp(),
+      });
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `doubtPosts/${postId}`);
+  }
+}
+
+export async function deleteFirestoreDoubtPost(postId: string): Promise<void> {
+  const path = `doubtPosts/${postId}`;
+  try {
+    await deleteDoc(doc(db, 'doubtPosts', postId));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, path);
+  }
+}
+
+export async function deleteFirestoreDoubtReply(replyId: string): Promise<void> {
+  const path = `doubtReplies/${replyId}`;
+  try {
+    await deleteDoc(doc(db, 'doubtReplies', replyId));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, path);
+  }
 }

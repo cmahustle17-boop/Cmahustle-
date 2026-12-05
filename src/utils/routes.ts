@@ -9,7 +9,9 @@ export type AppPageId =
   | 'cards'
   | 'planner'
   | 'ai-tutor'
-  | 'reviews';
+  | 'discussions'
+  | 'reviews'
+  | 'growth';
 
 export interface AppRoute {
   page: AppPageId;
@@ -73,11 +75,23 @@ export const APP_PAGE_META: Record<AppPageId, PageMeta> = {
     shortLabel: 'AI Tutor',
     description: 'Ask ICMAI syllabus doubts or generate custom topic MCQs and case studies.',
   },
+  discussions: {
+    id: 'discussions',
+    label: 'Doubt Discussion Forum',
+    shortLabel: 'Discussions',
+    description: 'Ask and answer ICMAI syllabus doubts with automatic promotional link blocking.',
+  },
   reviews: {
     id: 'reviews',
     label: 'Leaderboard & Reviews',
     shortLabel: 'Leaderboard',
     description: 'Real-time student leaderboard, quiz attempt scores, and student feedback.',
+  },
+  growth: {
+    id: 'growth',
+    label: 'Exam Alerts, Rank Cards & Badges',
+    shortLabel: 'Alerts & Cards',
+    description: 'Daily 5-minute formula reminders, WhatsApp study alerts, shareable rank cards, and referral badges.',
   },
 };
 
@@ -90,7 +104,9 @@ const VALID_PAGES = new Set<AppPageId>([
   'cards',
   'planner',
   'ai-tutor',
+  'discussions',
   'reviews',
+  'growth',
 ]);
 
 const LEGACY_HASH_MAP: Record<string, AppPageId> = {
@@ -106,8 +122,15 @@ const LEGACY_HASH_MAP: Record<string, AppPageId> = {
   cards: 'cards',
   planner: 'planner',
   'ai-tutor': 'ai-tutor',
+  discussions: 'discussions',
+  discussion: 'discussions',
+  doubts: 'discussions',
+  forum: 'discussions',
   reviews: 'reviews',
   leaderboard: 'reviews',
+  growth: 'growth',
+  alerts: 'growth',
+  'rank-cards': 'growth',
 };
 
 export function isValidAppPage(value: unknown): value is AppPageId {

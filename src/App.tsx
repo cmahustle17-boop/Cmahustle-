@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AiTutorSection } from './components/AiTutorSection';
 import { CommunityLeaderboardSection } from './components/CommunityLeaderboardSection';
+import { DiscussionSection } from './components/DiscussionSection';
 import { ExamPlannerSection } from './components/ExamPlannerSection';
 import { Footer } from './components/Footer';
+import { GrowthAndAlertsSection } from './components/GrowthAndAlertsSection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HomeHubSection } from './components/HomeHubSection';
@@ -29,15 +31,19 @@ import {
 } from './data/syllabus';
 import { useAuth } from './hooks/useAuth';
 import { useCommunityFeeds } from './hooks/useCommunityFeeds';
+import { useDiscussions } from './hooks/useDiscussions';
+import { useGrowthHub } from './hooks/useGrowthHub';
 import { useIcmaiNotices } from './hooks/useIcmaiNotices';
 import { useReviews } from './hooks/useReviews';
 import { useRevisionCards } from './hooks/useRevisionCards';
 import { useSiteStats } from './hooks/useSiteStats';
 import { useStudyPlanner } from './hooks/useStudyPlanner';
+import { useStudyReminders } from './hooks/useStudyReminders';
 import { useThemePreference } from './hooks/useThemePreference';
 import { parseMaterialsPayload, type MaterialItem } from './utils/materials';
-import type { ParsedQuizResult } from './utils/quizResults';
+import { sortLeaderboardEntries, type ParsedQuizResult } from './utils/quizResults';
 import { buildHashRoute, parseHashRoute, type AppPageId } from './utils/routes';
+import { computeCountdown, resolveTargetIsoDate } from './utils/studyPlanner';
 
 function resolveInitialRoute() {
   if (typeof window === 'undefined') {
@@ -90,6 +96,7 @@ export default function App() {
 
   const icmaiNotices = useIcmaiNotices();
   const communityFeeds = useCommunityFeeds(user, authReady, profile?.displayName);
+  const discussions = useDiscussions(user, authReady);
   const { reviews, stats, loading: reviewsLoading, submitReview } = useReviews(
     user,
     communityFeeds.firestoreReviews,
@@ -109,6 +116,68 @@ export default function App() {
   const { theme, palette, toggleTheme, setPalette } = useThemePreference();
   const studyPlanner = useStudyPlanner();
   const revisionCards = useRevisionCards();
+  const studyReminders = useStudyReminders(activeLevel);
+
+  const studentDisplayName =
+    profile?.displayName || user?.displayName || communityFeeds.guestName || 'CMA Student';
+
+  const myLeaderboardEntry = useMemo(
+    () => (user ? communityFeeds.leaderboard.find((e) => e.uid === user.uid) ?? null : null),
+    [user, communityFeeds.leaderboard],
+  );
+
+  const myLeaderboardRank = useMemo(() => {
+    if (!user) return null;
+    const sorted = sortLeaderboardEntries(communityFeeds.leaderboard);
+    const idx = sorted.findIndex((entry) => entry.uid === user.uid);
+    return idx >= 0 ? idx + 1 : null;
+  }, [user, communityFeeds.leaderboard]);
+
+  const masteryAttemptsSummary = useMemo(() => {
+    const merged = new Map<
+      string,
+      { subjectId: string; percentage: number; createdAtMs: number }
+    >();
+    [...communityFeeds.localAttempts, ...communityFeeds.cloudAttempts].forEach((attempt) => {
+      const key = `${attempt.subjectId}:${attempt.createdAtMs}`;
+      if (!merged.has(key)) {
+        merged.set(key, {
+          subjectId: attempt.subjectId,
+          percentage: attempt.percentage,
+          createdAtMs: attempt.createdAtMs,
+        });
+      }
+    });
+    return Array.from(merged.values());
+  }, [communityFeeds.localAttempts, communityFeeds.cloudAttempts]);
+
+  const bestScorePct = useMemo(() => {
+    const attemptBest = masteryAttemptsSummary.reduce(
+      (max, item) => Math.max(max, Math.round(item.percentage)),
+      0,
+    );
+    return Math.max(attemptBest, Math.round(myLeaderboardEntry?.bestScorePct ?? 0));
+  }, [masteryAttemptsSummary, myLeaderboardEntry?.bestScorePct]);
+
+  const totalQuizzesCompleted = Math.max(
+    masteryAttemptsSummary.length,
+    myLeaderboardEntry?.quizzesAttended ?? 0,
+  );
+
+  const growthHub = useGrowthHub({
+    studentName: studentDisplayName,
+    userId: user?.uid ?? null,
+    quizzesCompleted: totalQuizzesCompleted,
+    bestScorePct,
+    cardsRevised: revisionCards.revisedIds.length,
+  });
+
+  const unlockedBadgesCount = growthHub.badges.filter((b) => b.unlocked).length;
+  const badgesSummaryLabel = `${unlockedBadgesCount}/${growthHub.badges.length} Badges`;
+  const plannerCountdown = useMemo(
+    () => computeCountdown(resolveTargetIsoDate(studyPlanner.state)),
+    [studyPlanner.state],
+  );
 
   const loadAllSubjects = useCallback(async () => {
     setLoading(true);
@@ -314,23 +383,7 @@ export default function App() {
     [communityFeeds, studyPlanner],
   );
 
-  const masteryAttempts = useMemo(() => {
-    const merged = new Map<
-      string,
-      { subjectId: string; percentage: number; createdAtMs: number }
-    >();
-    [...communityFeeds.localAttempts, ...communityFeeds.cloudAttempts].forEach((attempt) => {
-      const key = `${attempt.subjectId}:${attempt.createdAtMs}`;
-      if (!merged.has(key)) {
-        merged.set(key, {
-          subjectId: attempt.subjectId,
-          percentage: attempt.percentage,
-          createdAtMs: attempt.createdAtMs,
-        });
-      }
-    });
-    return Array.from(merged.values());
-  }, [communityFeeds.localAttempts, communityFeeds.cloudAttempts]);
+  const masteryAttempts = masteryAttemptsSummary;
 
   const selectedSubject = useMemo(
     () => getSubjectById(selectedSubjectId) ?? SYLLABUS_SUBJECTS[0],
@@ -447,9 +500,15 @@ export default function App() {
               activeLevel={activeLevel}
               selectedSubject={selectedSubject}
               materialsBySubject={materialsBySubject}
+              studentName={studentDisplayName}
+              palette={palette}
+              referralCode={growthHub.referralCode}
+              badgesLabel={badgesSummaryLabel}
               onSelectLevel={handleSelectLevel}
               onSelectSubject={handleSelectQuizPaper}
               onQuizCompleted={handleQuizCompleted}
+              onRecordDownload={growthHub.recordDownload}
+              onRecordShare={growthHub.recordShare}
             />
           )}
 
@@ -486,6 +545,23 @@ export default function App() {
               onDeleteTask={studyPlanner.deleteTask}
               onPracticeSubject={handlePracticeSubject}
               onStartMockTest={handleStartMockTest}
+              reminderProps={{
+                prefs: studyReminders.prefs,
+                permission: studyReminders.permission,
+                recallOffset: studyReminders.recallOffset,
+                statusMessage: studyReminders.statusMessage,
+                inAppAlertText: studyReminders.inAppAlertText,
+                onRequestPermission: studyReminders.requestNotificationPermission,
+                onToggleEnabled: studyReminders.toggleEnabled,
+                onChangeStudyTime: studyReminders.setStudyTime,
+                onToggleFormulaRecall: studyReminders.toggleFormulaRecall,
+                onToggleIcmaiExamAlerts: studyReminders.toggleIcmaiExamAlerts,
+                onCycleRecallCard: studyReminders.cycleRecallCard,
+                onSendTestAlert: () => studyReminders.sendReminderNow(true),
+                onDismissInAppAlert: studyReminders.dismissInAppAlert,
+                onNavigate: handleNavigateWithOptionalLevel,
+                onRecordShare: growthHub.recordShare,
+              }}
             />
           )}
 
@@ -494,6 +570,27 @@ export default function App() {
               activeLevel={activeLevel}
               selectedSubject={selectedSubject}
               onQuizCompleted={handleQuizCompleted}
+            />
+          )}
+
+          {activePage === 'discussions' && (
+            <DiscussionSection
+              activeLevel={activeLevel}
+              posts={discussions.posts}
+              loading={discussions.loading}
+              submitting={discussions.submitting}
+              autoDeletedCount={discussions.autoDeletedCount}
+              moderationBanner={discussions.moderationBanner}
+              currentUserId={user?.uid ?? null}
+              signedInUserName={profile?.displayName ?? user?.displayName ?? null}
+              onClearModerationBanner={discussions.clearModerationBanner}
+              onSubmitDoubt={discussions.submitDoubt}
+              onSubmitReply={discussions.submitReply}
+              onToggleResolved={discussions.toggleResolved}
+              onUpvoteDoubt={discussions.upvoteDoubt}
+              onDeleteDoubt={discussions.deleteDoubt}
+              onDeleteReply={discussions.deleteReply}
+              onRunSpamSweep={discussions.runSpamSweep}
             />
           )}
 
@@ -523,6 +620,7 @@ export default function App() {
                   return saved;
                 }}
                 onRefreshFeeds={communityFeeds.refreshFeeds}
+                onOpenGrowth={() => navigateToPage('growth')}
               />
 
               <ReviewsSection
@@ -534,6 +632,47 @@ export default function App() {
                 onSubmitReview={submitReview}
               />
             </>
+          )}
+
+          {activePage === 'growth' && (
+            <GrowthAndAlertsSection
+              activeLevel={activeLevel}
+              studentName={studentDisplayName}
+              bestScorePct={bestScorePct}
+              quizzesCompleted={totalQuizzesCompleted}
+              rankLabel={
+                myLeaderboardRank
+                  ? `Rank #${myLeaderboardRank}`
+                  : bestScorePct >= 60
+                    ? 'Exemption Contender'
+                    : 'CMA Hustler'
+              }
+              palette={palette}
+              growth={growthHub.growth}
+              referralCode={growthHub.referralCode}
+              badges={growthHub.badges}
+              exemptionUnlocked={growthHub.exemptionUnlocked}
+              countdown={plannerCountdown}
+              todayCompleted={studyPlanner.state.todayCompleted}
+              dailyGoal={studyPlanner.state.dailyGoal}
+              reminderPrefs={studyReminders.prefs}
+              notificationPermission={studyReminders.permission}
+              recallOffset={studyReminders.recallOffset}
+              reminderStatusMessage={studyReminders.statusMessage}
+              inAppAlertText={studyReminders.inAppAlertText}
+              onRequestNotificationPermission={studyReminders.requestNotificationPermission}
+              onToggleReminderEnabled={studyReminders.toggleEnabled}
+              onChangeStudyTime={studyReminders.setStudyTime}
+              onToggleFormulaRecall={studyReminders.toggleFormulaRecall}
+              onToggleIcmaiExamAlerts={studyReminders.toggleIcmaiExamAlerts}
+              onCycleRecallCard={studyReminders.cycleRecallCard}
+              onSendTestAlert={() => studyReminders.sendReminderNow(true)}
+              onDismissInAppAlert={studyReminders.dismissInAppAlert}
+              onRecordShare={growthHub.recordShare}
+              onRecordDownload={growthHub.recordDownload}
+              onToggleInterestedPack={growthHub.toggleInterestedPack}
+              onNavigate={handleNavigateWithOptionalLevel}
+            />
           )}
 
           <Footer

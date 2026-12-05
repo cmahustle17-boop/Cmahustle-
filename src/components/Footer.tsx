@@ -84,6 +84,16 @@ export function Footer({ onSelectLevel, onNavigate }: FooterProps) {
             AI Tutor
           </a>
           <a
+            href={buildHashRoute({ page: 'discussions' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('discussions');
+            }}
+            className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
+          >
+            Doubt Discussion
+          </a>
+          <a
             href={buildHashRoute({ page: 'reviews' })}
             onClick={(e) => {
               e.preventDefault();
@@ -92,6 +102,16 @@ export function Footer({ onSelectLevel, onNavigate }: FooterProps) {
             className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
           >
             Leaderboard &amp; Reviews
+          </a>
+          <a
+            href={buildHashRoute({ page: 'growth' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('growth');
+            }}
+            className="studio-focus hover:text-[var(--studio-ink)] hover:underline underline-offset-4"
+          >
+            Alerts &amp; Rank Cards
           </a>
           <a
             href={buildHashRoute({ page: 'home' })}

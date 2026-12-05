@@ -13,6 +13,7 @@ import {
 import { getSubjectsByLevel, SYLLABUS_SUBJECTS, type StudyLevel } from '../data/syllabus';
 import type { MaterialItem } from '../utils/materials';
 import type { MasteryAttemptSummary } from '../utils/pomodoroAndMastery';
+import type { AppPageId } from '../utils/routes';
 import {
   computeCountdown,
   computeLevelCompletion,
@@ -22,6 +23,11 @@ import {
   type ExamTermId,
   type StudyPlannerState,
 } from '../utils/studyPlanner';
+import type {
+  BrowserNotificationSupportState,
+  StudyReminderPrefs,
+} from '../utils/studyReminders';
+import { ExamAlertsPanel } from './ExamAlertsPanel';
 import { PomodoroMasterySection } from './PomodoroMasterySection';
 
 interface ExamPlannerSectionProps {
@@ -39,6 +45,23 @@ interface ExamPlannerSectionProps {
   onDeleteTask: (taskId: string) => void;
   onPracticeSubject: (level: StudyLevel, subjectId: string) => void;
   onStartMockTest: (level: StudyLevel, subjectId: string) => void;
+  reminderProps?: {
+    prefs: StudyReminderPrefs;
+    permission: BrowserNotificationSupportState;
+    recallOffset: number;
+    statusMessage: string | null;
+    inAppAlertText: string | null;
+    onRequestPermission: () => Promise<void>;
+    onToggleEnabled: () => void;
+    onChangeStudyTime: (time: string) => void;
+    onToggleFormulaRecall: () => void;
+    onToggleIcmaiExamAlerts: () => void;
+    onCycleRecallCard: () => void;
+    onSendTestAlert: () => Promise<void>;
+    onDismissInAppAlert: () => void;
+    onNavigate: (page: AppPageId, level?: StudyLevel) => void;
+    onRecordShare?: () => void;
+  };
 }
 
 export function ExamPlannerSection({
@@ -56,6 +79,7 @@ export function ExamPlannerSection({
   onDeleteTask,
   onPracticeSubject,
   onStartMockTest,
+  reminderProps,
 }: ExamPlannerSectionProps) {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [plannerLevel, setPlannerLevel] = useState<StudyLevel>(activeLevel);
@@ -570,6 +594,40 @@ export function ExamPlannerSection({
           </div>
         </div>
       </div>
+
+      {reminderProps && (
+        <div className="mt-10 pt-8 border-t border-[var(--studio-rule)]">
+          <div className="mb-5">
+            <p className="text-xs font-mono font-semibold text-[var(--studio-accent)]">
+              WhatsApp &amp; PWA Study Alerts
+            </p>
+            <h3 className="mt-1 font-heading text-xl sm:text-2xl font-bold text-[var(--studio-ink)]">
+              Daily Revision Reminders &amp; 5-Minute Formula Recall
+            </h3>
+          </div>
+          <ExamAlertsPanel
+            activeLevel={plannerLevel}
+            countdown={countdown}
+            todayCompleted={state.todayCompleted}
+            dailyGoal={state.dailyGoal}
+            prefs={reminderProps.prefs}
+            permission={reminderProps.permission}
+            recallOffset={reminderProps.recallOffset}
+            statusMessage={reminderProps.statusMessage}
+            inAppAlertText={reminderProps.inAppAlertText}
+            onRequestPermission={reminderProps.onRequestPermission}
+            onToggleEnabled={reminderProps.onToggleEnabled}
+            onChangeStudyTime={reminderProps.onChangeStudyTime}
+            onToggleFormulaRecall={reminderProps.onToggleFormulaRecall}
+            onToggleIcmaiExamAlerts={reminderProps.onToggleIcmaiExamAlerts}
+            onCycleRecallCard={reminderProps.onCycleRecallCard}
+            onSendTestAlert={reminderProps.onSendTestAlert}
+            onDismissInAppAlert={reminderProps.onDismissInAppAlert}
+            onNavigate={reminderProps.onNavigate}
+            onRecordShare={reminderProps.onRecordShare}
+          />
+        </div>
+      )}
 
       <PomodoroMasterySection
         plannerLevel={plannerLevel}

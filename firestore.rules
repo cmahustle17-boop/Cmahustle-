@@ -40,6 +40,13 @@ service cloud.firestore {
       return level is string && (level == 'Foundation' || level == 'Intermediate');
     }
 
+    function hasNoPromotion(text) {
+      return text is string
+        && !text.matches('(?is).*((https?://|ftp://|www\\.|t\\.me/|telegram\\.me/|wa\\.me/|chat\\.whatsapp\\.com|discord\\.gg/|bit\\.ly/|tinyurl\\.com/|youtu\\.be/|youtube\\.com/|instagram\\.com/|drive\\.google\\.com)|\\b[a-z0-9][a-z0-9-]*\\.(com|in|org|net|co|io|me|ly|app|dev|xyz|info)\\b).*')
+        && !text.matches('(?is).*(\\+?91[\\s.-]?[6-9]\\d{4}[\\s.-]?\\d{5}|\\b[6-9]\\d{9}\\b).*')
+        && !text.matches('(?is).*(join\\s+(my|our|this|free)?\\s*(telegram|whatsapp|channel|group)|subscribe\\s+(to\\s+)?(my|our)\\s*channel|buy\\s+(course|classes|notes|batch)|paid\\s+(batch|notes|classes|pdf)|coupon\\s*code|promo\\s*code|referral\\s*code|dm\\s+for\\s+(pdf|notes|batch)).*');
+    }
+
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll(['uid', 'displayName', 'email', 'level', 'visitCount', 'createdAt', 'lastSeenAt'])
         && data.keys().hasOnly(['uid', 'displayName', 'email', 'level', 'visitCount', 'createdAt', 'lastSeenAt'])
@@ -133,6 +140,47 @@ service cloud.firestore {
         && data.totalVisits is int && data.totalVisits >= 0 && data.totalVisits <= 100000000
         && data.totalQuizAttends is int && data.totalQuizAttends >= 0 && data.totalQuizAttends <= 100000000
         && data.isPublic is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDoubtPost(data) {
+      return data.keys().hasAll([
+          'uid', 'authorName', 'level', 'subjectId', 'paper', 'topic',
+          'title', 'body', 'resolved', 'helpfulCount', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'authorName', 'level', 'subjectId', 'paper', 'topic',
+          'title', 'body', 'resolved', 'helpfulCount', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 60 && hasNoPromotion(data.authorName)
+        && isValidLevel(data.level)
+        && data.subjectId is string && data.subjectId.size() >= 7 && data.subjectId.size() <= 20 && data.subjectId.matches('^paper-(?:[1-9]|1[0-2])$')
+        && data.paper is string && data.paper.size() >= 3 && data.paper.size() <= 120
+        && data.topic is string && data.topic.size() >= 2 && data.topic.size() <= 80 && hasNoPromotion(data.topic)
+        && data.title is string && data.title.size() >= 8 && data.title.size() <= 140 && hasNoPromotion(data.title)
+        && data.body is string && data.body.size() >= 12 && data.body.size() <= 1200 && hasNoPromotion(data.body)
+        && data.resolved is bool
+        && data.helpfulCount is int && data.helpfulCount >= 0 && data.helpfulCount <= 1000000
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDoubtReply(data) {
+      return data.keys().hasAll([
+          'postId', 'uid', 'authorName', 'body', 'helpfulCount', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'postId', 'uid', 'authorName', 'body', 'helpfulCount', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.postId)
+        && isValidId(data.uid)
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 60 && hasNoPromotion(data.authorName)
+        && data.body is string && data.body.size() >= 4 && data.body.size() <= 800 && hasNoPromotion(data.body)
+        && data.helpfulCount is int && data.helpfulCount >= 0 && data.helpfulCount <= 1000000
+        && data.isPublic is bool
+        && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
 
@@ -305,6 +353,79 @@ service cloud.firestore {
           )
         );
       allow delete: if false;
+    }
+
+    // 6. Doubt Discussion Posts (non-PII, public doubts readable by everyone, promotional links strictly rejected)
+    match /doubtPosts/{postId} {
+      allow get: if isValidId(postId)
+        && resource != null
+        && (resource.data.isPublic == true || (isAuthenticatedAccount() && isOwner(existing().uid)));
+      allow list: if resource.data.isPublic == true
+        || (isAuthenticatedAccount() && resource.data.uid == request.auth.uid);
+      allow create: if isAuthenticatedAccount()
+        && isValidId(postId)
+        && isValidDoubtPost(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().helpfulCount == 0
+        && incoming().resolved == false
+        && incoming().isPublic == true
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAuthenticatedAccount()
+        && isValidId(postId)
+        && resource != null
+        && isValidDoubtPost(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(existing().uid)
+            && incoming().helpfulCount == existing().helpfulCount
+            && incoming().diff(existing()).affectedKeys().hasOnly(['authorName', 'topic', 'title', 'body', 'resolved', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['helpfulCount', 'updatedAt'])
+            && incoming().helpfulCount == existing().helpfulCount + 1)
+        );
+      allow delete: if isAuthenticatedAccount()
+        && isValidId(postId)
+        && resource != null
+        && isOwner(existing().uid);
+    }
+
+    // 7. Doubt Discussion Replies (parent DoubtPost must exist; promotional links strictly rejected)
+    match /doubtReplies/{replyId} {
+      allow get: if isValidId(replyId)
+        && resource != null
+        && (resource.data.isPublic == true || (isAuthenticatedAccount() && isOwner(existing().uid)));
+      allow list: if resource.data.isPublic == true
+        || (isAuthenticatedAccount() && resource.data.uid == request.auth.uid);
+      allow create: if isAuthenticatedAccount()
+        && isValidId(replyId)
+        && isValidDoubtReply(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().helpfulCount == 0
+        && incoming().isPublic == true
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/doubtPosts/$(incoming().postId));
+      allow update: if isAuthenticatedAccount()
+        && isValidId(replyId)
+        && resource != null
+        && isValidDoubtReply(incoming())
+        && incoming().postId == existing().postId
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(existing().uid)
+            && incoming().helpfulCount == existing().helpfulCount
+            && incoming().diff(existing()).affectedKeys().hasOnly(['authorName', 'body', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['helpfulCount', 'updatedAt'])
+            && incoming().helpfulCount == existing().helpfulCount + 1)
+        );
+      allow delete: if isAuthenticatedAccount()
+        && isValidId(replyId)
+        && resource != null
+        && isOwner(existing().uid);
     }
   }
 }

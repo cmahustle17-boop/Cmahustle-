@@ -2,12 +2,14 @@ import React from 'react';
 import type { User } from 'firebase/auth';
 import {
   ArrowRight,
+  Bell,
   BookMarked,
   BookOpen,
   CalendarClock,
   ClipboardCheck,
   Layers,
   LogIn,
+  MessageCircleQuestion,
   Sparkles,
   Timer,
   Trophy,
@@ -127,6 +129,24 @@ export function HomeHubSection({
           >
             <Trophy className="w-4 h-4 text-[var(--studio-accent)]" aria-hidden="true" />
             <span>Leaderboard &amp; Reviews</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('discussions')}
+            className="studio-focus inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] hover:bg-[var(--studio-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] transition-colors whitespace-nowrap shrink-0"
+          >
+            <MessageCircleQuestion className="w-4 h-4 text-[var(--studio-accent)]" aria-hidden="true" />
+            <span>Doubt Discussion</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('growth')}
+            className="studio-focus inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-surface)] hover:bg-[var(--studio-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] transition-colors whitespace-nowrap shrink-0"
+          >
+            <Bell className="w-4 h-4 text-[var(--studio-accent)]" aria-hidden="true" />
+            <span>Alerts &amp; Rank Cards</span>
           </button>
         </div>
       </div>

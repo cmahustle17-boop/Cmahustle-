@@ -41,5 +41,11 @@ test('buildHashRoute builds clean canonical hash routes and validates pages', ()
   );
   assert.equal(isValidAppPage('quizzes'), true);
   assert.equal(isValidAppPage('mock-test'), true);
+  assert.equal(isValidAppPage('discussions'), true);
+  assert.equal(isValidAppPage('growth'), true);
+  assert.deepEqual(parseHashRoute('#/discussions'), { page: 'discussions' });
+  assert.deepEqual(parseHashRoute('#doubts'), { page: 'discussions' });
+  assert.deepEqual(parseHashRoute('#/growth'), { page: 'growth' });
+  assert.deepEqual(parseHashRoute('#alerts'), { page: 'growth' });
   assert.equal(isValidAppPage('unknown'), false);
 });

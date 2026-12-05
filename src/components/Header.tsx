@@ -24,7 +24,9 @@ const MOBILE_MENU_PAGES: AppPageId[] = [
   'cards',
   'planner',
   'ai-tutor',
+  'discussions',
   'reviews',
+  'growth',
 ];
 
 export function Header({ activePage, onNavigate }: HeaderProps) {

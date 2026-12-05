@@ -320,6 +320,156 @@
         }
       },
       "required": ["totalVisits", "totalQuizAttends", "isPublic", "updatedAt"]
+    },
+    "DoubtPost": {
+      "title": "DoubtPost",
+      "description": "Public CMA syllabus doubt question without promotional links or contact details.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the student."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Public display name of the student."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Foundation", "Intermediate"],
+          "description": "CMA study level."
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^paper-(?:[1-9]|1[0-2])$",
+          "maxLength": 20,
+          "description": "ICMAI paper identifier."
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Formatted paper title."
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Chapter or section name."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 140,
+          "description": "Doubt headline."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 1200,
+          "description": "Detailed CMA syllabus doubt description."
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Whether the doubt has been marked resolved by the author."
+        },
+        "helpfulCount": {
+          "type": "integer",
+          "description": "Count of helpful peer votes."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag for discussion feed queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when doubt was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "uid",
+        "authorName",
+        "level",
+        "subjectId",
+        "paper",
+        "topic",
+        "title",
+        "body",
+        "resolved",
+        "helpfulCount",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoubtReply": {
+      "title": "DoubtReply",
+      "description": "Peer explanation on a CMA DoubtPost without promotional links or contact spam.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "ID of the parent DoubtPost."
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the reply author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Public display name of the peer."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 800,
+          "description": "Helpful conceptual explanation."
+        },
+        "helpfulCount": {
+          "type": "integer",
+          "description": "Count of helpful votes on this reply."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag for reply queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when reply was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "postId",
+        "uid",
+        "authorName",
+        "body",
+        "helpfulCount",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -342,6 +492,14 @@
     "/siteStats/{statId}": {
       "schema": { "$ref": "#/entities/SiteStats" },
       "description": "Aggregate site visit summary document (overview)."
+    },
+    "/doubtPosts/{postId}": {
+      "schema": { "$ref": "#/entities/DoubtPost" },
+      "description": "Public CMA student doubt posts strictly filtered against promotions and links."
+    },
+    "/doubtReplies/{replyId}": {
+      "schema": { "$ref": "#/entities/DoubtReply" },
+      "description": "Peer explanations attached to valid DoubtPosts, strictly filtered against promotions and links."
     }
   }
 }

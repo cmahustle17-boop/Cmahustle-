@@ -41,6 +41,7 @@ interface CommunityLeaderboardSectionProps {
   onClearAuthError: () => void;
   onUpdateDisplayName: (name: string, level: StudyLevel) => Promise<string>;
   onRefreshFeeds: () => Promise<void>;
+  onOpenGrowth?: () => void;
 }
 
 export function CommunityLeaderboardSection({
@@ -59,6 +60,7 @@ export function CommunityLeaderboardSection({
   onClearAuthError,
   onUpdateDisplayName,
   onRefreshFeeds,
+  onOpenGrowth,
 }: CommunityLeaderboardSectionProps) {
   const [levelFilter, setLevelFilter] = useState<'All' | StudyLevel>('All');
   const [editingName, setEditingName] = useState(false);
@@ -246,6 +248,16 @@ export function CommunityLeaderboardSection({
               >
                 <LogIn className="w-4 h-4" aria-hidden="true" />
                 <span>{signingIn ? 'Signing in...' : 'Sign in with Google'}</span>
+              </button>
+            )}
+            {onOpenGrowth && (
+              <button
+                type="button"
+                onClick={onOpenGrowth}
+                className="studio-focus inline-flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-xl border border-[var(--studio-rule)] bg-[var(--studio-bg)] hover:bg-[var(--studio-surface-hover)] text-xs sm:text-sm font-semibold text-[var(--studio-ink)] transition-colors whitespace-nowrap"
+              >
+                <Award className="w-4 h-4 text-[var(--studio-accent)]" aria-hidden="true" />
+                <span>Rank Card &amp; Badges</span>
               </button>
             )}
           </div>

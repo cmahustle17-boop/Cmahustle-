@@ -21,7 +21,9 @@ const PAGE_TABS: AppPageId[] = [
   'cards',
   'planner',
   'ai-tutor',
+  'discussions',
   'reviews',
+  'growth',
 ];
 
 export function PageHeaderBar({
